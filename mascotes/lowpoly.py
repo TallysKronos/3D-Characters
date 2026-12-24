@@ -143,7 +143,7 @@ class Mascote:
         s.livres = u[:, 6] > 0; return u[:, :3].astype('<f4'), u[:, 3:5].astype('<f4'), u[:, 5].astype(int), inv.ravel()[np.array(Fs)]
 
     # ---------- animacao
-    def anim(s, nome, dur, pose, fps=15):
+    def anim(s, nome, dur, pose, fps=24):
         """pose(f) -> {osso: (rx,ry,rz) em graus, 'pos': (x,_,z) do primeiro osso, 'salto': altura}, f de 0 a 1."""
         n = max(2, round(dur * fps) + 1); s.anims.append((nome, np.linspace(0, dur, n), [pose(f) for f in np.linspace(0, 1, n)]))
 
@@ -151,7 +151,9 @@ class Mascote:
     def prepara(s):
         T = s.textura(); P, U, J, F = s.malha(); P[:, 2] -= s.dz
         if not s.no_eixo: s.ossos = [(a, b, p - V(0, 0, s.dz)) for a, b, p in s.ossos]; s.no_eixo = True
-        s.dados = dict(P=P, U=U, J=J, F=F); s._assenta(); return T, P, U, J, F
+        s.dados = dict(P=P, U=U, J=J, F=F); s._assenta()
+        if getattr(s, 'molas', None): import anima; anima.desencosta(s); anima.molas(s); s.molas = None
+        return T, P, U, J, F
 
     def salva(s, caminho):
         T, P, U, J, F = s.prepara(); B = bytearray(); bv, ac = [], []
@@ -211,9 +213,10 @@ class Mascote:
 
     def _assenta(s):
         """Em cada quadro o ponto mais baixo toca o chao; 'salto' levanta."""
+        s.saltos = {}
         for _, _, poses in s.anims:
             for ps in poses:
-                s._prumo(ps); x, y, z = ps.get('pos', (0, 0, 0)); ps['pos'] = (x, 0, z); y = -float(s.pose_pontos(ps)[:, 1].min()); ps['pos'] = (x, y + float(np.max(ps.pop('salto', 0))), z)
+                s.saltos[id(ps)] = float(np.max(ps.get('salto', 0))); s._prumo(ps); x, y, z = ps.get('pos', (0, 0, 0)); ps['pos'] = (x, 0, z); y = -float(s.pose_pontos(ps)[:, 1].min()); ps['pos'] = (x, y + float(np.max(ps.pop('salto', 0))), z)
 
     def _prumo(s, ps):
         """Desfaz a rotacao herdada dos ossos pendurados: o valor da pose vira o balanco no espaco do mundo."""

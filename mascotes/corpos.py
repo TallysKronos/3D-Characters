@@ -1,6 +1,7 @@
 """O que os mons compartilham: tintas, olho, garras, cauda e animacoes por tipo de corpo."""
 import numpy as np
 from lowpoly import V, chaves, matriz, qmul, quat, rampa, uni, vira
+from anima import Pernas, cena, passada, pes
 
 CREME = rampa('86685a', 'b3927a', 'd6b996', 'efdcba', 'fbf0d8'); PRETO, BRANCO = rampa('0e0b1a'), rampa('ffffff')
 S = lambda f, k=1, d=0: float(np.sin(2 * np.pi * (f * k + d)))
@@ -82,81 +83,124 @@ def aponta(m, lado, cima, frente, mao=None):
 def dois(m, cima, frente, mao=None): return {**aponta(m, 'E', cima, frente, mao), **aponta(m, 'D', cima, frente, mao)}
 
 # ------------------------------------------------------------ animacoes
-def grava(m, A, mexe, tempos):
-    """mexe: {osso: (x,y,z) graus}; balanco com atraso, somado a qualquer pose. Caudas entram sozinhas."""
-    nomes = [o[0] for o in m.ossos]; cs = [n for n in nomes if n.startswith('cauda') and n[5:].isdigit()]
-    mexe = {**{c: (2, 6 + 3 * i, 0) for i, c in enumerate(cs)}, **mexe}; J = {}
-    for o, v in mexe.items():
+# Cada animacao e uma cena com ritmo (anima.py): antecipa, acelera, bate, assenta. Os pes ficam plantados com '@'.
+MOLA = {'cauda': (2.6, .32, 34), 'orelha': (4.2, .30, 24), 'capa': (2.2, .40, 26), 'fita': (2.4, .28, 40), 'lenco': (2.4, .28, 40), 'crista': (4.5, .30, 20), 'broto': (4., .25, 24), 'casaco': (2.6, .4, 20), 'saia': (2.8, .4, 18), 'manga': (3., .35, 20), 'pipa': (3.4, .30, 12), 'vela': (4., .3, 14)}
+def fecha(m, A, mexe, extra, t, tempos, pernas=None):
+    """Junta as cenas: + extra (somado), + balanco das pecas soltas, + pes no chao, e liga as molas."""
+    nomes = [o[0] for o in m.ossos]; cs = [n for n in nomes if n.startswith('cauda') and n[5:].isdigit()]; J = {}
+    for o, v in {**{c: (2, 6 + 3 * i, 0) for i, c in enumerate(cs)}, **mexe}.items():
         if o in nomes: J[o] = v
         else: J[o + '_E'] = v; J[o + '_D'] = (v[0], -v[1], -v[2])
     ordem = {o: i for i, o in enumerate(J)}
-    def com(f0, k, forca):
+    def com(n, k, forca):
         def f(t):
-            ps = dict(f0(t)); ps = {o: v for o, v in ps.items() if o in nomes or o in ('pos', 'salto')}
+            ps = dict(A[n](t)); g = extra.get(n, {})
+            for o, v in (g(t) if callable(g) else g).items():
+                if o.split('_')[0] in ('coxa', 'canela', 'pe') and pernas and '@b' not in pernas.c: ps.pop('@' + o[-1], None)      # o extra manda nessa perna
+                ps[o] = qmul(quat(ps.get(o, (0, 0, 0))), quat(v))
             for o, v in J.items():
                 at = -.10 - .07 * (int(o[5:]) if o in cs else 1 + ordem[o] % 3); w = forca(t) * S(t, k, at); ps[o] = qmul(quat(ps.get(o, (0, 0, 0))), quat(tuple(x * w for x in v)))
-            return ps
+            if pernas: ps = pernas.resolve(ps)
+            return {o: v for o, v in ps.items() if o in nomes or o in ('pos', 'salto')}
         return f
-    um = lambda t: 1.; pico = lambda t: float(np.sin(np.pi * min(1, t)) ** 2 * 2.4)
-    for n, k, w in (('espera', 1, um), ('andar', 2, lambda t: 1.3), ('ataque', 2, pico), ('dano', 2, pico), ('vitoria', 2, lambda t: 1.5), ('queda', 1, lambda t: 1.5 * float(np.sin(np.pi * min(1, t))))): m.anim(n, tempos[n], com(A[n], k, w))
+    um = lambda t: 1.; fim = lambda t: float(np.sin(np.pi * min(1, t)))
+    for n, k, w in (('espera', 1, um), ('andar', 2, um), ('ataque', 1, fim), ('dano', 1, fim), ('vitoria', 2, um), ('queda', 1, fim)): m.anim(n, {**t, **tempos}[n], com(n, k, w))
+    m.molas = {o: v for o in nomes for p, v in MOLA.items() if o.startswith(p) and o not in m.pendura}; return A
+
+def pula(f, k=2):
+    """Pulinhos em laco: (altura 0..1, agacho 0..1). Agacha, salta, amortece."""
+    x = (f * k) % 1; ar = np.clip((x - .30) / .52, 0, 1); return float(4 * ar * (1 - ar)), float(np.exp(-((x - .20) / .10) ** 2) + .8 * np.exp(-((x - .90) / .07) ** 2) + np.exp(-((x + .10) / .10) ** 2) * .0)
 
 def anima_bipede(m, repouso=((.30, -.95, .10), (.15, -.90, .40)), golpe='garra', queda='frente', passo=26, pesado=0., mexe={}, extra={}, tempos={}, troca={}, chute=88):
     """golpe: garra, soco, chute, pesado. queda: frente, costas, joelho. extra: {animacao: pose somada por cima}."""
-    B = dois(m, *repouso); q = pesado; cs = [o[0] for o in m.ossos if o[0].startswith('cauda') and o[0][5:].isdigit()]
-    def espera(f): a, b = S(f), S(f, 1, -.12); return {**B, 'tronco': (2 * a + 4 * q, 0, 0), 'cabeca': (-2 * b - 4 * q, 3 * S(f, 1, .3), 0)}
+    B = dois(m, *repouso); q = pesado; cs = [o[0] for o in m.ossos if o[0].startswith('cauda') and o[0][5:].isdigit()]; pn = Pernas(m); no = pes()
+    sob = lambda x, y: {c: (x if i == 0 else y, 0, 0) for i, c in enumerate(cs)}; c0, f0 = repouso
+    def espera(f):
+        a, b = S(f), S(f, 1, -.12); R = {}
+        for l in 'ED': R |= aponta(m, l, (c0[0] + .04 * b, c0[1], c0[2]), (f0[0] + .05 * b, f0[1] + .05 * S(f, 1, -.2), f0[2]))
+        return {**R, **no, 'baixa': .05 - .035 * a, 'tronco': (2.2 * a + 4 * q, 0, 0), 'cabeca': (-2 * b - 4 * q, 3 * S(f, 1, .3), 0)}
+    comp = np.sin(np.radians(passo)) * 1.9
     def andar(f):
-        a, e, d = S(f), S(f, 1, .25), S(f, 1, .75); j = lambda x: passo * 1.4 * max(0, x); R = {}
-        for l, s in (('E', a), ('D', -a)): c, fr = repouso; R |= aponta(m, l, (c[0], c[1], c[2] - .75 * s), (fr[0], fr[1], fr[2] - .55 * s + .15))
-        return {**R, 'quadril': (0, 7 * a, 3 * q * S(f, 1, .25)), 'tronco': (5 + 6 * q, -12 * a, 0), 'cabeca': (-4 - 5 * q, 5 * a, 0), 'coxa_E': (-passo * a, 0, 0), 'coxa_D': (passo * a, 0, 0), 'canela_E': (j(e), 0, 0), 'canela_D': (j(d), 0, 0), 'pe_E': (.3 * passo * a, 0, 0), 'pe_D': (-.3 * passo * a, 0, 0)}
-    Z = espera(0); base = {'coxa_E': (-18, 0, 4), 'canela_E': (18, 0, 0), 'coxa_D': (16, 0, -4), 'canela_D': (6, 0, 0)}
+        a = S(f, 1, .25); R = {}                                            # a > 0: perna E na frente
+        for l, s in (('E', a), ('D', -a)): R |= aponta(m, l, (c0[0], c0[1], c0[2] - .75 * s), (f0[0], f0[1], f0[2] - .55 * s + .15))
+        return {**R, **pes(passada(f, comp, .24 - .06 * q), passada(f + .5, comp, .24 - .06 * q)), 'baixa': .13 + .05 * S(f, 2, .15), 'quadril': (0, -7 * a, (3 + 3 * q) * S(f)), 'tronco': (6 + 6 * q, 14 * a, -(3 + 2 * q) * S(f)), 'cabeca': (-5 - 5 * q + 2 * S(f, 2, .1), -6 * a, 0)}
+    Z = espera(0)
     if golpe in ('garra', 'soco', 'pesado'):
-        fim = (-.35, -.10, 1.) if golpe != 'pesado' else (-.25, -.75, .9)
-        arma = {**base, **aponta(m, 'D', (.75, .55, -.35), (.25, .95, -.15)), **aponta(m, 'E', (.4, -.5, .7), (-.3, .1, .95)), 'pos': (0, 0, -.05), 'tronco': (-10, -34, 0), 'cabeca': (4, 28, 0)}
-        bate = {**base, 'coxa_E': (-34, 0, 4), 'canela_E': (32, 0, 0), **aponta(m, 'D', (-.05, -.15, 1.), fim), **aponta(m, 'E', (.55, -.6, -.6), (.2, -.8, .3)), 'pos': (0, 0, .16), 'tronco': (20 + 12 * q, 34, 0), 'cabeca': (-16 - 8 * q, -28, 0)}
-    elif golpe == 'chute':
-        arma = {**dois(m, (.7, -.3, .5), (-.1, .6, .8)), 'quadril': (0, -28, 0), 'tronco': (8, -20, 0), 'cabeca': (-4, 36, 0), 'coxa_D': (-60, 0, 0), 'canela_D': (95, 0, 0), 'pe_D': (10, 0, 0), 'coxa_E': (6, 0, 0)}
-        bate = {**aponta(m, 'E', (.9, -.1, .1), (.8, .3, .3)), **aponta(m, 'D', (.8, -.4, -.4), (.7, -.3, .4)), 'quadril': (-24, 24, 0), 'tronco': (-16, 6, 0), 'cabeca': (30, -22, 0), 'coxa_D': (-chute, 0, 0), 'canela_D': (4, 0, 0), 'pe_D': (-20, 0, 0), 'coxa_E': (24, 0, 0), 'canela_E': (2, 0, 0), 'pos': (0, 0, .08)}
-    ataque = chaves((0, Z), (.32, arma), (.46, bate), (.62, bate), (1, Z))
-    dano = chaves((0, Z), (.2, {**dois(m, (.8, -.3, .5), (.5, .1, .8)), 'pos': (0, 0, -.10), 'tronco': (-20, 10, 4), 'cabeca': (-20, -8, 7), 'coxa_E': (-22, 0, 0), 'canela_E': (20, 0, 0), 'coxa_D': (8, 0, 0)}), (.48, {**B, 'pos': (0, 0, -.07), 'tronco': (16, 0, 0), 'cabeca': (12, 0, -4), 'coxa_E': (-16, 0, 0), 'canela_E': (24, 0, 0), 'coxa_D': (-8, 0, 0), 'canela_D': (18, 0, 0)}), (1, Z))
+        fim = (-.35, -.10, 1.) if golpe != 'pesado' else (-.25, -.75, .9); av = .13 - .05 * q
+        arma = {**pes((.1, 0, .12, 0), (.15, 0, -.45, 12)), **aponta(m, 'D', (.75, .55, -.35), (.25, .95, -.15)), **aponta(m, 'E', (.4, -.5, .7), (-.3, .1, .95)), 'baixa': .26, 'leva': -.04, 'quadril': (0, -16, 0), 'tronco': (-8, -30, 0), 'cabeca': (4, 40, 0)}
+        meio = {**arma, **pes((.1, .16, .45, -14), (.15, 0, -.40, 20)), 'baixa': .10, 'leva': av * .5}
+        bate = {**pes((.1, 0, .50, 0), (.15, 0, -.60, 34)), **aponta(m, 'D', (-.05, -.15, 1.), fim), **aponta(m, 'E', (.55, -.6, -.6), (.2, -.8, .3)), 'baixa': .30 + .1 * q, 'leva': av, 'quadril': (4, 16, 0), 'tronco': (20 + 14 * q, 30, 0), 'cabeca': (-18 - 8 * q, -38, 0)}
+        segue = {**bate, **aponta(m, 'D', (-.25, -.45, .9), (-.7, -.45, .6)), 'baixa': .34 + .1 * q, 'tronco': (24 + 14 * q, 38, 0)}
+        ataque = cena((0, Z), (.24, arma), (.34, {**arma, 'baixa': .30, 'tronco': (-11, -35, 0)}), (.40, meio, 'cai'), (.46, bate, 'bate'), (.62, segue, 'bate'), (.84, {**Z, 'baixa': .12, 'leva': av * .3, **pes((0, .05, .2, 0), (0, 0, -.1, 6))}), (1, Z))
+    else:
+        apoia = lambda dz=0., alto=0., p=0: {'@E': (0, alto, dz, p, 1)}
+        arma = {**dois(m, (.7, -.3, .5), (-.1, .6, .8)), **apoia(), 'baixa': .16, 'leva': -.02, 'quadril': (0, -28, 0), 'tronco': (8, -20, 0), 'cabeca': (-4, 40, 0), 'coxa_D': (-62, 0, 0), 'canela_D': (98, 0, 0), 'pe_D': (10, 0, 0)}
+        bate = {**aponta(m, 'E', (.9, -.1, .1), (.8, .3, .3)), **aponta(m, 'D', (.8, -.4, -.4), (.7, -.3, .4)), **apoia(0, 0, 10), 'quadril': (-22, 24, 0), 'tronco': (-16, 6, 0), 'cabeca': (30, -24, 0), 'coxa_D': (-chute, 0, 0), 'canela_D': (3, 0, 0), 'pe_D': (-20, 0, 0), 'leva': .06, 'baixa': .02}
+        ataque = cena((0, Z), (.12, {**Z, 'baixa': .24, 'tronco': (10, 0, 0)}), (.30, arma), (.37, {**arma, 'coxa_D': (-72, 0, 0), 'canela_D': (108, 0, 0), 'tronco': (12, -26, 0)}), (.46, bate, 'bate'), (.60, {**bate, 'coxa_D': (-chute + 6, 0, 0)}), (.76, {**arma, 'quadril': (0, 0, 0), 'tronco': (4, 0, 0), 'cabeca': (0, 0, 0), 'coxa_D': (-44, 0, 0), 'canela_D': (60, 0, 0), 'leva': .03}), (.88, {**Z, 'baixa': .20}), (1, Z))
+    leva = {**dois(m, (.8, -.3, .5), (.5, .1, .8)), **pes((0, 0, 0, 0), (0, .10, -.30, 14)), 'baixa': .10, 'leva': -.07, 'quadril': (-6, 8, 0), 'tronco': (-22, 10, 5), 'cabeca': (-22, -10, 8)}
+    dobra = {**dois(m, (.5, -.75, .4), (-.2, -.5, .85)), **pes((0, 0, .05, 0), (0, 0, -.40, 16)), 'baixa': .32, 'leva': -.09, 'tronco': (24, 0, -3), 'cabeca': (16, 4, -5)}
+    dano = cena((0, Z), (.13, leva, 'bate'), (.22, {**leva, 'tronco': (-25, 12, 6), 'cabeca': (-26, -12, 9)}), (.44, dobra), (.60, {**dobra, 'baixa': .28, 'tronco': (20, 0, -2), 'cabeca': (10, 0, -3)}), (1, Z))
     def vitoria(f):
-        h = max(0, S(f, 2)); a = S(f, 2, -.1); alt = m.dados['P'][:, 1].max() if getattr(m, 'dados', None) else 1.
-        return {**dois(m, (.85, .45 + .1 * a, .2), (.35, .95, .15 + .1 * a)), 'salto': (.10 - .07 * q) * h, 'tronco': (-6, 0, 0), 'cabeca': (-10, 0, 6 * S(f)), 'coxa_E': (-20 * h, 0, 7), 'coxa_D': (-20 * h, 0, -7), 'canela_E': (36 * h, 0, 0), 'canela_D': (36 * h, 0, 0)}
-    sob = lambda x, y: {c: (x if i == 0 else y, 0, 0) for i, c in enumerate(cs)}
-    if queda == 'frente': C = {**dois(m, (.75, .65, .15), (.35, .9, .1)), 'pos': (0, 0, .05), 'quadril': (80, 0, 0), 'tronco': (4, 0, 0), 'cabeca': (-24, 20, 0), **par('coxa', 6, 0, 6), **par('pe', 55), **sob(-55, -12)}
-    elif queda == 'costas': C = {**dois(m, (.9, .1, .5), (.6, .3, .7)), 'pos': (0, 0, -.12), 'quadril': (-80, 0, 0), 'tronco': (-4, 0, 0), 'cabeca': (10, 14, 0), **par('coxa', -52, 0, 14), **par('canela', 50), **sob(62, 14)}
-    else: C = {**aponta(m, 'E', (.35, -.75, .55), (-.2, -.75, .6)), **aponta(m, 'D', (.35, -.90, .30), (.05, -.98, .25)), 'tronco': (26, 0, 0), 'cabeca': (24, 0, 0), 'coxa_E': (-98, 0, 6), 'canela_E': (122, 0, 0), 'pe_E': (-24, 0, 0), 'coxa_D': (2, 0, -5), 'canela_D': (86, 0, 0), 'pe_D': (36, 0, 0), **sob(24, 8)}
-    cai = chaves((0, Z), (.22, {**B, 'tronco': (-14 if queda != 'costas' else 12, 0, 0), 'cabeca': (-12, 0, 0)}), (.6, C), (1, C))
+        h, g = pula(f); a = S(f, 2, -.1); w = 1 - h * .5
+        return {**dois(m, (.85, .45 + .22 * h - .75 * g, .2), (.35, .95 - .3 * g, .15 + .12 * a)), 'salto': (.13 - .09 * q) * h * pn.H, 'baixa': .05 + (.30 + .06 * q) * g, **pes((.06, 0, 0, 24 * h), (.06, 0, 0, 24 * h)), 'tronco': (-7 * h + 9 * g, 0, 0), 'cabeca': (-14 * h - 4, 0, 6 * S(f))}
+    rec = {**dois(m, (.75, -.35, .5), (.5, .1, .8)), **pes((0, 0, .05, 0), (0, .06, -.25, 12)), 'baixa': .08, 'leva': -.04, 'tronco': (-20, 10, 4), 'cabeca': (-22, -8, 6)}
+    tonto = {**dois(m, (.35, -.92, .1), (.1, -.95, .25)), **pes((0, 0, .05, 0), (0, 0, -.35, 10)), 'baixa': .26, 'leva': -.04, 'tronco': (14, -4, -7), 'cabeca': (22, 0, -10)}
+    if queda == 'frente':                                                   # joga a cabeca, cai de joelhos, tomba de cara
+        joe = {**dois(m, (.30, -.95, .05), (.10, -.97, .15)), 'leva': -.02, 'quadril': (0, 0, 0), 'tronco': (12, 0, 4), 'cabeca': (28, 0, 6), **par('coxa', 4, 0, 5), **par('canela', 88), **par('pe', 48), **sob(20, 5)}
+        C = {**aponta(m, 'E', (.95, .10, .25), (.10, .97, .15)), **aponta(m, 'D', (.45, -.88, .12), (.25, -.95, .10)), 'leva': .06, 'quadril': (84, 0, 0), 'tronco': (3, 0, 5), 'cabeca': (-8, 46, 8), 'coxa_E': (-9, 0, 14), 'canela_E': (16, 0, 0), 'coxa_D': (-3, 0, -9), 'canela_D': (3, 0, 0), **par('pe', 62), **sob(-50, -14)}
+        quica = {**C, 'quadril': (80, 0, 0), 'cabeca': (-16, 40, 8), 'canela_E': (44, 0, 0), 'canela_D': (30, 0, 0), 'salto': .02 * pn.H}
+        cai = cena((0, Z), (.08, rec, 'bate'), (.20, tonto), (.33, joe, 'cai'), (.41, {**joe, 'tronco': (4, 0, 2), 'cabeca': (14, 0, 4), 'quadril': (6, 0, 0)}), (.56, C, 'cai'), (.63, quica, 'bate'), (.71, C, 'cai'), (1, C))
+    elif queda == 'costas':                                                 # tropeca para tras, senta, deita
+        senta = {**dois(m, (.65, -.55, -.45), (.35, -.90, -.10)), 'leva': -.10, 'quadril': (-24, 0, 0), 'tronco': (16, 0, 0), 'cabeca': (22, 0, 0), **par('coxa', -66, 0, 12), **par('canela', 22), **par('pe', -10), **sob(30, 10)}
+        C = {**aponta(m, 'E', (.92, .15, -.30), (.75, .60, -.10)), **aponta(m, 'D', (.95, -.30, -.25), (.85, -.35, .25)), 'leva': -.16, 'quadril': (-84, 0, 0), 'tronco': (-3, 0, 3), 'cabeca': (4, 32, 6), 'coxa_E': (-34, 0, 18), 'canela_E': (62, 0, 0), 'coxa_D': (-6, 0, -16), 'canela_D': (12, 0, 0), **par('pe', 10), **sob(62, 14)}
+        quica = {**C, 'quadril': (-78, 0, 0), 'cabeca': (16, 24, 6), 'coxa_E': (-60, 0, 18), 'coxa_D': (-44, 0, -16), 'canela_D': (30, 0, 0), 'salto': .02 * pn.H}
+        cai = cena((0, Z), (.08, rec, 'bate'), (.18, {**rec, **pes((0, .08, -.35, 8), (0, 0, -.25, 0)), 'leva': -.08, 'baixa': .2}), (.32, senta, 'cai'), (.40, {**senta, 'tronco': (6, 0, 0), 'cabeca': (6, 0, 0)}), (.54, C, 'cai'), (.61, quica, 'bate'), (.71, C, 'cai'), (1, C))
+    else:                                                                   # cede um joelho, apoia a mao e baixa a cabeca
+        C = {**aponta(m, 'E', (.35, -.75, .55), (-.2, -.75, .6)), **aponta(m, 'D', (.35, -.90, .30), (.05, -.98, .25)), 'tronco': (26, 0, 0), 'cabeca': (26, 0, 0), 'coxa_E': (-98, 0, 6), 'canela_E': (122, 0, 0), 'pe_E': (-24, 0, 0), 'coxa_D': (2, 0, -5), 'canela_D': (86, 0, 0), 'pe_D': (36, 0, 0), **sob(24, 8)}
+        fundo = {**C, 'tronco': (36, 0, -3), 'cabeca': (36, 0, -4)}
+        cai = cena((0, Z), (.09, rec, 'bate'), (.26, tonto), (.42, {**C, 'tronco': (30, 0, 0), 'cabeca': (6, 0, 0)}, 'cai'), (.50, fundo, 'bate'), (.64, C), (.82, {**C, 'tronco': (29, 0, 0), 'cabeca': (30, 0, 0)}), (1, C))
     A = dict(espera=espera, andar=andar, ataque=ataque, dano=dano, vitoria=vitoria, queda=cai)
     for n, g in troca.items(): A[n] = (lambda f, g: lambda x: {**f(x), **g(x)})(A[n], g)
-    return fecha(m, A, mexe, extra, dict(espera=2.4, andar=.9 + .35 * q, ataque=1.2, dano=.9, vitoria=1.6, queda=1.8), tempos)
+    return fecha(m, A, mexe, extra, dict(espera=2.4, andar=.9 + .35 * q, ataque=1.2, dano=.9, vitoria=1.6, queda=2.1), tempos, pn)
 
-def fecha(m, A, mexe, extra, t, tempos):
-    def soma(f, g):
-        def h(x):
-            r = dict(f(x))
-            for o, v in (g(x) if callable(g) else g).items(): r[o] = qmul(quat(r.get(o, (0, 0, 0))), quat(v))
-            return r
-        return h
-    for n in extra: A[n] = soma(A[n], extra[n])
-    grava(m, A, mexe, {**t, **tempos}); return A
-
-def anima_quadrupede(m, passo=24, mexe={}, extra={}, tempos={}, bote='garra'):
-    """braco/antebraco/mao sao as patas da frente; coxa/canela/pe as de tras."""
-    cs = [o[0] for o in m.ossos if o[0].startswith('cauda') and o[0][5:].isdigit()]
-    def espera(f): a = S(f); return {'tronco': (1.2 * a, 0, 0), 'cabeca': (-3 * S(f, 1, -.1), 4 * S(f, 1, .3), 0)}
+def anima_quadrupede(m, passo=24, mexe={}, extra={}, tempos={}, bote='garra', queda='lado', marcha='trote', deitado={}, nuca=1., rabo=0.):
+    """braco/antebraco/mao sao as patas da frente; coxa/canela/pe as de tras. bote: garra, mordida. queda: lado, barriga. marcha: trote, passo.
+    nuca: quanto a cabeca abaixa (menos em quem ja a leva baixa). rabo: graus que a cauda sobe quando o corpo recua ou empina (rabiola que pende)."""
+    m.quadrupede = True
+    cs = [o[0] for o in m.ossos if o[0].startswith('cauda') and o[0][5:].isdigit()]; pn = Pernas(m, True); P = lambda bE=(0, 0, 0, 0), bD=None, E=(0, 0, 0, 0), D=None: {**pes(bE, bD, False), **pes(E, D)}; no = P(); rab = lambda *v: {c: v for c in cs}
+    def espera(f): a = S(f); return {**no, 'pos': (.012 * pn.H * S(f, 1, .1), 0, 0), 'baixa': .05 - .035 * a, 'quadril': (-.8 * a, 0, 0), 'tronco': (1.8 * a, 0, 0), 'cabeca': (-3 * S(f, 1, -.1), 5 * S(f, 1, .3), 0)}
+    comp = np.sin(np.radians(passo)) * 1.9; fase, apoio, salta = ((0, .5, .5, 0), .52, .05) if marcha == 'trote' else ((.25, .75, 0, .5), .64, 0.)      # bE bD E D
     def andar(f):
-        r = {'quadril': (2 * S(f, 2), 3 * S(f), 0), 'tronco': (-2 * S(f, 2), -6 * S(f), 0), 'cabeca': (4 * S(f, 2, .1), 3 * S(f), 0)}
-        for o, d in (('braco_E', 0), ('coxa_D', .06), ('braco_D', .5), ('coxa_E', .56)):
-            a, j = S(f, 1, d), max(0, S(f, 1, d + .25)); lado = o[-2:]; r[o] = (-passo * a, 0, 0)
-            r[('antebraco' if o[0] == 'b' else 'canela') + lado] = ((-1 if o[0] == 'b' else 1) * passo * 1.1 * j, 0, 0); r[('mao' if o[0] == 'b' else 'pe') + lado] = (.7 * passo * j, 0, 0)
-        return r
+        p = [passada(f + d, comp, .26, apoio, 40) for d in fase]
+        return {**P(*p), 'baixa': .13 + (.05 * S(f, 2, .1) if salta else .03 * S(f, 2)), 'quadril': (1.8 * S(f, 2, .3), 4 * S(f, 1, .25), 3 * S(f)), 'tronco': (-2 * S(f, 2, .3), -7 * S(f, 1, .25), -3 * S(f)), 'cabeca': (4 + 4 * S(f, 2, .12), 3 * S(f, 1, .25), 0)}
     Z = espera(0)
-    arma = {'pos': (0, 0, -.12), 'quadril': (8, 0, 0), 'tronco': (10, 0, 0), 'cabeca': (-16, 0, 0), **par('braco', -34), **par('antebraco', -18), **par('coxa', -26), **par('canela', 40), **par('pe', -20)}
-    bate = {'pos': (0, 0, .22), 'quadril': (-30, 0, 0), 'tronco': (-10, -10, 0), 'cabeca': (22, 0, 0), 'braco_D': (-70, 0, 0), 'braco_E': (-26, 0, 0), 'antebraco_D': (-10, 0, 0), 'mao_D': (-14, 0, 0), **par('coxa', 34), **par('canela', -6), **par('pe', 2)}
-    if bote == 'mordida': bate = {**bate, 'quadril': (-14, 0, 0), 'cabeca': (6, 0, 14), **par('braco', -30), **par('coxa', 26)}
-    ataque = chaves((0, Z), (.32, arma), (.48, bate), (.62, bate), (1, Z))
-    dano = chaves((0, Z), (.2, {'pos': (0, 0, -.12), 'quadril': (-6, 8, 0), 'tronco': (-8, 8, 0), 'cabeca': (-24, -10, 10), **par('braco', -24), **par('coxa', -14), **par('canela', 14)}), (.48, {'pos': (0, 0, -.08), 'tronco': (5, 0, 0), 'cabeca': (16, 0, -6), **par('braco', -10)}), (1, Z))
-    def vitoria(f): h = max(0, S(f, 2)); return {'salto': .10 * h, 'quadril': (-12 * h, 0, 0), 'tronco': (-6 * h, 0, 0), 'cabeca': (-14, 0, 9 * S(f)), **par('braco', -30 * h), **par('antebraco', -20 * h), **par('coxa', 16 * h), **par('canela', 14 * h)}
-    C = {'tronco': (0, 0, 4), 'cabeca': (14, 22, 6), **par('braco', -70, 0, 24), **par('antebraco', -8), **par('mao', -8), **par('coxa', 62, 0, 16), **par('canela', 14), **par('pe', 20), **{c: (-14, 0, 0) for c in cs}}
-    cai = chaves((0, Z), (.22, {'cabeca': (-12, 0, 0), 'tronco': (-4, 0, 0)}), (.58, C), (1, C))
-    return fecha(m, dict(espera=espera, andar=andar, ataque=ataque, dano=dano, vitoria=vitoria, queda=cai), mexe, extra, dict(espera=2.4, andar=.8, ataque=1.1, dano=.9, vitoria=1.4, queda=1.6), tempos)
+    arma = {**P((.06, 0, .10, 0), None, (.06, 0, .06, 0)), 'pos': (0, 0, -.22 * pn.L), 'baixa': .26, 'quadril': (9, 0, 0), 'tronco': (5, 0, 0), 'cabeca': (-14, 0, 0), **rab(10, 0, 0)}
+    fundo = {**arma, 'pos': (0, 0, -.30 * pn.L), 'baixa': .34, 'quadril': (11, 0, 0), 'cabeca': (-18, 0, 0)}
+    if bote == 'mordida':                                                   # avanca com as patas, morde e sacode
+        voa = {**P((0, .26, .55, 10), (0, .18, .40, 10), (0, 0, -.35, 34)), 'baixa': .04, 'leva': .07, 'quadril': (-7, 0, 0), 'tronco': (-5, 0, 0), 'cabeca': (-28, 0, 0), **rab(-8, 0, 0)}
+        bate = {**P((.08, 0, .45, 0), (.08, 0, .30, 0), (0, 0, -.35, 26)), 'pos': (0, 0, .18 * pn.L), 'baixa': .24, 'leva': .13, 'quadril': (4, 0, 0), 'tronco': (6, 0, 0), 'cabeca': (20, 0, 0)}
+        sac = lambda s: {**bate, 'tronco': (6, 5 * s, 0), 'cabeca': (15, 15 * s, 13 * s)}
+        ataque = cena((0, Z), (.22, arma), (.33, fundo), (.41, voa, 'cai'), (.47, bate, 'bate'), (.54, sac(1)), (.61, sac(-1)), (.68, sac(.6)), (.84, {**P((0, .10, .15, 6), (0, 0, 0, 0), (0, 0, -.1, 0)), 'baixa': .12, 'leva': .04}), (1, Z))
+    else:                                                                   # bote: salta, abre as patas e crava
+        ar = {'leva': .10, 'salto': .12 * pn.H, 'quadril': (-24, 0, 0), 'tronco': (-8, 0, 0), 'cabeca': (18, 0, 0), 'braco_D': (-66, 0, -6), 'antebraco_D': (-8, 0, 0), 'mao_D': (-16, 0, 0), 'braco_E': (-40, 0, 6), 'antebraco_E': (-24, 0, 0), **par('coxa', 44), **par('canela', -6), **par('pe', 34), **rab(-10, 0, 0)}
+        bate = {**P((.08, 0, .20, 0), (-.05, 0, .60, 0), (.05, 0, -.10, 0)), 'baixa': .36, 'leva': .16, 'quadril': (10, 0, 0), 'tronco': (8, 12, 0), 'cabeca': (-8, -8, 0), **rab(12, 0, 0)}
+        ataque = cena((0, Z), (.22, arma), (.33, fundo), (.44, ar, 'bate'), (.52, bate, 'cai'), (.62, {**bate, 'baixa': .30}), (.82, {**P((0, 0, .05, 0), (0, .10, .2, 6)), 'baixa': .12, 'leva': .06}), (1, Z))
+    leva = {**P((0, .16, -.05, 10), (0, .05, .05, 6), (0, 0, .10, 0), (.1, 0, -.05, 0)), 'pos': (0, 0, -.12 * pn.L), 'baixa': .16, 'leva': -.05, 'quadril': (-9, 7, 0), 'tronco': (-7, 8, 4), 'cabeca': (-24, -14, 12), **rab(-14 * (rabo == 0), 0, 0), **({'cauda1': (rabo, 0, 0)} if rabo else {})}
+    dobra = {**P((.1, 0, .05, 0), None, (.1, 0, 0, 0)), 'pos': (0, 0, -.15 * pn.L), 'baixa': .30, 'leva': -.06, 'quadril': (5, 0, 0), 'tronco': (3, 0, -3), 'cabeca': (18 * nuca, 5, -7), **rab(12, 0, 0)}
+    dano = cena((0, Z), (.13, leva, 'bate'), (.22, {**leva, 'cabeca': (-28, -16, 14)}), (.42, dobra), (.54, {**dobra, 'cabeca': (12, -9, 5)}), (.64, {**dobra, 'baixa': .24, 'cabeca': (12, 6, -4)}), (1, Z))
+    def vitoria(f):                                                         # empina de alegria, cai e agacha para o proximo pulo
+        h, g = pula(f); k = np.sin(np.pi * min(1, h) / 2)
+        return {**P((0, .34 * h, .30 * h, 30 * h), (0, .24 * h, .22 * h, 30 * h), (0, 0, -.08 * h, 22 * h)), 'salto': .10 * pn.H * h, 'baixa': .05 + .26 * g, 'quadril': (-15 * k + 5 * g, 0, 0), 'tronco': (-7 * k + 3 * g, 0, 4 * S(f)), 'cabeca': (-13 * k - 6 * g, 0, 8 * S(f)), **({'cauda1': (rabo * k, 0, 0)} if rabo else {})}
+    rec = {**leva, 'leva': -.03}
+    tonto = {**P((.16, 0, .10, 0), (.16, 0, -.05, 0), (.12, 0, .06, 0)), 'pos': (.05 * pn.H, 0, 0), 'baixa': .24, 'leva': -.03, 'quadril': (3, 0, -6), 'tronco': (3, 0, -5), 'cabeca': (24 * nuca, 0, -12), **rab(14, 0, 0)}
+    cede = {**P((.10, 0, .30, 0), (.10, 0, .12, 0), (.08, 0, .10, 0)), 'pos': (-.03 * pn.H, 0, 0), 'baixa': .50, 'leva': -.02, 'quadril': (6 + 9 * nuca, 0, 7), 'tronco': (5 * nuca, 0, 5), 'cabeca': (24 * nuca - 12, 0, 9), **rab(18, 0, 0)}
+    if queda == 'lado':                                                     # cambaleia, as patas da frente cedem, tomba de lado, a cabeca bate por ultimo
+        C = {'quadril': (0, 0, 86), 'tronco': (0, 0, 4), 'cabeca': (14, 0, 18), 'braco_E': (4, 0, -36), 'antebraco_E': (-46, 0, 0), 'mao_E': (34, 0, 0), 'braco_D': (-30, 0, 2), 'antebraco_D': (-14, 0, 0), 'mao_D': (30, 0, 0),
+             'coxa_E': (-14, 0, -30), 'canela_E': (30, 0, 0), 'pe_E': (30, 0, 0), 'coxa_D': (18, 0, 2), 'canela_D': (4, 0, 0), 'pe_D': (34, 0, 0), **rab(8, 0, 6), **deitado}
+        toca = {**C, 'cabeca': (6, 0, -14), 'braco_E': (-24, 0, 14), 'coxa_E': (-20, 0, 16)}
+        quica = {**C, 'quadril': (0, 0, 80), 'cabeca': (12, 0, 24), 'braco_E': (-16, 0, 8), 'coxa_E': (-12, 0, 8), 'salto': .018 * pn.H}
+        cai = cena((0, Z), (.07, rec, 'bate'), (.20, tonto), (.34, cede, 'cai'), (.40, {**cede, 'baixa': .52, 'quadril': (5 + 9 * nuca, 0, 13)}), (.54, toca, 'cai'), (.60, quica, 'bate'), (.68, C, 'cai'), (1, C))
+    else:                                                                   # as quatro patas abrem e a barriga bate no chao
+        C = {'quadril': (0, 0, 0), 'tronco': (2, 0, 0), 'cabeca': (8, 16, 8), **par('braco', -34, 0, 62), **par('antebraco', -20), **par('mao', 10), **par('coxa', 30, 0, 58), **par('canela', 16), **par('pe', 10), **rab(12, 0, 0), **deitado}
+        cai = cena((0, Z), (.07, rec, 'bate'), (.20, tonto), (.36, {**cede, 'cabeca': (-10, 0, 6)}, 'cai'), (.50, {**C, 'cabeca': (-14, 0, 0)}, 'cai'), (.57, {**C, 'cabeca': (12, 10, 4), 'salto': .02 * pn.H}, 'bate'), (.66, C, 'cai'), (1, C))
+    return fecha(m, dict(espera=espera, andar=andar, ataque=ataque, dano=dano, vitoria=vitoria, queda=cai), mexe, extra, dict(espera=2.4, andar=.8, ataque=1.2, dano=.9, vitoria=1.4, queda=2.0), tempos, pn)

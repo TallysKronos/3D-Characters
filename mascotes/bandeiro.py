@@ -80,40 +80,10 @@ for y, x, c, a in ((.78, .20, .20, .13), (.95, .22, .22, .16)): m.cone('cauda2',
 for y, x, c, a in ((1.16, .26, .22, .17), (1.33, .25, .20, .22), (1.50, .14, .16, .24)): m.cone('cauda3', (x, y, -.54), (x + c, y + a, -.49), .095, P, 4, True, achata=.5)
 
 # ---------------------------------------------------------------- animacoes
-S = lambda f, k=1, d=0: np.sin(2 * np.pi * (f * k + d))
-def chaves(*q):
-    """Quadros-chave (tempo 0..1, pose) com chegada suave."""
-    def f(t):
-        i = max(0, min(len(q) - 2, sum(t >= k[0] for k in q) - 1)); (a, A), (b, B) = q[i], q[i + 1]; w = min(1, max(0, (t - a) / (b - a))); w = w * w * (3 - 2 * w)
-        return {o: tuple(np.array(A.get(o, (0, 0, 0))) * (1 - w) + np.array(B.get(o, (0, 0, 0))) * w) for o in A.keys() | B.keys()}
-    return f
-BASE = {'braco_E': (-14, 0, 6), 'braco_D': (-14, 0, -6), 'antebraco_E': (-28, 0, 0), 'antebraco_D': (-28, 0, 0)}
-def mais(*ds):
-    r = {}
-    for d in ds:
-        for k, v in d.items(): r[k] = tuple(np.array(r.get(k, (0, 0, 0))) + v)
-    return r
-def espera(f):
-    a = S(f); b = S(f, 1, -.15); c = S(f, 1, -.3)
-    return mais(BASE, {'tronco': (2 + 2 * a, 0, 0), 'cabeca': (-2 - 2 * b, 0, 3 * S(f, 1, .1)), 'focinho': (4 * c, 0, 0), 'braco_E': (0, 0, 3 * a), 'braco_D': (0, 0, -3 * a), 'orelha_E': (0, 0, 5 * c), 'orelha_D': (0, 0, -5 * c),
-                       'cauda1': (0, 0, 4 * a), 'cauda2': (3 * b, 0, 6 * b), 'cauda3': (4 * c, 0, 8 * c)})
-def andar(f):
-    a = S(f); e, d = S(f, 1, .25), S(f, 1, .75); j = lambda x: 38 * max(0, x)
-    return {'quadril': (0, 6 * a, 0), 'tronco': (7, -12 * a, 0), 'cabeca': (-5, 6 * a, 0), 'focinho': (5 * S(f, 2), 0, 0), 'coxa_E': (-30 * a, 0, 0), 'coxa_D': (30 * a, 0, 0), 'canela_E': (j(e), 0, 0), 'canela_D': (j(d), 0, 0),
-            'pe_E': (8 * a, 0, 0), 'pe_D': (-8 * a, 0, 0), 'braco_E': (30 * a - 10, 0, 5), 'braco_D': (-30 * a - 10, 0, -5), 'antebraco_E': (-35, 0, 0), 'antebraco_D': (-35, 0, 0), 'cauda1': (0, 6 * a, 0), 'cauda2': (0, 0, 7 * S(f, 1, -.12)), 'cauda3': (0, 0, 10 * S(f, 1, -.25)),
-            'orelha_E': (-10 * S(f, 2), 0, 0), 'orelha_D': (-10 * S(f, 2), 0, 0)}
-ataque = chaves((0, BASE), (.28, {'pos': (0, 0, -.06), 'tronco': (-14, -38, 0), 'cabeca': (6, 28, 0), 'braco_D': (-150, 0, -25), 'antebraco_D': (-60, 0, 0), 'braco_E': (-40, 0, 10), 'antebraco_E': (-60, 0, 0), 'cauda2': (0, 0, 14), 'cauda3': (0, 0, 18), 'coxa_D': (12, 0, 0), 'coxa_E': (-12, 0, 0)}),
-                (.44, {'pos': (0, 0, .16), 'tronco': (24, 42, 0), 'cabeca': (-22, -30, 0), 'focinho': (-14, 0, 0), 'braco_D': (-50, 0, 28), 'antebraco_D': (-12, 0, 0), 'braco_E': (35, 0, 22), 'antebraco_E': (-30, 0, 0), 'cauda2': (0, 0, -18), 'cauda3': (0, 0, -26), 'coxa_D': (18, 0, 0), 'coxa_E': (-26, 0, 0), 'canela_E': (20, 0, 0)}),
-                (.62, {'pos': (0, 0, .16), 'tronco': (26, 46, 0), 'cabeca': (-24, -34, 0), 'braco_D': (-44, 0, 32), 'antebraco_D': (-10, 0, 0), 'braco_E': (38, 0, 24), 'antebraco_E': (-30, 0, 0), 'cauda2': (0, 0, -10), 'cauda3': (0, 0, -12), 'coxa_D': (18, 0, 0), 'coxa_E': (-26, 0, 0), 'canela_E': (20, 0, 0)}), (1, BASE))
-dano = chaves((0, BASE), (.18, {'pos': (0, 0, -.12), 'tronco': (-22, 10, 0), 'cabeca': (-24, -8, 8), 'focinho': (-16, 0, 0), 'braco_E': (-50, 0, 45), 'braco_D': (-50, 0, -45), 'antebraco_E': (-20, 0, 0), 'antebraco_D': (-20, 0, 0), 'orelha_E': (-35, 0, 0), 'orelha_D': (-35, 0, 0), 'cauda2': (18, 0, 0), 'cauda3': (20, 0, 0)}),
-              (.45, {'pos': (0, 0, -.08), 'tronco': (14, 0, 0), 'cabeca': (12, 0, -5), 'braco_E': (-30, 0, 8), 'braco_D': (-30, 0, -8), 'antebraco_E': (-50, 0, 0), 'antebraco_D': (-50, 0, 0), 'cauda3': (-10, 0, 0)}), (1, BASE))
-def vitoria(f):
-    h = max(0, S(f, 2)); a = S(f, 2, -.1)
-    return {'salto': .16 * h, 'tronco': (-6, 0, 0), 'cabeca': (-14, 0, 8 * S(f)), 'focinho': (-14 - 8 * a, 0, 0), 'braco_E': (10, 0, 88 + 12 * a), 'braco_D': (10, 0, -88 - 12 * a), 'antebraco_E': (0, 0, 22), 'antebraco_D': (0, 0, -22), 'coxa_E': (-24 * h, 0, 8 * h), 'coxa_D': (-24 * h, 0, -8 * h), 'canela_E': (44 * h, 0, 0), 'canela_D': (44 * h, 0, 0),
-            'cauda2': (0, 0, 14 * S(f, 1, -.1)), 'cauda3': (0, 0, 20 * S(f, 1, -.2)), 'orelha_E': (0, 0, -10 * a), 'orelha_D': (0, 0, 10 * a)}
-CAIDO = {'pos': (0, 0, .05), 'quadril': (78, 0, 0), 'tronco': (6, 0, 0), 'cabeca': (-22, 24, 0), 'focinho': (-14, 0, 0), 'braco_E': (-130, 0, 30), 'braco_D': (-130, 0, -30), 'antebraco_E': (-10, 0, 0), 'antebraco_D': (-10, 0, 0), 'coxa_E': (6, 0, 8), 'coxa_D': (6, 0, -8), 'pe_E': (60, 0, 0), 'pe_D': (60, 0, 0), 'cauda1': (-88, 0, 0), 'cauda2': (-72, 0, 0), 'cauda3': (-8, 0, 0)}
-queda = chaves((0, BASE), (.25, {'pos': (0, 0, -.05), 'tronco': (-16, 0, 0), 'cabeca': (-16, 0, 0), 'braco_E': (-20, 0, 40), 'braco_D': (-20, 0, -40)}), (.6, CAIDO), (1, CAIDO))
-for n, d, f in (('espera', 2.4, espera), ('andar', .9, andar), ('ataque', 1.2, ataque), ('dano', .9, dano), ('vitoria', 1.6, vitoria), ('queda', 1.8, queda)): m.anim(n, d, f)
+import corpos
+from corpos import S
+corpos.anima_bipede(m, ((.42, -.78, .42), (.12, -.42, .88)), 'garra', 'frente', passo=30, mexe={'orelha': (0, 0, 5), 'focinho': (4, 0, 0)},
+    extra=dict(queda=lambda f: {'cauda1': (-36 * float(np.clip((f - .42) / .20, 0, 1)) ** 2, 0, 0), 'cauda2': (-56 * float(np.clip((f - .44) / .22, 0, 1)) ** 2, 0, 0)}, andar=lambda f: {'focinho': (5 * S(f, 2), 0, 0)}, vitoria=lambda f: {'focinho': (-16 - 8 * S(f, 2, -.1), 0, 0)}, ataque=lambda f: {'focinho': (-14 * float(np.exp(-((f - .5) / .12) ** 2)), 0, 0)}, dano=lambda f: {'focinho': (-16 * float(np.exp(-((f - .16) / .10) ** 2)), 0, 0)}))
 
 if __name__ == '__main__':
     sys.exit(0 if m.salva(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bandeiro.glb')) else 1)
