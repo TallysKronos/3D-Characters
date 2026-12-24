@@ -59,6 +59,6 @@ Q = [(0, .540, -.265), (0, .400, -.355), (0, .225, -.455), (0, .035, -.590)]
 for i in range(3): m.osso(f'cauda{i + 1}', 'quadril' if i == 0 else f'cauda{i}', Q[i]); petala(m, f'cauda{i + 1}', Q[i], tuple(V(*Q[i + 1]) + (V(*Q[i + 1]) - V(*Q[i])) * (.12 if i < 2 else 0)), (.062, .074, .084)[i], flor_)
 for i in (1, 2): bola(m, f'cauda{i + 1}', Q[i], .023, tom(CEREJA, .4, .18), n=6)
 QX = 64                                             # rabiola estendida: por baixo do corpo ela o levantaria
-anima_quadrupede(m, 26, mexe={'pipa': (4, 0, 4), 'sino': (8, 0, 0)}, bote='mordida', extra=dict(andar={'cauda1': (28, 0, 0)}, ataque=lambda f: {'pipa': (-6 * np.sin(np.pi * f), 0, 0), 'cauda1': (40 * np.sin(np.pi * f), 0, 0)}, queda=lambda f: {'pipa': (-10 * min(1, f / .5), 0, 0), 'cauda1': (QX * min(1, f / .5), 0, 0)}))
+anima_quadrupede(m, 26, mexe={'pipa': (4, 0, 4), 'sino': (8, 0, 0)}, bote='mordida', rabo=30, extra=dict(andar={'cauda1': (28, 0, 0)}, ataque=lambda f: {'pipa': (-6 * np.sin(np.pi * f), 0, 0), 'cauda1': (40 * np.sin(np.pi * f), 0, 0)}, queda=lambda f: {'pipa': (-10 * min(1, f / .5), 0, 0), 'cauda1': (QX * min(1, f / .5), 0, 0)}))
 
 if __name__ == '__main__': sys.exit(0 if m.salva(os.path.splitext(os.path.abspath(__file__))[0] + '.glb') else 1)

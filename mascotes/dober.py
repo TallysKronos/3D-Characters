@@ -36,6 +36,6 @@ patinha(m, 'pe', .143, -.385, -.200, .058, .092, PAPEL, NEGRO)
 for i, p in enumerate(((0, 1.01, -.09), (0, 1.10, -.39), (0, 1.09, -.62))): m.osso(f'cauda{i + 1}', 'quadril' if i == 0 else f'cauda{i}', p)
 cordao(m, 'cauda1', [(.014, 1.015, -.085), (.014, 1.025, -.240), (.008, 1.100, -.385)], .010); cordao(m, 'cauda1', [(-.014, 1.005, -.085), (-.014, .985, -.220), (-.008, 1.090, -.385)], .010); flor(m, 'cauda2', (0, 1.100, -.390), .038, (.5, .3, -.8), petalas=5)
 tira(m, 'cauda2', 'cauda3', (0, 1.105, -.40), (.105, 1.165, -.610), (.225, 1.060, -.850), .056, (-.55, .84, 0)); tira(m, 'cauda2', 'cauda3', (0, 1.095, -.40), (-.105, .985, -.610), (-.235, .770, -.845), .064, (.55, .84, 0))
-anima_quadrupede(m, 24, mexe={'orelha': (4, 0, 0)}, tempos={'andar': .9})
+anima_quadrupede(m, 24, deitado={'braco_E': (4, 0, -14), 'coxa_E': (-14, 0, -8), 'coxa_D': (18, 0, 6), 'braco_D': (-30, 0, 6)}, mexe={'orelha': (4, 0, 0)}, tempos={'andar': .9})
 
 if __name__ == '__main__': sys.exit(0 if m.salva(os.path.splitext(os.path.abspath(__file__))[0] + '.glb') else 1)

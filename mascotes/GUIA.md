@@ -31,7 +31,7 @@ Gera `bandeiro.glb` (malha, ossos, textura e animações), `bandeiro_textura.png
 | Maior peça, em fração do total | 11% / 18% / 28% | a cabeça |
 | Texels ao longo da altura | 82 / 127 / 194 | 130 a 190 |
 | Cores | 38 / 72 / 122 | 35 a 120 |
-| Animação | 30 quadros por segundo, cerca de 3 s | 1 a 2,5 s, chaves a 15 por segundo |
+| Animação | 30 quadros por segundo, cerca de 3 s | 1 a 2,5 s, chaves a 24 por segundo |
 
 1. **Peças encaixadas, não pele contínua.** Cada osso tem um volume fechado que entra no vizinho. Ombro, joelho e pescoço precisam de sobreposição, senão abre fresta ao dobrar.
 2. **A silhueta vem primeiro.** Cabeça de 35 a 45% da altura do corpo, mãos e pés grandes e **uma** ideia exagerada (no Bandeiro, a cauda). Tem de ser reconhecível em 60 pixels.
@@ -93,6 +93,9 @@ E duas crianças de pipa, sem linha ainda: `rabbito` (coelho) e `rai` (Rai / Sab
 
 | Arquivo | Para quê |
 | --- | --- |
+| `anima.py` | Movimento: pés plantados (cinemática inversa), ritmo das cenas, molas e peças que dobram ao tocar o chão |
+| `tira.py` | Tira de quadros sem Blender: `python mascotes/tira.py saida.png rai queda giro=60` |
+| `flutua.py` | Mede se um acessório levanta o corpo e se o laço emenda |
 | `corpos.py` | Olho, garras, dedos, boia, cauda, esqueleto e as 6 animações prontas de bípede (`anima_bipede`) e quadrúpede (`anima_quadrupede`) |
 | `cais.py`, `pomar.py` | Cores e peças que só a linha usa: chapéu, vela e onda; folha, bico e pata |
 | `medir.py nome ALTURA saida.png` | Põe uma régua sobre `refs/nome_volta.png` e grava `refs/nome.json`, usado por `comparar.sh nome` |
@@ -113,3 +116,12 @@ Para um mon novo: prancha em `refs/`, `medir.py`, script com as medidas lidas na
 - Cordão fino pintado sai tremido: modele com `rede`.
 - Mon sem corpo (Dobrinco): esqueleto e animações próprios com `fecha`, e `min_tri` menor no `Mascote`.
 - Peça larga em volta da perna (casaco, saia) precisa de folga, senão a calça atravessa.
+
+## Movimento
+
+- **Olhe a tira antes de aprovar:** o validador não julga movimento. Rode `tira.py` de lado (`giro=90`) e em 3/4 (`giro=60`), e depois `flutua.py`.
+- **Todo golpe e toda queda têm quatro tempos:** antecipa, acelera, bate, assenta. Em `cena`, o terceiro valor é o ritmo de chegada: `cai` (acelera com a gravidade), `bate` (chega seco), `suave`.
+- **Derrota nunca é pose esticada.** Quadrúpede: leva o golpe, cambaleia, as patas da frente cedem, tomba de lado, quica pouco e a cabeça assenta por último. Bípede: joelhos primeiro (ou senta, se cai de costas), depois o corpo.
+- **Pé no chão é com `pes(...)`**, não girando coxa e canela. O corpo desce com `baixa` e os joelhos se resolvem sozinhos.
+- **Cauda, orelha e pano:** dê a pose geral; o atraso vem das molas (`MOLA` em `corpos.py`).
+- `anima_quadrupede`: `queda` (`lado`, `barriga`), `marcha` (`trote`, `passo`), `nuca` (menor em quem já anda de cabeça baixa), `rabo` (rabiola que pende), `deitado` (ajuste da pose final).
