@@ -6,6 +6,8 @@ f = next(o for o in bpy.data.objects if o.type == 'MESH' and o.data.shape_keys);
 arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); print('Q ossos', len(arm.data.bones))
 S.render.engine = 'BLENDER_EEVEE'; S.view_settings.view_transform = 'Standard'; w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.9, .9, .9, 1)
 c = bpy.data.objects.new('c', bpy.data.cameras.new('c')); S.collection.objects.link(c); S.camera = c; c.data.type = 'ORTHO'; c.data.ortho_scale = .38; p = bpy.data.objects.new('p', None); S.collection.objects.link(p); p.location = (0, 0, arm.data.bones['Head'].head_local.z+.085); c.parent = p; c.location = (0, 2, 0); c.rotation_euler = (math.pi/2, 0, math.pi)
+topo = max((o.matrix_world@v.co).z for o in bpy.data.objects if o.type == 'MESH' for v in o.data.vertices)-p.location.z
+if topo > .20: c.data.ortho_scale = .38+(topo-.19); p.location.z += (topo-.19)/2       # cabelo alto: abre o quadro
 S.render.resolution_x = S.render.resolution_y = 440; im = []
 d2 = lambda **k: {a+l: v for a, v in k.items() for l in ('Left', 'Right')}
 q = [(0, {}, 0), (0, d2(eyeBlink=1), 0), (0, dict(fala_A=1), 0), (0, dict(eyeBlinkLeft=1, mouthSmileLeft=1, mouthSmileRight=1), 0),

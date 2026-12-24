@@ -89,10 +89,12 @@ A fase D exige instalar o **Unity 2021.3.45f2** exato e o SDK do Warudo. O Unity
 | Expressões ARKit | 52 de 52 |
 | Expressões padrão do VRM | Prontas: A I U E O, piscar, olhar, alegria, raiva, tristeza, diversão |
 | Normal map do rosto | Aplicado às normais; a sombra acompanha a luz |
-| Cabelo da personagem B | Refeito (v2): 37 mechas com textura pintada, 34 com física (`cabelo_b.py`; a anterior está em `cabelo_b_v1.py`); balanço ainda não visto no Warudo |
+| Cabelo da personagem B | Refeito (v3): 35 mechas com textura pintada, 32 com física (`cabelo_b.py`; a anterior está em `cabelo_b_v1.py`); balanço conferido em simulação (`fisica.py`), ainda não no Warudo |
 | Corpo base e mãos | Feito (`corpo_b.py`): malha única, 30 ossos de dedos, cerca de 1,6 m; poses conferidas em `vtuber/prova_poses.png`, ainda não no Warudo |
-| Roupa | Feita (`roupa_b.py` + `pintar_roupa.py`): moletom, capuz, cordões, short, meia-calça e botas numa textura única; física no capuz e nos cordões, ainda não vista no Warudo |
-| Teste no Warudo com rastreamento | No fim da fase B, com a personagem completa |
+| Roupa | Feita (`roupa_b.py` + `pintar_roupa.py`): moletom, capuz, cordões, short, meia-calça e botas numa textura única; física no capuz e nos cordões conferida em simulação, ainda não no Warudo |
+| Kael (versão masculina) | Feito (`kael/`): rosto, cabelo, roupa e física próprios sobre a mesma base; conferido no Blender, ainda não no Warudo |
+| Editor de forma | Feito (`vtuber/editor.py`): peso, corpo e rosto por sliders, com prévia 3D e gravação do VRM |
+| Teste no Warudo com rastreamento | Adiado: só quando a pessoa dona do projeto pedir; o foco atual é o 3D |
 
 ## Cuidados
 
@@ -103,7 +105,7 @@ A fase D exige instalar o **Unity 2021.3.45f2** exato e o SDK do Warudo. O Unity
 ## Comandos
 
 ```powershell
-& "C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" -b cabeca_v5.blend --python vtuber/exportar_vrm.py -- vtuber/rosto_falante.vrm "Rosto falante"
+& "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b cabeca_v5.blend --python vtuber/exportar_vrm.py -- vtuber/rosto_falante.vrm "Rosto falante"
 ```
 
 ```powershell
@@ -121,4 +123,4 @@ python vtuber/validar_vrm.py vtuber/rosto_falante.vrm
 
 ### Exportar e conferir a personagem B (Git Bash)
 
-`bash render.sh cabelo` salva o .blend; `bash vtuber/tudo.sh` exporta, valida e gera as duas provas (rosto e poses).
+`bash render.sh cabelo` salva o .blend; `bash vtuber/tudo.sh` exporta a base, aplica a forma escolhida no editor (`vtuber/forma.json`), valida e gera as duas provas (rosto e poses). Para mudar rosto e corpo por sliders, abra `Editor.bat`.

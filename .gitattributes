@@ -4,3 +4,4 @@
 *.png binary
 *.mp4 binary
 *.pedido text eol=lf
+*.bat text eol=crlf
