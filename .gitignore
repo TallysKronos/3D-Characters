@@ -1,0 +1,8 @@
+*.log
+*.fim
+*.blend1
+__pycache__/
+_*.png
+!camadas/_previa.png
+vtuber/_novo.vrm
+_q/

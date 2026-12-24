@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.blend binary
+*.vrm binary
+*.png binary
+*.mp4 binary
+*.pedido text eol=lf
