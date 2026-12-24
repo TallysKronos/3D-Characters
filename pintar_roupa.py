@@ -8,11 +8,11 @@ def curva(P, n=40):
         a, b, c, e = E[i:i+4]
         for t in np.linspace(0, 1, n): o.append(.5*(2*b+(c-a)*t+(2*a-5*b+4*c-e)*t*t+(3*b-3*c+e-a)*t**3))
     return np.array(o)
-def traco(P, larg, cor=LIN, afina=True):       # linha que afina nas pontas, como no desenho
+def traco(P, larg, cor=LIN, afina=True, ex=1):       # linha que afina nas pontas, como no desenho; ex = pincel esticado em x, onde a textura e esticada
     P = np.array(P, float); P = curva(P, max(8, int(np.linalg.norm(np.diff(P, axis=0), axis=1).max()*3))); n = len(P)
     for i, (x, y) in enumerate(P):
         t = i/(n-1); r = larg*SS*(math.sin(math.pi*min(1, max(0, t)))**.55 if afina else 1)/2
-        if r > .3: d.ellipse([x*SS-r, y*SS-r, x*SS+r, y*SS+r], fill=cor)
+        if r > .3: d.ellipse([x*SS-r*ex, y*SS-r, x*SS+r*ex, y*SS+r], fill=cor)
 F = lambda x, y: ((x+160)*2, (y-280)*2); C = lambda x, y: (640+(x+160)*2, (y-280)*2)       # frente, costas
 M = lambda x, a: (1290+(x-100)*1.7, a*400)                    # manga: a = volta 0..1 (0 frente, .25 cima, .5 costas, .75 baixo)
 K = lambda a, t: (1290+a*720, 420+t*300)                      # capuz: a = volta (0 frente, .5 costas), t = 0 gola .. 1 barra
@@ -34,14 +34,21 @@ for a, x0, x1, da in ((.08,300,352,.07),(.55,290,340,-.06),(.8,310,360,.05)): tr
 RIM = 5/13; pol([K(0, 0), K(1, 0), K(1, RIM), K(0, RIM)], MENTA); pol([K(0, 0), K(1, 0), K(1, .13), K(0, .13)], MENTA_E); traco([K(0, RIM), K(.5, RIM), K(1, RIM)], 2.4, LIN, False)
 traco([K(.27, .55), K(.38, .60), K(.5, .70), K(.62, .60), K(.73, .55)], 2.6); traco([K(.33, .47), K(.42, .50), K(.52, .555)], 2.4); traco([K(.72, .66), K(.64, .73), K(.57, .81)], 2.4)
 traco([K(0, .925), K(.25, .925), K(.5, .925), K(.75, .925), K(1, .925)], 2., LIN, False)
-# bota desenrolada: k = 0 na frente
-B = lambda k, r: (560+k/24*700, 885+r/14*130)
-for q in (4, 7): traco([B(0, q), B(12, q), B(24, q)], 1.5, LIN, False)
-for s, o in ((1, 0), (-1, 24)):
-    traco([B(o, 11.35), B(o+s*2.5, 11.5), B(o+s*4.6, 12.1), B(o+s*6, 13)], 1.3, LIN, False); traco([B(o+s*4.4, 7), B(o+s*5, 8.6), B(o+s*5.6, 10), B(o+s*5, 11.9)], 2.4, LIN, False)
-traco([B(12, 7), B(12, 10), B(12, 13.5)], 2.4, LIN, False)
-# amostras de cor chapada, 90 px cada: 0 menta, 1 short, 2 barra do short, 3 bota, 4 sola, 5 menta escura
-for i, c in enumerate((MENTA, '#403943', '#4B424C', CREME, '#CDB69D', MENTA_E)): d.rectangle([i*90*SS, 900*SS, (i*90+89)*SS, 1023*SS], fill=c)
+traco([K(1.002, .40), K(.994, .52), K(.984, .66)], 1.5)            # sobreposicao no bico do V
+# bota: metade espelhada, k = 0 na frente e 12 atras; aneis 0-7 (canos) a esquerda e 7-14 (pe) a direita
+B1 = lambda k, r: (562+k*27.5, 862+r*22); B2 = lambda k, r: (930+k*27.5, 862+(r-7)*22)
+traco([B1(-.4, 4), B1(6, 4), B1(12.3, 4)], 2.6, LIN, False, 2.2); traco([B1(-.4, 7), B1(6, 7), B1(12.3, 7)], 2.6, LIN, False, 2.2); traco([B2(-.4, 7), B2(6, 7), B2(12.3, 7)], 2.6, LIN, False, 2.2)
+traco([B2(-.6, 10.55), B2(0, 10.55), B2(2, 10.65), B2(3.6, 10.9), B2(5, 11.35), B2(6.3, 11.95)], 2.2, LIN, False, 2.2)      # biqueira
+traco([B2(4.5, 7), B2(4.5, 8.6), B2(4.3, 9.6), B2(3.65, 10.85)], 2., LIN, False, 2.2); traco([B2(12, 7), B2(12, 10), B2(12, 13.5)], 2., LIN, False, 2.2)
+# short: metade espelhada, mesma conta de uS em roupa_b.py
+SC, SB, SL = '#463D45', '#4B424C', '#231719'; Z = lambda k, y: (1300+k*28, 740+(y-690)*2)
+pol([(1290, 732), (1984, 732), (1984, 1000), (1290, 1000)], SB); pol([(1290, 732), (1984, 732), (1984, 908), (1290, 908)], SC)
+def costura(P, larg=3., afina=False): traco([Z(*p) for p in P], larg, SL, afina, .6)
+costura([(-.3, 774), (12, 774), (24.3, 774)]); costura([(0, 688), (0, 720), (0, 752)]); costura([(16, 688), (16, 720), (16, 752)])
+costura([(2.75, 688), (2.7, 740), (2.6, 812)]); costura([(13.25, 688), (13.3, 735), (13.4, 774)]); costura([(7.4, 688), (7.4, 750), (7.4, 812)])
+costura([(5.8, 706), (6.7, 712), (7.3, 721)], 2.4); costura([(0, 751), (.7, 743), (1.6, 733)], 2.8, True); costura([(16, 754), (15.4, 757), (14.9, 760)], 2.6, True)
+# amostras de cor chapada, 90 px cada: 0 menta, 1 avesso do short, 2 barra do short, 3 bota, 4 sola, 5 menta escura
+for i, c in enumerate((MENTA, '#2E272C', '#4B424C', CREME, '#CDB69D', MENTA_E)): d.rectangle([i*90*SS, 900*SS, (i*90+89)*SS, 1023*SS], fill=c)
 im.resize((W, H), Image.LANCZOS).save('camadas/roupa.png')
 for n, dx in (('conceitos/b_aconchego', 256), ('refs_b/roupa_lado', 258), ('refs_b/roupa_costas', 256)):       # desenhos no mesmo enquadramento do render
     q = Image.new('RGB', (1536, 1536), 'white'); q.paste(Image.open(n+'.png').convert('RGB'), (dx, -24)); q.save('refs_b/pad_'+n.split('_')[-1]+'.png')

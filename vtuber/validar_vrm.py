@@ -48,8 +48,8 @@ for l, s in (('Left', -1), ('Right', 1)):
 a0 = {k: le(m0['primitives'][0]['attributes'][k]) for k in ('JOINTS_0', 'WEIGHTS_0')}; bx = P[:, 1] < P[:, 1].min()+.004
 ok((a0['WEIGHTS_0']*(a0['JOINTS_0'] == bo['head']))[bx].sum(1).max() < .01, 'base do pescoco nao gira com a cabeca')
 mb = next(p for p in m0['primitives'] if g['materials'][p['material']]['name'] == 'boca_dentro'); vb = np.unique(le(mb['indices']))
-meio_ = vb[np.abs(P[vb, 0]) < .004]; vao = lambda k: np.ptp((P+D[k])[meio_, 1])*1000
-ok(vao('jawOpen') > 22 and vao('fala_A') > 22 and vao('fala_E') > 14 and vao('fala_O') > 12, 'boca abre no centro (mm): '+', '.join(f'{k} {vao(k):.0f}' for k in ('jawOpen', 'fala_A', 'fala_I', 'fala_U', 'fala_E', 'fala_O')))
+meio_ = vb[np.abs(P[vb, 0]) < .004]; vao = lambda k: np.ptp((P+D[k])[meio_, 1])*1000; lb = np.ptp(P[vb, 0])*1000; eb = min(1, lb/(52 if g['extensions']['VRM']['meta'].get('title') == 'Kael' else 22))        # boca menor abre menos: o minimo acompanha a largura, medida contra a boca de repouso de cada personagem (mm)
+ok(vao('jawOpen') > 22*eb and vao('fala_A') > 22*eb and vao('fala_E') > 14*eb and vao('fala_O') > 12*eb, f'boca abre no centro (mm, largura {lb:.0f}): '+', '.join(f'{k} {vao(k):.0f}' for k in ('jawOpen', 'fala_A', 'fala_I', 'fala_U', 'fala_E', 'fala_O')))
 ok(D['jawOpen'][:, 1].min() < -.003, 'jawOpen desce o queixo'); ok(P[:, 2].min() < -.05, 'rosto olhando para -Z (VRM 0.x)')
 AR = [a+s for a in 'eyeBlink eyeLookDown eyeLookIn eyeLookOut eyeLookUp eyeSquint eyeWide mouthSmile mouthFrown mouthDimple mouthStretch mouthPress mouthLowerDown mouthUpperUp browDown browOuterUp cheekSquint noseSneer'.split() for s in ('Left', 'Right')]+'jawForward jawLeft jawRight jawOpen mouthClose mouthFunnel mouthPucker mouthLeft mouthRight mouthRollLower mouthRollUpper mouthShrugLower mouthShrugUpper browInnerUp cheekPuff tongueOut'.split()
 assert len(AR) == 52; f = [a for a in AR if a not in nm]; ok(not f, f'expressoes ARKit {52-len(f)}/52; faltam: {", ".join(f)}', False)
@@ -58,6 +58,6 @@ pr = {c['presetName'] for c in V['blendShapeMaster']['blendShapeGroups']}; f = [
 mol = V['secondaryAnimation']['boneGroups']; ok(bool(mol), f"fisica: {sum(len(x['bones']) for x in mol)} cadeias em {len(mol)} grupos", False)
 if mol:
     R = [x for m in mol for x in m['bones']]; ok(len(R) == len(set(R)) and all(g['nodes'][x].get('children') for x in R), 'cada cadeia aparece uma vez e tem ponta'); ok(a0['JOINTS_0'].max() < len(sk['joints']), 'pesos apontam para ossos existentes')
-    col = [(mundo[c['node']]+np.array([q['offset']['x'], q['offset']['y'], -q['offset']['z']]), q['radius']) for c in V['secondaryAnimation']['colliderGroups'] for q in c['colliders']]
-    dent = [g['nodes'][k]['name'] for x in R for k in g['nodes'][x]['children'] for c, r in col if np.linalg.norm(mundo[k]-c) < r+mol[0]['hitRadius']]; ok(not dent, 'nenhuma mecha comeca dentro de um colisor '+str(dent[:4]))
+    col = [[(mundo[c['node']]+np.array([q['offset']['x'], q['offset']['y'], -q['offset']['z']]), q['radius']) for q in c['colliders']] for c in V['secondaryAnimation']['colliderGroups']]
+    dent = [g['nodes'][k]['name'] for m in mol for x in m['bones'] for k in g['nodes'][x]['children'] for i in m['colliderGroups'] for c, r in col[i] if np.linalg.norm(mundo[k]-c) < r+m['hitRadius']]; ok(not dent, 'nenhuma mecha comeca dentro de um colisor '+str(dent[:4]))
 print(f"\n{tris} triangulos | {len(g['materials'])} materiais | {len(g['textures'])} texturas | {len(b)/1e6:.1f} MB\n{'REPROVADO' if erros else 'ESTRUTURA APROVADA'}: {len(erros)} erros, {len(avisos)} itens ainda faltando"); sys.exit(bool(erros))

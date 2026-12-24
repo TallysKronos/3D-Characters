@@ -1,10 +1,11 @@
 # roupa da personagem B: moletom, capuz, cordoes, short e botas num objeto so ("Roupa"). Usa medidas e pesos de corpo_b.py; textura de pintar_roupa.py.
-RV, RF, RUV, RP, RX = [], [], [], [], {}     # pontos (px), faces, uv por canto (px da textura), peca, pesos forcados
+RV, RF, RUV, RP, RX = [], [], [], [], {}     # pontos (px), faces, uv por canto (px da textura), peca, ponto do corpo que dita os pesos
 PECA = ['']
 def rv(x, y, f): RV.append((x, y, f)); return len(RV)-1
 def rf(q, uv): RF.append(tuple(q)); RUV.append(list(uv)); RP.append(PECA[0])
 uF = lambda x, y: ((x+160)*2, (y-280)*2); uC = lambda x, y: (640+(x+160)*2, (y-280)*2); uM = lambda x, a: (1290+(x-100)*1.7, a*400); uK = lambda a, t: (1290+a*720, 420+t*300)
-cor_ = lambda i: (i*90+45, 960)
+cor_ = lambda i: (i*90+45, 960); uS = lambda k, y: (1300+k*28, 740+(min(812, max(690, y))-690)*2)      # short: metade espelhada, k = volta (0 frente, 8 lado, 16 costas, 16..24 entrepernas)
+uB = lambda k, r, pe: (562+368*pe+min(k, 24-k)*27.5, 862+(r-7*pe)*22)      # bota: metade espelhada; canos a esquerda, pe a direita
 def aneis(L, uv, tampa_=False):           # L = lista de aneis; uv(r, k) aceita k = n na emenda
     n = len(L[0])
     for r in range(len(L)-1):
@@ -33,22 +34,26 @@ for sd in (1, -1):
     L = [an]; xs = [118]
     for x, m, cai in MANGA: L.append([rv(sd*x, 344-m*math.sin(2*math.pi*k/20)+cai*(1-math.sin(2*math.pi*k/20))/2, m*.97*math.cos(2*math.pi*k/20)-2) for k in range(20)]); xs.append(x)
     aneis(L, lambda r, k: uM(min(xs[r], 515), k/20))
-# ---------- capuz abaixado: gola por dentro (menta) > borda > volume > barra presa
+# ---------- capuz abaixado, com decote em V na frente: gola por dentro (menta) > borda > volume > barra presa
 PECA[0] = 'capuz'
 CAPUZ = [   # por angulo (frente, 45, lado, 135, costas): x, y, f em 6 alturas do perfil
- [(0,338,50),(0,334,56),(0,326,72),(0,338,87),(0,352,92),(0,357,78)],
+ [(0,342,50),(0,338,56),(0,330,72),(0,340,87),(0,352,92),(0,357,78)],
  [(36,318,36),(42,310,42),(62,296,46),(80,318,62),(84,340,70),(76,348,60)],
  [(50,306,-4),(62,296,-8),(98,271,-16),(121,287,-16),(124,305,-16),(110,314,-14)],
  [(36,303,-38),(50,294,-54),(82,270,-86),(100,298,-112),(88,358,-110),(66,380,-74)],
  [(0,303,-44),(0,296,-62),(0,281,-118),(0,318,-134),(0,398,-122),(0,430,-70)]]
 _cz = np.array(CAPUZ+[[(-x, y, f) for x, y, f in l] for l in CAPUZ[3:0:-1]], float); NK, NT = 40, 14; TK = [0, 1.6, 5, 8, 11, 13]
-def cat(P, i, t, per):
-    n = len(P); g = (lambda j: P[j % n]) if per else (lambda j: P[min(n-1, max(0, j))]); a, b, c, d_ = g(i-1), g(i), g(i+1), g(i+2); return .5*(2*b+(c-a)*t+(2*a-5*b+4*c-d_)*t*t+(3*b-3*c+d_-a)*t**3)
+BICO = [.75, .75, .75, .5, .15, 0]       # inclinacao do V em cada altura do perfil (0 = curva lisa)
+def cat(P, i, t, per, v=0):
+    n = len(P); g = (lambda j: P[j % n]) if per else (lambda j: P[min(n-1, max(0, j))]); a, b, c, d_ = g(i-1), g(i), g(i+1), g(i+2)
+    if per and v and i == 0: a = a+[0, 2*v*abs(c[0]), 0]          # quebra a tangente no meio da frente
+    if per and v and i == n-1: d_ = d_+[0, 2*v*abs(b[0]), 0]
+    return .5*(2*b+(c-a)*t+(2*a-5*b+4*c-d_)*t*t+(3*b-3*c+d_-a)*t**3)
 cz = []
 for r in range(NT):
     i = max(j for j in range(5) if TK[j] <= r); t = (r-TK[i])/(TK[i+1]-TK[i]); cz.append([])
     for k in range(NK):
-        a = k*8/NK; perfil = [cat(_cz[:, q], int(a), a % 1, True) for q in range(6)]; cz[-1].append(rv(*cat(perfil, i, t, False)))
+        a = k*8/NK; perfil = [cat(_cz[:, q], int(a), a % 1, True, BICO[q]) for q in range(6)]; cz[-1].append(rv(*cat(perfil, i, t, False)))
 aneis(cz, lambda r, k: uK(k/NK, r/(NT-1)))
 # ---------- cordoes com ponteira
 CORD = [(334,93),(350,98),(372,103),(396,108),(420,111),(438,112.5),(440,113),(443,113),(458,113.5),(462,113.5)]; RC = [3.4,3,3,3,3,3,4.8,5.2,5.2,3.5]; CAD_R = []
@@ -60,12 +65,14 @@ CAD_R.append(dict(nome='capuz', pai='chest', pontos=[(0,322,-78),(0,372,-104),(0
 # ---------- short: mesma costura de pernas do corpo, um pouco maior
 PECA[0] = 'short'; SH = [(650,122,86,-80),(672,134,88,-86),(696,142,90,-90),(722,148,92,-90),(750,152,92,-84)]; sh = []
 for y, w, f, b in SH: sh.append([rv(w*pot(math.sin(2*math.pi*c/NC), .84), y, (f if math.cos(2*math.pi*c/NC) > 0 else -b)*pot(math.cos(2*math.pi*c/NC), .84)) for c in range(NC)])
-aneis(sh, lambda r, k: cor_(1)); vi_ = [rv(0, 762+15*math.sin(math.pi*j/8), -82+170*j/8) for j in range(1, 8)]
+aneis(sh, lambda r, k: uS(min(k, 32-k), SH[r][0])); vi_ = [rv(0, 762+15*math.sin(math.pi*j/8), -82+170*j/8) for j in range(1, 8)]
 for sd in (1, -1):
     ant = [sh[-1][c if sd > 0 else (NC-c) % NC] for c in range(17)]+vi_; ang = [math.radians(90+(k-8)*15) for k in range(24)]; L = [ant]
     for y, xi, xo, f, b in ((772,4,153,93,-79),(774,1.5,159,99,-85),(778,1,160.5,100,-86),(803,2,161.5,100,-85),(806,5,158,97,-82),(796,10,150,88,-72)):
         L.append([rv(sd*((xi+xo)/2+(xo-xi)/2*math.sin(t)), y+5*-math.sin(t), (f+b)/2+(f-b)/2*math.cos(t)) for t in ang])
-    aneis(L, lambda r, k: cor_(1 if r < 2 else 2))
+    for r, an in enumerate(L[2:]): RX.update({i: j for i, j in zip(an, ANEL_COXA[sd])})      # barra com os mesmos pesos da coxa
+    ys_ = (0, 772, 774, 778, 803, 806); aneis(L[:6], lambda r, k: uS(k, min(768, RV[ant[k % 24]][1]) if r == 0 else ys_[r]))
+    forro = [rv(*BV[j]) for j in ANEL_COXA[sd]]; RX.update(zip(forro, ANEL_COXA[sd])); aneis([L[5], L[6], forro], lambda r, k: cor_(1))      # fecha o vao entre a barra e a coxa
 # ---------- botas
 BOTA = [((20,1330),(-32,1330),23),((33,1316),(-42,1318),33),((39,1325),(-47,1328),38),((38,1341),(-46,1344),38),((32.5,1348),(-41.5,1351),34),((38,1355),(-46,1359),37.5),((38,1367),(-46,1373),37.5),((32,1376),(-42,1383),33.5),
         ((35,1394),(-46,1412),35),((45,1412),(-50,1440),38),((63,1427),(-53,1468),42),((86,1439),(-50,1490),45),((104,1451),(10,1494),48),((117,1465),(64,1494),46),((122,1479),(104,1494),36)]
@@ -77,7 +84,7 @@ for sd, n_ in ((1, 'esq'), (-1, 'dir')):
         for i in an:
             x, y, f = RV[i]; g = sm((y-1440)/25); a, b = (abs(x)-116)/(45+6*(f-34)/91), (f-34)/91; n = (abs(a)**2.4+abs(b)**2.4)**(1/2.4)
             if n > .95 and g > 0: z = 1+(.95/n-1)*g; RV[i] = (math.copysign(116+(abs(x)-116)*z, x), min(y, 1490), 34+(f-34)*z)
-    aneis(L, lambda r, k: (560+k/24*700, 885+min(r, 14)/14*130), True); PECA[0] = 'sola_'+n_; L = []
+    aneis(L[:8], lambda r, k: uB(k, r, 0)); aneis(L[7:], lambda r, k: uB(k, r+7, 1), True); PECA[0] = 'sola_'+n_; L = []
     for y, e in ((1476,-4),(1477,1),(1480,2),(1498,2),(1502,-1)): L.append([rv(sd*(116+(45+6*math.cos(t)+e)*pot(math.sin(t), .8)), y, 34+(91+e)*pot(math.cos(t), .8)) for t in [2*math.pi*k/28 for k in range(28)]])
     c1 = rv(sd*116, 1476, 34); [rf((L[0][(k+1) % 28], L[0][k], c1), [cor_(4)]*3) for k in range(28)]; aneis(L, lambda r, k: cor_(4), True)
     PECA[0] = 'alca_'+n_; aneis([[rv(sd*116+x, y, f) for x, f in ((-8,-40+q),(8,-40+q),(8,-44+q),(-8,-44+q))] for y, q in ((1330,0),(1310,-2),(1300,-3),(1297,-2.5))], lambda r, k: cor_(0), True)
@@ -132,6 +139,7 @@ for _ in range(4):
         if v and pv_.get(i) in ('moletom', 'short', 'capuz'): N_[i] = .5*QW[i]+.5*QW[list(v)].mean(0)
     QW = N_
 QW /= QW.sum(1, keepdims=True)
+for i, j in RX.items(): QW[i] = 0; QW[i, :len(NOSSO)] = PW[j]/PW[j].sum()
 for j, n_ in enumerate(ONOME):
     q = np.where(QW[:, j] > .004)[0]
     if len(q): g_v = roupa.vertex_groups.new(name=n_); [g_v.add([int(i)], float(QW[i, j]), 'REPLACE') for i in q]

@@ -1,4 +1,4 @@
-B="${BLENDER:-/c/Program Files/Blender Foundation/Blender 5.1/blender.exe}"
+. "$(dirname "$0")/../blender.sh"
 for g in olhos boca; do "$B" -b cabeca_v6.blend --python-exit-code 1 --python critica/perto.py -- $g $1 2>&1 | grep -E "Error|line " & done; wait
 python - $1 <<'P'
 import sys; from PIL import Image

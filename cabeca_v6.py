@@ -5,6 +5,10 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 A = sys.argv[sys.argv.index("--")+1:]; OUT = A[0]; MODO = A[1] if len(A) > 1 else 'folha'
+PERS = os.environ.get('PERSONAGEM', 'b'); PASTA = '' if PERS == 'b' else PERS+'/'       # PERSONAGEM=kael: tudo o que e so dele fica em kael/
+def script(n): return exec(compile(open(os.path.join(OUT, PASTA+n+('_b' if not PASTA else '')+'.py'), encoding='utf8').read(), n, 'exec'), globals())
+def achar(arq): return PASTA+arq if PASTA and os.path.exists(os.path.join(OUT, PASTA+arq)) else arq       # arte propria, se houver; senao a da personagem B
+PELE_CORES = ('FFD1B8', 'F0967A') if PERS == 'b' else ('FDD0B0', 'DCA184'); LINHA_COR = '4F2816' if PERS == 'b' else '2A1F26'; molda = lambda p: p
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene
 Z = lambda y: (600-y)/400
 I = lambda x, pts: float(np.interp(x, [p[0] for p in pts], [p[1] for p in pts]))
@@ -71,6 +75,19 @@ for ri in range(1, NR):
         verts.append((x, -f, z)); y = 600-400*z
         borda = I(c, [(-.12,700),(0,850),(.25,915),(.5,985),(.75,1058),(1,1106)])     # sombra do queixo, lida da referencia
         sombra.append(min(1, max(0, .5+(borda-y)/120)) if ri > jaw else 0.)
+def bochecha(forca=.085, maca=.025):
+    """volume da bochecha, so na profundidade: x e z nao mudam, entao o contorno de frente fica igual. Primeiro preenche o que e concavo (so acrescenta), depois tira a quina que ia do lado do rosto ao canto da boca.
+    forca = bochecha baixa, entre a boca e a mandibula; maca = logo abaixo dos olhos. Olhos, nariz, boca, linha do perfil e borda da mandibula ficam fora"""
+    g = np.array(verts[1:1+(jaw+1)*NS]).reshape(jaw+1, NS, 3); x = np.abs(g[..., 0]); y = 600-400*g[..., 2]; f = -g[..., 1]
+    d = lambda t: (lambda u: u*u*(3-2*u))(np.clip(t, 0, 1)); onde = d((y-675)/70)*d((x-.13)/.14)*d((f-.02)/.22)*d((jaw-np.arange(jaw+1)[:, None])/6)
+    viz = lambda f: (np.vstack([f[:1], f[:-1]])+np.vstack([f[1:], f[-1:]])+np.roll(f, 1, 1)+np.roll(f, -1, 1))/4
+    piso = f = f+onde*(forca*np.exp(-((x-.36)/.24)**2-((y-885)/70)**2)+maca*np.exp(-((x-.40)/.17)**2-((y-770)/65)**2))
+    for _ in range(150): f = np.maximum(piso, f+onde*(viz(f)-f)*.8)
+    for _ in range(40): f = f+onde*(viz(f)-f)*.8
+    g[..., 1] = -f; verts[1:1+(jaw+1)*NS] = [tuple(map(float, q)) for q in g.reshape(-1, 3)]
+bochecha(); VB = verts          # VB: cabeca antes da deformacao propria de cada personagem
+AJ = dict(lim=[(470,.80),(505,.64)], solto=.74, olho=(500,690,.80), reto=(548,655), nariz=742); MAPA = None        # onde a arte se apoia no rosto
+if PASTA and os.path.exists(os.path.join(OUT, PASTA+'cranio.py')): script('cranio')
 vid = lambda r, j: 1+(r-1)*NS+j % NS
 faces = [(0, vid(1, j), vid(1, j+1)) for j in range(NS)]
 faces += [(vid(r, j), vid(r+1, j), vid(r+1, j+1), vid(r, j+1)) for r in range(1, NR-1) for j in range(NS)]
@@ -95,17 +112,17 @@ def base(name, h, cull=False):
     e = n.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = lin(h)
     o = n.nodes.new('ShaderNodeOutputMaterial'); n.links.new(e.outputs[0], o.inputs[0])
     m.use_backface_culling = cull; m.use_backface_culling_shadow = cull; m.diffuse_color = lin(h); return m, n, e, o
-PELE, n, e, o = base('Pele', 'FFD1B8')
+PELE, n, e, o = base('Pele', PELE_CORES[0])
 d = n.nodes.new('ShaderNodeBsdfDiffuse'); d.inputs[0].default_value = (1, 1, 1, 1)
 s = n.nodes.new('ShaderNodeShaderToRGB'); r = n.nodes.new('ShaderNodeValToRGB'); r.color_ramp.interpolation = 'CONSTANT'
-r.color_ramp.elements[0].color = lin('F0967A')
-r.color_ramp.elements[0].position = 0; r.color_ramp.elements[1].position = .035; r.color_ramp.elements[1].color = lin('FFD1B8')
+r.color_ramp.elements[0].color = lin(PELE_CORES[1])
+r.color_ramp.elements[0].position = 0; r.color_ramp.elements[1].position = .035; r.color_ramp.elements[1].color = lin(PELE_CORES[0])
 n.links.new(d.outputs[0], s.inputs[0]); n.links.new(s.outputs[0], r.inputs[0]); at = n.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'sombra'; gt = n.nodes.new('ShaderNodeMath'); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = .5
-mi = n.nodes.new('ShaderNodeMix'); mi.data_type = 'RGBA'; mi.inputs[7].default_value = lin('F0967A')
+mi = n.nodes.new('ShaderNodeMix'); mi.data_type = 'RGBA'; mi.inputs[7].default_value = lin(PELE_CORES[1])
 n.links.new(at.outputs['Fac'], gt.inputs[0]); n.links.new(gt.outputs[0], mi.inputs[0]); n.links.new(r.outputs[0], mi.inputs[6]); n.links.new(mi.outputs[2], e.inputs[0])
-LINHA = base('Contorno', '4F2816', True)[0]
+LINHA = base('Contorno', LINHA_COR, True)[0]
 def arte(name, arq):
-    m, n, e, o = base(name, 'FFFFFF'); t = n.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(os.path.join(OUT, arq)); t.image.pack(); t.extension = 'CLIP'
+    m, n, e, o = base(name, 'FFFFFF'); t = n.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(os.path.join(OUT, achar(arq))); t.image.pack(); t.extension = 'CLIP'
     tr = n.nodes.new('ShaderNodeBsdfTransparent'); mx = n.nodes.new('ShaderNodeMixShader')
     n.links.new(t.outputs[0], e.inputs[0]); gt = n.nodes.new('ShaderNodeMath'); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = .5; n.links.new(t.outputs[1], gt.inputs[0]); n.links.new(gt.outputs[0], mx.inputs[0]); n.links.new(tr.outputs[0], mx.inputs[1]); n.links.new(e.outputs[0], mx.inputs[2]); n.links.new(mx.outputs[0], o.inputs[0])
     m.surface_render_method = 'DITHERED'; return m
@@ -131,7 +148,7 @@ def nmapa(px, py):
     q = MN[int(min(626, max(0, py/2))), int(min(626, max(0, px/2)))]; v = np.array([q[0], -q[2], q[1]]); return v/max(1e-6, np.linalg.norm(v))
 NG = N.copy()
 for i in range(1, (jaw-1)*NS+1):
-    x, y, z = verts[i]; frente = max(0, min(1, (-N0[i][1]-.15)/.35)); py = 600-400*z
+    x, y, z = VB[i]; frente = max(0, min(1, (-N0[i][1]-.15)/.35)); py = 600-400*z
     if y < 0 and frente > 0:
         w = frente*max(0, min(1, (1010-py)/60)); N[i] = N[i]*(1-w)+nmapa(626+400*x, py)*w
 N /= np.linalg.norm(N, axis=1, keepdims=True)
@@ -161,11 +178,11 @@ def decal(name, mat, x0, x1, y0, y1, nx, ny, pos):
     for l in ob.data.loops: L.data[l.index].uv = uv[l.vertex_index]
     ob.visible_shadow = False; return ob
 def prosto(px, py):
-    x = (px-626)/400; z = Z(py); ax = abs(x); lim = I(py, [(470,.80),(505,.64)])
+    x = (px-626)/400; z = Z(py); ax = abs(x); lim = I(py, AJ['lim'])
     viz = lambda q: max(fsurf(q+a, z+b) for a in (-.014, 0, .014) for b in (-.014, 0, .014))
     f = viz(ax)
-    if ax > lim: f = max(f if ax < .74 else -9, fsurf(lim, z)-(ax-lim)*(.55+.6*(ax-lim)))
-    if 500 < py < 690: f = max(f, I(min(ax, .80), OLHO)+.004)
+    if ax > lim: f = max(f if ax < AJ['solto'] else -9, fsurf(lim, z)-(ax-lim)*(.55+.6*(ax-lim)))
+    if AJ['olho'][0] < py < AJ['olho'][1]: f = max(f, I(min(ax, AJ['olho'][2]), OLHO)+.004)
     return (x, -(f+.012), z)
 decs = []
 # ---------- pecas animaveis. px,py sempre no desenho da metade esquerda; sd=-1 e o olho direito da personagem (D), sd=1 o esquerdo (E)
@@ -173,15 +190,20 @@ CIMA = [(361,573),(375,560),(395,552),(418,546),(440,545),(465,548),(490,557),(5
 BAIXO = [(361,573),(363,592),(370,612),(381,631),(400,650),(420,659),(445,662),(470,661),(503,658),(520,635),(529,612),(531,590)]
 FECHO = [(330,578),(345,586),(360,598),(375,608),(396,621),(420,630),(444,634),(468,634),(492,630),(516,622),(540,610),(551,602)]   # lido de olhos_fechados.png
 VINCO = [(364,552),(400,535),(450,528),(500,536),(541,556)]
+_med = os.path.join(OUT, PASTA, 'camadas/medidas.json') if PASTA else ''; MED = json.load(open(_med)) if _med and os.path.exists(_med) else {}       # curvas do olho lidas dos desenhos dele (kael/medir_rosto.py)
+CIMA, BAIXO, FECHO, VINCO = [MED.get(n, v) for n, v in (('CIMA', CIMA), ('BAIXO', BAIXO), ('FECHO', FECHO), ('VINCO', VINCO))]
+# quadro de cada peca no desenho (x0, x1, y0, y1); so muda onde a arte dele ocupa outro lugar
+QUADRO = {'Esclera': (355, 537, 538, 668), 'Iris': (400, 517, 533, 663), 'Palpebra': (357, 535), 'Cilio_Sup': (286, 556, 496, 636), 'Dobra': (410, 562, 496, 562), 'Dobra_Fechada': (355, 550, 518, 562), 'Cilio_Fechado': (305, 556, 574, 656), 'Sobrancelha': (300, 566, 427, 486), 'Nariz': (608, 647, 716, 766)}
+if MED: QUADRO.update(MED['QUADRO'])
 def densa(pts):
     x = np.arange(pts[0][0], pts[-1][0]+1.); y = np.interp(x, *zip(*pts))
     for _ in range(2): y = np.convolve(np.pad(y, 5, 'reflect', reflect_type='odd'), np.ones(11)/11, 'valid')
     return list(zip(x, y))
 CIMA, BAIXO = densa(CIMA), densa(BAIXO)
-arco = lambda x: math.sqrt(max(0, 1-((x-446)/90)**2))
-CALMA = lambda x: 4+10*arco(x)          # quanto a palpebra de cima desce em repouso (olhar calmo)
+ARCO = MED.get('ARCO', (446, 90)); arco = lambda x: math.sqrt(max(0, 1-((x-ARCO[0])/ARCO[1])**2))
+CALMA = (lambda x: 0) if MED else (lambda x: 4+10*arco(x))          # quanto a palpebra de cima desce em repouso (olhar calmo; o do Kael fica como desenhado)
 def olho(px, py, lift, sai=0.):
-    x, y, z = prosto(px-.7, min(655, max(548, py))); return (x, y+.006-lift-sai*max(0, 548-py)/400, Z(py))
+    x, y, z = prosto(px-.7, min(AJ['reto'][1], max(AJ['reto'][0], py))); return (x, y+.006-lift-sai*max(0, AJ['reto'][0]-py)/400, Z(py))
 TR = 0
 def peca(nome, mat, x0, x1, y0, y1, nx, ny, lados, pos, chaves):
     """malha em grade com uma shape key por alvo; pos(px,py) -> ponto; chaves: nome -> funcao(px,py,sd) -> novo (px,py). '@' no nome vira Left/Right"""
@@ -194,6 +216,7 @@ def peca(nome, mat, x0, x1, y0, y1, nx, ny, lados, pos, chaves):
             return al[int((c-1)*e):int((d+1)*e)+1, int((a-1)*e):int((b+1)*e)+1].max() > .3
         cel = [c for c in cel if cheia(*c)]
     Q = [[(i, k), (i, k+1), (i+1, k+1), (i+1, k)] for i, k in cel]; usa = sorted({p for q in Q for p in q}); ix = {p: n for n, p in enumerate(usa)}
+    if not cel: return          # camada vazia: a personagem nao tem essa peca
     P = [(x0+(x1-x0)*i/nx, y0+(y1-y0)*k/ny) for i, k in usa]; F = [tuple(ix[p] for p in q) for q in Q]
     for sd in lados:
         def monta(f):
@@ -212,40 +235,42 @@ camada = lambda n: arte(n, f'camadas/{n}.png')
 igual = lambda x, y, s: (x, y); D2 = (-1, 1)
 sm = lambda t: (lambda u: u*u*(3-2*u))(min(1, max(0, t)))
 sobe = lambda d: lambda x, y, s: (x, y-d)
-peca('Esclera', camada('esclera'), 355, 537, 538, 668, 18, 14, D2, lambda x, y: olho(x, y, .002), {'Basis': igual, 'eyeWide@': lambda x, y, s: (x, y-8*sm((600-y)/50))})
+peca('Esclera', camada('esclera'), *QUADRO['Esclera'], 18, 14, D2, lambda x, y: olho(x, y, .002), {'Basis': igual, 'eyeWide@': lambda x, y, s: (x, y-8*sm((600-y)/50))})
 def olhar(dx, dy):
     def f(x, y, s): x2 = x+dx; return x2, max(I(x2, CIMA)-7, min(I(x2, BAIXO)+2, y+dy))
     return f
-peca('Iris', camada('iris'), 400, 517, 533, 663, 14, 16, D2, lambda x, y: olho(x, y, .005), {'Basis': igual, 'eyeLookIn@': olhar(17, 0), 'eyeLookOut@': olhar(-17, 0), 'eyeLookUp@': olhar(0, -13), 'eyeLookDown@': olhar(0, 13)})
+peca('Iris', camada('iris'), *QUADRO['Iris'], 14, 16, D2, lambda x, y: olho(x, y, .005), {'Basis': igual, 'eyeLookIn@': olhar(17, 0), 'eyeLookOut@': olhar(-17, 0), 'eyeLookUp@': olhar(0, -13), 'eyeLookDown@': olhar(0, 13)})
 PALP = PELE.copy(); PALP.name = 'Palpebra'
 def tira(topo, fundo): return lambda x, y, s: (x, topo(x)+(fundo(x)-topo(x))*y)       # y = 0..1
 c_ = lambda d: lambda x: I(x, CIMA)-d
 b_ = lambda d: lambda x: I(x, BAIXO)+d
-arco = lambda x: math.sqrt(max(0, 1-((x-446)/90)**2))
-peca('Palpebra_Sup', PALP, 357, 535, 0, 1, 26, 6, D2, lambda x, y: olho(x, y, .010), {'Basis': tira(c_(17), lambda x: I(x, CIMA)-2+CALMA(x)), 'eyeBlink@': tira(c_(17), lambda x: max(I(x, CIMA), I(x, FECHO)+3)), 'eyeWide@': tira(c_(23), c_(9))})
-peca('Palpebra_Inf', PALP, 357, 535, 0, 1, 26, 5, D2, lambda x, y: olho(x, y, .009), {'Basis': tira(b_(3), b_(10)), 'eyeBlink@': tira(lambda x: min(I(x, BAIXO)+3, I(x, FECHO)-3), b_(10)),
+peca('Palpebra_Sup', PALP, *QUADRO['Palpebra'], 0, 1, 26, 6, D2, lambda x, y: olho(x, y, .010), {'Basis': tira(c_(17), lambda x: I(x, CIMA)-2+CALMA(x)), 'eyeBlink@': tira(c_(17), lambda x: max(I(x, CIMA), I(x, FECHO)+3)), 'eyeWide@': tira(c_(23), c_(9))})
+peca('Palpebra_Inf', PALP, *QUADRO['Palpebra'], 0, 1, 26, 5, D2, lambda x, y: olho(x, y, .009), {'Basis': tira(b_(3), b_(10)), 'eyeBlink@': tira(lambda x: min(I(x, BAIXO)+3, I(x, FECHO)-3), b_(10)),
      'eyeSquint@': tira(lambda x: I(x, BAIXO)+3-15*arco(x), b_(10)), 'cheekSquint@': tira(lambda x: I(x, BAIXO)+3-8*arco(x), b_(10))})
 def fecha_sup(x, y, s):
-    d = y-(I(x, CIMA)-10); x2 = 540-(551-x)*.72; return x2, I(x2, FECHO)-(.22 if d < 0 else .08)*d
-peca('Cilio_Sup', camada('cilio_sup'), 286, 556, 496, 636, 54, 28, D2, lambda x, y: olho(x, y, .017, .45), {'Basis': lambda x, y, s: (x, y+CALMA(x)), 'eyeBlink@': fecha_sup, 'eyeWide@': sobe(7)})
+    d = y-(I(x, CIMA)-10); x2 = MED['PISCA']-(MED['PISCA']-x)*.97 if MED else 540-(551-x)*.72; return x2, I(x2, FECHO)-(.22 if d < 0 else .08)*d
+peca('Cilio_Sup', camada('cilio_sup'), *QUADRO['Cilio_Sup'], 54, 28, D2, lambda x, y: olho(x, y, .017, .45), {'Basis': lambda x, y, s: (x, y+CALMA(x)), 'eyeBlink@': fecha_sup, 'eyeWide@': sobe(7)})
 peca('Cilio_Inf', camada('cilio_inf'), 360, 508, 630, 682, 26, 8, D2, lambda x, y: olho(x, y, .013), {'Basis': igual, 'eyeBlink@': lambda x, y, s: (x, I(x, FECHO)+4+.02*(y-I(x, BAIXO))),
      'eyeSquint@': lambda x, y, s: (x, y-15*arco(x)), 'cheekSquint@': lambda x, y, s: (x, y-8*arco(x))})
-peca('Dobra', camada('dobra'), 410, 562, 496, 562, 26, 12, D2, lambda x, y: prosto(x-.7, y), {'Basis': lambda x, y, s: (x, y+.6*CALMA(x)), 'eyeBlink@': lambda x, y, s: (x, I(x, VINCO)), 'eyeWide@': sobe(4)})
-peca('Dobra_Fechada', camada('dobra_fechada'), 355, 550, 518, 562, 32, 10, D2, lambda x, y: (lambda p: (p[0], p[1]-.014, p[2]))(prosto(x-.7, y)), {'Basis': lambda x, y, s: (430+(x-355)*.55, 512), 'eyeBlink@': igual})
-peca('Cilio_Fechado', camada('cilio_fechado'), 305, 556, 574, 656, 50, 22, D2, lambda x, y: olho(x, y, .015), {'Basis': lambda x, y, s: (366+(x-305)*.62, I(366+(x-305)*.62, CIMA)-6+CALMA(366+(x-305)*.62)+.06*(y-I(x, FECHO))), 'eyeBlink@': igual})
-wi = lambda x: min(1, max(0, (x-315)/240))          # 0 na ponta de fora da sobrancelha, 1 na de dentro
-_i = bpy.data.images.load(os.path.join(OUT, 'camadas/sobrancelha.png')); _w, _h = _i.size; _a = np.empty(_w*_h*4, 'f4'); _i.pixels.foreach_get(_a); _a = _a.reshape(_h, _w, 4)[::-1, :, 3]; bpy.data.images.remove(_i)
-_e = _w/1254; _q = _a[int(427*_e):int(486*_e), int(300*_e):int(566*_e)]; _ok = _q.sum(0) > .5; _yc = 427+(np.arange(len(_q))[:, None]*_q).sum(0)[_ok]/_q.sum(0)[_ok]/_e; _xc = 300+np.where(_ok)[0]/_e; _md = float(_yc.mean())
-def sob(f):         # aplica a forma de repouso antes da expressao
+peca('Dobra', camada('dobra'), *QUADRO['Dobra'], 26, 12, D2, lambda x, y: prosto(x-.7, y), {'Basis': lambda x, y, s: (x, y+.6*CALMA(x)), 'eyeBlink@': lambda x, y, s: (x, I(x, VINCO)), 'eyeWide@': sobe(4)})
+peca('Dobra_Fechada', camada('dobra_fechada'), *QUADRO['Dobra_Fechada'], 32, 10, D2, lambda x, y: (lambda p: (p[0], p[1]-.014, p[2]))(prosto(x-.7, y)), {'Basis': lambda x, y, s: (430+(x-355)*.55, 512), 'eyeBlink@': igual})
+peca('Cilio_Fechado', camada('cilio_fechado'), *QUADRO['Cilio_Fechado'], 50, 22, D2, lambda x, y: olho(x, y, .015), {'Basis': lambda x, y, s: (lambda u: (u, I(u, CIMA)-6+CALMA(u)+.06*(y-I(x, FECHO))))((MED['PISCA_X'][0]+(x-QUADRO['Cilio_Fechado'][0])*MED['PISCA_X'][1]) if MED else 366+(x-305)*.62), 'eyeBlink@': igual})
+SW = MED.get('SOBR', (315, 240)); wi = lambda x: min(1, max(0, (x-SW[0])/SW[1]))          # 0 na ponta de fora da sobrancelha, 1 na de dentro
+_i = bpy.data.images.load(os.path.join(OUT, achar('camadas/sobrancelha.png'))); _w, _h = _i.size; _a = np.empty(_w*_h*4, 'f4'); _i.pixels.foreach_get(_a); _a = _a.reshape(_h, _w, 4)[::-1, :, 3]; bpy.data.images.remove(_i)
+_e = _w/1254; _sx, _s1, _sy, _s2 = QUADRO['Sobrancelha']; _q = _a[int(_sy*_e):int(_s2*_e), int(_sx*_e):int(_s1*_e)]; _ok = _q.sum(0) > .5; _yc = _sy+(np.arange(len(_q))[:, None]*_q).sum(0)[_ok]/_q.sum(0)[_ok]/_e; _xc = _sx+np.where(_ok)[0]/_e; _md = float(_yc.mean())
+def sob(f):         # aplica a forma de repouso antes da expressao; a do Kael ja e desenhada em repouso
+    if MED: return f
     def g(x, y, s): c = float(np.interp(x, _xc, _yc)); return f(x, c+(_md-c)*.30+(y-c)*1.75+9, s)
     return g
-peca('Sobrancelha', camada('sobrancelha'), 300, 566, 427, 486, 34, 8, D2, lambda x, y: prosto(x-.7, y), {k: sob(f) for k, f in {'Basis': igual, 'browInnerUp': lambda x, y, s: (x-4*wi(x), y-70*wi(x)+12*(1-wi(x))),
-     'browDown@': lambda x, y, s: (x+14*wi(x), y-6+82*wi(x)), 'browOuterUp@': lambda x, y, s: (x, y-16*(1-wi(x))-5*wi(x)), 'noseSneer@': lambda x, y, s: (x+2*wi(x), y+6*wi(x))}.items()})
-peca('Nariz', camada('nariz'), 608, 647, 716, 766, 6, 8, (-1,), lambda x, y: (lambda p: (p[0], p[1]+.005, p[2]))(prosto(x, 742+(y-742)*.85)), {'Basis': igual, 'noseSneerLeft': lambda x, y, s: (x+1, y-2), 'noseSneerRight': lambda x, y, s: (x-1, y-2), 'mouthUpperUpLeft': sobe(1), 'mouthUpperUpRight': sobe(1)})
+meio_ = lambda x: 4*wi(x)*(1-wi(x))
+SOBR = {'browInnerUp': lambda x, y, s: (x-4*wi(x), y-74*wi(x)+30*(1-wi(x))+34*meio_(x)), 'browDown@': lambda x, y, s: (x+16*wi(x), y+8+48*wi(x)+8*meio_(x))} if MED else {}       # lidas de raiva.png e tristeza.png dele: o arco se endireita
+peca('Sobrancelha', camada('sobrancelha'), *QUADRO['Sobrancelha'], 34, 8, D2, lambda x, y: prosto(x-.7, y), {k: sob(f) for k, f in {'Basis': igual, 'browInnerUp': lambda x, y, s: (x-4*wi(x), y-70*wi(x)+12*(1-wi(x))),
+     'browDown@': lambda x, y, s: (x+14*wi(x), y-6+82*wi(x)), 'browOuterUp@': lambda x, y, s: (x, y-16*(1-wi(x))-5*wi(x)), 'noseSneer@': lambda x, y, s: (x+2*wi(x), y+6*wi(x)), **SOBR}.items()})
+peca('Nariz', camada('nariz'), *QUADRO['Nariz'], 6, 8, (-1,), lambda x, y: (lambda p: (p[0], p[1]+.005, p[2]))(prosto(x, AJ['nariz']+(y-AJ['nariz'])*.85)), {'Basis': igual, 'noseSneerLeft': lambda x, y, s: (x+1, y-2), 'noseSneerRight': lambda x, y, s: (x-1, y-2), 'mouthUpperUpLeft': sobe(1), 'mouthUpperUpRight': sobe(1)})
 
 # ---------- boca: contorno de cima (U) e de baixo (L) que se deformam; o interior e desenhado em coordenadas do proprio contorno
-BOCAS = {k: [np.array(c) for c in v] for k, v in json.load(open(os.path.join(OUT, 'camadas/bocas.json'))).items()}
-_m = (BOCAS['i'][0]+BOCAS['i'][1])/2; BOCAS['i'] = [_m+(c-_m)*[1.06, 2.] for c in BOCAS['i']]        # I um pouco mais aberto, para ler na live
+BOCAS = {k: [np.array(c) for c in v] for k, v in json.load(open(os.path.join(OUT, achar('camadas/bocas.json')))).items()}
+_m = (BOCAS['i'][0]+BOCAS['i'][1])/2; BOCAS['i'] = [_m+(c-_m)*[1.06, 1.15 if MED else 2.] for c in BOCAS['i']]        # I um pouco mais aberto, para ler na live
 R0 = BOCAS['fechada']; MT = len(R0[0])-1; CX = 626.5; HW = (R0[0][-1, 0]-R0[0][0, 0])/2; uu = (R0[0][:, 0]-CX)/HW
 lado = lambda sg: np.maximum(0, sg*uu)**1.4                                                    # peso no canto daquele lado (+1 = esquerdo da personagem)
 meia = lambda sg: np.array([sm(.5+.7*sg*u) for u in uu])*np.sqrt(np.maximum(0, 1-uu**2)); cen = 1-uu**2
@@ -264,7 +289,8 @@ for n_, sg in (('Left', 1), ('Right', -1)):
         'mouthPress'+n_: desl(sg*4*k_, 1.*m_, None, -1.*m_), 'mouthLowerDown'+n_: desl(0, 0, sg*2*k_, 17*m_), 'mouthUpperUp'+n_: desl(sg*2*k_, -11*m_, 0, 0)})
 for v in 'aiueo':
     if v in BOCAS: FORMAS['fala_'+v.upper()] = BOCAS[v]
-def cavb(px, py): return .030*max(0, 1-((px-626.5)/66)**2-((py-862)/62)**2)      # cavidade da boca aberta
+CAVB = MED.get('CAVB', (66, 862, 62))
+def cavb(px, py): return .030*max(0, 1-((px-626.5)/CAVB[0])**2-((py-CAVB[1])/CAVB[2])**2)      # cavidade da boca aberta
 abertura = lambda c: min(1.2, max(0, (c[1][:, 1]-c[0][:, 1]).max()/(A_[1][:, 1]-A_[0][:, 1]).max()))
 CAVA = {k: (1. if k == 'jawOpen' else -1. if k == 'mouthClose' else abertura(FORMAS[k]) if k[:5] == 'fala_' else 0) for k in FORMAS}
 CV = {k: CAVA[k] if k in ('jawOpen', 'mouthClose', 'fala_A') else 0 for k in FORMAS}
@@ -359,13 +385,14 @@ def ear(sd):
         return (sd*(w+.007), -(645-px)/400-.03, Z(py))
     decs.append(decal('Arte_Orelha_'+'ED'[sd < 0], O_, 608, 736, 566, 750, 14, 20, lado)); return ob
 O_ = arte('ArteOrelha', 'refs/arte_orelha.png'); objs = [head, ear(1), ear(-1)]
-exec(open(os.path.join(OUT, 'cabelo_b.py'), encoding='utf8').read())
-exec(open(os.path.join(OUT, 'corpo_b.py'), encoding='utf8').read())
+if PASTA: script('rosto')
+script('cabelo')
+exec(open(os.path.join(OUT, 'corpo_b.py'), encoding='utf8').read())       # corpo comum; molda() ajusta as proporcoes
 def ler(p, tam=None):
     im = bpy.data.images.load(p)
     if tam: im.scale(tam, tam)
     a = np.array(im.pixels[:]).reshape(im.size[1], im.size[0], 4); bpy.data.images.remove(im); return a
-exec(open(os.path.join(OUT, 'roupa_b.py'), encoding='utf8').read())
+script('roupa')
 for ob, sd in ((objs[1], 1), (objs[2], -1)):       # a orelha inteira muda de tom de uma vez
     n_ = Vector((sd*.62, -.62, .48)).normalized(); ob.data.normals_split_custom_set_from_vertices([tuple(n_)]*len(ob.data.vertices))
 for ob in objs:
@@ -396,6 +423,7 @@ for ob in [head]+decs:
 def dois(**k): return {a+l: v for a, v in k.items() for l in ('Left', 'Right')}
 PRE = dict(alegria={**dois(mouthSmile=1, cheekSquint=.7), 'browInnerUp': .25}, raiva=dois(browDown=1, mouthFrown=1, eyeSquint=.35, noseSneer=.4), tristeza={**dois(mouthFrown=.9, eyeBlink=.18), 'browInnerUp': 1.},
     diversao={**dois(mouthSmile=1, eyeBlink=1, browOuterUp=.4), 'jawOpen': .55}, surpresa={**dois(eyeWide=1, browOuterUp=1), 'browInnerUp': .8, 'fala_O': 1.})
+if PERS == 'kael': PRE['alegria']['jawOpen'] = .5; PRE['alegria'].pop('cheekSquintLeft'); PRE['alegria'].pop('cheekSquintRight')       # alegria de boca aberta, como na ficha
 ctl['PRESETS'] = json.dumps(PRE)
 def pose(k={}):
     for p in CHAVES: ctl[p] = float(k.get(p, 0))
@@ -418,7 +446,7 @@ def mira(yaw, pitch=0):
 def shot(yaw, pitch=0, sol=None):
     mira(yaw, pitch)
     if sol: sun.rotation_euler = (math.radians(sol[1]), 0, math.radians(sol[0]))
-    p = os.path.join(OUT, f'_{MODO}.png'); S.render.filepath = p; bpy.ops.render.render(write_still=True); a = ler(p); os.remove(p)
+    p = os.path.join(OUT, f'_{PERS}_{MODO}.png'); S.render.filepath = p; bpy.ops.render.render(write_still=True); a = ler(p); os.remove(p)
     al = a[..., 3:4]; a[..., :3] = a[..., :3]*al+(1-al)*FUNDO; a[..., 3] = 1; return a
 def erro(nome, a):       # distancia media/maxima entre os contornos, em px da referencia
     ref = ler(os.path.join(OUT, 'refs', nome+'.png'), RES); lado = [[], []]; k = 1254/RES; tab = []
@@ -432,21 +460,23 @@ def erro(nome, a):       # distancia media/maxima entre os contornos, em px da r
     lado = [[abs(t[i]-off) for t in tab] for i in (1, 2)]; tab = [(a, round(b-off), round(c-off)) for a, b, c in tab if a > 480]
     print('ERRO', nome, 'esq %.1f/%.0f dir %.1f/%.0f' % (np.mean(lado[0]), max(lado[0]), np.mean(lado[1]), max(lado[1])), tab)
 def folha(rows, name):
+    rows = [r for r in rows if r]; name = PASTA+name.removeprefix('v6_') if PASTA else name
     a = np.concatenate([np.concatenate(r, 1) for r in rows[::-1]], 0).astype(np.float32); im = bpy.data.images.new(name, a.shape[1], a.shape[0])
     im.pixels.foreach_set(a.ravel()); im.filepath_raw = os.path.join(OUT, name+'.png'); im.file_format = 'PNG'; im.save()
     bpy.data.images.remove(im)
+if PASTA: piv.location[2] += .42; cam.data.ortho_scale = 4.1       # o topete passa do quadro dos desenhos da B
 S.eevee.taa_render_samples = 24 if MODO in ('arkit', 'luz') else 64
-REF = lambda *n: [ler(os.path.join(OUT, 'refs', q+'.png'), RES) for q in n]
+REF = lambda *n: [] if PASTA else [ler(os.path.join(OUT, 'refs', q+'.png'), RES) for q in n]
 RB = lambda n: ler(os.path.join(OUT, 'refs_b', n+'.png'), RES)
-ctl['CADEIAS'] = json.dumps(CADEIAS); ctl['ESQUELETO'] = json.dumps(ESQUELETO); ctl['CADEIAS_ROUPA'] = json.dumps([dict(c, pontos=[CP(*p) for p in c['pontos']]) for c in CAD_R])
+ctl['MAPA'] = json.dumps(MAPA); ctl['RIGIDEZ'] = globals().get('RIGIDEZ_CABELO', 1.); ctl['PELE'] = json.dumps(PELE_CORES); ctl['LINHA'] = LINHA_COR; ctl['CADEIAS'] = json.dumps(CADEIAS); ctl['ESQUELETO'] = json.dumps(ESQUELETO); ctl['CADEIAS_ROUPA'] = json.dumps([dict(c, pontos=[CP(*p) for p in c['pontos']]) for c in CAD_R])
 if MODO == 'cabelo':
-    folha([[RB(n) for n in ('cabelo_frente', 'cabelo_45', 'cabelo_perfil', 'cabelo_costas')], [shot(y, 0, (y+15, 50)) for y in (0, 45, 90, 180)]], 'v6_cabelo')
-    mira(25); anima(); S.frame_set(1); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, 'cabeca_v6.blend'))
+    folha([[] if PASTA else [RB(n) for n in ('cabelo_frente', 'cabelo_45', 'cabelo_perfil', 'cabelo_costas')], [shot(y, 0, (y+15, 50)) for y in (0, 45, 90, 180)]], 'v6_cabelo')
+    mira(25); anima(); S.frame_set(1); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, PASTA+'kael.blend' if PASTA else 'cabeca_v6.blend'))
 elif MODO == 'rosto':       # perfil e 45 graus sem cabelo contra os desenhos, depois com cabelo
     careca = [o for o in S.objects if o.name.startswith(('Cabelo_', 'Touca', 'Forro', 'Casco', 'Presilha'))]; corpo.hide_render = roupa.hide_render = True; com = [shot(y, 0, (y-15, 50)) for y in (90, 45, 0)]
     for o in careca: o.hide_render = True
     sem = [shot(y, 0, (y-15, 50)) for y in (90, 45, 0)]
-    for n, a in zip(('perfil', 'tres_quartos', 'frente'), sem): erro(n, a)
+    for n, a in zip(('perfil', 'tres_quartos', 'frente'), sem): PASTA or erro(n, a)
     folha([REF('perfil', 'tres_quartos', 'frente'), sem, com], 'v6_rosto')
 elif MODO == 'expressoes':
     L = []
@@ -456,10 +486,10 @@ elif MODO == 'expressoes':
 elif MODO == 'angulos':
     L = [shot(y, 0, (y*0+30, 50)) for y in (0, 45, 90, 150, 210, 315)]+[shot(30, 55, (60, 50)), shot(180, 50, (210, 50))]; folha([L[:4], L[4:]], 'v6_angulos')
 elif MODO == 'roupa':
-    piv.location = (0, 0, CP(0, 768, 0)[2]); cam.location = (0, -30, 0); cam.data.ortho_scale = 1536*KC; cam.data.clip_end = 100; q = [shot(y, 0, (y-20, 50)) for y in (0, 90, 180, 40)]; per = []
-    for (x, y, f), yaw, pit, esc in (((0, 400, 0), 0, 0, 4.2), ((0, 400, 0), 90, 5, 4.2), ((0, 400, 0), 200, 15, 4.2), ((60, 1300, 0), 35, 12, 5.)):
+    piv.location = (0, 0, CP(0, 730 if PASTA else 768, 0)[2]); cam.location = (0, -30, 0); cam.data.ortho_scale = (1760 if PASTA else 1536)*KC; cam.data.clip_end = 100; q = [shot(y, 0, (y-20, 50)) for y in (0, 90, 180, 40)]; per = []
+    for (x, y, f), yaw, pit, esc in (((0, 400, 0), 0, 0, 4.2), ((0, 400, 0), 90, 5, 4.2), ((0, 400, 0), 200, 15, 4.2), ((60, 1420 if PASTA else 1300, 0), 35, 12, 5.)):
         piv.location = CP(x, y, f); cam.data.ortho_scale = esc; per.append(shot(yaw, pit, (yaw-20, 50)))
-    vaz = np.ones_like(q[0]); vaz[..., :3] = FUNDO; folha([[RB('pad_aconchego'), RB('pad_lado'), RB('pad_costas'), vaz], q, per], 'v6_roupa')
+    vaz = np.ones_like(q[0]); vaz[..., :3] = FUNDO; folha([[] if PASTA else [RB('pad_aconchego'), RB('pad_lado'), RB('pad_costas'), vaz], q, per], 'v6_roupa')
 elif MODO == 'corpo':         # corpo inteiro contra os desenhos, sem cabelo; depois mao e pe de perto
     roupa.hide_render = True
     for o in S.objects:
@@ -467,7 +497,7 @@ elif MODO == 'corpo':         # corpo inteiro contra os desenhos, sem cabelo; de
     piv.location = (0, 0, CP(0, 768, 0)[2]); cam.location = (0, -30, 0); cam.data.ortho_scale = 1536*KC; cam.data.clip_end = 100; q = [shot(y, 0, (y-20, 50)) for y in (0, 90, 45, 180)]; per = []
     for (x, y, f), yaw, pit, esc in (((590, 344, 0), 0, 75, 2.2), ((590, 344, 0), 0, -70, 2.2), ((600, 344, 0), 50, 25, 2.2), ((117, 1450, 40), 40, 20, 3.)):
         piv.location = CP(x, y, f); cam.data.ortho_scale = esc; per.append(shot(yaw, pit, (yaw-20, 50)))
-    vaz = np.ones_like(q[0]); vaz[..., :3] = FUNDO; folha([[RB('corpo_frente'), RB('corpo_lado'), vaz, vaz], q, per], 'v6_corpo')
+    vaz = np.ones_like(q[0]); vaz[..., :3] = FUNDO; folha([[] if PASTA else [RB('corpo_frente'), RB('corpo_lado'), vaz, vaz], q, per], 'v6_corpo')
 elif MODO == 'video':
     anima(); S.eevee.taa_render_samples = 16; S.render.film_transparent = False; bg.inputs[0].default_value = tuple(FUNDO**2.2)+(1,); os.makedirs(os.path.join(OUT, '_q'), exist_ok=True); ini, fim = int(A[2]), int(A[3])
     for f in range(ini, fim+1):

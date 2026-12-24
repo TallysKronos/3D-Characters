@@ -3,7 +3,7 @@ uso: blender -b cabeca_v4.blend --python vtuber/exportar_vrm.py -- saida.vrm "No
 import bpy, sys, json, struct, io, os, tempfile, numpy as np
 SAIDA, NOME = sys.argv[sys.argv.index('--')+1:][:2]
 ESC = .100                      # 1 unidade do desenho -> metros (corpo de ~1,62 m)
-ctl = bpy.data.objects['Controles']; PRE = json.loads(ctl['PRESETS'])
+ctl = bpy.data.objects['Controles']; MAPA = json.loads(ctl.get('MAPA', 'null')); PRE = json.loads(ctl['PRESETS'])
 NOMES_CH = sorted({k.name for o in bpy.data.objects if o.type == 'MESH' and o.data.shape_keys for k in o.data.shape_keys.key_blocks[1:]})
 ARKIT = {n: None for n in NOMES_CH}; cem = lambda *k: [(n, 100) for n in k]; lista = lambda d: [(n, round(100*v)) for n, v in d.items()]
 # --- expressoes padrao do VRM 0.x: preset -> [(shape key, peso 0-100)]
@@ -17,6 +17,7 @@ for l in ('left', 'right'):
     HIER += [(l+a, b if b == 'chest' or b == 'hips' else l+b) for a, b in (('Shoulder', 'chest'), ('UpperArm', 'Shoulder'), ('LowerArm', 'UpperArm'), ('Hand', 'LowerArm'), ('UpperLeg', 'hips'), ('LowerLeg', 'UpperLeg'), ('Foot', 'LowerLeg'), ('Toes', 'Foot'))]
     HIER += [(l+d+j, l+('Hand' if k == 0 else d+('Proximal', 'Intermediate')[k-1])) for d in ('Thumb', 'Index', 'Middle', 'Ring', 'Little') for k, j in enumerate(('Proximal', 'Intermediate', 'Distal'))]
 assert {h[0] for h in HIER} == set(ESQ), {h[0] for h in HIER} ^ set(ESQ)
+BALANCO = .5                   # parte do balanco que chega a malha do cabelo; o resto fica preso na cabeca e mantem o corte unido
 CAD = json.loads(ctl['CADEIAS']) if 'CADEIAS' in ctl.keys() else []       # uma cadeia de ossos por mecha de cabelo
 
 CORPO = bpy.data.objects['Corpo']; ROUPA = bpy.data.objects.get('Roupa'); CADR = json.loads(ctl['CADEIAS_ROUPA']) if ROUPA else []; cab = bpy.data.objects['Cabeca']; co = np.array([v.co[:] for v in cab.data.vertices])
@@ -63,7 +64,7 @@ for ob in sorted([o for o in bpy.data.objects if o.type == 'MESH'], key=lambda o
         pw /= pw.sum(1, keepdims=True); J.append(pj[vi]); W.append(pw[vi])
     elif 'mecha' in me.attributes:            # raiz presa na cabeca, meio no 1o osso, ponta no 2o
         mi, al = np.zeros(len(pos), 'i4'), np.zeros(len(pos), 'f4'); me.attributes['mecha'].data.foreach_get('value', mi); me.attributes['ao_longo'].data.foreach_get('value', al); a = al[vi]
-        sua = lambda x: np.clip(x, 0, 1)**2*(3-2*np.clip(x, 0, 1)); w0 = sua((a-.30)/.22); w1 = sua((a-.56)/.24); b0 = np.array([IDX['cabelo_'+c['nome']+'_0'] for c in CAD])[mi[vi]]
+        sua = lambda x: np.clip(x, 0, 1)**2*(3-2*np.clip(x, 0, 1)); w0 = BALANCO*sua((a-.30)/.22); w1 = sua((a-.56)/.24); b0 = np.array([IDX['cabelo_'+c['nome']+'_0'] for c in CAD])[mi[vi]]
         J.append(np.c_[np.full(n, IDX['head']), b0, b0+1, 0*b0]); W.append(np.c_[1-w0, w0-w1*w0, w1*w0, 0*w0])
     else: J.append(np.tile([IDX['head'], IDX['neck'], 0, 0], (n, 1))); W.append(np.c_[t, 1-t, 0*t, 0*t])
     for a in ARKIT if gm == 'Face' else ():
@@ -94,10 +95,11 @@ def textura(nome, png): imgs.append(dict(name=nome, mimeType='image/png', buffer
 def png(arr):
     h, w = arr.shape[:2]; im = bpy.data.images.new('t', w, h, alpha=True); im.pixels.foreach_set(np.asarray(arr, 'f4').ravel()); p = os.path.join(tempfile.mkdtemp(), 't.png'); im.filepath_raw = p; im.file_format = 'PNG'; im.save(); b = open(p, 'rb').read(); os.remove(p); os.rmdir(os.path.dirname(p)); return b
 hexa = lambda h: [int(h[i:i+2], 16)/255 for i in (0, 2, 4)]
-faixa = np.ones((8, 256, 4)); faixa[:, :, :3] = hexa('FFD1B8'); faixa[:, 128:, :3] = hexa('F0967A'); contorno = np.ones((8, 256, 4)); contorno[:4, :, :3] = 0
+PELE_ = json.loads(ctl['PELE']) if 'PELE' in ctl.keys() else ['FFD1B8', 'F0967A']; LINHA_ = ctl.get('LINHA', '4F2816')
+faixa = np.ones((8, 256, 4)); faixa[:, :, :3] = hexa(PELE_[0]); faixa[:, 128:, :3] = hexa(PELE_[1]); contorno = np.ones((8, 256, 4)); contorno[:4, :, :3] = 0
 T_PELE = textura('pele', png(faixa)); T_CONT = textura('contorno', png(contorno))
 def pedaco(m): im, a, b, c, d = caixa(m); w, h = im.size; x = np.empty(w*h*4, 'f4'); im.pixels.foreach_get(x); return png(x.reshape(h, w, 4)[h-d:h-b, a:c])
-branca = np.ones((4, 4, 4)); T_BRANCA = textura('branca', png(branca)); PELE_C, SOMBRA_C = hexa('FFD1B8')+[1.], hexa('F0967A')+[1.]
+branca = np.ones((4, 4, 4)); T_BRANCA = textura('branca', png(branca)); PELE_C, SOMBRA_C = hexa(PELE_[0])+[1.], hexa(PELE_[1])+[1.]
 FLAT = {n: next(q for q in bpy.data.materials[n].node_tree.nodes if q.type == 'EMISSION').inputs[0].default_value[:3] for n in {m for _, m in TRI} if n not in ('Pele', 'Palpebra') and 'claro' not in bpy.data.materials[n]}
 srgb = lambda c: [12.92*v if v <= .0031308 else 1.055*v**(1/2.4)-.055 for v in c]
 mats, props, prims = [], [], {g_: [] for g_ in LIM}
@@ -115,7 +117,7 @@ for i, nome in enumerate(dict.fromkeys(m for _, m in TRI)):
     props.append(dict(name=nome, shader='VRM/MToon', renderQueue=2450 if corte else 2000,
         floatProperties=dict(_Cutoff=.5, _BumpScale=1, _ReceiveShadowRate=0, _ShadingGradeRate=1, _ShadeShift=.035 if tom else -1, _ShadeToony=1, _LightColorAttenuation=0, _IndirectLightIntensity=.1, _RimLightingMix=0, _RimFresnelPower=1, _RimLift=0,
             _OutlineWidth=(.14 if nome in ('Cabelo', 'Mecha') else .1) if tracado else 0, _OutlineScaledMaxDistance=1, _OutlineLightingMix=0, _DebugMode=0, _BlendMode=1 if corte else 0, _OutlineWidthMode=1 if tracado else 0, _OutlineColorMode=0, _CullMode=2 if tom and nome != 'Forro' else 0, _OutlineCullMode=1, _SrcBlend=1, _DstBlend=0, _ZWrite=1, _AlphaToMask=1 if corte else 0),
-        vectorProperties=dict(_Color=cor, _ShadeColor=C2 if tom else cor, _MainTex=[0, 0, 1, 1], _ShadeTexture=[0, 0, 1, 1], _RimColor=[0, 0, 0, 1], _EmissionColor=[0, 0, 0, 1], _OutlineColor=hexa('100C16' if nome in ('Cabelo', 'Mecha') else '4F2816')+[1.]),
+        vectorProperties=dict(_Color=cor, _ShadeColor=C2 if tom else cor, _MainTex=[0, 0, 1, 1], _ShadeTexture=[0, 0, 1, 1], _RimColor=[0, 0, 0, 1], _EmissionColor=[0, 0, 0, 1], _OutlineColor=hexa('100C16' if nome in ('Cabelo', 'Mecha') else LINHA_)+[1.]),
         textureProperties=tx, keywordMap={**({'_ALPHATEST_ON': True} if corte else {}), **({'MTOON_OUTLINE_WIDTH_WORLD': True, 'MTOON_OUTLINE_COLOR_FIXED': True} if tracado else {})}, tagMap=dict(RenderType='TransparentCutout' if corte else 'Opaque')))
     for (g_, m_), tri in TRI.items():
         if m_ == nome: prims[g_].append(dict(attributes=attr[g_], indices=acessor(np.array(tri).ravel(), 5125, 'SCALAR', 34963), material=i, mode=4, **(dict(targets=alvos, extras=dict(targetNames=nomes)) if g_ == 'Face' else {})))
@@ -132,15 +134,22 @@ def esfera(osso, centro, raio): return dict(offset=xyz(np.array(centro)-OSSOS[ID
 cc = conv(np.array([[0, .02, (600-430)/400], [0, -.25, (600-760)/400], [0, .25, (600-1100)/400]]))
 colisores = [dict(node=IDX['head'], colliders=[esfera('head', cc[0], .084), esfera('head', cc[1], .057)]), dict(node=IDX['neck'], colliders=[esfera('neck', cc[2], .043)])] if CAD else []
 # as mechas sob a presilha ficam fora da fisica: senao o cabelo atravessa a presilha
-GR = [('franja', ('franja', 'topo'), 1.6, .10, .5), ('lados', ('painel', 'costeleta', 'lado'), 1.2, .15, .45), ('soltas', ('solta', 'costas_solta'), .7, .22, .35), ('costas e menta', ('costas', 'menta'), 1.0, .18, .45)]; molas, ja = [], set()
-for nome, pre, rig, grav, arr in GR:
-    l = [IDX['cabelo_'+c['nome']+'_0'] for c in CAD if c['nome'].startswith(pre) and c['nome'] not in ja and c['nome'] not in ('painel_esq', 'painel2_esq', 'lado0_esq')]; ja |= {c['nome'] for c in CAD if c['nome'].startswith(pre)}
-    if l: molas.append(dict(comment=nome, stiffiness=rig, gravityPower=grav, gravityDir=dict(x=0, y=-1, z=0), dragForce=arr, center=-1, hitRadius=.008, bones=l, colliderGroups=[0, 1]))
-if CADR:
-    cc = conv(np.array([[0, -.33, -1.05-(400-254)*.011]])); colisores.append(dict(node=IDX['chest'], colliders=[esfera('chest', cc[0], .068)]))
+# todas as mechas com a mesma rigidez: as curtas (menta) giram tanto quanto as longas e as camadas nao se separam. Confira com vtuber/fisica.py
+FIXAS = ('painel_esq', 'tempora_esq', 'lado0_esq', 'costeleta_esq', 'costeleta_dir'); molas = []
+def mola(nome, ossos, rigidez, gravidade, arrasto, raio, col): molas.append(dict(comment=nome, stiffiness=rigidez, gravityPower=gravidade, gravityDir=dict(x=0, y=-1, z=0), dragForce=arrasto, center=-1, hitRadius=raio, bones=ossos, colliderGroups=col))
+for nome, frente, rig, arr in (('franja', True, 1.1, .35), ('cabelo', False, .8, .30)):
+    l = [IDX[f"cabelo_{c['nome']}_0"] for c in CAD if c['nome'] not in FIXAS and c['nome'].startswith(('franja', 'topo')) == frente]
+    if l: mola(nome, l, rig*ctl.get('RIGIDEZ', 1.), .05, arr, .008, [0, 1])
+if any(c['nome'].startswith('cordao') for c in CADR):
+    # frente do moletom: esferas grandes cuja superficie coincide com o tecido sob os cordoes (y, frente em px do corpo)
+    RB = 164; fr = conv(np.array([[0, -(f+2.7-RB)*.011, -1.05-(y-254)*.011] for y, f in ((352, 92.5), (385, 96.5), (420, 101), (455, 104), (490, 105.5))])); colisores.append(dict(node=IDX['chest'], colliders=[esfera('chest', q, RB*.0011) for q in fr]))
     raiz = lambda p: [IDX[f"roupa_{c['nome']}_0"] for c in CADR if c['nome'].startswith(p)]
-    molas += [dict(comment='cordoes', stiffiness=.35, gravityPower=.35, gravityDir=dict(x=0, y=-1, z=0), dragForce=.35, center=-1, hitRadius=.004, bones=raiz('cordao'), colliderGroups=[2]),
-              dict(comment='capuz', stiffiness=2.2, gravityPower=.05, gravityDir=dict(x=0, y=-1, z=0), dragForce=.6, center=-1, hitRadius=.01, bones=raiz('capuz'), colliderGroups=[])]
+    mola('cordoes', raiz('cordao'), .19, .19, .30, .0055, [2]); mola('capuz', raiz('capuz'), 2.5, 0, .5, .01, [])
+if any(c['nome'].startswith('fita') for c in CADR):
+    # fitas da jaqueta: esferas ao longo de cada coxa, para o tecido nao entrar na perna
+    for l in ('left', 'right'):
+        a, b = (np.array(OSSOS[IDX[l+n]][2]) for n in ('UpperLeg', 'LowerLeg')); colisores.append(dict(node=IDX[l+'UpperLeg'], colliders=[esfera(l+'UpperLeg', a+(b-a)*t, r) for t, r in ((.12, .066), (.32, .064), (.52, .059), (.72, .054), (.92, .050))]))
+    mola('fitas', [IDX[f"roupa_{c['nome']}_0"] for c in CADR if c['nome'].startswith('fita')], .35, .12, .35, .008, [len(colisores)-2, len(colisores)-1])
 bind = lambda l: [dict(mesh=0, index=nomes.index(k), weight=w) for k, w in l]
 grupos = [dict(name=NOMES[p], presetName=p, isBinary=False, binds=bind(l), materialValues=[]) for p, l in CLIPES.items()]
 grupos += [dict(name=k, presetName='unknown', isBinary=False, binds=bind([(k, 100)]), materialValues=[]) for k in nomes]
@@ -150,7 +159,7 @@ vrm = dict(exporterVersion='fluxo-vtuber-1', specVersion='0.0',
     humanoid=dict(humanBones=[dict(bone=o[0], node=i, useDefaultValues=True) for i, o in enumerate(OSSOS[:HUM])], armStretch=.05, legStretch=.05, upperArmTwist=.5, lowerArmTwist=.5, upperLegTwist=.5, lowerLegTwist=.5, feetSpacing=0, hasTranslationDoF=False),
     firstPerson=dict(firstPersonBone=IDX['head'], firstPersonBoneOffset=dict(x=0, y=.12, z=0), meshAnnotations=[dict(mesh=i, firstPersonFlag='Auto') for i in range(len(LIM))], lookAtTypeName='BlendShape', lookAtHorizontalInner=g90(), lookAtHorizontalOuter=g90(), lookAtVerticalDown=g90(), lookAtVerticalUp=g90()),
     blendShapeMaster=dict(blendShapeGroups=grupos), secondaryAnimation=dict(boneGroups=molas, colliderGroups=colisores), materialProperties=props)
-g = dict(asset=dict(version='2.0', generator='fluxo-vtuber-1'), extensionsUsed=['VRM', 'KHR_materials_unlit'], extensions=dict(VRM=vrm), scene=0, scenes=[dict(nodes=[0]+list(range(N_OSSOS, len(nos))))], nodes=nos,
+g = dict(asset=dict(version='2.0', generator='fluxo-vtuber-1', extras=dict(queixo=float(ALTURA_QUEIXO), **({'mapa': MAPA} if MAPA else {}))), extensionsUsed=['VRM', 'KHR_materials_unlit'], extensions=dict(VRM=vrm), scene=0, scenes=[dict(nodes=[0]+list(range(N_OSSOS, len(nos))))], nodes=nos,
     meshes=[dict(name=g_, primitives=prims[g_], **(dict(extras=dict(targetNames=nomes)) if g_ == 'Face' else {})) for g_ in LIM], skins=[skin], materials=mats, textures=texs, images=imgs, samplers=[dict(magFilter=9729, minFilter=9987, wrapS=33071, wrapT=33071)], accessors=acc, bufferViews=views)
 while len(buf) % 4: buf.append(0)
 g['buffers'] = [dict(byteLength=len(buf))]; js = json.dumps(g, separators=(',', ':')).encode(); js += b' '*(-len(js) % 4)

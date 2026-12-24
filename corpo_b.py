@@ -82,12 +82,13 @@ gancho = []
 def virilha():
     return [pv(0, 758+15*math.sin(math.pi*j/8), -74+152*j/8, 'hips', 'tronco') for j in range(1, 8)]
 VIR = virilha(); ult = len(TR_)-1
+ANEL_COXA = {}          # primeiro anel da coxa: a barra do short se prende nele
 def perna(sd):
     L = 'left' if sd > 0 else 'right'; ant = [tr[ult, c if sd > 0 else (NC-c) % NC] for c in range(17)]+VIR; ang = [math.radians(90+(k-8)*15) for k in range(24)]
     for y, xi, xo, f, b in PE_:
         an = []; cx, w = (xi+xo)/2, (xo-xi)/2; cf, h = (f+b)/2, (f-b)/2
         for t in ang: yy = y+(8*-math.sin(t) if y < 800 else 0); an.append(pv(sd*(cx+w*math.sin(t)), yy, cf+h*math.cos(t), L+('UpperLeg' if y < 1010 else 'LowerLeg'), 'perna'))
-        liga(ant, an, 4 if y < 1060 else 0); ant = an
+        liga(ant, an, 4 if y < 1060 else 0); ant = an; ANEL_COXA.setdefault(sd, an)
     for (f1, y1), (f0, y0), w in PONTA:
         an = []
         for t in ang:
@@ -98,8 +99,8 @@ def perna(sd):
 for sd in (1, -1): braco(sd); perna(sd)
 JUNTAS.update(hips=(0, 690, 0), spine=(0, 596, 8), chest=(0, 505, 14), neck=(0, 302, -6), head=(0, 244, -8))
 # ---------- alisa a malha onde as partes se encontram e difunde os pesos
-us_ = sorted({i for f in BF for i in f}); nx_ = {i: n for n, i in enumerate(us_)}; BF = [tuple(nx_[i] for i in f) for f in BF]; BV, BB, BG = ([l[i] for i in us_] for l in (BV, BB, BG))      # tira pontos sem face (miolo do furo do polegar)
-BV = np.array(BV, float); nv = len(BV); viz = [set() for _ in range(nv)]
+us_ = sorted({i for f in BF for i in f}); nx_ = {i: n for n, i in enumerate(us_)}; BF = [tuple(nx_[i] for i in f) for f in BF]; BV, BB, BG = ([l[i] for i in us_] for l in (BV, BB, BG)); ANEL_COXA = {s: [nx_[i] for i in a] for s, a in ANEL_COXA.items()}      # tira pontos sem face (miolo do furo do polegar)
+BV = np.array([molda(p) for p in BV], float); nv = len(BV); JUNTAS = {k: tuple(molda(p)) for k, p in JUNTAS.items()}; viz = [set() for _ in range(nv)]
 for f in BF:
     for i in range(len(f)): a, b = f[i], f[(i+1) % len(f)]; viz[a].add(b); viz[b].add(a)
 ia = np.concatenate([[i]*len(v) for i, v in enumerate(viz)]); ib = np.concatenate([sorted(v) for v in viz]).astype(int); gr_ = np.bincount(ia, minlength=nv)
@@ -111,6 +112,8 @@ NOSSO = sorted(set(BB)|set(JUNTAS)); PW = np.zeros((nv, len(NOSSO))); PW[np.aran
 for it in range(7):
     fr = np.where(reg == 'pescoco', 0, np.where(reg == 'dedo', .45 if it < 2 else 0, np.where(reg == 'mao', .5 if it < 3 else 0, .6)))
     PW += (media(PW)-PW)*fr[:, None]
+for i in np.where((reg == 'perna') & (BV[:, 1] < 860))[0]:        # a coxa ja gira quase inteira na boca do short, senao o tecido se solta dela ao sentar
+    j = NOSSO.index(('left' if BV[i, 0] > 0 else 'right')+'UpperLeg'); q = .85*min(1, max(0, (860-BV[i, 1])/50))*min(1, abs(BV[i, 0])/25); PW[i] *= 1-q; PW[i, j] += q
 MALHA, BAIXO = tom2('Malha', '85878F', '666870'), tom2('Malha_Baixo', '6C6E77', '52545C')
 corpo = mkobj('Corpo', [CP(*p) for p in BV], BF, [PELE, LINHA, MALHA, LINHA, BAIXO, LINHA], False)
 for p, m in zip(corpo.data.polygons, BM): p.material_index = m

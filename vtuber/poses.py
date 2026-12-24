@@ -16,7 +16,7 @@ for corpo in [o for o in bpy.data.objects if o.type == 'MESH' and o.name.startsw
     else: mu.inputs[7].default_value = COR.get(m.name.split('.')[0], (1, .64, .48, 1))
     n.links.new(mu.outputs[2], em.inputs[0]); n.links.new(em.outputs[0], sa.inputs[0]); m.use_backface_culling = True
   nm = len(corpo.data.materials); corpo.data.materials.append(lin); so = corpo.modifiers.new('l', 'SOLIDIFY'); so.thickness = .0012; so.offset = 1; so.use_flip_normals = True; so.material_offset = nm; so.use_rim = False
-su = bpy.data.objects.new('s', bpy.data.lights.new('s', 'SUN')); S.collection.objects.link(su); su.data.energy = 2.6; su.rotation_euler = (math.radians(-50), 0, math.radians(-25))
+su = bpy.data.objects.new('s', bpy.data.lights.new('s', 'SUN')); S.collection.objects.link(su); su.data.energy = 2.6; su.rotation_euler = (math.radians(-50), 0, math.radians(-25)); su.data.use_shadow = False       # como no VRM: o MToon exportado nao recebe sombra projetada
 c = bpy.data.objects.new('c', bpy.data.cameras.new('c')); S.collection.objects.link(c); S.camera = c; c.data.type = 'ORTHO'; p = bpy.data.objects.new('p', None); S.collection.objects.link(p); c.parent = p; c.location = (0, 4, 0); c.rotation_euler = (math.pi/2, 0, math.pi)
 S.render.resolution_x = S.render.resolution_y = 760; R = lambda ax, g: Matrix.Rotation(math.radians(g), 3, ax); D = {b.name.lower(): b.name for b in arm.data.bones}
 def dois(nome, fE): return {'left'+nome: fE(1), 'right'+nome: fE(-1)}      # s = +1 esquerda, -1 direita (giros em Y e Z espelham)
@@ -28,12 +28,12 @@ POSES = [('frente', {**baixo(62), **omb(8), **mao(12)}, 0, None), ('costas', {**
  ('digitar sentada', {**dois('UpperArm', lambda s: R('Z', -s*35)@R('Y', -s*58)), **dois('LowerArm', lambda s: R('Z', -s*85)), **mao(22), **dois('UpperLeg', lambda s: R('X', 85)), **dois('LowerLeg', lambda s: R('X', -85))}, 50, None),
  ('bracos no alto', {**omb(-14), **baixo(-62), **mao(5)}, 0, None), ('joelho e torcao', {**baixo(50), 'spine': R('Z', 18), 'chest': R('Z', 18), 'leftUpperLeg': R('X', 60), 'leftLowerLeg': R('X', -100), 'head': R('Z', -20)}, 35, None),
  ('punho', {**mao(72), **pol(38)}, 0, 'mao'), ('sinal de V', {**mao(78, menos=('Index', 'Middle')), **pol(45), 'leftIndexProximal': R('Z', -9), 'leftMiddleProximal': R('Z', 7)}, 0, 'mao')]
-im = []
+im = []; topo = max((o.matrix_world@v.co).z for o in bpy.data.objects if o.type == 'MESH' for v in o.data.vertices); mais = max(0, topo-1.70)
 for i, (nome, q, yaw, foco) in enumerate(POSES):
     for b in arm.pose.bones: b.matrix_basis = Matrix()
     for k, r in q.items(): b = arm.pose.bones[D[k.lower()]]; m = b.bone.matrix_local.to_3x3(); b.matrix_basis = (m.inverted() @ r @ m).to_4x4()
     bpy.context.view_layer.update()
     if foco: p.location = arm.pose.bones[D['leftmiddleproximal']].head; c.data.ortho_scale = .24; p.rotation_euler = (math.radians(48 if nome == 'punho' else 62), 0, math.radians(0))
-    else: p.location = (0, .1 if 'sentada' in nome else 0, .92 if 'alto' in nome else .82); c.data.ortho_scale = 2.05 if 'alto' in nome else 1.8; p.rotation_euler = (0, 0, math.radians(yaw))
+    else: p.location = (0, .1 if 'sentada' in nome else 0, (.92 if 'alto' in nome else .82)+mais/2); c.data.ortho_scale = (2.05 if 'alto' in nome else 1.8)+mais; p.rotation_euler = (0, 0, math.radians(yaw))
     f = os.path.join(TMP, f'p{i}.png'); S.render.filepath = f; bpy.ops.render.render(write_still=True); a = np.empty(760*760*4, 'f4'); bpy.data.images.load(f).pixels.foreach_get(a); im.append(a.reshape(760, 760, 4))
 a = np.vstack([np.hstack(im[4:]), np.hstack(im[:4])]); o = bpy.data.images.new('o', 3040, 1520); o.pixels.foreach_set(a.ravel()); o.filepath_raw = OUT; o.file_format = 'PNG'; o.save(); print('Q poses', len(POSES))

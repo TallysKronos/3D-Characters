@@ -13,29 +13,31 @@ Estado em 24/12/2026.
 
 | Medida do VRM | Valor |
 |---|---|
-| Triângulos | 83.106 (meta própria: até 100 mil) |
-| Tamanho | 17,2 MB |
+| Triângulos | 81.814 (meta própria: até 100 mil) |
+| Tamanho | 17,1 MB |
 | Materiais e texturas | 24 e 19 |
 | Expressões | 52 do ARKit + 5 vogais, mais os presets do VRM |
 | Ossos dos dedos | 30 |
-| Física | 37 cadeias em 6 grupos |
+| Física | 35 cadeias em 4 grupos |
 | Altura | cerca de 1,62 m |
+
+A segunda personagem, **Kael**, é a versão masculina e está em `kael/`. Veja a seção 9.
 
 **O que nunca foi testado:** nenhum VRM foi aberto no Warudo. Física, espessura do contorno, sombra do MToon e rastreamento por câmera só foram configurados, não vistos.
 
 ## 2. Como rodar
 
-Ambiente usado: Windows 11, Git Bash, Blender 5.1.1, Python 3.14 com `numpy` e `Pillow`. Fora do Windows não foi testado. Se o Blender estiver em outro lugar, defina a variável `BLENDER` com o caminho do executável.
+Ambiente usado: Windows 11, Git Bash, Blender 5.3.0 (antes, 5.1.1), Python 3.14 com `numpy` e `Pillow`. Fora do Windows não foi testado. O `blender.sh` procura o 5.3 e depois o 5.1 na pasta padrão. Se o Blender estiver em outro lugar, defina a variável `BLENDER` com o caminho do executável.
 
 Rode tudo na raiz do repositório, nesta ordem:
 
 ```bash
 python pintar_roupa.py       # textura da roupa e desenhos alinhados
 bash render.sh cabelo        # gera a personagem inteira e salva cabeca_v6.blend
-bash vtuber/tudo.sh          # exporta o VRM, valida e gera as duas provas
+bash vtuber/tudo.sh          # exporta a base, aplica forma.json, valida e gera as duas provas
 ```
 
-`render.sh` aceita vários modos de uma vez e roda em paralelo:
+`render.sh` aceita vários modos de uma vez e roda até três ao mesmo tempo (doze de uma vez esgotaram a memória):
 
 | Modo | Saída | Serve para |
 |---|---|---|
@@ -54,7 +56,10 @@ Outras ferramentas:
 |---|---|
 | `python vtuber/validar_vrm.py arquivo.vrm` | Confere a estrutura do VRM |
 | `python vtuber/medir_cabelo.py` | Sobreposição da silhueta do cabelo com os desenhos (**hoje não vale:** o render inclui corpo e roupa; esconda os dois no modo `cabelo` antes de medir) |
+| `blender -b --factory-startup --python vtuber/fisica.py -- copia.glb pasta medir` | Simula a física do VRM (conta do UniVRM 0.x) num movimento de teste e mede o desvio de cada grupo; com `quadros`, grava as imagens. `vtuber/prova_fisica.mp4` compara antes e depois |
 | `python limpar_blend.py --gravar` | Tira caminhos locais dos `.blend`; rode antes de cada commit |
+| `Editor.bat` ou `python vtuber/editor.py` | Abre o editor de forma (sliders com prévia 3D) em `127.0.0.1` |
+| `python vtuber/forma.py base.vrm forma.json saida.vrm` | Aplica os sliders sem abrir o editor nem o Blender |
 | `bash critica/perto.sh nome` | Closes dos olhos e da boca em `critica/_nome.png` |
 
 Resultado esperado do validador: `ESTRUTURA APROVADA: 0 erros, 0 itens ainda faltando`.
@@ -68,7 +73,8 @@ desenhos (refs/, refs_b/, conceitos/)
    v
 cabeca_v6.py --(exec)--> cabelo_b.py, corpo_b.py, roupa_b.py
    v
-cabeca_v6.blend --> vtuber/exportar_vrm.py --> vtuber/personagem_b.vrm
+cabeca_v6.blend --> vtuber/exportar_vrm.py --> vtuber/base.vrm (igual ao desenho; fora do git)
+                    vtuber/forma.json (sliders) + vtuber/forma.py --> vtuber/personagem_b.vrm
                                                   |-- validar_vrm.py (estrutura)
                                                   |-- ver_vrm.py --> prova_vrm.png (expressões)
                                                   |-- poses.py --> prova_poses.png (deformação)
@@ -77,7 +83,7 @@ cabeca_v6.blend --> vtuber/exportar_vrm.py --> vtuber/personagem_b.vrm
 | Arquivo | Papel |
 |---|---|
 | `cabeca_v6.py` | Script principal: cabeça, olhos, boca, orelhas, materiais, controles e renders |
-| `cabelo_b.py` | 37 mechas, touca, forro, casco e presilha |
+| `cabelo_b.py` | 35 mechas, touca, forro, casco e presilha |
 | `corpo_b.py` | Corpo, mãos, pés, esqueleto e pesos |
 | `roupa_b.py` | Moletom, capuz, cordões, short e botas |
 | `pintar_roupa.py` | Textura única da roupa |
@@ -86,6 +92,9 @@ cabeca_v6.blend --> vtuber/exportar_vrm.py --> vtuber/personagem_b.vrm
 | `recortar_gato.py` | Recorta a presilha |
 | `vtuber/bocas.py` | Lê os contornos das bocas desenhadas e grava `camadas/bocas.json` |
 | `vtuber/exportar_vrm.py` | Escreve o VRM byte a byte, sem add-on |
+| `vtuber/forma.py` | Sliders: lista, deformações e aplicação sobre o VRM base |
+| `vtuber/forma.json` | Valores escolhidos no editor |
+| `vtuber/editor.py`, `vtuber/editor.html` | Servidor local e página do editor |
 | `*.pedido` | Texto exato usado para gerar cada imagem de referência |
 
 **Histórico, não é preciso para gerar a personagem:** `cabeca_anime.py`, `cabeca_v2.py` a `cabeca_v5.py`, `cabeca_v6_antes_rosto.py`, `cabelo_b_v1.py`, `vtuber/fazer_v5.py` e as imagens `v2_*` a `v5_*`. O `fazer_v5.py` gerou a v5 aplicando substituições na v4; não rode de novo, porque sobrescreve `cabeca_v5.py`.
@@ -123,6 +132,8 @@ A ordem importa: primeiro a frente, que manda em todas; depois perfil e 45°; de
 ### 5.2 Cabeça
 - A malha é uma pilha de anéis com 88 pontos cada (`NS = 88`). Cada anel tem frente, lado e nuca, lidos das tabelas `LARG`, `FRENTE`, `NUCA` e `_p` (linha do perfil).
 - `RECUO` controla quanto o perfil recua em relação ao desenho. Mantenha perto de zero: recuar deixa o rosto "chupado para dentro", que foi uma reclamação da pessoa dona do projeto.
+- `bochecha()` dá volume à bochecha mexendo só na profundidade: o contorno de frente, os olhos, a boca e a linha do perfil não mudam. `forca` controla a bochecha baixa e `maca`, a região sob os olhos. Acima de `maca=.045` aparece um vinco abaixo do olho.
+- Confira a forma do rosto com material cinza neutro: o cel shading esconde quinas e planos.
 - Os olhos ficam num plano próprio (`OLHO`), curvo na horizontal e reto na vertical. Sem ele, o olho distante quebra em 45°.
 - O exportador depende dos 88 pontos por anel. Se mudar `NS`, mude nos dois arquivos.
 
@@ -145,7 +156,9 @@ A ordem importa: primeiro a frente, que manda em todas; depois perfil e 45°; de
 - Vistas dos pontos: `F` frente, `B` costas, `L` e `R` lados, `X` posição direta no espaço.
 - Cada mecha tem uma célula própria num atlas de textura, com fios e sombras em cunha. **O limite é de 31 mechas marinho**; há um `assert` para isso.
 - Touca, forro e casco ficam por baixo e evitam que apareça pele nas frestas.
-- Sobreposição da silhueta com os desenhos, na medição feita ao terminar o cabelo, antes de existir corpo: 92,2% frente, 88,0% 45°, 91,5% perfil, 93,1% costas.
+- A normal de cada mecha mistura a da própria fita com a da casca da cabeça. Só com a da casca, o contorno do MToon aparecia na frente e deixava manchas escuras.
+- Na revisão v3, a sobreposição com os desenhos (medida com outro recorte) foi de 74,2 para 80,8% na frente, 61,0 para 61,2% a 45°, 72,6 para 72,0% no perfil e 86,9 para 89,3% nas costas.
+- Sobreposição da silhueta da versão v2, na medição feita ao terminar o cabelo, antes de existir corpo: 92,2% frente, 88,0% 45°, 91,5% perfil, 93,1% costas.
 - Não há faixa de brilho de propósito. Três versões foram testadas e pareciam uma fita colada (`BRILHO = False`).
 
 ### 5.6 Corpo
@@ -157,8 +170,10 @@ A ordem importa: primeiro a frente, que manda em todas; depois perfil e 45°; de
 
 ### 5.7 Roupa
 - Tudo é um objeto só (`Roupa`), com uma textura só (`camadas/roupa.png`, 2048×1024).
-- A textura tem painéis: frente, costas, manga, capuz e bota desenrolados, mais amostras de cor chapada. **As funções de UV em `roupa_b.py` e as de pintura em `pintar_roupa.py` precisam combinar.** Se mudar uma, mude a outra.
+- A textura tem painéis: frente, costas, manga, capuz, short e bota desenrolados, mais amostras de cor chapada. Short e bota usam metade espelhada; a bota tem duas áreas (canos e pé), com folga entre elas para as linhas não vazarem de uma para a outra. **As funções de UV em `roupa_b.py` e as de pintura em `pintar_roupa.py` precisam combinar.** Se mudar uma, mude a outra.
 - Os pesos vêm dos quatro pontos mais próximos do corpo e depois são suavizados. Botas, cordões e capuz têm regras próprias.
+- A barra do short usa os mesmos pesos do primeiro anel da coxa (`ANEL_COXA`), e um forro escuro liga os dois. Assim não abre fresta em nenhuma pose.
+- O decote em V vem de `BICO`, que quebra a curva do capuz no meio da frente.
 - A meia-calça é a própria perna do corpo com outra cor.
 - No fim, `roupa_b.py` apaga as faces do corpo escondidas, para a pele não atravessar o tecido.
 - Para mudar cores, edite as constantes no topo de `pintar_roupa.py`.
@@ -166,8 +181,18 @@ A ordem importa: primeiro a frente, que manda em todas; depois perfil e 45°; de
 ### 5.8 Exportação para VRM
 - O arquivo é montado direto em glTF binário, sem add-on.
 - São quatro malhas: `Face`, `Cabelo`, `Corpo` e `Roupa`. **Só `Face` carrega expressões**, o que reduziu o arquivo de 31,9 para 16,9 MB quando o corpo entrou.
-- A física usa seis grupos de spring bones: franja, lados, soltas, costas e menta, cordões e capuz. Há colisores na cabeça, no pescoço e no peito.
-- Das 37 mechas de cabelo, 34 balançam. As três sob a presilha (`painel_esq`, `painel2_esq`, `lado0_esq`) ficam fixas, para o cabelo não atravessar o gato. Somando dois cordões e o capuz, são 37 cadeias.
+- A física usa quatro grupos de spring bones: franja, cabelo, cordões e capuz. Todo o cabelo fora da franja tem a mesma rigidez; com valores diferentes, as camadas se separam e o menta aparece como um bolo na nuca.
+- `BALANCO` limita quanto do balanço chega à malha do cabelo (hoje, metade).
+- Colisores: cabeça, pescoço e cinco esferas grandes cuja superfície coincide com a frente do moletom, para os cordões não afundarem. Mudou a frente em `MT_`? Ajuste as esferas em `exportar_vrm.py`.
+- Das 35 mechas de cabelo, 32 balançam. As três sob a presilha (`painel_esq`, `tempora_esq`, `lado0_esq`) ficam fixas, para o cabelo não atravessar o gato. Somando dois cordões e o capuz, são 35 cadeias.
+
+### 5.9 Forma e editor
+- O Blender gera sempre a base fiel ao desenho. `forma.py` desloca os vértices dela conforme `forma.json`, em menos de um segundo. Por isso o `.blend` e as imagens `v6_*.png` mostram a base, **sem** os sliders; as provas em `vtuber/` e a capa `v6_personagem.png` já mostram a forma final.
+- Cada slider é um campo de deslocamento em `campos()`, somado linearmente: `P' = P + soma(valor * campo(P))`. O editor soma os mesmos campos na placa de vídeo do navegador, então a prévia é igual ao arquivo.
+- Pele, olhos, boca, expressões, cabelo, roupa, ossos e colisores passam pelos mesmos campos. Com tudo em zero, a saída é igual à base.
+- `NEG` reduz a força do lado negativo onde ele deformava demais.
+- As normais não são recalculadas; a sombra em dois tons continua a do desenho.
+- **Slider novo:** uma linha em `SLIDERS` e um campo com o mesmo nome em `campos()`. O editor o mostra sozinho. Confira -100 e +100 de frente, 45° e perfil, e rode o validador nos dois.
 
 ## 6. Verificação
 
@@ -180,15 +205,16 @@ Nenhuma mudança está pronta sem estes passos:
 
 O validador pega osso faltando, lado trocado, peça virada para dentro, expressão morta e pescoço que gira errado. **Ele não vê beleza nem tecido atravessando.** Isso só aparece nas imagens.
 
-A geração é reproduzível: refeita numa cópia limpa do repositório, na mesma máquina, produziu um VRM idêntico byte a byte.
+A geração é reproduzível: refeita numa cópia limpa do repositório, na mesma máquina, produziu um VRM idêntico byte a byte. Do Blender 5.1 para o 5.3, malha, pesos e pixels das texturas saíram iguais; mudou só a compressão dos PNGs, então os bytes do arquivo diferem.
 
-As provas são renders do Blender com materiais refeitos, não o MToon real. Elas não mostram a física.
+As provas são renders do Blender com materiais refeitos, não o MToon real. A física tem prova própria (`vtuber/fisica.py`): é uma simulação da conta do VRM, não o programa de live.
 
 ## 7. Erros já cometidos
 
 | Sintoma | Causa | Solução |
 |---|---|---|
 | Rosto afundado de perfil | Nariz, boca e queixo recuados sem recuar a testa | `RECUO` quase zero |
+| Bochecha afundada em três quartos | Quina do lado do rosto ao canto da boca, com um plano cortado abaixo; o contorno ficava até 13 px para dentro do desenho | `bochecha()` em `cabeca_v6.py` |
 | Olho distante quebrado em 45° | Olho colado na curva da testa | Plano próprio dos olhos |
 | Uma pálpebra sumia no VRM | Espelhar inverte as faces | Inverter a ordem dos pontos; o validador confere |
 | Boca aberta com riscos soltos de perfil | Contornos fora da superfície | Traço e interior acompanham o rosto |
@@ -196,35 +222,57 @@ As provas são renders do Blender com materiais refeitos, não o MToon real. Ela
 | Validação de um arquivo velho | A exportação falhava e o script seguia | `tudo.sh` para se o VRM não for criado |
 | Bota atravessando a sola | Cano mais largo que a sola embaixo | Cano limitado ao contorno da sola |
 | Mancha no meio do short | Corpo aparecendo por baixo | Faces escondidas apagadas até `y = 801` |
+| Fresta escura na boca do short | A coxa termina na altura da barra e girava menos que o tecido | Mesmos pesos nos dois e forro entre eles |
+| Mancha granulada no moletom, só na prova | Sombra projetada dos braços na prova de poses; o MToon exportado não a recebe | Sombra projetada desligada em `poses.py` |
+| Cordões sumindo dentro do moletom | Um só colisor no peito, menor que o tecido | Esferas grandes na superfície da frente |
+| Cabelo abrindo em pedaços ao mexer | Rigidez diferente por camada e balanço inteiro na ponta | Mesma rigidez e `BALANCO` |
+| Cordões presos no colisor com peso alto | O peito andava mais que os cordões | `forma.py` recua a esfera até soltá-los |
+| Fita da jaqueta começando dentro da coxa com o corpo magro | O slider afinava a perna, mas a esfera quase não encolhia | `forma.py` encolhe a esfera até soltar a fita |
 | Linhas pintadas pontilhadas | Poucas amostras por traço | Amostragem proporcional ao comprimento |
 
 ## 8. Pendências
 
 **Defeitos conhecidos, do mais visível ao menos:**
-- Joelho bem erguido: abre uma pequena fresta escura na boca do short.
-- Sentada: a barra do short quase some sob o moletom.
-- Decote mais arredondado que o V do conceito.
-- Short sem as costuras do desenho.
-- Costeleta com um bico sobre a orelha.
+- Sentada ou com o joelho erguido: a frente da barra do short some sob o moletom, e uma pontinha dela passa por cima dele no quadril.
+- Boca aberta de perfil sem contorno na frente, e traço da boca fechada passando do rosto.
+- A 135° e 225°, as pontas de menta se cruzam na nuca.
+- `vtuber/prova_fisica.mp4` foi gravado antes da última revisão do cabelo.
+- Kael: algumas pontinhas de pele na borda da gola da camiseta; borda do raspado um pouco serrilhada atrás da orelha; franja um pouco embolada na têmpora direita dele, vista a 45°.
 - 45°: falha branca fina entre os cílios distantes e o contorno, e risco do nariz um pouco grosso.
 - Presilha estreita de frente.
-- Linha da biqueira da bota serrilhada bem de perto.
 
 **Próximas etapas, nesta ordem:**
-1. Abrir o VRM no Warudo **sem câmera** e conferir física, contorno e cores.
-2. Ajustar o que aparecer e corrigir os defeitos acima.
-3. Testar com câmera. A pessoa dona do projeto pediu que isso fique para o fim.
-4. Fase C: separar medidas, cores e arte em configuração, para a segunda personagem reaproveitar a base.
+1. Corrigir no 3D os defeitos acima, conferindo pelas imagens geradas.
+2. Fase C: separar medidas, cores e arte em configuração. O Kael já reaproveita a base, mas ainda por scripts próprios.
 
-## 9. Como fazer outra personagem
+**Só quando a pessoa dona do projeto pedir:** abrir o VRM no Warudo sem câmera (física, contorno e cores) e, por último, testar com câmera.
 
-1. Gerar um conceito novo usando `refs/frente.png` como rosto. Os pedidos em `conceitos/*.pedido` servem de modelo.
-2. Gerar cabelo em quatro vistas e roupa em três, como em `refs_b/*.pedido`.
-3. Copiar `cabelo_b.py` e reescrever a lista `M_` e as cores.
-4. Copiar `roupa_b.py` e `pintar_roupa.py` e refazer as peças.
-5. Reaproveitar cabeça, corpo, esqueleto, expressões e exportador.
+## 9. Kael e como fazer outra personagem
 
-Hoje os nomes dos arquivos `_b` estão fixos em `cabeca_v6.py`, `render.sh` e `tudo.sh`. Troque-os ou faça a fase C antes.
+A variável `PERSONAGEM` escolhe quem é gerado. Sem ela, sai a B. Com `PERSONAGEM=kael`, os scripts comuns leem e gravam em `kael/`.
+
+| Comum às duas | Só do Kael |
+|---|---|
+| `cabeca_v6.py`, `corpo_b.py`, tudo em `vtuber/` | `kael/cranio.py`: forma da cabeça. `kael/rosto.py`: orelhas e `molda()`, que muda as proporções do corpo |
+| Esqueleto, expressões, exportador, sliders e validador | `kael/cabelo.py`: topete, raspado e rigidez (`RIGIDEZ_CABELO`) |
+| | `kael/roupa.py`: camiseta, jaqueta, gola, fone, calça, botas e fitas |
+| | `kael/medir_rosto.py` (lê a prancha do rosto) e `kael/pintar_roupa.py` (textura da roupa) |
+| | `kael/forma.json`: sliders dele |
+
+- `molda(p)` recebe um ponto do corpo da B, em pixels, e devolve o ponto no corpo dele. Vale para corpo, ossos e roupa; por isso a roupa é escrita nas medidas da B.
+- No cabelo, a massa do topete fica recolhida e escura dos lados e atrás: é ela que aparece como vão entre as mechas. Se ela crescer, o cabelo volta a parecer um capacete. A cunha de sombra na borda de baixo de cada mecha é pintada em `pinta()`.
+- As UVs de `kael/roupa.py` e a pintura de `kael/pintar_roupa.py` precisam combinar, como na B.
+- As fitas são cadeias com nome começando em `fita`; o exportador cria o grupo de física e as esferas das coxas. As costeletas ficam sem física.
+- **O Kael tem 13 anos.** O rosto de menino é largo e curto: a cabeça mantém a altura da B e ganha largura (13% no crânio, 17% nos olhos, 27% ou mais na mandíbula), com os olhos maiores e a boca perto do queixo. A primeira versão saiu adulta porque só copiava a cabeça da B.
+- **O rosto vem de uma prancha própria**, em `kael/refs/`: 13 vistas geradas no Codex com `-m gpt-6.3-astra -c model_reasoning_effort=low`, na mesma ordem da B. A frente partiu de recortes da ficha dele (`rosto1.png`, `rosto2.png`) e de um quadro esticado (`guia.png`); depois `frente_contorno.pedido` corrigiu só o contorno. A ficha não está no repositório.
+- `python kael/medir_rosto.py` reduz os desenhos para 96,5% (saíram maiores que o quadro da B), recorta olhos, sobrancelhas, nariz e bocas e grava `kael/camadas/` (`medidas.json` traz as curvas do olho e o quadro de cada peça, lidos por `cabeca_v6.py`). Os traços da orelha são os da B, no tom dele.
+- `kael/cranio.py` deforma a cabeça da B até o contorno da prancha: `DESCE` (alturas), `LARGK` (meia largura), `PERFK` e `NUCAK` (perfil). `CURTO` encurta o trecho abaixo da boca, porque na ficha o queixo é ainda mais curto que na prancha. O cabelo passa pela mesma `estica()`, então o desenho das mechas não muda. `AJ` diz onde a arte se apoia no rosto.
+- O exportador grava essa deformação em `asset.extras.mapa`; `vtuber/forma.py` a usa para os sliders acharem olhos, nariz, boca e queixo.
+- Corpo e roupa: a ficha só mostra três quartos e costas; frente e perfil foram interpretados.
+
+Medidas: 72.890 triângulos, 16,0 MB, 17 materiais, 52 expressões do ARKit.
+
+**Para uma terceira:** copie a pasta `kael/`, troque o nome onde `cabeca_v6.py`, `vtuber/tudo.sh` e `vtuber/editor.py` testam `kael`, e reescreva os seis scripts. Depois gere as duas anteriores e confirme que os VRMs não mudaram.
 
 ## 10. Direitos e licença
 
