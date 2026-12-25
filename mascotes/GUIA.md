@@ -258,6 +258,8 @@ Nasceu do estudo de sete modelos de jogo comerciais, usados só como referência
 
 Passo a passo com imagens e exemplo completo: [TUTORIAL.md](TUTORIAL.md).
 
+Para aproximar um mon pronto do estilo dos concepts novos, e para a flora: [TUTORIAL_ESTILO.md](TUTORIAL_ESTILO.md).
+
 Decisão da pessoa dona do projeto. **Polígonos: 1.500 nos pequenos até 8.000 nos detalhados** (vale no lugar da tabela antiga, de 600 a 1.250).
 
 1. Pranchas pelo Codex, quando houver créditos: corpo inteiro em frente, perfil e costas, e cada peça importante em cor, normal (direção das faces) e profundidade.
