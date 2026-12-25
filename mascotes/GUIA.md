@@ -253,3 +253,13 @@ Nasceu do estudo de sete modelos de jogo comerciais, usados só como referência
 - **Arma com desenho de um lado só** (a lua do cajado da 151): com o cabo em repouso para +z, desenhe no plano x-z. Assim ela fica de frente para a câmera quando o cajado sobe.
 - **Boca aberta sorrindo** é um polígono com o canto mais alto que o meio. Só escurecer o lado de baixo do focinho parece raiva.
 - **Mecha pequena repetida vira dente** (penas da testa da 163): abaixo de uns 5% da altura, pinte em vez de modelar.
+
+## Do lote 8 em diante: medir o desenho antes de modelar
+
+Decisão da pessoa dona do projeto. **Polígonos: 1.500 nos pequenos até 8.000 nos detalhados** (vale no lugar da tabela antiga, de 600 a 1.250).
+
+1. Pranchas pelo Codex, quando houver créditos: corpo inteiro em frente, perfil e costas, e cada peça importante em cor, normal (direção das faces) e profundidade.
+2. Medir no desenho as alturas e larguras de cabeça, ombro, cintura, quadril, mãos e pés, em fração da altura, e usar esses números no script.
+3. Encaixar a cabeça na linha do perfil antes de pintar o rosto.
+4. Cabelo em mechas; roupa e armadura de dentro para fora; acessórios por último.
+5. Comparar frente, perfil e costas do 3D com o traço, lado a lado, antes de mostrar.
