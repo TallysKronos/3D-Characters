@@ -9,7 +9,7 @@ iframe{flex:1;border:0;min-height:0}
 <script>
 const L=/*LINHAS*/null,P=/*PAGINAS*/null;
 const nav=document.querySelector('nav'),q=document.querySelector('iframe');
-function abre(b){nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const n=b.textContent.split(' /')[0].normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();q.srcdoc=P[n];history.replaceState(null,'','#'+n)}
+function abre(b){nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const n=b.textContent.split(' /')[0].normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();if(P[n].endsWith('.html'))q.src=P[n];else q.srcdoc=P[n];history.replaceState(null,'','#'+n)}
 for(const l in L){const d=document.createElement('div');d.innerHTML='<b>'+l+'</b>';for(const n of L[l]){const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>abre(b);d.append(b)}nav.append(d)}
-const bs=[...nav.querySelectorAll('button')];abre(bs.find(b=>b.textContent.split(' /')[0].normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()===location.hash.slice(1))||bs[0]);
+const bs=[...nav.querySelectorAll('button')];abre(bs.find(b=>b.textContent.split(' /')[0].normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()===decodeURIComponent(location.hash.slice(1)))||bs[0]);
 </script></body></html>
