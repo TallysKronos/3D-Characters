@@ -4,7 +4,7 @@ from mathutils import Matrix
 A, TMP, OUT = sys.argv[sys.argv.index('--')+1:]; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=A); S = bpy.context.scene; arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
 S.render.engine = 'BLENDER_EEVEE'; S.eevee.taa_render_samples = 16; S.view_settings.view_transform = 'Standard'; w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.35, .35, .36, 1)
 lin = bpy.data.materials.new('lin'); lin.use_nodes = True; n = lin.node_tree; n.nodes.clear(); e = n.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (.03, .015, .01, 1); o = n.nodes.new('ShaderNodeOutputMaterial'); n.links.new(e.outputs[0], o.inputs[0]); lin.use_backface_culling = True
-import json, struct; b_ = open(A, 'rb').read(); g_ = json.loads(b_[20:20+struct.unpack('<I', b_[12:16])[0]]); COR = {m['name']: m['pbrMetallicRoughness']['baseColorFactor'] for m in g_['materials'] if m['name'] != 'Pele'}
+import json, struct; b_ = open(A, 'rb').read(); g_ = json.loads(b_[20:20+struct.unpack('<I', b_[12:16])[0]]); COR = {m['name']: m['pbrMetallicRoughness'].get('baseColorFactor', [1, 1, 1, 1]) for m in g_['materials'] if m['name'] != 'Pele'}
 for corpo in [o for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith(('Corpo', 'Roupa', 'Cabelo'))]:       # cores reais em 2 tons, com contorno
   for m in {q for o_ in [corpo] for q in o_.data.materials}:
     if m.get('feito') or m.name.startswith('Gato'): continue
