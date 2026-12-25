@@ -91,13 +91,15 @@ def proporcao(m, k, puxa={}):
         return R
     for o, pai, p in m.ossos: filhos.setdefault(pai, []).append(o)
     for o, pai, p in m.ossos: novo[o] = V(*p) if pai is None else novo[pai] + (K[pai] * (velho[o] - velho[pai]) if pai != 'tronco' else leva(pai, velho[o][None])[0] - novo[pai]) + puxao[o]
-    pts = lambda q: np.array(q['placa'] if 'placa' in q else q['P'], float).reshape(-1, 3); topo = max(pts(q)[:, 1].max() for q in m.pecas)
+    pts = lambda q: np.array(q['placa'] if 'placa' in q else q['carta'] if 'carta' in q else q['P'], float).reshape(-1, 3); topo = max(pts(q)[:, 1].max() for q in m.pecas)
     for q in m.pecas:
+        if 'carta' in q:                                                    # pele: cada ponto segue seus ossos, com os mesmos pesos
+            A = q['carta0'] = q['carta']; q['carta'] = sum(q['W'][..., i, None] * np.stack([leva(m.ossos[j][0], p) for j, p in zip(q['J'][..., i].ravel(), A.reshape(-1, 3))]).reshape(A.shape) for i in range(3)); continue
         o = q['osso'] if q['osso'] in velho else q['osso'] + '_E'; c = 'placa' if 'placa' in q else 'P'
         if c == 'P': q.setdefault('P0', q['P'])
         q[c] = leva(o, np.array(q[c], float))
-    chao = min(pts(q)[:, 1].min() for q in m.pecas if base(q['osso']) == 'pe'); g = topo / (max(pts(q)[:, 1].max() for q in m.pecas) - chao)
-    for q in m.pecas: c = 'placa' if 'placa' in q else 'P'; q[c] = (q[c] - V(0, chao, 0)) * g
+    chao = min(pts(q)[:, 1].min() for q in m.pecas if 'carta' in q or base(q['osso']) == 'pe'); g = topo / (max(pts(q)[:, 1].max() for q in m.pecas) - chao)
+    for q in m.pecas: c = 'placa' if 'placa' in q else 'carta' if 'carta' in q else 'P'; q[c] = (q[c] - V(0, chao, 0)) * g
     m.ossos = [(o, pai, (novo[o] - V(0, chao, 0)) * g) for o, pai, _ in m.ossos]; return lambda p, o='tronco': (leva(o, V(*p)[None])[0] - V(0, chao, 0)) * g
 
 def aponta(m, lado, cima, frente, mao=None):
@@ -116,6 +118,18 @@ def mira(m, pose, lado, cima, frente, arma=None, D=None, rumo=None, gira=0):
     k = lambda v: (lambda r: (r[0] * e, r[1], r[2]))(roda(q, uni(V(v[0] * e, v[1], v[2])))); b = aponta(m, lado, k(cima), k(frente)); R = {**pose, **b}
     if arma: d = uni(V(*D)); a = np.radians(gira) / 2; w = qmul(qmul(b['braco' + s], b['antebraco' + s]), b['mao' + s]); R[arma] = qmul(qmul(inv(w), vira(d, roda(q, uni(V(*rumo))))), (*(d * np.sin(a)), np.cos(a)))
     return R
+def nivela(m, osso, base=(0, 0, 0)):
+    """O giro deste osso nas poses passa a valer no MUNDO, nao na mao: escudo e estandarte ficam em pe seja qual for o braco. base = giro de quem nao disser nada."""
+    feito = []; pai = {o[0]: o[1] for o in m.ossos}
+    def ajusta(s):
+        if feito: return
+        feito.append(1)
+        for _, _, poses in s.anims:
+            for ps in poses:
+                g, o = (0, 0, 0, 1), pai[osso]
+                while o: g = qmul(quat(ps.get(o, (0, 0, 0))), g); o = pai[o]
+                ps[osso] = qmul(inv(g), quat(ps.get(osso, base)))
+    m.depois = getattr(m, 'depois', []) + [ajusta]
 def onde(m, pn, pose, osso):
     """(lugar, giro) de um osso no mundo, com os pes ja resolvidos."""
     ps = pn.resolve(pose); cam = [osso]; pai = {o[0]: o[1] for o in m.ossos}; p = {o[0]: o[2] for o in m.ossos}

@@ -18,6 +18,7 @@ Gera `bandeiro.glb` (malha, ossos, textura e animações), `bandeiro_textura.png
 | `comparar.sh` | Põe o modelo em repouso sobre a prancha, na mesma escala |
 | `filtro.py`, `filtro.html` | Visualizador com cel shading e sprite em tempo real; os shaders estão no HTML |
 | `refs/` | Arte original e pranchas |
+| `pele.py` | Corpo contínuo: gomos que se fundem, pesos suaves e pintura com sombra nas dobras |
 | `prova.py` | Folha com ângulos, rosto de perto e quadros das animações |
 
 ## As regras
@@ -175,7 +176,7 @@ Seis poses do ciclo: contato, peso e passagem, e as mesmas três do outro lado. 
 
 ## Acervo das 501 formas (`dex/`)
 
-As artes estão em `refs/soulmons-501/`. Cada mon vira `dex/NNN_nome.py`, com o número do acervo. Feitos em `dex/`: 001, 002, 004, 005, 008, 009, 010, 011, 015, 024, 027, 029 (lote 1), 030, 032, 033, 034, 037, 039, 040, 046, 047, 048, 049 e 050 (lote 2), 051, 052, 054, 055, 056, 058, 060, 062, 063, 066, 070 e 072 (lote 3, já com ataque e andar próprios). Já existiam na pasta de cima: Rabbito (028), Dóber (085), Dobrácula (086), Dobrim (087), Dobrinco (088), Rai (168), Torrim (949), Boiote (950) e Grãofo (951).
+As artes estão em `refs/soulmons-501/`. Cada mon vira `dex/NNN_nome.py`, com o número do acervo. Feitos em `dex/`: 001, 002, 004, 005, 008, 009, 010, 011, 015, 024, 027, 029 (lote 1), 030, 032, 033, 034, 037, 039, 040, 046, 047, 048, 049 e 050 (lote 2), 051, 052, 054, 055, 056, 058, 060, 062, 063, 066, 070 e 072 (lote 3, já com ataque e andar próprios), 075, 077, 078, 079, 080, 081, 092, 093, 094, 095, 096 e 097 (lote 4), 098, 099, 100, 101, 102, 103, 104, 105, 106, 114, 115 e 117 (lote 5). Já existiam na pasta de cima: Rabbito (028), Dóber (085), Dobrácula (086), Dobrim (087), Dobrinco (088), Rai (168), Torrim (949), Boiote (950) e Grãofo (951). Lote 6: 118, 119, 120, 126, 127, 128, 129, 130, 131, 132, 135, 146. Lote 7: 147, 149, 151, 152, 153, 154, 155, 156, 158, 162, 163, 164.
 
 1. `python mascotes/cores.py 001`: cores dominantes da arte.
 2. `python mascotes/regua.py saida.png 001:.47,.07,1,.46`: recorta frente, perfil e costas da prancha e põe a régua (altura da frente = 1).
@@ -193,6 +194,62 @@ As artes estão em `refs/soulmons-501/`. Cada mon vira `dex/NNN_nome.py`, com o 
 
 **Proporção também é detalhe.** Cabeça e ombros grandes demais deixam um herói com cara de boneco. Compare a altura da cabeça e a largura dos ombros com a arte.
 
-Famílias: `anaconda.py` (cabeça e pele das serpentes do retrato) e `azulao.py` (aves de papel). Em `voo.py`: `cobra` (corpo de serpente), `lua` (faixa em arco) e `anima_rasteja`. Saia ou fita que encosta no chão levanta o mon: rode `flutua.py` e gire o osso com ângulo x positivo, que leva a ponta para trás.
+Famílias: `anaconda.py` (cabeça e pele das serpentes do retrato), `azulao.py` (aves de papel), `chapeleira.py` (077 e 078: cabeça, cartola, salto, losangos) e `etrusco.py` (092 e 093: cabeça de lobo, orelha, juba, trança). Em `voo.py`: `cobra` (corpo de serpente), `lua` (faixa em arco) e `anima_rasteja`. Saia ou fita que encosta no chão levanta o mon: rode `flutua.py` e gire o osso com ângulo x positivo, que leva a ponta para trás.
 
 **Espelho.** O retrato do Cavaleiro (033) reflete o próprio mon. `espelho.py` faz duas coisas: pinta o reflexo no vidro (parado, aparece em qualquer programa) e passa ao visualizador os dados da segunda câmera, que refaz o reflexo a cada quadro. No jogo, o motor precisa fazer o mesmo: ler `extras.espelho` no material do `.glb` (retângulo `uv` do vidro, `centro`, `alto`, `larg`, `giro`, ossos `fora`), desenhar o mon de frente, invertido, numa textura e mostrá-la nesse retângulo.
+
+**Lote 4: o que veio de prancha e o que não veio.** Os créditos do Codex acabaram no meio. Têm prancha: ataque e andar de 077, 078, 079 e 093, e o ataque de 092. O resto foi animado direto em código e traz `# sem prancha` no script. Os pedidos ficaram em `dex/pranchas/*.pedido`.
+
+**Lote 5, primeira versão: tudo sem prancha (o lote foi refeito; ver o método da pele abaixo).** Ataque e andar foram feitos em código a partir das poses do concept (`# sem prancha`). Famílias novas: `noctiluna.py` (102, 103, 104: cabeça-pipa, luas, pingente), `gamba.py` (098 a 101: focinho de fósforo, cruzeta, cauda anelada) e `couraca.py` (105 e 117: malha, punhos, caras em relevo, capa dupla).
+
+Ferramentas novas:
+- `gamba.fios(m, lista)`: corda esticada entre dois ossos em todo quadro (duas metades que se apontam).
+- `corpos.nivela(m, osso)`: o giro do osso nas poses vale no mundo, não na mão. Serve para escudo e estandarte ficarem em pé.
+- `voo.inclina` e `voo.desloca`: giram ou mudam de lugar peças já modeladas sem estragar a pintura.
+- Em `tubo`, `giro` também gira o espelho da pintura: rosto num corpo de 8 lados sai torto. Use `molde`.
+
+**`aumenta(..., plano=True)`.** Use em modelo novo quando ampliar uma cabeça que já tem olhos pintados. Sem isso, a pintura fica no lugar antigo e o olho sai deslocado.
+
+## Método da pele contínua (obrigatório nos próximos)
+
+Nasceu do estudo de sete modelos de jogo comerciais, usados só como referência de construção. Neles o corpo é uma malha única: no modelo infantil, 92% dos triângulos estão no mesmo pedaço. Os nossos eram 60 a 163 pedaços soltos, com o maior em 2% a 8%, e por isso as juntas sumiam e a silhueta ficava básica.
+
+1. `pele.py`: descreva o corpo em gomos (`p.gomo(nome, pontos, ossos)`), que se fundem numa pele só, com pesos de até três ossos. `p.faz(pinta, foco)` gera malha e pintura; rosto e mãos vão no `foco`. Chame antes de `proporcao`.
+2. Membro é grosso, fino, grosso. Ombro e coxa nascem do tronco. Mãos, pés e garras são exagerados.
+3. Armadura vai por cima, em poucas peças grandes e curvas (`couraca.py`): `veste` (chapa que acompanha o corpo), `cupula` (ombreira), `sino` (greva, manopla, bota que abre) e `capa_longa`.
+4. Olhe a silhueta em preto antes da textura. Se não der para reconhecer o mon, falta forma, e pintura não resolve.
+5. Assimetria da arte é silhueta: ombreira direita maior, cacho gigante de um lado, asa que sobe.
+
+**Figura feminina (077 e 078, `chapeleira.corpo_dama`).** Pernas longas que afinam até o tornozelo, cintura bem mais estreita que o quadril, ombros e braços finos, saia que começa no quadril e deixa a perna aparecer, punhos e tornozeleiras justos. Na espera, base aberta, quadril inclinado para um lado e tronco para o outro. Joia larga ou saia que nasce na cintura apaga tudo isso.
+
+**Espiral e desenho assimétrico:** a textura dos tubos é espelhada ao meio, e a espiral vira alvo. Use `espiral_plana`, que é uma chapa.
+
+**Lote 6: módulos de família.** `feras.py` (olho pintado na régua, pata com garras, nó de corda, flâmula com pegada, pano de dois lados), `lupunhal.py` (128 a 131: cabeça de lobo, arcos de bambu, trança, adaga), `lumicerno.py` (127 e 132: cabeça de cavalo, elmo com janelas, crina, peitoral, casco) e `cordeiro.py` (120 e 126: losango, remendo, pingente, leque, floco de lã). `anima_rasteja` agora aceita `cenas`, como as outras.
+
+- Pintura de chapa também é espelhada entre a frente e o verso: `t.u > .54` escurece a borda da frente, não o forro. Forro de outra cor é `pano2` (duas chapas).
+- Disco (orelha redonda) é um tubo curto com `tang` fixo nos dois lados; sem isso, o anel que volta vira farpa.
+- Perna muito curta ainda precisa de malha nos dois ossos (`[(o0, 0), (o, 1)]`), ou o validador reprova.
+- Serpente derrotada: o pescoço dobra para a frente e o queixo desce até perto do chão. Tombada de lado, a cabeça fica no ar.
+
+**Adulto e majestoso não podem ter cara de criança (119, 130 e 131, refeitos).** A primeira versão foi recusada por isso. Meça a cabeça no traço de frente e de perfil do concept, não na arte colorida:
+
+- **Cabeça:** nos adultos do lote ela vale de 0,12 a 0,22 da altura total. Passou disso, encolha a cabeça antes de mexer em qualquer outra coisa.
+- **Olho:** fenda inclinada debaixo de uma sobrancelha com volume (`palpebra=.42`, `bravo=.42`), íris pequena. Olho alto e redondo só em criança.
+- **Focinho:** comprido, em cunha, com a testa baixa quase na mesma linha. `lupunhal.fera` é a cabeça de lobo adulto; `lupunhal.cabeca` fica para as crianças (128 e 129).
+- **Elmo:** testa em V por cima da fenda acesa, em chapa separada, e máscara de queixo também separada. Só pintura num capacete redondo não dá expressão.
+- **Manto e casaca:** `ponta` (lança larga) em duas ou três fiadas, com a mais larga perto de 0,8 da altura; `pano_f` faz a barra creme contínua. A casaca abre para o lado e para trás, para a perna aparecer; de frente, vira calça.
+- **Placas das pernas:** uma peça comprida em losango (`bicuda`) por segmento, em vez de várias pequenas, que viram picote no sprite.
+- Saia ou casaca comprida precisa girar para trás no agachamento, ou atravessa o chão.
+
+**Lote 7: o que ficou de aprendizado.** `vespergume.py` guarda a família de 152, 153 e 156 (cabeça de morcego-raposa, lâminas de osso, orelha de vela, tufos).
+
+- **Seis pernas (158):** os ossos `meia`, `meia2` e `meia3` são o par do meio. `anima.Pernas` planta esse par sozinho, junto com a pata de trás do outro lado, e isso dá a marcha em tripé. Com `marcha4`, use `fase=(.0, .5, .0, .5)`.
+- **Compare com as três vistas do concept, não só com a arte (151, 154 e 164, refeitos).** A primeira versão dos três foi recusada: rosto perdido, corpo oval, sem silhueta. Ponha frente, perfil e costas do 3D em repouso ao lado do traço, na mesma altura, e meça as larguras (ombro, cintura, quadril, pé, cabeça) em fração da altura antes de detalhar.
+- **Balão redondo (154)** é uma esfera inteira num osso só, com varetas calculadas na esfera (`sup(giro, latitude)`). Dividida entre quadril e tronco, ela entorta.
+- **Máscara com rosto por baixo (151):** a máscara é uma chapa facetada escura (`mascara`), com fio claro fino só na borda; nariz, boca e queixo ficam na pele e ocupam uns 40% da cabeça. Pintar tudo num volume só dá cara de bicho.
+- **Boxeador (164):** a silhueta vem da coxa larga, da ombreira que passa do ombro, da luva com três faixas grandes e da guarda assimétrica (uma luva alta, outra baixa). Não invente peça que a arte não tem: joelheira e tornozeleira saíram.
+- **Mão perto da coxa na pose de repouso vira uma pele só** e estica no golpe (luvas da 164). Modele o braço aberto e deixe a pose trazer a mão para perto.
+- **Orelha presa em cabeça de placas (156):** a base entra uns 5% para dentro da máscara e o osso gira pouco (até 9 graus), ou abre uma fresta.
+- **Arma com desenho de um lado só** (a lua do cajado da 151): com o cabo em repouso para +z, desenhe no plano x-z. Assim ela fica de frente para a câmera quando o cajado sobe.
+- **Boca aberta sorrindo** é um polígono com o canto mais alto que o meio. Só escurecer o lado de baixo do focinho parece raiva.
+- **Mecha pequena repetida vira dente** (penas da testa da 163): abaixo de uns 5% da altura, pinte em vez de modelar.

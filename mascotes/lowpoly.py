@@ -59,6 +59,7 @@ class Mascote:
     # ---------- textura
     def _medidas(s, q, esc):
         if 'placa' in q: return tuple(max(3, round(x * esc * q['dens'])) for x in np.ptp(q['q'], axis=0))
+        if 'carta' in q: return tuple(max(4, round(x * esc * q['dens']) + 2) for x in np.ptp(q['q'].reshape(-1, 2), axis=0))
         P, h = q['P'], q['n'] // 2
         larg = np.linalg.norm(np.diff(P[:, :h + 1], axis=1), axis=2).sum(1).max()
         comp = np.linalg.norm(np.diff(P[:, :h + 1], axis=0), axis=2).sum(0).max()
@@ -80,15 +81,17 @@ class Mascote:
             if s._empacota(m): a = m
             else: b = m
         s.escala, s.rects = a, s._empacota(a); T = np.zeros((s.atlas[1], s.atlas[0], 3), np.uint8)
+        Tinta.suave = getattr(s, 'suave', False)                                # pele continua: rampa em degrade e sombra de dobra (pele.py)
         for i, q in enumerate(s.pecas):
             x, y, w, h = s.rects[i]
+            if 'carta' in q: import pele; T[y:y + h, x:x + w] = q['pinta'](s._dobra(pele.tinta_carta(s, q, w, h))); continue
             if 'placa' in q:
                 Q, (c, la, al, nn) = q['q'], q['base']; lo, hi = Q.min(0), Q.max(0); uu, vv = np.meshgrid(np.linspace(0, 1, w), np.linspace(0, 1, h))
                 a = lo[0] + uu * (hi[0] - lo[0]); b = hi[1] - vv * (hi[1] - lo[1]); d = []
                 for k in range(len(Q)):
                     e = uni(Q[(k + 1) % len(Q)] - Q[k]); d.append(abs((a - Q[k, 0]) * e[1] - (b - Q[k, 1]) * e[0]))
                 t = Tinta(c + a[..., None] * la + b[..., None] * al, np.broadcast_to(nn, a.shape + (3,)), uu, vv); t.borda = d
-                T[y:y + h, x:x + w] = q['pinta'](t); continue
+                T[y:y + h, x:x + w] = q['pinta'](s._dobra(t)); continue
             P = q.get('P0', q['P'])[:, :q['n'] // 2 + 1]                         # P0: forma antes de proporcao(), onde a pintura foi pensada
             seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=2).max(1))]; q['v'] = seg / seg[-1]
             u = np.linspace(0, 1, w); v = np.linspace(0, 1, h)
@@ -100,18 +103,33 @@ class Mascote:
             dv = np.gradient(pos, axis=0); du = np.gradient(pos, axis=1); nn = uni(np.cross(du, dv))
             nn *= np.sign((nn * (pos - ex)).sum(2, keepdims=True) + 1e-9)
             uu, vv = np.meshgrid(u, v)
-            T[y:y + h, x:x + w] = q['pinta'](Tinta(pos, nn, uu, vv))
-        s.tex = T; return T
+            T[y:y + h, x:x + w] = q['pinta'](s._dobra(Tinta(pos, nn, uu, vv)))
+        s.tex = T; Tinta.suave = False; return T
+
+    def _dobra(s, t):
+        """Sombra onde a peca encosta na pele ou a pele se dobra."""
+        if getattr(s, 'pele', None) is None: t.oc = np.zeros(t.u.shape); return t
+        f = t.p.reshape(-1, 3); t.oc = s.pele.sombra(f, t.n.reshape(-1, 3)).reshape(t.u.shape); t.luz = t.luz - (.20 * (t.oc > .50) if Tinta.chapada else .42 * t.oc); return t
 
     # ---------- malha
     def malha(s):
         Ps, Us, Js, Fs, Ls = [], [], [], [], []; k = 0; idx = {o[0]: i for i, o in enumerate(s.ossos)}
-        def poe(P3, U3, j, livre=False):
+        pesos, tab = {}, [([i, 0, 0], [1., 0., 0.]) for i in range(len(s.ossos))]; outro = [idx.get(o[0][:-2] + '_D', i) if o[0].endswith('_E') else i for i, o in enumerate(s.ossos)]
+        def peso(j, w):
+            c = (*map(int, j), *map(float, w))
+            if c not in pesos: pesos[c] = len(tab); tab.append((list(c[:3]), list(c[3:])))
+            return pesos[c]
+        def poe(P3, U3, j, livre=False, js=None):
             nonlocal k
             if np.linalg.norm(np.cross(P3[1] - P3[0], P3[2] - P3[0])) < 1e-9: return
-            Ps.extend(P3); Us.extend(U3); Js.extend([j] * 3); Ls.extend([livre] * 3); Fs.append((k, k + 1, k + 2)); k += 3
+            Ps.extend(P3); Us.extend(U3); Js.extend(js or [j] * 3); Ls.extend([livre] * 3); Fs.append((k, k + 1, k + 2)); k += 3
         for i, q in enumerate(s.pecas):
             x, y, w, h = s.rects[i]; livre = q['livre']
+            if 'carta' in q:
+                Q = q['q']; lo, hi = Q.reshape(-1, 2).min(0), Q.reshape(-1, 2).max(0); uv = (Q - lo) / np.maximum(hi - lo, 1e-9); uv[..., 1] = 1 - uv[..., 1]; uv = (uv * [w - 1, h - 1] + [x + .5, y + .5]) / s.atlas
+                for A, a, j, w4 in zip(q['carta'], uv, q['J'], q['W']):
+                    poe(A, a, 0, False, [peso(b, c) for b, c in zip(j, w4)]); poe((A * ESP)[::-1], a[::-1], 0, False, [peso([outro[int(v)] for v in b], c) for b, c in zip(j, w4)][::-1])
+                continue
             if 'placa' in q:
                 A, Q = q['placa'], q['q']; uv = (Q - Q.min(0)) / np.ptp(Q, axis=0); uv[:, 1] = 1 - uv[:, 1]; uv = (uv * [w - 1, h - 1] + [x + .5, y + .5]) / s.atlas
                 for suf, e in ((('_E', V(1, 1, 1)), ('_D', ESP)) if q['par'] else (('', V(1, 1, 1)),)):
@@ -144,7 +162,8 @@ class Mascote:
                     poe(B, T2, j, livre)
         # junta vertices iguais
         D = np.c_[np.array(Ps).round(5), np.array(Us).round(6), np.array(Js), np.array(Ls)]; u, inv = np.unique(D, axis=0, return_inverse=True)
-        s.livres = u[:, 6] > 0; return u[:, :3].astype('<f4'), u[:, 3:5].astype('<f4'), u[:, 5].astype(int), inv.ravel()[np.array(Fs)]
+        s.livres = u[:, 6] > 0; g = u[:, 5].astype(int); s.J4, s.W4 = np.array([t[0] for t in tab])[g], np.array([t[1] for t in tab])[g]; g = s.J4[np.arange(len(g)), s.W4.argmax(1)]
+        return u[:, :3].astype('<f4'), u[:, 3:5].astype('<f4'), g, inv.ravel()[np.array(Fs)]
 
     # ---------- animacao
     def anim(s, nome, dur, pose, fps=24):
@@ -155,8 +174,9 @@ class Mascote:
     def prepara(s):
         T = s.textura(); P, U, J, F = s.malha(); P[:, 2] -= s.dz
         if not s.no_eixo: s.ossos = [(a, b, p - V(0, 0, s.dz)) for a, b, p in s.ossos]; s.no_eixo = True
-        s.dados = dict(P=P, U=U, J=J, F=F); s._assenta()
+        s.dados = dict(P=P, U=U, J=J, F=F); [f(s) for f in getattr(s, 'depois', [])]; s._assenta()
         if getattr(s, 'molas', None): import anima; anima.desencosta(s); anima.molas(s); s.molas = None
+        [f(s) for f in getattr(s, 'depois', [])]                               # ajustes que dependem da pose final (cordas de marionete)
         return T, P, U, J, F
 
     def _extras(s):
@@ -172,7 +192,7 @@ class Mascote:
             d = dict(bufferView=buf(a.tobytes(), alvo), componentType=ct, count=len(a), type=tipo)
             if lim: d['min'], d['max'] = np.atleast_1d(a.min(0)).tolist(), np.atleast_1d(a.max(0)).tolist()
             ac.append(d); return len(ac) - 1
-        j4 = np.zeros((len(P), 4), 'u1'); j4[:, 0] = J; w4 = np.zeros((len(P), 4), '<f4'); w4[:, 0] = 1
+        j4 = np.zeros((len(P), 4), 'u1'); j4[:, :3] = np.where(s.W4 > 0, s.J4, 0); w4 = np.zeros((len(P), 4), '<f4'); w4[:, :3] = s.W4
         at = dict(POSITION=acc(P, 'VEC3', 5126, 34962, True), TEXCOORD_0=acc(U, 'VEC2', 5126, 34962), JOINTS_0=acc(j4, 'VEC4', 5121, 34962), WEIGHTS_0=acc(w4, 'VEC4', 5126, 34962))
         ind = acc(F.ravel().astype('<u2'), 'SCALAR', 5123, 34963)
         idx = {o[0]: i for i, o in enumerate(s.ossos)}; pos = {o[0]: o[2] for o in s.ossos}; N = []
@@ -206,9 +226,9 @@ class Mascote:
     def confere(s):
         P, J, F = (s.dados[k] for k in 'PJF'); erros = []; c = len(np.unique(s.tex.reshape(-1, 3), axis=0)); nt = len(F)
         if not s.min_tri <= nt <= s.max_tri: erros.append(f'triangulos fora da faixa do estilo: {nt}')
-        if (J[F].min(1) != J[F].max(1)).any(): erros.append('triangulo ligando dois ossos')
-        if c > 128: erros.append(f'cores demais: {c}')
-        sem = [o[0] for i, o in enumerate(s.ossos) if i and not (J == i).any()]
+        if getattr(s, 'pele', None) is None and (J[F].min(1) != J[F].max(1)).any(): erros.append('triangulo ligando dois ossos')
+        if c > getattr(s, 'max_cores', 128): erros.append(f'cores demais: {c}')
+        sem = [o[0] for i, o in enumerate(s.ossos) if i and not ((s.J4 == i) & (s.W4 > 0)).any()]
         if sem: erros.append(f'ossos sem peca: {sem}')
         Z = P[~s.livres]
         if np.linalg.norm(Z[:, None] - Z[None] * ESP, axis=2).min(1).max() > 1e-4: erros.append('malha assimetrica')
@@ -240,7 +260,8 @@ class Mascote:
             r = matriz(ps.get(o, (0, 0, 0)))
             if pai: Rp, tp = M[pai]; M[o] = (Rp @ r, Rp @ (p - pos[pai]) + tp)
             else: M[o] = (r, p + V(*ps.get('pos', (0, 0, 0))))
-            m = J == i; R[m] = (P[m] - p) @ M[o][0].T + M[o][1]
+            if getattr(s, 'pele', None) is None: m = J == i; R[m] = (P[m] - p) @ M[o][0].T + M[o][1]; continue
+            for c in range(3): m = (s.J4[:, c] == i) & (s.W4[:, c] > 0); R[m] += ((P[m] - p) @ M[o][0].T + M[o][1]) * s.W4[m, c, None]
         return R
 
 
@@ -270,6 +291,7 @@ def matriz(g):
 
 class Tinta:
     """Uma peca sendo pintada: p = posicao 3D de cada texel, u = 0 frente .. 1 costas, v = 0 inicio .. 1 fim."""
+    suave = False                                                       # True: degrade em vez de degraus
     chapada = False                                                     # True: cor sem a luz pintada, para o pos.py iluminar
     def __init__(t, p, n, u, v):
         t.p, t.n, t.u, t.v = p, n, u, v; t.x, t.y, t.z = p[..., 0], p[..., 1], p[..., 2]
@@ -277,7 +299,10 @@ class Tinta:
     def sombra(t, onde, quanto): t.luz = t.luz - quanto * onde; return t
     def cor(t, r, onde=None, luz=None):
         """Aplica uma rampa (escuro -> claro) em degraus duros."""
-        L = t.luz if luz is None else np.broadcast_to(luz, t.u.shape); c = r[np.clip((L * len(r)).astype(int), 0, len(r) - 1)]
+        L = t.luz if luz is None else np.broadcast_to(luz, t.u.shape)
+        if t.suave and len(r) > 1:                                              # degrade em 28 passos, com a rampa inteira entre .12 e .92
+            k = np.clip((np.floor(L * 28) / 28 - .12) / .80, 0, 1) * (len(r) - 1); a = np.minimum(k.astype(int), len(r) - 2); f = (k - a)[..., None]; c = np.round(r[a] * (1 - f) + r[a + 1] * f).astype(np.uint8)
+        else: c = r[np.clip((L * len(r)).astype(int), 0, len(r) - 1)]
         m = np.ones(t.u.shape, bool) if onde is None else onde; t.img[m] = c[m]; return t
     def pelo(t, passo=(15, 11), forca=.17):
         """Tufos em V, poucos e desencontrados; nunca em fileira densa, que vira chuva de tracos."""
