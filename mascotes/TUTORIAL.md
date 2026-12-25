@@ -224,7 +224,7 @@ Para poses mais fortes, peça uma prancha de seis poses ao Codex. O processo est
 ```bash
 python dex/184_riscarion.py                      # gera o .glb e roda o validador
 bash gerar.sh dex/184_riscarion                  # o mesmo, mais a folha de prova no Blender
-python carinho.py --grava 184_riscarion          # se o arquivo existir: repõe o clipe "carinho", que a geração apaga
+python carinho.py --grava 184_riscarion          # repõe o clipe "carinho", que a geração apaga
 python filtro.py 184_riscarion                   # visualizador: 3D, cel shading e sprite
 python colecao.py dex                            # atualiza o índice dex_filtro.html
 ```
@@ -243,7 +243,7 @@ O validador confere a estrutura, não a beleza. "APROVADO" não substitui olhar 
 - [ ] Seis animações, com ataque e andar próprios.
 - [ ] `pisada.py` e `flutua.py` sem problema grande.
 - [ ] Validador aprovado e folha do Blender vista.
-- [ ] Clipe "carinho" reposto, se o projeto já tiver o `carinho.py`.
+- [ ] Clipe "carinho" reposto.
 
 ## Erros que já custaram refazer
 
