@@ -132,7 +132,7 @@ skin = dict(joints=list(range(len(OSSOS))), skeleton=0, inverseBindMatrices=aces
 xyz = lambda v: dict(x=float(v[0]), y=float(v[1]), z=float(-v[2]))       # UniVRM 0.x guarda estes vetores com z invertido
 def esfera(osso, centro, raio): return dict(offset=xyz(np.array(centro)-OSSOS[IDX[osso]][2]), radius=raio)
 cc = conv(np.array([[0, .02, (600-430)/400], [0, -.25, (600-760)/400], [0, .25, (600-1100)/400]]))
-colisores = [dict(node=IDX['head'], colliders=[esfera('head', cc[0], .084), esfera('head', cc[1], .057)]), dict(node=IDX['neck'], colliders=[esfera('neck', cc[2], .043)])] if CAD else []
+colisores = [dict(node=IDX['head'], colliders=[esfera('head', cc[0], .084), esfera('head', cc[1], .057)]), dict(node=IDX['neck'], colliders=[esfera('neck', cc[2], .043)])]       # sempre, mesmo sem mechas soltas: os colisores da roupa contam a partir do 2
 # as mechas sob a presilha ficam fora da fisica: senao o cabelo atravessa a presilha
 # todas as mechas com a mesma rigidez: as curtas (menta) giram tanto quanto as longas e as camadas nao se separam. Confira com vtuber/fisica.py
 FIXAS = ('painel_esq', 'tempora_esq', 'lado0_esq', 'costeleta_esq', 'costeleta_dir'); molas = []

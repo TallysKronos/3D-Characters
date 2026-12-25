@@ -1,12 +1,12 @@
-"""Editor de forma: pagina local com previa 3D e sliders. uso: python vtuber/editor.py [kael] [--sem-navegador] [--porta 8137]
-Le vtuber/base.vrm, grava vtuber/forma.json e gera vtuber/personagem_b.vrm; com "kael", usa a pasta kael/ (porta 8138). So atende este computador (127.0.0.1)."""
+"""Editor de forma: pagina local com previa 3D e sliders. uso: python vtuber/editor.py [kael|bento] [--sem-navegador] [--porta 8137]
+Le vtuber/base.vrm, grava vtuber/forma.json e gera vtuber/personagem_b.vrm; com "kael" ou "bento", usa a pasta de mesmo nome (portas 8138 e 8139). So atende este computador (127.0.0.1)."""
 import json, os, subprocess, sys, threading, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 import numpy as np
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(AQUI); sys.path.insert(0, AQUI)
 import forma as F
-QUEM = 'kael' if 'kael' in sys.argv[1:] else 'b'; NOME, PASTA, BLEND, VRM = ('Kael', os.path.join(RAIZ, 'kael'), os.path.join('kael', 'kael.blend'), 'kael.vrm') if QUEM == 'kael' else ('Personagem B', AQUI, 'cabeca_v6.blend', 'personagem_b.vrm')
+QUEM = next((q for q in ('kael', 'bento') if q in sys.argv[1:]), 'b'); NOME, PASTA, BLEND, VRM = (QUEM.capitalize(), os.path.join(RAIZ, QUEM), os.path.join(QUEM, QUEM+'.blend'), QUEM+'.vrm') if QUEM != 'b' else ('Personagem B', AQUI, 'cabeca_v6.blend', 'personagem_b.vrm')
 BASE, FORMA, SAIDA = (os.environ.get(e) or os.path.join(PASTA, n) for e, n in (('EDITOR_BASE', 'base.vrm'), ('EDITOR_FORMA', 'forma.json'), ('EDITOR_SAIDA', VRM)))
 EXPR = [('', 'Neutra'), ('blink', 'Piscar'), ('a', 'Boca aberta'), ('o', 'Boca em O'), ('joy', 'Alegria'), ('angry', 'Raiva')]
 
@@ -69,7 +69,7 @@ class Pedido(BaseHTTPRequestHandler):
         except Exception as e: s.manda(dict(ok=False, resumo=f'{type(e).__name__}: {e}'), cod=500)
 
 if __name__ == '__main__':
-    PORTA = int(sys.argv[sys.argv.index('--porta')+1]) if '--porta' in sys.argv else 8138 if QUEM == 'kael' else 8137; end = f'http://127.0.0.1:{PORTA}/'
+    PORTA = int(sys.argv[sys.argv.index('--porta')+1]) if '--porta' in sys.argv else dict(kael=8138, bento=8139).get(QUEM, 8137); end = f'http://127.0.0.1:{PORTA}/'
     try: srv = ThreadingHTTPServer(('127.0.0.1', PORTA), Pedido)
     except OSError: print('O editor ja parece estar aberto em', end); '--sem-navegador' in sys.argv or webbrowser.open(end); sys.exit()
     print('Editor aberto em', end, '\nDeixe esta janela aberta enquanto usa. Para fechar: Ctrl+C.', flush=True)
