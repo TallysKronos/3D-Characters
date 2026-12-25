@@ -37,9 +37,10 @@ def solta(p): return {k: v for k, v in p.items() if k[0] != '@'}
 class Pernas:
     def __init__(s, m, frente=False):
         s.p = {o[0]: o[2] for o in m.ossos}; s.pai = {o[0]: o[1] for o in m.ossos}; s.raiz = m.ossos[0][0]; s.L = float(s.p['coxa_E'][1] - s.p['pe_E'][1]); s.sola = {}
-        pts = lambda o: [np.array(q['placa'][0] if 'placa' in q else q['P']).reshape(-1, 3) for q in m.pecas if q['osso'] in (o, o + '_E')]
-        s.H = max(float(np.array(q['placa'][0] if 'placa' in q else q['P']).reshape(-1, 3)[:, 1].max()) for q in m.pecas)
-        s.c = {'@': ('coxa', 'canela', 'pe', -1. if frente else 1.), **({'@b': ('braco', 'antebraco', 'mao', -1.)} if frente else {})}
+        nomes = [o[0] for o in m.ossos]; so = lambda q, o: q['carta'][np.take_along_axis(q['J'], q['W'].argmax(2)[..., None], 2)[..., 0] == nomes.index(o + '_E' if o + '_E' in nomes else o)]      # pele: os pontos que esse osso manda
+        pts = lambda o: [np.array(q['placa'][0] if 'placa' in q else q['P']).reshape(-1, 3) for q in m.pecas if 'carta' not in q and q['osso'] in (o, o + '_E')] + [so(q, o) for q in m.pecas if 'carta' in q]
+        s.H = max(float(np.array(q['placa'][0] if 'placa' in q else q['carta'] if 'carta' in q else q['P']).reshape(-1, 3)[:, 1].max()) for q in m.pecas)
+        s.c = {'@': ('coxa', 'canela', 'pe', -1. if frente else 1.), **({'@b': ('braco', 'antebraco', 'mao', -1.)} if frente else {}), **({'@m': ('meia', 'meia2', 'meia3', -1.)} if 'meia_E' in s.p else {})}      # insetos: par do meio
         for k, (_, _, o, _) in s.c.items(): s.sola[k] = np.concatenate(pts(o)) - s.p[o + '_E']
     def rola(s, ps):
         """Andar: o pe gira em volta do ponto que toca o chao (calcanhar ou dedo), nao do tornozelo; sem isto ele desliza."""
@@ -52,7 +53,8 @@ class Pernas:
             ps[k] = (dx, dy, dz + dev / s.L, p, peso)
         return ps
     def resolve(s, ps):
-        ps = dict(ps); baixa, leva = ps.pop('baixa', 0.), ps.pop('leva', 0.); x, _, z = ps.get('pos', (0, 0, 0)); alvo = {k: ps.pop(k) for k in list(ps) if k[0] == '@'}
+        ps = {**({'@m' + a: ps['@' + b] for a, b in ('ED', 'DE') if '@' + b in ps} if '@m' in s.c else {}), **ps}      # sem ordem propria, o par do meio anda com a pata de tras do outro lado
+        baixa, leva = ps.pop('baixa', 0.), ps.pop('leva', 0.); x, _, z = ps.get('pos', (0, 0, 0)); alvo = {k: ps.pop(k) for k in list(ps) if k[0] == '@'}
         G, T = {}, {}; q0 = quat(ps.get(s.raiz, (0, 0, 0))); G[s.raiz], T[s.raiz] = q0, s.p[s.raiz] + V(x, -baixa * s.L, z)
         def mundo(o):
             if o not in G: a = s.pai[o]; mundo(a); T[o] = roda(G[a], s.p[o] - s.p[a]) + T[a]; G[o] = qmul(G[a], quat(ps.get(o, (0, 0, 0))))

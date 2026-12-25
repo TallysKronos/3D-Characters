@@ -1,6 +1,7 @@
 """Mons que voam ou flutuam (pipas, passaros, morcegos): pecas de pano e as 6 animacoes, com `anima_voa`."""
 from pipa import *
 from corpos import S as onda
+from lowpoly import matriz
 NOITE = rampa('0e0b1a', '241c30')
 
 def pipa(m, osso, aneis, pinta, n=8, dens=1.4, x=0.):
@@ -82,13 +83,31 @@ def poli(a, b, pts):
     for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
         if y0 != y1: d ^= ((b < y0) != (b < y1)) & (a < x0 + (b - y0) * (x1 - x0) / (y1 - y0))
     return d
-def aumenta(m, osso, k, centro, para=None):
-    """Aumenta as pecas de um osso ja modelado (e leva o centro para outro lugar); a pintura continua nas medidas originais."""
+def aumenta(m, osso, k, centro, para=None, plano=False):
+    """Aumenta as pecas de um osso ja modelado (e leva o centro para outro lugar); a pintura continua nas medidas originais.
+    plano=True leva tambem o ponto usado por olhar/plano/quadro; use nos modelos novos (os antigos foram ajustados sem isso)."""
     c = V(*centro); d = c if para is None else V(*para)
     for q in m.pecas:
         if q['osso'] != osso or 'placa' in q: continue
         q['P'] = (q['P'] - c) * k + d; f = q['pinta']
-        def nova(t, f=f): t.x, t.y, t.z = ((g - e) / k + o for g, o, e in zip((t.x, t.y, t.z), c, d)); return f(t)
+        def nova(t, f=f): t.x, t.y, t.z = ((g - e) / k + o for g, o, e in zip((t.x, t.y, t.z), c, d)); t.p = np.stack([t.x, t.y, t.z], -1) if plano else t.p; return f(t)
+        q['pinta'] = nova
+def inclina(m, osso, graus, centro):
+    """Gira em x (positivo = para baixo) as pecas de um osso, menos placas; a pintura continua nas medidas de antes. Para modelar a cabeca reta e abaixar depois."""
+    c, R = V(*centro), matriz((graus, 0, 0))
+    for q in m.pecas:
+        if q['osso'] != osso or 'placa' in q: continue
+        q['P'] = (q['P'] - c) @ R.T + c; f = q['pinta']
+        def nova(t, f=f): t.p, t.n = (t.p - c) @ R + c, t.n @ R; t.x, t.y, t.z = t.p[..., 0], t.p[..., 1], t.p[..., 2]; return f(t)
+        q['pinta'] = nova
+def desloca(m, ossos, d):
+    """Muda de lugar ossos inteiros ja modelados (pecas e pivo); a pintura continua nas medidas de antes."""
+    d = V(*d); eh = lambda o: o in ossos or o[:-2] in ossos; m.ossos = [(a, b, p + d) if eh(a) else (a, b, p) for a, b, p in m.ossos]
+    for q in m.pecas:
+        if not eh(q['osso']): continue
+        if 'placa' in q: q['placa'] = q['placa'] + d; continue
+        q['P'] = q['P'] + d; f = q['pinta']
+        def nova(t, f=f): t.p = t.p - d; t.x, t.y, t.z = t.p[..., 0], t.p[..., 1], t.p[..., 2]; return f(t)
         q['pinta'] = nova
 def olhar(t, c, normal, rx, ry, iris, bravo=.15, cilio=.5, tam=.66, pupila=.34, branco=True, dx=-.12, fino=.0025, palpebra=1., alta=1.35):
     """Olho das artes do SoulMonsters: palpebra de cima grossa com cilio, iris grande de dois tons (escuro, claro), pupila redonda e brilho.
@@ -121,7 +140,7 @@ def losango(m, osso, c, larg, alt, fora, dentro=None, olha=(0, 0, 1), par=False,
     def f(t): t.cor(fora, luz=.60); (t.cor(dentro, np.minimum.reduce(t.borda) > borda, luz=.62 + .2 * (t.u > .5)) if dentro is not None else None); return t.img
     m.placa(osso, [c + v * alt, c + u * larg, c - v * alt, c - u * larg], f, verso or f, tuple(o), par, livre=not par)
 
-def anima_rasteja(m, mexe={}, extra={}, tempos={}, lado=1.):
+def anima_rasteja(m, mexe={}, extra={}, tempos={}, lado=1., cenas={}):
     """Serpente enrolada: ossos tronco (rolo, no chao), pescoco1, pescoco2, cabeca. Arma o bote para tras e estica."""
     P = lambda a, b, c, **k: {'pescoco1': a, 'pescoco2': b, 'cabeca': c, **k}
     esp = lambda f: P((3 * onda(f), 0, 3 * onda(f, 1, .2)), (-4 * onda(f, 1, -.1), 3 * onda(f, 1, .1), -4 * onda(f, 1, .1)), (3 * onda(f, 1, -.2), 5 * onda(f, 1, .3), 0))
@@ -133,7 +152,7 @@ def anima_rasteja(m, mexe={}, extra={}, tempos={}, lado=1.):
     def vit(f): h, g = pula(f); return P((-8 * h + 9 * g, 0, 7 * onda(f)), (-6 * h + 6 * g, 0, -9 * onda(f, 1, -.1)), (-8 * h, 0, 8 * onda(f, 1, -.2)), salto=.10 * h)
     C = P((10, 0, 66 * lado), (12, 0, 22 * lado), (0, 14 * lado, 4 * lado))
     qu = cena((0, Z), (.08, leva, 'bate'), (.24, P((12, 0, -16 * lado), (10, 0, -10 * lado), (22, 0, -10 * lado))), (.38, P((4, 0, 14 * lado), (8, 0, 8 * lado), (24, 0, 12 * lado))), (.56, C, 'cai'), (.63, {**C, 'pescoco1': (10, 0, 59 * lado)}, 'bate'), (.72, C, 'cai'), (1, C))
-    return fecha(m, dict(espera=esp, andar=anda, ataque=at, dano=da, vitoria=vit, queda=qu), mexe, extra, dict(espera=2.4, andar=1.0, ataque=1.1, dano=.9, vitoria=1.6, queda=2.0), tempos)
+    return fecha(m, {**dict(espera=esp, andar=anda, ataque=at, dano=da, vitoria=vit, queda=qu), **{k: f(Z) for k, f in cenas.items()}}, mexe, extra, dict(espera=2.4, andar=1.0, ataque=1.1, dano=.9, vitoria=1.6, queda=2.0), tempos)
 def lua(m, osso, dentro, fora, pinta, verso=None, olha=(0, 0, 1), par=True, dens=1.):
     """Lamina ou vela em arco: faixa entre a curva de dentro e a de fora (mesma quantidade de pontos)."""
     for a, b, c, d in zip(dentro, fora, fora[1:], dentro[1:]):

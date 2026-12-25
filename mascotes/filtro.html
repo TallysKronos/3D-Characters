@@ -24,9 +24,9 @@ const D=/*DADOS*/null;
  1 sombra: profundidade vista da luz   2 cena: cor chapada + tom (sombra/base/brilho) + profundidade, em resolucao multiplicada
  3 reduz: cada pixel recebe a cor mais frequente do bloco (nunca a media)   4 contorno + paleta   5 amplia sem filtro */
 const VS=`#version 300 es
-precision highp float;layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec2 t;layout(location=3)in float o;
+precision highp float;layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec2 t;${D.pele?'layout(location=3)in vec3 oj;layout(location=4)in vec3 ow;':'layout(location=3)in float o;'}
 uniform vec4 B[${D.ossos*3}];uniform mat3 vista,luzM;uniform vec4 enq;uniform float sombraPasse,esL;out vec3 vN,vL;out vec2 vT;out float vZ;
-void main(){int i=int(o+.5)*3;vec4 q=vec4(p,1);vec3 w=vec3(dot(B[i],q),dot(B[i+1],q),dot(B[i+2],q));vec3 m=vec3(dot(B[i].xyz,n),dot(B[i+1].xyz,n),dot(B[i+2].xyz,n));
+void main(){${D.pele?'ivec3 j=ivec3(oj+.5)*3;vec4 a=B[j.x]*ow.x+B[j.y]*ow.y+B[j.z]*ow.z,b=B[j.x+1]*ow.x+B[j.y+1]*ow.y+B[j.z+1]*ow.z,d=B[j.x+2]*ow.x+B[j.y+2]*ow.y+B[j.z+2]*ow.z;':'int i=int(o+.5)*3;vec4 a=B[i],b=B[i+1],d=B[i+2];'}vec4 q=vec4(p,1);vec3 w=vec3(dot(a,q),dot(b,q),dot(d,q));vec3 m=vec3(dot(a.xyz,n),dot(b.xyz,n),dot(d.xyz,n));
 vec3 c=vista*w;vN=vista*m;vL=luzM*c;vT=t;vZ=c.z;
 gl_Position=sombraPasse>.5?vec4(vL.x*esL,(vL.y-.35*${D.altura.toFixed(3)})*esL,-vL.z*.2,1):vec4(c.x*enq.x+enq.z,c.y*enq.y+enq.w,-c.z*.2,1);}`;
 const FS_VAZIO=`#version 300 es
@@ -69,8 +69,8 @@ if(!gl)document.getElementById('q').textContent='Este navegador não tem WebGL 2
 function prog(v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h);}
 gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const k=gl.getActiveUniform(p,i).name.replace('[0]','');u[k]=gl.getUniformLocation(p,k);}return{p,u};}
 const pS=prog(VS,FS_VAZIO),pC=prog(VS,FS_CENA),pR=prog(VS_TELA,FS_REDUZ),pF=prog(VS_TELA,FS_FIM),pK=prog(VS_TELA,FS_COPIA);
-const bin=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,vert=new Float32Array(bin(D.vert)),nv=vert.length/9,va=gl.createVertexArray(),vazio=gl.createVertexArray();
-gl.bindVertexArray(va);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,vert,gl.STATIC_DRAW);[[3,0],[3,12],[2,24],[1,32]].forEach(([n,o],i)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,36,o);});
+const bin=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,vert=new Float32Array(bin(D.vert)),nf=D.pele?14:9,nv=vert.length/nf,va=gl.createVertexArray(),vazio=gl.createVertexArray();
+gl.bindVertexArray(va);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,vert,gl.STATIC_DRAW);[[3,0],[3,12],[2,24],...(D.pele?[[3,32],[3,44]]:[[1,32]])].forEach(([n,o],i)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,nf*4,o);});
 for(const a of Object.values(D.anims))a.m=new Float32Array(bin(a.m));
 function tx(w,h,fi=gl.RGBA8,fo=gl.RGBA,ti=gl.UNSIGNED_BYTE,filtro=gl.NEAREST,dado=null){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,fi,w,h,0,fo,ti,dado);for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,filtro);for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);return t;}
 async function img(u){const i=new Image;i.src=u;await i.decode();const t=tx(1,1);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,i);return t;}
