@@ -3,16 +3,18 @@
     python prancha.py regua 165            # regua em fracoes da altura sobre frente, perfil e costas (cor, relevo e profundidade)
     python prancha.py regua 165 .7 1 -.2 .2  # so uma faixa: y0 y1 x0 x1
     python prancha.py contra 165           # 3D em repouso ao lado da prancha, com as silhuetas sobrepostas
+    python prancha.py saida.png 030_alvacordo ataque 0,.24,.40,.46,.62,.84 [prancha=arquivo.png] [L=300] [giro=-90]   # poses da prancha em cima, 3D nos mesmos momentos embaixo
 Prancha: dex/pranchas/NNN_volta.png, tres linhas (cor, normal, profundidade) por tres colunas (frente, perfil olhando para a esquerda, costas).
 """
-import glob, os, sys
+import glob, importlib, os, sys
 import numpy as np
 from PIL import Image, ImageDraw
-sys.path[:0] = ['.', 'dex']
+AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [AQUI, AQUI + '/dex']
+onde = lambda nome: (os.environ['S'] + '/f/' if 'S' in os.environ else '') + nome + '.png'                     # grava na pasta em que o comando foi chamado
 
 def le(n):
     """[(linha, coluna)] -> recorte, mais caixa da figura em cada coluna. O chao e a altura saem da frente."""
-    I = np.array(Image.open(f'dex/pranchas/{n}_volta.png').convert('RGB')).astype(int); H, W = I.shape[:2]; h = H // 3; cor = I[:h]; fundo = np.median(cor[:4].reshape(-1, 3), 0); f2 = np.median(I[h + h // 2 - 2:h + h // 2 + 2, :W // 20].reshape(-1, 3), 0); M = (abs(cor - fundo).sum(2) > 46) & (abs(cor - f2).sum(2) > 60); M[:, :2] = M[:, -2:] = False; M[-3:] = False
+    I = np.array(Image.open(f'{AQUI}/dex/pranchas/{n}_volta.png').convert('RGB')).astype(int); H, W = I.shape[:2]; h = H // 3; cor = I[:h]; fundo = np.median(cor[:4].reshape(-1, 3), 0); f2 = np.median(I[h + h // 2 - 2:h + h // 2 + 2, :W // 20].reshape(-1, 3), 0); M = (abs(cor - fundo).sum(2) > 46) & (abs(cor - f2).sum(2) > 60); M[:, :2] = M[:, -2:] = False; M[-3:] = False
     c = M.sum(0); vao = []; i = 0                                              # os dois maiores vaos entre figuras
     while i < W:
         j = i
@@ -47,20 +49,35 @@ def regua(n, faixa=None):
                 if 0 < Y < hh: d.line((0, Y, w, Y), fill=cor); d.text((1, Y - 10), f'{v:.2g}', fill=(255, 0, 0))
             R.append(np.array(a))
         L.append(np.hstack(R))
-    Image.fromarray(np.vstack(L)).save(f"{os.environ.get('S', '.')}/f/r{n}.png"); print(n, 'altura', alto, 'px; larguras', [round((b - a) / alto, 2) for a, b, _, _ in F])
+    Image.fromarray(np.vstack(L)).save(onde(f'r{n}' + ('_faixa' if faixa else ''))); print(n, 'altura', alto, 'px; larguras', [round(float((b - a) / alto), 2) for a, b, _, _ in F])
     if not faixa:
         for c, nome in enumerate(('frente', 'perfil', 'costas')):
             print(nome, *(f'{v:.2f}:{(k.min() + F[c][0] - E[c]) / alto:+.2f}{(k.max() + F[c][0] - E[c]) / alto:+.2f}' for v in np.arange(.05, 1, .1) if len(k := np.nonzero(M[int(chao - v * alto), F[c][0]:F[c][1] + 1])[0])))
 
 def contra(n, T=520, topo=0.):
     import importlib, foto
-    I, M, h, co, F = le(n); E = eixo(n, M, F); alto = F[0][3] - F[0][2]; chao = F[0][3]; m = importlib.import_module(os.path.basename(glob.glob(f'dex/{n}_*.py')[0])[:-3]).m; e = next(a for a in m.anims if a[0] == 'espera'); m.anims = [(e[0], e[1][:3], e[2][:3])]; m.molas = None; m.prepara(); X = m.pose_pontos({}); X[:, 1] -= X[:, 1].min(); H = topo or X[:, 1].max(); r = max(1.04, 2 * max(max(c - a, b - c) for (a, b, _, _), c in zip(F, E)) / alto + .04); A, B, C = [], [], []
+    I, M, h, co, F = le(n); E = eixo(n, M, F); alto = F[0][3] - F[0][2]; chao = F[0][3]; m = importlib.import_module(os.path.basename(glob.glob(f'{AQUI}/dex/{n}_*.py')[0])[:-3]).m; e = next(a for a in m.anims if a[0] == 'espera'); m.anims = [(e[0], e[1][:3], e[2][:3])]; m.molas = None; m.prepara(); X = m.pose_pontos({}); X[:, 1] -= X[:, 1].min(); H = topo or X[:, 1].max(); r = max(1.04, 2 * max(max(c - a, b - c) for (a, b, _, _), c in zip(F, E)) / alto + .04); A, B, C = [], [], []
     for c, g in enumerate((0, 90, 180)):
         q = alto * r; cx = (E[c] - q / 2, chao - alto * .5 - q / 2, E[c] + q / 2, chao - alto * .5 + q / 2); cx = tuple(int(round(v)) for v in cx); a = Image.new('RGB', (cx[2] - cx[0], cx[3] - cx[1]), 'white'); z = np.where(M[..., None], I[:h], 255).astype(np.uint8); z[:, :co[c]] = 255; z[:, co[c + 1]:] = 255; a.paste(Image.fromarray(z), (-cx[0], -cx[1])); a = np.array(a.resize((T, T), 3))
         if c == 1: k = X[X[:, 1] < H * .07, 2]; X2 = X - [0, 0, (k.min() + k.max()) / 2]
         else: X2 = X
         b = foto.desenha(m, X2, g, T, T / (r * H), H * .5, 0.); b = np.array(b); s1 = abs(a.astype(int) - 255).sum(2) > 40; s2 = (abs(b.astype(int) - (92, 98, 112)).sum(2) > 6); d = max(range(-60, 61), key=lambda d: (s1 & np.roll(s2, d, 1)).sum()); s2 = np.roll(s2, d, 1); b = np.roll(b, d, 1); o = np.full((T, T, 3), 255, np.uint8); o[s1 & s2] = (190, 190, 190); o[s1 & ~s2] = (230, 60, 60); o[~s1 & s2] = (60, 90, 230); A.append(a); B.append(b); C.append(o); print(('frente', 'perfil', 'costas')[c], f'{(s1 & s2).sum() / (s1 | s2).sum():.0%}', end='  ')
-    print(n, len(m.dados['F']), 'triangulos'); Image.fromarray(np.vstack([np.hstack(A), np.hstack(B), np.hstack(C)])).save(f"{os.environ.get('S', '.')}/f/v{n}.png")
+    print(n, len(m.dados['F']), 'triangulos'); Image.fromarray(np.vstack([np.hstack(A), np.hstack(B), np.hstack(C)])).save(onde(f'v{n}'))
+
+def fileira(nome, anim, tempos, L=300, giro=-90.):
+    from foto import desenha
+    m = importlib.import_module(nome).m; m.prepara(); ps = next(x[2] for x in m.anims if x[0] == anim); P = m.dados['P']; H = float(P[:, 1].max()); X = [m.pose_pontos(ps[round(t * (len(ps) - 1))]) for t in tempos]; R = max(1.60 * H, 2.08 * max(float(np.abs(x[:, 2 if abs(giro) == 90 else 0]).max()) for x in X)); f = Image.new('RGB', (len(tempos) * L, L)); d = ImageDraw.Draw(f)
+    for c, t in enumerate(tempos): f.paste(Image.fromarray(desenha(m, m.pose_pontos(ps[round(t * (len(ps) - 1))]), giro, L, L / R, R * .42)), (c * L, 0)); d.text((c * L + 6, 6), f'{c + 1}  t={t:g}', fill='white')
+    ch = L / 2 + R * .42 * L / R; d.line([(0, ch), (f.width, ch)], fill=(150, 150, 160), width=2); return f
+
+def poses(s, nome, anim, ts, *o):
+    """Prancha de poses em cima, o 3D nos mesmos momentos embaixo. Os tempos vao de 0 a 1; giro=-90: perfil olhando para a direita."""
+    op = dict(x.split('=') for x in o); ts = [float(x) for x in ts.split(',')]
+    b = fileira(nome, anim, ts, int(op.get('L', 300)), float(op.get('giro', -90))); p = Image.open(op.get('prancha', f'{AQUI}/dex/pranchas/{nome[:3]}_{anim}.png')).convert('RGB'); p = p.resize((b.width, p.height * b.width // p.width), Image.LANCZOS)
+    f = Image.new('RGB', (b.width, p.height + b.height)); f.paste(p, (0, 0)); f.paste(b, (0, p.height)); f.save(s)
 
 if __name__ == '__main__':
-    q, n, *r = sys.argv[1:]; regua(n, [float(x) for x in r] or None) if q == 'regua' else contra(n, topo=float(r[0]) if r else 0.)
+    q, n, *r = sys.argv[1:]
+    if q == 'regua': regua(n, [float(x) for x in r] or None)
+    elif q == 'contra': contra(n, topo=float(r[0]) if r else 0.)
+    else: poses(q, n, *r)
