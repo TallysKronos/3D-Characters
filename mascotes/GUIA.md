@@ -182,7 +182,7 @@ As artes estão em `refs/soulmons-501/`. Cada mon vira `dex/NNN_nome.py`, com o 
 2. `python mascotes/regua.py saida.png 001:.47,.07,1,.46`: recorta frente, perfil e costas da prancha e põe a régua (altura da frente = 1).
 3. Escreva o script e rode `python mascotes/dex/NNN_nome.py`.
 4. `python mascotes/foto.py saida.png NNN_nome`: prévia com textura, sem Blender (`poses=1` mostra as animações).
-5. `tira.py`, `flutua.py` e `filtro.py` aceitam `NNN_nome`. `colecao.py dex` junta tudo em `dex_filtro.html`.
+5. `tira.py`, `flutua.py` e `filtro.py` aceitam `NNN_nome`. `colecao.py dex` monta o índice `dex_filtro.html`, que abre os visualizadores de `dex/`.
 
 `voo.py` traz o que é próprio de pipa e de quem voa: `pipa` (corpo em losango), `folha`, `pena`, `pano`, `varal`, `rabiola`, `espiral` e `anima_voa` (6 animações; ossos `asa` e `ponta` batem, `fita...` e `cauda...` arrastam).
 
@@ -263,3 +263,11 @@ Decisão da pessoa dona do projeto. **Polígonos: 1.500 nos pequenos até 8.000 
 3. Encaixar a cabeça na linha do perfil antes de pintar o rosto.
 4. Cabelo em mechas; roupa e armadura de dentro para fora; acessórios por último.
 5. Comparar frente, perfil e costas do 3D com o traço, lado a lado, antes de mostrar.
+
+**Lote 8, o primeiro com este método:** 165, 166, 167, 169, 170, 172, 176, 177, 178, 180, 184 e 186. As pranchas do Codex (cor, normal e profundidade nas três vistas) estão em `dex/pranchas/NNN_volta.png`.
+
+- `python prancha.py regua NNN`: a prancha com régua (altura = 1), para ler as medidas. No perfil da prancha o mon olha para a esquerda: z = −x da régua.
+- `python prancha.py contra NNN`: o 3D ao lado da prancha, com a coincidência da silhueta em cada vista. Serve para achar o que está fora do lugar, não como nota: chão desenhado e rabiola em outra pose baixam o número.
+- `medidas.py`: peças feitas a partir de medida: `membro` (manopla e greva), `rabo` (cordão em vários ossos), `vela`, `tufo`, `laco2` e uma `lamina` que afina na ponta. `sakura.py`: a família do Rai.
+- Bola ou guizo pendurado na frente do corpo encosta no chão antes das patas e o mon anda sem pisar: rode `pisada.py`.
+- `colecao.py dex` agora gera só um índice leve, que abre os `dex/NNN_nome_filtro.html` ao lado. Um arquivo único passaria do limite de 100 MB do GitHub. Leve a pasta `dex/` junto com ele.

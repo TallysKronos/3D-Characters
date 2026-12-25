@@ -1,0 +1,11 @@
+Use a ferramenta de geração de imagem. A imagem anexa é o concept de uma criatura original minha. Gere UMA imagem PNG larga e salve como volta.png nesta pasta.
+
+Serpente alada, sem pernas: asas abertas, corpo na vertical e as duas caudas de fita caindo, como nas três vistas do concept.
+
+É uma prancha técnica para modelagem 3D, com três linhas e três colunas, sem nenhum texto:
+- Colunas: frente, perfil (olhando para a esquerda) e costas. Corpo inteiro, pose neutra, simétrica quando o desenho permitir. Mesma escala e mesma linha de chão nas nove figuras; olhos, ombros, cintura e joelhos na mesma altura. Cada figura ocupa quase toda a altura da sua linha.
+- Linha 1: cor chapada, igual ao concept, sem sombra projetada, fundo cinza-claro liso.
+- Linha 2: as mesmas figuras em mapa de normal (azul-violeta de frente, padrão de tangente), fundo azul-violeta liso.
+- Linha 3: as mesmas figuras em mapa de profundidade (perto = branco, longe = preto), fundo preto.
+
+Respeite o desenho anexo: proporções, rosto, roupa, marcas e acessórios. Não invente peças. Só faça essa imagem e termine.
