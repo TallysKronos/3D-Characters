@@ -272,7 +272,7 @@ A variável `PERSONAGEM` escolhe quem é gerado. Sem ela, sai a B. Com `PERSONAG
 
 Medidas: 72.890 triângulos, 16,0 MB, 17 materiais, 52 expressões do ARKit.
 
-**Para uma terceira:** copie a pasta `kael/`, troque o nome onde `cabeca_v6.py`, `vtuber/tudo.sh` e `vtuber/editor.py` testam `kael`, e reescreva os seis scripts. Depois gere as duas anteriores e confirme que os VRMs não mudaram.
+**Para mais uma:** copie a pasta `kael/` ou `bento/` e reescreva os seis scripts. Acrescente o nome em `PELE_CORES` (`cabeca_v6.py`), `QUEM` (`vtuber/editor.py`), `limpar_blend.py`, `.gitignore`, na largura da boca em `vtuber/validar_vrm.py` e crie o `.bat` do editor. Depois gere as duas anteriores e confirme que os VRMs não mudaram.
 
 ## 10. Direitos e licença
 
@@ -280,3 +280,66 @@ Medidas: 72.890 triângulos, 16,0 MB, 17 materiais, 52 expressões do ARKit.
 - As imagens de referência foram geradas por IA. Confira os termos da ferramenta antes de monetizar.
 - Os VRMs estão marcados como uso só do autor, sem uso comercial e com redistribuição proibida. É um valor provisório e precisa ser decidido.
 - O repositório ainda não tem licença definida.
+
+### Bento (terceira personagem)
+
+Amigo do Kael, 13 anos, gordo. Ficha: `conceitos/menino_novo.png`; nome provisório. 80.492 triângulos, 16,3 MB, 18 materiais.
+
+- **Rosto:** `bento/refs/` tem só a frente e o perfil. Olhos e boca ficam no mesmo lugar dos do Kael, então olhos fechados e bocas são lidos de `kael/refs/`. Mexeu nesses desenhos do Kael? Rode também `python bento/medir_rosto.py`.
+- **`bento/cranio.py`:** a bochecha estufa abaixo da orelha e o queixo desce até y = 1092, com a papada. O pescoço (`PESCOCO`) usa os mesmos números na cabeça e em `molda()`; mude os dois juntos. O risco do queixo é a camada `papada`.
+- **`bento/rosto.py`:** `molda()` leva cada medida da B à dele por tabelas (altura, largura, barriga, costas, braço, perna). Vale só para corpo e ossos.
+- **`bento/roupa.py`:** desenhada direto nas medidas finais, **sem** `molda()`, ao contrário do Kael. A camiseta fica mais estreita que a jaqueta acima de y = 500, senão vaza na axila.
+- **`bento/cabelo.py`:** cada cacho é uma vírgula gorda com uma bola no centro (`C_`: azimute, elevação, raio, ângulo inicial, volta, folga). `INCL` levanta a borda de baixo; acima de 0,4 os cachos viram abas.
+- **Limitações:** a bolsa é rígida, presa ao quadril, e a mão esquerda encosta nela com o braço solto; poucas pontinhas curvas aparecem na silhueta do cabelo; a borda do raspado é um pouco serrilhada; o risco do queixo some com a boca muito aberta.
+- **Conferido:** validador sem erros, 65 combinações de sliders, física (franja 9,0°, cabelo 12,4°), oito poses e a página do editor abrindo. B e Kael saíram idênticos byte a byte.
+
+## Cabelos comuns (servem nas três personagens)
+
+São 30 cabelos: 24 em `cabelos/estilos.py` e 6 em `cabelos/estilosos.py` (`wolf`, `rabo_alto`, `hime`, `topete`, `assimetrico`, `samurai`), pintados e lidos de pranchas (`conceitos/cabelo_<nome>.png`); veja `cabelos/estilosos.png`. Os cabelos próprios (`cabelo_b.py`, `kael/cabelo.py`, `bento/cabelo.py`) continuam sendo o padrão e não mudam.
+
+| Para | Comando |
+|---|---|
+| Ver um cabelo nas três cabeças | `bash cabelos/catalogo.sh nome,nome` e `python cabelos/junta.py saida.png nome,nome 2400` |
+| Refazer o catálogo inteiro | `bash cabelos/catalogo.sh` e `python cabelos/junta.py catalogo` |
+| Gerar o VRM pronto e validar | `bash cabelos/gerar.sh "b kael" nome,nome` (sai em `cabelos/prontos/`, fora do git) |
+
+- **Medidas:** cada ponto é (azimute, v, h). Azimute 0 é a frente, + é a esquerda da personagem, 180 é a nuca. v vai de 0 (topo) a 1 (meio do crânio); acima disso o cabelo cai reto: 1,08 sobrancelha, 1,3 olhos, 1,7 boca, 2 queixo, 2,4 ombro. h é a altura acima da pele. O motor acha a superfície de cada cabeça, então a mesma receita serve em todas.
+- **Peças** (`cabelos/motor.py`): `mecha` (apoiada na cabeça), `fio` (pontos livres), `espeto` (em pé), `bola` (cacho), `capa` (massa por baixo), `raspado`, `corrente` + `corda` (trança).
+- **Cores:** saem de `CORES` do cabelo próprio de cada personagem; `cor='M'` é a segunda cor (menta na Kaela).
+- **Cabelo pintado** (`ondulado_longo` e os 6 de `estilosos.py`): `c.tinta = (início, fim)` liga o degradê para a segunda cor, os fios finos e o brilho recortado (`BRILHO`, na altura `ZB`). `c.fita(pontos, largura)` faz a mecha ponto a ponto, lida da prancha de 4 vistas.
+- **Prancha → 3D:** mande ao Codex as 4 vistas do catálogo e peça só o cabelo novo no mesmo enquadramento (`conceitos/cabelo_ondulado_longo.pedido`). Compare com `python cabelos/compara.py prancha.png b_nome saida.png`; `LADO=900` antes de `catalogo.sh` dá fotos maiores.
+- **Testa e topo:** compare sempre com o cabelo próprio da personagem, no mesmo enquadramento. Testa aberta e volume no alto dão impressão de cabeça grande. Franja até perto da sobrancelha, mechas sobre as têmporas, h baixo (até ~0,2) acima da orelha e volume só daí para baixo.
+- **Veja também em movimento** (`vtuber/fisica.py ... quadros`): o catálogo não esconde faces viradas e só mostra a pose parada; o VRM esconde.
+- **Roupa:** `fora_da_roupa()` empurra as pontas para fora do capuz e da gola.
+- **Física:** a rigidez de cada cabelo está em `RIGIDEZ_ESTILO`. Peças com `mola=False` ficam presas à cabeça.
+- **Cuidado:** para puxar o cabelo até um lado (rabo, trança), dê a volta pela nuca; pelo caminho mais curto a mecha cruza o rosto.
+- **Regras de volume** (pesquisadas em tutoriais e aplicadas no motor):
+  - Mechas grandes, médias e pequenas lado a lado, com espaço e comprimento diferentes: `TAM` em `fila()`. Iguais, parecem grama.
+  - A mecha vai para um lado e volta; quanto mais curta, menos ondula (`solta`). Em franja curta a curva forte vira gancho.
+  - Parte das mechas largas se divide na ponta, menos na franja. A divisão nasce de dentro da mecha, senão vira calombo.
+  - Metade da normal vem da massa lisa (`liso=.5`), para a sombra ficar em áreas grandes. Mais que isso entorta o contorno, que cresce na direção da normal.
+  - Fontes: [Guilty Gear, modelagem](https://www.docswell.com/s/ASW_Academy/5D2VY6-GG-Modeling), [Guilty Gear, contorno](https://www.docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng) e [cabelo estilizado em fitas](https://tips.clip-studio.com/en-us/articles/10830).
+- **Cabelo comprido:** as mechas dos lados param no ombro (v 2,16); mais longas, furam a manga quando o braço desce.
+- **Física medida** em 4 cabelos nas três: franja de 13 a 19 graus e cabelo de 11 a 21 no máximo médio.
+- **Proporção:** a silhueta afina para o alto; na frente, o cabelo não abre acima da orelha feito cogumelo. `c.aperta = (lados, alto, largura)` encolhe tudo o que passa do crânio (1 = sem mudar; o `topete` usa .12, .60, .78) e solta aos poucos do queixo para baixo. Compare com a largura do `raspadinho`.
+- **Nuca e gola:** mecha do lado (60° a 125°) termina acima do ombro (v até 2) ou embola no capuz. A `capa` para em v 1,1 na nuca quando há mechas por cima; mais baixa, o avesso marrom aparece atrás do pescoço. Mechas largas lado a lado alternam a altura (h) para não serrilhar. `luz=` põe o brilho num ponto escolhido da mecha.
+- Um cabelo novo é uma função em `estilos.py` ou `estilosos.py` acrescentada a `ESTILOS`. Confira nas três, a 0, 45, 90 e 180 graus.
+
+## Rosto de lado: o que conferir
+
+Medido em quatro rostos de jogo no mesmo estilo, usados só como estudo (nenhuma malha ou textura entrou aqui). Unidade: altura do queixo ao centro do olho = 1; profundidade contada a partir da linha do rosto na altura do olho.
+
+| Ponto | Medida de referência | Onde mexer |
+|---|---|---|
+| Garganta | começa uns 0,5 atrás do queixo; a base do queixo é quase plana até lá | linhas `T +=` em `cabeca_v6.py` (coluna 0); no Bento, o recuo da garganta em `estica()` |
+| Olho | plano entre -0,13 e -0,33, atrás da pele em volta | `OLHO` e `cav()`; no Kael e no Bento também `orbita()` |
+| Ponta do nariz | +0,15 a +0,19, na altura 0,60 a 0,70 | `MEIO` / `PERFK` |
+| Boca | -0,01 a +0,03 | `RECUO` / `PERFK` |
+| Queixo | -0,14 a -0,21 | `RECUO` / `PERFK` |
+| Bochecha na altura da boca | cai aos poucos: -0,10 a 0,3 do centro, -0,20 a 0,5 | `bochecha()`; no Bento, o bojo em `estica()` |
+
+- Mudou o plano do olho? Veja a íris a 0, 45 e 90 graus: se a pele ficar na frente, ela entorta ou é cortada embaixo.
+- A cavidade não deve subir até a sobrancelha (y < 500), senão a sobrancelha afunda.
+- O traço da boca fica 0,010 acima da pele; mais que isso, aparece saindo do rosto no perfil.
+- Ainda fora da tabela: Kaela, boca +0,05 e queixo -0,09 (vem do desenho de perfil dela; recuar mais afasta do desenho); Bento, boca +0,05 e queixo -0,02 (em parte é a papada).
+- **Não meça a bochecha do Bento pelo 45 graus da ficha:** aquele desenho é visto de baixo, o que estufa a bochecha e encurta o queixo. Copiar o contorno numa câmera reta piorou o rosto, e a pessoa dona do projeto pediu para voltar. Antes de medir um desenho, confira se a câmera dele é a mesma do render.

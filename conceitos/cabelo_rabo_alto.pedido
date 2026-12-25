@@ -1,0 +1,9 @@
+Use a ferramenta de geracao de imagem para criar UMA imagem horizontal e salve como prancha.png na pasta atual.
+A imagem anexa mostra uma personagem 3D original, vestida, em 4 vistas: frente, 45 graus, perfil (nariz para a esquerda) e costas.
+Redesenhe a MESMA cabeca nas MESMAS 4 vistas, na mesma ordem, mesmo tamanho, mesma altura dos olhos e do queixo, camera reta (ortografica), fundo branco liso, sem texto. Rosto, idade, roupa e proporcoes ficam iguais. Mude so o cabelo.
+Cabelo novo: rabo de cavalo alto e volumoso, preso no alto da nuca com um elastico largo, caindo em uma grande curva em S ate o meio das costas, ponta com a segunda cor; franja lateral longa e duas mechas soltas emoldurando o rosto ate o queixo.
+- Desenho de anime de alta qualidade, estiloso, com silhueta que se reconhece so pela sombra: poucas massas GRANDES, algumas medias e so um ou outro fio fino. Leve assimetria.
+- A testa nao pode ficar aberta: a franja ou as mechas chegam perto da sobrancelha. Topo justo ao cranio, sem aumentar a cabeca, a nao ser onde o penteado pede.
+- O MESMO cabelo em todas as vistas, cada mecha no lugar certo.
+- Pintura cel shading: base azul-marinho 34314F, sombra 1D1A2C, segunda cor menta 9FDEB6, brilho azul-lavanda 6A64CC. Sombras em areas grandes e limpas, degrade so nas pontas, brilho recortado em arco.
+- Possivel de modelar em 3D: toda mecha nasce no couro cabeludo e nao atravessa a roupa nem o rosto.

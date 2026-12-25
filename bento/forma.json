@@ -1,0 +1,27 @@
+{
+ "valores": {
+  "peso": 0,
+  "barriga": 0,
+  "quadril": 0,
+  "ombros": 0,
+  "bracos": 0,
+  "pernas": 0,
+  "cabeca": 0,
+  "bochecha": 0,
+  "maca": 0,
+  "mandibula": 0,
+  "queixo": 0,
+  "queixo_altura": 0,
+  "queixo_frente": 0,
+  "nariz_frente": 0,
+  "nariz": 0,
+  "nariz_altura": 0,
+  "boca": 0,
+  "boca_altura": 0,
+  "boca_frente": 0,
+  "olhos": 0,
+  "olhos_distancia": 0,
+  "olhos_altura": 0,
+  "orelhas": 0
+ }
+}
