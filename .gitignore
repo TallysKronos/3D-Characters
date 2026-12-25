@@ -12,3 +12,8 @@ kael/_novo.vrm
 bento/base.vrm
 bento/_novo.vrm
 cabelos/prontos/
+# fotos de conferencia em tamanho cheio (leve/gerar.sh refaz)
+leve/provas/*_poses.png
+leve/provas/*_rosto.png
+leve/provas/*_vistas.png
+leve/provas/*_comparacao_*.png

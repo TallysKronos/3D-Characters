@@ -271,3 +271,5 @@ Decisão da pessoa dona do projeto. **Polígonos: 1.500 nos pequenos até 8.000 
 - `medidas.py`: peças feitas a partir de medida: `membro` (manopla e greva), `rabo` (cordão em vários ossos), `vela`, `tufo`, `laco2` e uma `lamina` que afina na ponta. `sakura.py`: a família do Rai.
 - Bola ou guizo pendurado na frente do corpo encosta no chão antes das patas e o mon anda sem pisar: rode `pisada.py`.
 - `colecao.py dex` agora gera só um índice leve, que abre os `dex/NNN_nome_filtro.html` ao lado. Um arquivo único passaria do limite de 100 MB do GitHub. Leve a pasta `dex/` junto com ele.
+
+- **Carinho:** gerar um mon apaga o clipe `carinho` dele. Depois de gerar, rode `python mascotes/carinho.py --grava <nome>`. O uso no jogo está no começo do script; `carinho_ver.py` faz a folha com o tamer.
