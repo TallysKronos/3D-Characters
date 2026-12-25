@@ -32,11 +32,16 @@ gl_Position=sombraPasse>.5?vec4(vL.x*esL,(vL.y-.35*${D.altura.toFixed(3)})*esL,-
 const FS_VAZIO=`#version 300 es
 precision highp float;void main(){}`;
 const FS_CENA=`#version 300 es
-precision highp float;in vec3 vN,vL;in vec2 vT;in float vZ;uniform sampler2D tex,mapa;uniform float esL,cel;uniform vec3 luz;layout(location=0)out vec4 cor;layout(location=1)out vec4 dado;
+precision highp float;in vec3 vN,vL;in vec2 vT;in float vZ;uniform sampler2D tex,mapa,refl;uniform vec4 vidro;uniform float esL,cel;uniform vec3 luz;layout(location=0)out vec4 cor;layout(location=1)out vec4 dado;
 void main(){vec3 n=normalize(vN);float tom=1.;
 if(cel>.5){vec3 s=vec3(vL.x*esL,(vL.y-.35*${D.altura.toFixed(3)})*esL,-vL.z*.2)*.5+.5;float z=texture(mapa,s.xy).r;
  if(dot(n,luz)<.10||z<s.z-.0045)tom=0.;else if(dot(n,normalize(luz+vec3(0,0,1)))>.965)tom=2.;}
-vec4 x=texture(tex,vT);cor=vec4(x.rgb,(tom+1.)*.25);float d=clamp(vZ*.2+.5,0.,.9999)*255.;dado=vec4(floor(d)/255.,fract(d),x.a<.9?.7:1.,1);}`;
+vec4 x=texture(tex,vT);
+if(vidro.z>0.){vec2 e=(vT-vidro.xy)/vidro.zw;if(all(greaterThan(e,vec2(-.001)))&&all(lessThan(e,vec2(1.001)))){tom=1.;vec2 q=vec2(e.x,1.-e.y);vec4 r=texture(refl,q);float ris=e.x*.65+e.y;
+ vec3 fd=e.x+e.y<1.?vec3(.847,.925,.894):vec3(.706,.831,.80);
+ if(r.a>0.)x=vec4(mix(r.rgb,vec3(.847,.925,.894),.16),1);else{float b=0.;for(int i=0;i<4;i++)b=max(b,texture(refl,q+vec2(float(i==0)-float(i==1),(float(i==2)-float(i==3))*.65)*.012).a);x=vec4(b>0.?vec3(.10,.063,.157):fd,1);}
+ if(abs(ris-.53)<.016||abs(ris-1.12)<.022||abs(ris-1.18)<.007)x.rgb=vec3(.973,1.,.98);}}
+cor=vec4(x.rgb,(tom+1.)*.25);float d=clamp(vZ*.2+.5,0.,.9999)*255.;dado=vec4(floor(d)/255.,fract(d),x.a<.9?.7:1.,1);}`;
 const VS_TELA=`#version 300 es
 void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`;
 const FS_REDUZ=`#version 300 es
@@ -92,7 +97,12 @@ function desenha(modo,X,W,H,o,agora){                       // modo 0 original, 
  const chao=Math.round(h/2-.5*esc*(D.lim[1]+D.lim[2])),enq=[2*esc/w,2*esc/h,0,2*chao/h-1];if(sp&&w%2)enq[2]=1/w;
  gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.bindVertexArray(va);
  if(modo){gl.bindFramebuffer(gl.FRAMEBUFFER,fbS);gl.viewport(0,0,SM,SM);gl.clear(gl.DEPTH_BUFFER_BIT);malha(pS,vista,enq,1);gl.drawArrays(gl.TRIANGLES,0,nv);}
- const G=alvo('g'+modo,w*K,h*K,2,true);gl.bindFramebuffer(gl.FRAMEBUFFER,G.f);gl.viewport(0,0,w*K,h*K);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);malha(pC,vista,enq,0);gl.uniform1f(pC.u.cel,modo?1:0);gl.uniform3fv(pC.u.luz,luz);liga(pC,'tex',modo?tC:tP,0);liga(pC,'mapa',mapa,1);gl.drawArrays(gl.TRIANGLES,0,nv);
+ const E=D.espelho;let RF=null;                       // espelho: segunda camera, de frente para o mon, imagem invertida
+ if(E){RF=alvo('esp'+modo,280,Math.round(280*E.alto/E.larg),2,true);const g2=E.giro+.35*Math.sin(g),c2=Math.cos(g2),s2=Math.sin(g2),v2=[c2,0,s2,0,1,0,-s2,0,c2],j=E.osso*12,k=[0,1,2].map(i=>mats[j+i*4]*E.centro[0]+mats[j+i*4+1]*E.centro[1]+mats[j+i*4+2]*E.centro[2]+mats[j+i*4+3]);
+  const cx=c2*k[0]-s2*k[2],sx=-2/E.larg,sy=2/E.alto,guarda=mats.slice();for(const i of E.fora)mats.fill(0,i*12,i*12+12);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,RF.f);gl.viewport(0,0,RF.w,RF.h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.frontFace(gl.CW);malha(pC,v2,[sx,sy,-cx*sx,-k[1]*sy],0);
+  gl.uniform1f(pC.u.cel,0);gl.uniform4f(pC.u.vidro,0,0,0,0);liga(pC,'tex',modo?tC:tP,0);liga(pC,'mapa',mapa,1);liga(pC,'refl',tP,2);gl.drawArrays(gl.TRIANGLES,0,nv);gl.frontFace(gl.CCW);mats.set(guarda);}
+ const G=alvo('g'+modo,w*K,h*K,2,true);gl.bindFramebuffer(gl.FRAMEBUFFER,G.f);gl.viewport(0,0,w*K,h*K);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);malha(pC,vista,enq,0);gl.uniform1f(pC.u.cel,modo?1:0);gl.uniform3fv(pC.u.luz,luz);liga(pC,'tex',modo?tC:tP,0);liga(pC,'mapa',mapa,1);liga(pC,'refl',RF?RF.t[0]:tP,2);gl.uniform4fv(pC.u.vidro,E?E.uv:[0,0,0,0]);gl.drawArrays(gl.TRIANGLES,0,nv);
  gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
  const R=alvo('r'+modo,w,h,2);gl.bindFramebuffer(gl.FRAMEBUFFER,R.f);gl.viewport(0,0,w,h);gl.useProgram(pR.p);liga(pR,'A',G.t[0],0);liga(pR,'Z',G.t[1],1);gl.uniform1i(pR.u.K,K);tela();
  const F=alvo('fim'+modo,w,h,1);gl.bindFramebuffer(gl.FRAMEBUFFER,F.f);gl.useProgram(pF.p);liga(pF,'A',R.t[0],0);liga(pF,'Z',R.t[1],1);gl.uniform1i(pF.u.r,sp?1:Math.max(1,Math.round(esc*D.altura/480)));gl.uniform1f(pF.u.salto,sp?.11:.035);gl.uniform1f(pF.u.forte,sp?.62:1);gl.uniform1f(pF.u.contorno,modo&&o.con?1:0);

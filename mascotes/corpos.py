@@ -1,7 +1,7 @@
 """O que os mons compartilham: tintas, olho, garras, cauda e animacoes por tipo de corpo."""
 import numpy as np
 from lowpoly import V, chaves, matriz, qmul, quat, rampa, uni, vira
-from anima import Pernas, cena, passada, pes
+from anima import Pernas, cena, passada, pes, pisa, roda
 
 CREME = rampa('86685a', 'b3927a', 'd6b996', 'efdcba', 'fbf0d8'); PRETO, BRANCO = rampa('0e0b1a'), rampa('ffffff')
 S = lambda f, k=1, d=0: float(np.sin(2 * np.pi * (f * k + d)))
@@ -75,11 +75,57 @@ def bipede(m, quadril, tronco, cabeca, braco, antebraco, mao, coxa, canela, pe):
 def quadrupede(m, quadril, tronco, cabeca, ombro, cotovelo, mao, coxa, canela, pe):
     bipede(m, quadril, tronco, cabeca, ombro, cotovelo, mao, coxa, canela, pe)
 
+def proporcao(m, k, puxa={}):
+    """Muda a proporcao sem remodelar: k = {osso: (x, y, z) ou numero} em volta da junta, e os ossos filhos acompanham.
+    puxa = {osso: deslocamento da junta}: a perna ou o braco do pai se inclina ate la. O tronco afina ate a largura do quadril.
+    Chame depois de modelar e antes de animar. A pintura nao muda e a altura total fica a mesma."""
+    base = lambda o: o[:-2] if o[-2:] in ('_E', '_D') else o; de = lambda d, o, v: d.get(o, d.get(base(o), v)); lado = lambda o: V(-1, 1, 1) if o.endswith('_D') else V(1, 1, 1)
+    K = {o: V(1, 1, 1) * np.array(de(k, o, 1.), float) for o, _, _ in m.ossos}; velho = {o: V(*p) for o, _, p in m.ossos}; novo = {}; puxao = {o: V(*de(puxa, o, (0, 0, 0))) * lado(o) for o in velho}; filhos = {}
+    y0, y1 = velho['tronco'][1], velho['braco_E'][1] if 'braco_E' in velho else velho['cabeca'][1]
+    def leva(o, P):
+        kk = np.broadcast_to(K[o], P.shape).copy()
+        if o == 'tronco': f = np.clip((P[..., 1] - y0) / (y1 - y0 + 1e-9), 0, 1); kk[..., 0] = K['quadril'][0] * (1 - f) + K[o][0] * f
+        R = novo[o] + kk * (P - velho[o])
+        if base(o) not in ('quadril', 'tronco', 'cabeca'):
+            for c in filhos.get(o, []): d = velho[c] - velho[o]; R = R + puxao[c] * np.clip(((P - velho[o]) @ d) / (d @ d + 1e-9), 0, 1)[..., None]
+        return R
+    for o, pai, p in m.ossos: filhos.setdefault(pai, []).append(o)
+    for o, pai, p in m.ossos: novo[o] = V(*p) if pai is None else novo[pai] + (K[pai] * (velho[o] - velho[pai]) if pai != 'tronco' else leva(pai, velho[o][None])[0] - novo[pai]) + puxao[o]
+    pts = lambda q: np.array(q['placa'] if 'placa' in q else q['P'], float).reshape(-1, 3); topo = max(pts(q)[:, 1].max() for q in m.pecas)
+    for q in m.pecas:
+        o = q['osso'] if q['osso'] in velho else q['osso'] + '_E'; c = 'placa' if 'placa' in q else 'P'
+        if c == 'P': q.setdefault('P0', q['P'])
+        q[c] = leva(o, np.array(q[c], float))
+    chao = min(pts(q)[:, 1].min() for q in m.pecas if base(q['osso']) == 'pe'); g = topo / (max(pts(q)[:, 1].max() for q in m.pecas) - chao)
+    for q in m.pecas: c = 'placa' if 'placa' in q else 'P'; q[c] = (q[c] - V(0, chao, 0)) * g
+    m.ossos = [(o, pai, (novo[o] - V(0, chao, 0)) * g) for o, pai, _ in m.ossos]; return lambda p, o='tronco': (leva(o, V(*p)[None])[0] - V(0, chao, 0)) * g
+
 def aponta(m, lado, cima, frente, mao=None):
     """Direcoes de braco, antebraco e mao em relacao ao tronco; x positivo = para fora."""
     p = {o[0]: o[2] for o in m.ossos}; e = 1 if lado == 'E' else -1; k = lambda v: (v[0] * e, v[1], v[2]); s = '_' + lado
     a = vira(p['antebraco' + s] - p['braco' + s], k(cima)); r2 = p['mao' + s] - p['antebraco' + s]; b = vira(r2, k(frente)); c = vira(r2, k(mao)) if mao else b
     return {'braco' + s: a, 'antebraco' + s: qmul(inv(a), b), 'mao' + s: qmul(inv(b), c)}
+def rola(m, pose, lado, graus):
+    """Torce o antebraco em volta dele mesmo (lamina, escudo): positivo leva o lado de fora para tras com o braco erguido e para cima com ele a frente."""
+    p = {o[0]: o[2] for o in m.ossos}; s = '_' + lado; e = uni(p['mao' + s] - p['antebraco' + s]); a = np.radians(graus) * (1 if lado == 'E' else -1) / 2
+    return {**pose, 'antebraco' + s: qmul(pose['antebraco' + s], (*(e * np.sin(a)), np.cos(a)))}
+def mira(m, pose, lado, cima, frente, arma=None, D=None, rumo=None, gira=0):
+    """Como aponta, mas com direcoes do mundo (x positivo = para fora): desconta o giro de quadril e tronco que a pose ja tem.
+    arma = osso na mao, D = para onde ela aponta em repouso, rumo = para onde deve apontar, gira = graus em volta dela mesma."""
+    q = inv(qmul(quat(pose.get('quadril', (0, 0, 0))), quat(pose.get('tronco', (0, 0, 0))))); e = 1 if lado == 'E' else -1; s = '_' + lado
+    k = lambda v: (lambda r: (r[0] * e, r[1], r[2]))(roda(q, uni(V(v[0] * e, v[1], v[2])))); b = aponta(m, lado, k(cima), k(frente)); R = {**pose, **b}
+    if arma: d = uni(V(*D)); a = np.radians(gira) / 2; w = qmul(qmul(b['braco' + s], b['antebraco' + s]), b['mao' + s]); R[arma] = qmul(qmul(inv(w), vira(d, roda(q, uni(V(*rumo))))), (*(d * np.sin(a)), np.cos(a)))
+    return R
+def onde(m, pn, pose, osso):
+    """(lugar, giro) de um osso no mundo, com os pes ja resolvidos."""
+    ps = pn.resolve(pose); cam = [osso]; pai = {o[0]: o[1] for o in m.ossos}; p = {o[0]: o[2] for o in m.ossos}
+    while pai[cam[-1]]: cam.append(pai[cam[-1]])
+    T, G = None, None
+    for o in cam[::-1]:
+        q = quat(ps.get(o, (0, 0, 0)))
+        if G is None: T, G = p[o] + V(*ps.get('pos', (0, 0, 0))), q
+        else: T = T + roda(G, p[o] - p[pai[o]]); G = qmul(G, q)
+    return T, G
 def dois(m, cima, frente, mao=None): return {**aponta(m, 'E', cima, frente, mao), **aponta(m, 'D', cima, frente, mao)}
 
 # ------------------------------------------------------------ animacoes
@@ -111,7 +157,7 @@ def pula(f, k=2):
     """Pulinhos em laco: (altura 0..1, agacho 0..1). Agacha, salta, amortece."""
     x = (f * k) % 1; ar = np.clip((x - .30) / .52, 0, 1); return float(4 * ar * (1 - ar)), float(np.exp(-((x - .20) / .10) ** 2) + .8 * np.exp(-((x - .90) / .07) ** 2) + np.exp(-((x + .10) / .10) ** 2) * .0)
 
-def anima_bipede(m, repouso=((.30, -.95, .10), (.15, -.90, .40)), golpe='garra', queda='frente', passo=26, pesado=0., mexe={}, extra={}, tempos={}, troca={}, chute=88):
+def anima_bipede(m, repouso=((.30, -.95, .10), (.15, -.90, .40)), golpe='garra', queda='frente', passo=26, pesado=0., mexe={}, extra={}, tempos={}, troca={}, chute=88, cenas={}):
     """golpe: garra, soco, chute, pesado. queda: frente, costas, joelho. extra: {animacao: pose somada por cima}."""
     B = dois(m, *repouso); q = pesado; cs = [o[0] for o in m.ossos if o[0].startswith('cauda') and o[0][5:].isdigit()]; pn = Pernas(m); no = pes()
     sob = lambda x, y: {c: (x if i == 0 else y, 0, 0) for i, c in enumerate(cs)}; c0, f0 = repouso
@@ -159,11 +205,11 @@ def anima_bipede(m, repouso=((.30, -.95, .10), (.15, -.90, .40)), golpe='garra',
         C = {**aponta(m, 'E', (.35, -.75, .55), (-.2, -.75, .6)), **aponta(m, 'D', (.35, -.90, .30), (.05, -.98, .25)), 'tronco': (26, 0, 0), 'cabeca': (26, 0, 0), 'coxa_E': (-98, 0, 6), 'canela_E': (122, 0, 0), 'pe_E': (-24, 0, 0), 'coxa_D': (2, 0, -5), 'canela_D': (86, 0, 0), 'pe_D': (36, 0, 0), **sob(24, 8)}
         fundo = {**C, 'tronco': (36, 0, -3), 'cabeca': (36, 0, -4)}
         cai = cena((0, Z), (.09, rec, 'bate'), (.26, tonto), (.42, {**C, 'tronco': (30, 0, 0), 'cabeca': (6, 0, 0)}, 'cai'), (.50, fundo, 'bate'), (.64, C), (.82, {**C, 'tronco': (29, 0, 0), 'cabeca': (30, 0, 0)}), (1, C))
-    A = dict(espera=espera, andar=andar, ataque=ataque, dano=dano, vitoria=vitoria, queda=cai)
+    A = {**dict(espera=espera, andar=andar, ataque=ataque, dano=dano, vitoria=vitoria, queda=cai), **{n: g(Z, pn) for n, g in cenas.items()}}      # cenas: {animacao: funcao(pose inicial, pernas) -> cena} substitui a cena pronta
     for n, g in troca.items(): A[n] = (lambda f, g: lambda x: {**f(x), **g(x)})(A[n], g)
     return fecha(m, A, mexe, extra, dict(espera=2.4, andar=.9 + .35 * q, ataque=1.2, dano=.9, vitoria=1.6, queda=2.1), tempos, pn)
 
-def anima_quadrupede(m, passo=24, mexe={}, extra={}, tempos={}, bote='garra', queda='lado', marcha='trote', deitado={}, nuca=1., rabo=0.):
+def anima_quadrupede(m, passo=24, mexe={}, extra={}, tempos={}, bote='garra', queda='lado', marcha='trote', deitado={}, nuca=1., rabo=0., cenas={}):
     """braco/antebraco/mao sao as patas da frente; coxa/canela/pe as de tras. bote: garra, mordida. queda: lado, barriga. marcha: trote, passo.
     nuca: quanto a cabeca abaixa (menos em quem ja a leva baixa). rabo: graus que a cauda sobe quando o corpo recua ou empina (rabiola que pende)."""
     m.quadrupede = True
@@ -203,4 +249,4 @@ def anima_quadrupede(m, passo=24, mexe={}, extra={}, tempos={}, bote='garra', qu
     else:                                                                   # as quatro patas abrem e a barriga bate no chao
         C = {'quadril': (0, 0, 0), 'tronco': (2, 0, 0), 'cabeca': (8, 16, 8), **par('braco', -34, 0, 62), **par('antebraco', -20), **par('mao', 10), **par('coxa', 30, 0, 58), **par('canela', 16), **par('pe', 10), **rab(12, 0, 0), **deitado}
         cai = cena((0, Z), (.07, rec, 'bate'), (.20, tonto), (.36, {**cede, 'cabeca': (-10, 0, 6)}, 'cai'), (.50, {**C, 'cabeca': (-14, 0, 0)}, 'cai'), (.57, {**C, 'cabeca': (12, 10, 4), 'salto': .02 * pn.H}, 'bate'), (.66, C, 'cai'), (1, C))
-    return fecha(m, dict(espera=espera, andar=andar, ataque=ataque, dano=dano, vitoria=vitoria, queda=cai), mexe, extra, dict(espera=2.4, andar=.8, ataque=1.2, dano=.9, vitoria=1.4, queda=2.0), tempos, pn)
+    return fecha(m, {**dict(espera=espera, andar=andar, ataque=ataque, dano=dano, vitoria=vitoria, queda=cai), **{n: g(Z, pn, P) for n, g in cenas.items()}}, mexe, extra, dict(espera=2.4, andar=.8, ataque=1.2, dano=.9, vitoria=1.4, queda=2.0), tempos, pn)

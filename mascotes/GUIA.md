@@ -125,3 +125,74 @@ Para um mon novo: prancha em `refs/`, `medir.py`, script com as medidas lidas na
 - **Pé no chão é com `pes(...)`**, não girando coxa e canela. O corpo desce com `baixa` e os joelhos se resolvem sozinhos.
 - **Cauda, orelha e pano:** dê a pose geral; o atraso vem das molas (`MOLA` em `corpos.py`).
 - `anima_quadrupede`: `queda` (`lado`, `barriga`), `marcha` (`trote`, `passo`), `nuca` (menor em quem já anda de cabeça baixa), `rabo` (rabiola que pende), `deitado` (ajuste da pose final).
+
+## Animação a partir de prancha
+
+O Codex desenha as poses; o código anima. A prancha dá silhueta e peso; o ritmo, os pés no chão e as molas continuam em código, sem captura de terceiros.
+
+1. Escreva `dex/pranchas/NNN_ataque.pedido` (copie o do 030 para bípede, o do 039 para quadrúpede). Anexe a arte e o perfil do 3D atual: `codex exec --skip-git-repo-check -s workspace-write -C pasta -i arte.png -i perfil3d.png - < pedido`. São seis poses em fila, perfil olhando para a direita, mesma escala, mesmo chão, numeradas.
+2. Confira contra a arte: peça inventada, lado trocado ou pose fora de perfil pede outra prancha.
+3. No script do mon, escreva `def golpe(Z, pn)` (quadrúpede: `Z, pn, P`) que devolve `cena(...)` e passe `cenas=dict(ataque=golpe), tempos=dict(ataque=1.4)`. Só a animação citada muda.
+4. `python prancha.py saida.png 030_alvacordo ataque 0,.31,.39,.50,.65,.90` põe a prancha em cima e o 3D nos mesmos momentos embaixo. Corrija até bater; depois `tira.py` e `flutua.py`.
+
+- `rola(m, pose, 'D', 90)` torce o antebraço: sem isso a lâmina do Alvacordo ficava de lado e sumia no perfil.
+- `mira(m, pose, 'D', cima, frente, 'espada', D, rumo, gira)` aponta braço e arma em direções do mundo, já descontando o giro do corpo. Use em estocada e corte: com `aponta`, o florete saía torto quando o tronco virava. `gira` mostra a lâmina de chapa no perfil.
+- O que pende das costas (vela, espelho) gira com o tronco e passa na frente do rosto. Dê ao osso o giro contrário, como em `033` e `037`. Confira o nome do osso: nome errado é ignorado sem aviso.
+- Pés flutuando com o corpo empinado: alguma peça (a nuvem da cauda do Azultor) tocou o chão e empurrou tudo para cima. Erga a peça.
+- Cada mon pede um golpe próprio: estocada, corte de foice, empinada, bote. Repetir o mesmo golpe tira o caráter.
+- Pata erguida demais cobre o rosto. Some os giros de `quadril`, `tronco` e `braco`: perto de -90 a pata já está na horizontal.
+- A pose funda e a do impacto pedem uma segunda chave quase igual logo depois; é a pausa que dá peso.
+
+### Andar por prancha
+
+Seis poses do ciclo: contato, peso e passagem, e as mesmas três do outro lado. Copie `030_andar.pedido` (bípede) ou `039_andar.pedido` (quadrúpede). Nos quadrúpedes o Codex repete a pata de cá nas poses 4 a 6: use a silhueta e deixe a alternância com o código.
+
+- `cenas=dict(andar=f)`, onde `f(Z, pn)` devolve uma função do tempo `t` de 0 a 1 que emenda em si mesma: só `sin` e `cos` de voltas inteiras.
+- `pisa(t, comp, alto, apoio, calc, bico, pende, lado)` faz um pé: bate o calcanhar, assenta, sai pela ponta, passa com o joelho alto. O outro pé usa `t + .5`; quatro patas usam 0, .25, .5 e .75.
+- Passe os pés por `pn.rola(...)`. Sem isso o pé desliza quando rola do calcanhar para a ponta.
+- O corpo desce logo após o contato e sobe na passagem: `baixa` com `cos(4 * pi * (t - .11))`. O tronco gira contra o quadril.
+- `python pisada.py nome` mede o escorregão e dá a velocidade, em alturas do mon por segundo. O jogo precisa mover o mon nessa velocidade, senão os pés patinam.
+- Cajado que apoia: `procissao`, em `037`, acha a altura da mão que deixa a ponta parada no chão.
+
+### Lote já animado: receita curta
+
+- `cenas.py` tem o andar pronto para afinar: `marcha(m, comp, alto, ...)` para dois pés e `marcha4(...)` para quatro. `braco` diz onde vão os braços e `mais` soma capa, saia ou cauda.
+- O ataque é sempre próprio: seis poses da prancha dentro de `cena(...)`. Exemplos: `054` (marretada), `055` (aríete), `063` (palma), `066` (investida), `070` (montante), `056` (desaba), `051` (bicada).
+- Arma na mão: `empunha(m, pose, cD, fD, rumo, cE, fE, arma, D)`, com x positivo sempre para fora. No `mira` puro, o rumo da arma tem x positivo para a esquerda do mon.
+- Mudou a pose de espera com `troca`? Dê também `dano` e `queda` que comecem dela (`cena((0, guarda()), ...)`) e some `guarda()` ao `Z` do ataque. Sem isso a arma pula no primeiro quadro.
+- Quem voa também aceita `cenas`: `anima_voa(..., cenas=dict(ataque=f))`, com `f(Z)`. Cambalhota: gire o primeiro osso e compense `pos` para rodar em volta da barriga (`060`).
+- Braço, manto ou pingente mais baixo que o pé levanta o mon inteiro: `pisada.py` diz `NAO TOCA` ou `flutua.py` acusa.
+- `chapa` já se orienta sozinha; em `molde` ou `tubo` que dobra para dentro (capuz), use `m.pecas[-1]['solido'] = True`. No verso da `chapa`, `t.c` vale 1 e `t.beira` vale 0.
+
+## Proporção sem remodelar
+
+`proporcao(m, {osso: escala}, {osso: deslocamento})`, em `corpos.py`, muda o tamanho de cada parte em volta da junta e leva os ossos filhos junto. Chame depois de modelar e antes de `anima_*`. A pintura não muda, porque continua lendo a forma original (`P0`), e a altura total fica igual.
+
+- Herói alto: cabeça 0,8, coxa e canela 1,2 em y, e pernas afastadas pelo deslocamento de `canela` e `pe`.
+- Fera baixa: pernas 0,88 em y, mais grossas em x e z, e `canela` e `pe` deslocados para trás.
+- Meça antes na prancha: quantas cabeças de altura, onde fica o quadril, largura do ombro contra a do quadril.
+- Confira depois com `flutua.py` e `foto.py saida.png nome pose=espera`. O repouso fica de braços abertos e engana na comparação.
+
+## Acervo das 501 formas (`dex/`)
+
+As artes estão em `refs/soulmons-501/`. Cada mon vira `dex/NNN_nome.py`, com o número do acervo. Feitos em `dex/`: 001, 002, 004, 005, 008, 009, 010, 011, 015, 024, 027, 029 (lote 1), 030, 032, 033, 034, 037, 039, 040, 046, 047, 048, 049 e 050 (lote 2), 051, 052, 054, 055, 056, 058, 060, 062, 063, 066, 070 e 072 (lote 3, já com ataque e andar próprios). Já existiam na pasta de cima: Rabbito (028), Dóber (085), Dobrácula (086), Dobrim (087), Dobrinco (088), Rai (168), Torrim (949), Boiote (950) e Grãofo (951).
+
+1. `python mascotes/cores.py 001`: cores dominantes da arte.
+2. `python mascotes/regua.py saida.png 001:.47,.07,1,.46`: recorta frente, perfil e costas da prancha e põe a régua (altura da frente = 1).
+3. Escreva o script e rode `python mascotes/dex/NNN_nome.py`.
+4. `python mascotes/foto.py saida.png NNN_nome`: prévia com textura, sem Blender (`poses=1` mostra as animações).
+5. `tira.py`, `flutua.py` e `filtro.py` aceitam `NNN_nome`. `colecao.py dex` junta tudo em `dex_filtro.html`.
+
+`voo.py` traz o que é próprio de pipa e de quem voa: `pipa` (corpo em losango), `folha`, `pena`, `pano`, `varal`, `rabiola`, `espiral` e `anima_voa` (6 animações; ossos `asa` e `ponta` batem, `fita...` e `cauda...` arrastam).
+
+**Rosto de bicho não sai de elipses.** Empilhar `tubo` na cabeça vira uma bola. Amplie o rosto da arte (3/4 e perfil) antes de modelar e use `molde` (`voo.py`), que esculpe cada anel ponto a ponto: testa, órbita, focinho e queixo. Olhos, listras e boca são polígonos copiados da arte com `poli`. Compare de perto com a arte antes de dar por pronto. Exemplo: `dex/015_nevagume.py`.
+
+**Olhos.** Use `olhar` (`voo.py`), não `olho`, nos mons do acervo: íris grande de dois tons, cílio e pupila redonda. `bravo` inclina, `palpebra` menor que 1 fecha por cima (bravo ou confiante) e `branco=False` serve para olho todo colorido. Cada mon tem o seu; copie o formato da arte.
+
+**Mon trabalhado pede volume, não pintura.** Armadura, penas, saia e vela de quem é majestoso na arte são peças com espessura, em camadas. As ferramentas estão em `armadura.py`: `chapa` (placa a partir de uma grade de pontos), `metal` (filete e quina clara), `friso` (debrum em relevo), `lamina` (pena ou pétala com quilha), `braceleta`, `mecha` e `fita_pelo` (pelo), `no_laco` (nó de corda), `cana` (bambu). Nesses mons a textura é 1024x512 e o limite sobe para 5500 ou 6500 triângulos; os simples seguem em 512x512 e até 3000. Exemplos: `dex/030_alvacordo.py` e `dex/033_cavaleiro_do_retrato.py`.
+
+**Proporção também é detalhe.** Cabeça e ombros grandes demais deixam um herói com cara de boneco. Compare a altura da cabeça e a largura dos ombros com a arte.
+
+Famílias: `anaconda.py` (cabeça e pele das serpentes do retrato) e `azulao.py` (aves de papel). Em `voo.py`: `cobra` (corpo de serpente), `lua` (faixa em arco) e `anima_rasteja`. Saia ou fita que encosta no chão levanta o mon: rode `flutua.py` e gire o osso com ângulo x positivo, que leva a ponta para trás.
+
+**Espelho.** O retrato do Cavaleiro (033) reflete o próprio mon. `espelho.py` faz duas coisas: pinta o reflexo no vidro (parado, aparece em qualquer programa) e passa ao visualizador os dados da segunda câmera, que refaz o reflexo a cada quadro. No jogo, o motor precisa fazer o mesmo: ler `extras.espelho` no material do `.glb` (retângulo `uv` do vidro, `centro`, `alto`, `larg`, `giro`, ossos `fora`), desenhar o mon de frente, invertido, numa textura e mostrá-la nesse retângulo.
