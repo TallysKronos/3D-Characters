@@ -6,6 +6,7 @@
 
 Rode de novo depois de gerar um mon: a geracao apaga o clipe. Rodar duas vezes nao duplica nada.
 TAMANHOS="1.2 1.8" antes do comando mede outros tamanhos. TAMERS=pasta e PARA=pasta trocam de onde le os tamers e onde grava.
+SEM="orelha|orelhb" proibe a mao nesses ossos (orelha solta foge da mao).
 
 No jogo: 1) ache no extras do clipe 'carinho' a linha do 'tamanho' mais proximo da altura do mon; 2) se modo = 'cima', misture os dois clipes do tamer
 vizinhos de 'altura': baixo (0,40 m), joelho (0,57) e joelho_alto (0,74) entre si; medio (0,74) e alto (1,0) entre si; nunca de joelhos com em pe. Se modo =
@@ -150,7 +151,7 @@ def grava(m, amp, es):
     open(tmp, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28+len(j)+len(B))+struct.pack('<II', len(j), 0x4E4F534A)+j+struct.pack('<II', len(B), 0x004E4942)+bytes(B)); os.replace(tmp, alvo)
 CACHE = {}
 def um(a):
-    f, gr = a; m = Mon(f); tam = CACHE.setdefault('t', None) or CACHE.update(t=[Tamer(q) for q in TAM]) or CACHE['t']; es = [acha(m, S, tam) for S in TAMANHOS]
+    f, gr = a; m = Mon(f); m.nao |= np.array([bool(os.environ.get('SEM') and re.match(os.environ['SEM'], o)) for o in m.oss]); tam = CACHE.setdefault('t', None) or CACHE.update(t=[Tamer(q) for q in TAM]) or CACHE['t']; es = [acha(m, S, tam) for S in TAMANHOS]
     es = [e for e in es if e]; c = [e for e in es if e['cabeca'] > .5 and e['modo'] == 'cima']+[e for e in es if e['cabeca'] > .5]; m.alvo = np.array(min(c, key=lambda e: abs(e['tamanho']-1.))['ponto']) if c else None
     amp = 1.
     for _ in range(4):                                 # se o ponto sai do lugar, a cabeca mexe menos
