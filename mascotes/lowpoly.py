@@ -89,10 +89,10 @@ class Mascote:
                     e = uni(Q[(k + 1) % len(Q)] - Q[k]); d.append(abs((a - Q[k, 0]) * e[1] - (b - Q[k, 1]) * e[0]))
                 t = Tinta(c + a[..., None] * la + b[..., None] * al, np.broadcast_to(nn, a.shape + (3,)), uu, vv); t.borda = d
                 T[y:y + h, x:x + w] = q['pinta'](t); continue
-            P = q['P'][:, :q['n'] // 2 + 1]
+            P = q.get('P0', q['P'])[:, :q['n'] // 2 + 1]                         # P0: forma antes de proporcao(), onde a pintura foi pensada
             seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=2).max(1))]; q['v'] = seg / seg[-1]
             u = np.linspace(0, 1, w); v = np.linspace(0, 1, h)
-            k = np.clip(np.searchsorted(q['v'], v, 'right') - 1, 0, len(P) - 2); fv = ((v - q['v'][k]) / (q['v'][k + 1] - q['v'][k]))[:, None, None]
+            k = np.clip(np.searchsorted(q['v'], v, 'right') - 1, 0, len(P) - 2); fv = ((v - q['v'][k]) / np.maximum(q['v'][k + 1] - q['v'][k], 1e-9))[:, None, None]
             cu = u * (P.shape[1] - 1); c = np.clip(cu.astype(int), 0, P.shape[1] - 2); fu = (cu - c)[None, :, None]
             g = lambda G, a, b: G[a][:, b]
             pos = (g(P, k, c) * (1 - fu) + g(P, k, c + 1) * fu) * (1 - fv) + (g(P, k + 1, c) * (1 - fu) + g(P, k + 1, c + 1) * fu) * fv
@@ -133,6 +133,10 @@ class Mascote:
             for suf, e in ((('_E', V(1, 1, 1)), ('_D', ESP)) if q['par'] else (('', V(1, 1, 1)),)):
                 j = idx[q['osso'] + suf] if q['osso'] + suf in idx else idx[q['osso']]
                 cen = P[:, :-1].mean((0, 1)); eixo = P[:, :-1].mean(1)
+                if q.get('solido'):                                              # casca fechada: o lado de fora sai do volume, nao do eixo
+                    vol = sum(float((P[a[0]] - cen) @ np.cross(P[a[1]] - cen, P[a[2]] - cen)) for a in tri)
+                    for t in tri: o = 1 if (vol < 0) == (e[0] < 0) else -1; poe((np.array([P[a] for a in t]) * e)[::o], [U(*a) for a in t][::o], j, livre)
+                    continue
                 for t in tri:
                     A = np.array([P[a] for a in t]); m = A.mean(0); nn = np.cross(A[1] - A[0], A[2] - A[0]); rs = {a[0] for a in t}
                     ref = m - (eixo[list(rs)].mean(0) if len(rs) > 1 else cen); B = A * e; T2 = [U(*a) for a in t]
@@ -154,6 +158,10 @@ class Mascote:
         s.dados = dict(P=P, U=U, J=J, F=F); s._assenta()
         if getattr(s, 'molas', None): import anima; anima.desencosta(s); anima.molas(s); s.molas = None
         return T, P, U, J, F
+
+    def _extras(s):
+        if not getattr(s, 'espelho', None): return {}
+        import espelho; return dict(extras=dict(espelho=espelho.dados(s)))                # o motor acha o vidro por aqui
 
     def salva(s, caminho):
         T, P, U, J, F = s.prepara(); B = bytearray(); bv, ac = [], []
@@ -186,7 +194,7 @@ class Mascote:
         o = io.BytesIO(); Image.fromarray(T).save(o, 'PNG', optimize=True); im = buf(o.getvalue())
         G = dict(asset=dict(version='2.0', generator='mascotes/lowpoly.py'), extensionsUsed=['KHR_materials_unlit'], scene=0, scenes=[dict(nodes=[nb + 1])], nodes=N,
                  meshes=[dict(name=s.nome, primitives=[dict(attributes=at, indices=ind, material=0)])], skins=[dict(joints=list(range(nb)), skeleton=0, inverseBindMatrices=acc(ib, 'MAT4', 5126))],
-                 materials=[dict(name=s.nome, pbrMetallicRoughness=dict(baseColorTexture=dict(index=0), metallicFactor=0, roughnessFactor=1), extensions=dict(KHR_materials_unlit={}))],
+                 materials=[dict(name=s.nome, pbrMetallicRoughness=dict(baseColorTexture=dict(index=0), metallicFactor=0, roughnessFactor=1), extensions=dict(KHR_materials_unlit={}), **s._extras())],
                  textures=[dict(source=0, sampler=0)], samplers=[dict(magFilter=9728, minFilter=9728, wrapS=33071, wrapT=33071)], images=[dict(name=s.nome, mimeType='image/png', bufferView=im)],
                  animations=an, accessors=ac, bufferViews=bv, buffers=[dict(byteLength=0)])
         while len(B) % 4: B.append(0)

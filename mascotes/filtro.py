@@ -2,11 +2,11 @@
 import base64, importlib, io, json, os, sys
 import numpy as np
 from PIL import Image
-AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
+AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [AQUI, AQUI + '/dex']
 import lowpoly
 from lowpoly import uni, V
 
-nome = sys.argv[1]; m = importlib.import_module(nome).m
+nome = sys.argv[1]; mod = importlib.import_module(nome); m = mod.m
 lowpoly.Tinta.chapada = True; chapada = m.textura(); lowpoly.Tinta.chapada = False
 pintada, P, U, J, F = m.prepara(); A, B, C = (P[F[:, i]] for i in range(3)); fn = np.cross(B - A, C - A); un = uni(fn); viz = {}
 for i, f in enumerate(F):                                          # normais suaves entre faces vizinhas da mesma peca
@@ -36,5 +36,6 @@ cr, iv, qt = np.unique(chapada.reshape(-1, 3), axis=0, return_inverse=True, retu
 chapada = np.dstack([chapada, np.where(raro, 200, 255)]).astype(np.uint8)
 def png(T): o = io.BytesIO(); Image.fromarray(T).save(o, 'PNG', optimize=True); return 'data:image/png;base64,' + base64.b64encode(o.getvalue()).decode()
 D = dict(nome=m.nome, vert=base64.b64encode(vert.tobytes()).decode(), ossos=len(m.ossos), altura=H, lim=lim, raio=raio, pintada=png(pintada), chapada=png(chapada), anims=anims, pal=pal)
-h = open(os.path.join(AQUI, 'filtro.html'), encoding='utf-8').read(); s = os.path.join(AQUI, nome + '_filtro.html')
+if getattr(m, 'espelho', None): import espelho; D['espelho'] = espelho.dados(m)
+h = open(os.path.join(AQUI, 'filtro.html'), encoding='utf-8').read(); s = os.path.splitext(mod.__file__)[0] + '_filtro.html'
 open(s, 'w', encoding='utf-8', newline='\n').write(h.replace('/*DADOS*/null', json.dumps(D)).replace('NOME', m.nome)); print(os.path.basename(s), os.path.getsize(s) // 1024, 'KB', len(vert) // 3, 'triangulos', {k: len(v) for k, v in pal.items()})

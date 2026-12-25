@@ -41,6 +41,16 @@ class Pernas:
         s.H = max(float(np.array(q['placa'][0] if 'placa' in q else q['P']).reshape(-1, 3)[:, 1].max()) for q in m.pecas)
         s.c = {'@': ('coxa', 'canela', 'pe', -1. if frente else 1.), **({'@b': ('braco', 'antebraco', 'mao', -1.)} if frente else {})}
         for k, (_, _, o, _) in s.c.items(): s.sola[k] = np.concatenate(pts(o)) - s.p[o + '_E']
+    def rola(s, ps):
+        """Andar: o pe gira em volta do ponto que toca o chao (calcanhar ou dedo), nao do tornozelo; sem isto ele desliza."""
+        ps = dict(ps)
+        for k in [k for k in ps if k[0] == '@']:
+            dx, dy, dz, p, peso = ps[k]; X = s.sola[k[:-1]]; chao = X[:, 1].min(); dev = 0.; n = max(1, int(abs(p) / 2)); ant = X
+            for i in range(1, n + 1):                                           # rola de 2 em 2 graus, trocando de ponto de apoio
+                q = X @ matriz(quat((p * i / n, 0, 0))).T; j = ant[:, 1].argmin() if i > 1 else (X[:, 1] < chao + .02 * s.L).nonzero()[0][(X[X[:, 1] < chao + .02 * s.L][:, 2] * np.sign(p)).argmax()]
+                dev += ant[j, 2] - q[j, 2]; ant = q
+            ps[k] = (dx, dy, dz + dev / s.L, p, peso)
+        return ps
     def resolve(s, ps):
         ps = dict(ps); baixa, leva = ps.pop('baixa', 0.), ps.pop('leva', 0.); x, _, z = ps.get('pos', (0, 0, 0)); alvo = {k: ps.pop(k) for k in list(ps) if k[0] == '@'}
         G, T = {}, {}; q0 = quat(ps.get(s.raiz, (0, 0, 0))); G[s.raiz], T[s.raiz] = q0, s.p[s.raiz] + V(x, -baixa * s.L, z)
@@ -66,6 +76,12 @@ def passada(f, comp, alto, apoio=.6, bico=26):
     f %= 1
     if f < apoio: w = f / apoio; return (0, 0, comp * (.5 - w), -10 * max(0, 1 - w * 6) + bico * .8 * max(0, (w - .75) / .25))
     w = (f - apoio) / (1 - apoio); v = w * w * (3 - 2 * w); return (0, alto * np.sin(np.pi * w ** .85), comp * (v - .5), bico * .8 * (1 - w) ** 2 + bico * .5 * np.sin(np.pi * w) - 10 * w ** 3)
+
+def pisa(f, comp, alto, apoio=.6, calc=16, bico=34, pende=20, lado=0.):
+    """Passada inteira: bate o calcanhar, assenta, sai pela ponta e passa com o joelho alto. comp e alto em pernas; pende = ponta do pe caida no ar."""
+    f %= 1; sv = lambda x: (lambda c: c * c * (3 - 2 * c))(float(np.clip(x, 0, 1)))
+    if f < apoio: w = f / apoio; return (lado, 0, comp * (.5 - w), -calc * (1 - sv(w / .22)) + bico * sv((w - .68) / .32))
+    w = (f - apoio) / (1 - apoio); return (lado, alto * np.sin(np.pi * w ** .9) ** 1.2, comp * (sv(w) - .5), bico * (1 - sv(w / .45)) + pende * np.sin(np.pi * w) ** 2 - calc * sv((w - .6) / .4))
 
 # ------------------------------------------------------------ molas
 def molas(m, repete=('espera', 'andar', 'vitoria')):
@@ -104,7 +120,7 @@ def desencosta(m, quais=('dano', 'queda'), folga=.006):
     P, J = m.dados['P'], m.dados['J']; nomes = [o[0] for o in m.ossos]; pai = {o[0]: o[1] for o in m.ossos}; pos = {o[0]: o[2] for o in m.ossos}; H = float(P[:, 1].max())
     fixo = lambda o: o.split('_')[0] in CORPO or (getattr(m, 'quadrupede', False) and o.split('_')[0] in ('braco', 'antebraco', 'mao')); moveis = [o for o in nomes if not fixo(o) and (J == nomes.index(o)).any()]
     corpo = np.isin(J, [i for i, o in enumerate(nomes) if fixo(o)])
-    if not corpo.any(): return
+    if not corpo.any() or getattr(m, 'voa', False): return                      # quem voa pousa pela rabiola
     for nome, t, poses in m.anims:
         if nome not in quais: continue
         giros = []

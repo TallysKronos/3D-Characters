@@ -2,7 +2,7 @@
 import importlib, os, sys
 import numpy as np
 from PIL import Image, ImageDraw
-AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
+AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [AQUI, AQUI + '/dex']
 
 def tira(nome, quais=None, n=8, giro=90., L=190):
     m = importlib.import_module(nome).m; T, P, U, J, F = m.prepara(); H = float(P[:, 1].max()); a = np.radians(giro)

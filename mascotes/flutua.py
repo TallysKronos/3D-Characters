@@ -1,14 +1,14 @@
 """Mede se um acessorio levanta o corpo do chao e se o movimento da tranco: python mascotes/flutua.py rai,dober   (altura do corpo em % da altura do mon)"""
 import importlib, os, sys
 import numpy as np
-AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
+AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [AQUI, AQUI + '/dex']
 CORPO = ('quadril', 'tronco', 'coxa', 'canela', 'pe'); FRENTE = ('braco', 'antebraco', 'mao')
 def mede(nome):
     m = importlib.import_module(nome).m; m.prepara(); J = m.dados['J']; H = float(m.dados['P'][:, 1].max()); ps = [o[0] for o in m.ossos]; quad = getattr(m, 'quadrupede', False)
     corpo = np.isin(J, [i for i, o in enumerate(ps) if o.split('_')[0] in CORPO + (FRENTE if quad else ())]); r = []
     for n, t, poses in m.anims:
         if not all(np.isfinite(m.pose_pontos(p)).all() and abs(m.pose_pontos(p)).max() < 4 * H for p in poses): r.append(f'{n}: QUADRO INVALIDO')
-        if n == 'vitoria' or not corpo.any(): continue
+        if n == 'vitoria' or not corpo.any() or getattr(m, 'voa', False): continue
         X = [m.pose_pontos(p) for p in poses]; y = np.array([x[corpo, 1].min() for x in X]) / H
         if n == 'ataque': y = y[[0, -1]]                                      # o golpe pode saltar
         i = int(y.argmax()); q = J[X[i][:, 1].argmin()] if len(X) > i else 0

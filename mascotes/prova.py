@@ -24,7 +24,7 @@ def pose(nome, f):
     a = next(a for a in bpy.data.actions if a.name.startswith(nome)); ad.action = a; ad.action_slot = a.slots[0]; i, j = a.frame_range; S.frame_set(round(i + (j - i) * f))
 pose('espera', 0)
 for y in (0, 35, 90, 145, 180): foto(math.radians(y))
-cab = (arm.matrix_world @ arm.data.bones['cabeca'].head_local).z / k + .26; foto(math.radians(28), .95 if cab < 1.3 else .75, (0, -.1, min(cab, 1.38)))
+cab = (arm.matrix_world @ (arm.data.bones.get('cabeca') or arm.data.bones[0]).head_local).z / k + .26; foto(math.radians(28), .95 if cab < 1.3 else .75, (0, -.1, min(cab, 1.38)))
 for nome, fs in (('andar', (.25, .5, .75)), ('ataque', (.28, .5)), ('dano', (.18,)), ('vitoria', (.1, .5)), ('queda', (.35, 1)), ('espera', (.25, .75))):
     for f in fs: pose(nome, f); foto(math.radians(35), 2.5 if nome != 'queda' else 2.9)
 L = 6; A = -(-len(q) // L); F = np.ones((A * T, L * T, 4), np.float32) * .33
