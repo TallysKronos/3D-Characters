@@ -1,3 +1,7 @@
 # recriadas por: bash mascotes/comparar.sh nome
 *_comparacao.png
 __pycache__/
+
+# visor de conferencia: tem codigo do jogo, fica so no disco
+ferramentas/visor/
+ferramentas/_saida/
