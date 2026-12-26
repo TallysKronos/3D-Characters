@@ -86,7 +86,7 @@ def pisa(f, comp, alto, apoio=.6, calc=16, bico=34, pende=20, lado=0.):
     w = (f - apoio) / (1 - apoio); return (lado, alto * np.sin(np.pi * w ** .9) ** 1.2, comp * (sv(w) - .5), bico * (1 - sv(w / .45)) + pende * np.sin(np.pi * w) ** 2 - calc * sv((w - .6) / .4))
 
 # ------------------------------------------------------------ molas
-def molas(m, repete=('espera', 'andar', 'vitoria')):
+def molas(m, repete=('espera', 'andar', 'correr', 'vitoria')):
     """Cauda, orelha, pano: a ponta tem inercia. Corre depois de assentar no chao; m.molas = {osso: (hertz, freio, graus)}."""
     P, J = m.dados['P'], m.dados['J']; nomes = [o[0] for o in m.ossos]; pos = {o[0]: o[2] for o in m.ossos}; pai = {o[0]: o[1] for o in m.ossos}; B = {}
     for o, v in m.molas.items():

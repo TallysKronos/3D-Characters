@@ -1,7 +1,8 @@
 """Animacoes dos tamers. uso: python leve/animar.py modelo.vrm saida.glb
 Cada clipe e uma lista de poses-chave; bracos e pernas sao resolvidos quadro a quadro (pes plantados, mao presa no pulso) nas medidas do corpo que recebe.
-Clipes: espera e andar (repetem sem emenda; andar traz em 'extras' a velocidade em m/s que casa com o passo), escalar e escalar_parado (repetem; extras: parede = distancia da origem ate a parede em m, sobe = m/s), pular (extras: sai, topo em s, altura = m por quadro), cair (repete no ar), aterrissar (comeca no toque), subir_borda (extras: borda = altura, parede, raiz = [frente, cima] em m por quadro para o jogo mover o tamer, fim), carinho_baixo, carinho_joelho, carinho_joelho_alto (de joelhos), carinho_medio, carinho_alto e carinho_gigante (palma na vertical; extras: ponto = onde a mao encosta, em m; o par e o clipe carinho de cada mon, ver mascotes/carinho.py), rolar (extras: avanco = metros por quadro, distancia), captura, evolucao, dano, dano_critico (termina sentado) e levantar. Em 'extras' de cada clipe: segura = [inicio, fim] do trecho que pode repetir; solta = instante em que o efeito nasce."""
-import json, struct, sys, math, numpy as np
+Clipes: espera e andar (repetem sem emenda; andar traz em 'extras' a velocidade em m/s que casa com o passo), escalar e escalar_parado (repetem; extras: parede = distancia da origem ate a parede em m, sobe = m/s), pular (extras: sai, topo em s, altura = m por quadro), cair (repete no ar), aterrissar (comeca no toque), subir_borda (extras: borda = altura, parede, raiz = [frente, cima] em m por quadro para o jogo mover o tamer, fim), carinho_baixo, carinho_joelho, carinho_joelho_alto (de joelhos), carinho_medio, carinho_alto e carinho_gigante (palma na vertical; extras: ponto = onde a mao encosta, em m; o par e o clipe carinho de cada mon, ver mascotes/carinho.py), rolar (extras: avanco = metros por quadro, distancia), captura, evolucao, dano, dano_critico (termina sentado) e levantar. Em 'extras' de cada clipe: segura = [inicio, fim] do trecho que pode repetir; solta = instante em que o efeito nasce.
+montado, montado_andar, montado_correr: sentado no braco da montaria (origem = assento; mesma duracao de espera, andar e correr dela; ver mascotes/montaria.py)."""
+import json, os, struct, sys, math, numpy as np
 ARQ, SAI = sys.argv[1:3]; FPS = 30; b_ = open(ARQ, 'rb').read(); nj = struct.unpack('<I', b_[12:16])[0]; G = json.loads(b_[20:20+nj]); BIN = bytearray(b_[28+nj:28+nj+struct.unpack('<I', b_[20+nj:24+nj])[0]])
 NO = G['nodes']; HB = {x['bone']: x['node'] for x in G['extensions']['VRM']['humanoid']['humanBones']}; PAI = {c: i for i, n in enumerate(NO) for c in n.get('children', [])}
 v3 = lambda *a: np.array(a, float); un = lambda v: v/max(1e-9, np.linalg.norm(v)); rad = math.radians
@@ -405,6 +406,29 @@ cb0['tr'] = (12, 30, 0)
 CARB = carinho(cb0, .40, -2, no_joelho); CARJ = carinho(P(cb0, tr=(11, 21, 0)), .57, -2, no_joelho); CARK = carinho(P(cb0, tr=(10, 12, 0), cab=(0, 15, 0)), .74, -2, no_joelho); CARM = carinho(cm0, .74, -2); CARA = carinho(ca0, 1.0, -2); CARG = carinho(cg0, 0, -2, frente=True); CARG[1]['frente'] = True
 CLIPES.update(carinho_baixo=CARB, carinho_joelho=CARJ, carinho_joelho_alto=CARK, carinho_medio=CARM, carinho_alto=CARA, carinho_gigante=CARG)
 
+# ---------- montado: sentado no braco do soulmonster. Origem = assento; a mao esquerda segura a ombreira, com o ponto medido na montaria quadro a quadro (mascotes/montaria.py)
+def montado(tb, corre=0., anda=0.):
+    x = np.array(tb['t']); D = x[-1]; sb = np.array(tb['sobe']); COX, CAN = np.linalg.norm(T0[HB['leftLowerLeg']]), np.linalg.norm(T0[HB['leftFoot']]); o = []; ZQ = -.095+max(0, .43-AR)*.8; CUR = AR < .41; QX = -.05 if CUR else .045 if LQ > .22 else 0.; PEN = 6. if CUR else 0.      # coxa curta senta mais na beirada, para a canela descer livre
+    ac = np.gradient(np.gradient(np.r_[sb[-4:-1], sb, sb[1:4]], D/(len(x)-1)), D/(len(x)-1))[3:-3]; ac = np.clip(ac/9.8, -1., 1.)*(.022 if corre else .010 if anda else 0)      # o corpo afunda quando o braco sobe
+    af = .06+(LQ-.17)*.5; so = {'e': -1, 'd': 1}
+    def corpo(i):
+        f = i/(len(x)-1); s1 = lambda k, d=0.: math.sin(2*math.pi*(f*k+d)); k = 2 if corre or anda else 1; w = 1.3 if corre else 1. if anda else .55; q = P(N, pl=1., quad=(QX/LP, 0, ZQ/LP))
+        q.update(rq=(0, -4+7*corre, 0), tr=(4*anda*s1(1), 3+13*corre+1.8*w*s1(k, .1), 2.2*anda*s1(1, .25)+PEN), cab=(16-10*corre+(9*s1(1, .2) if k == 1 else 0), 1-3*corre+1.6*w*s1(k, .3), -PEN*.8), face=dict(mouthSmileLeft=.55, mouthSmileRight=.55, jawOpen=.10+.22*corre, browInnerUp=.25) )
+        for n, d, abre in (('e', 0., .02), ('d', .5, .05)):      # pernas soltas, uma um pouco a frente da outra; na corrida o vento leva os pes para tras
+            b = (.030+.040*(corre+anda))*s1(k if corre else 1, d); q['lp_'+n] = (so[n]*(af+abre-.06)/LP, -(CAN*(.93-.10*corre)+.012)/LP, (-(COX*.97)+CAN*(-(.24+.16*corre+.16*CUR)*(n == 'd')+.14*corre)-b)/LP); q['lr_'+n] = 16+4*corre+10*b/.07; q['jl_'+n] = (so[n]*(.16+.4*max(0, LQ-.2)), .32, -1)
+        return q, ac[i]
+    def senta(q):                                      # coxa e quadril encostam no assento
+        v = pele(*resolve(q)[:2]); g = de('hips', 'leftUpperLeg', 'rightUpperLeg') & (np.abs(v[:, 2]) < .13); return v[g][:, 1].min()
+    q0 = corpo(0)[0]; y = 0.
+    for _ in range(4): z = q0['quad']; y -= senta(q0)+.012; q0['quad'] = (z[0], y/LP, z[2])
+    J = resolve(q0)[2]; om = J['leftUpperArm']; no, NOR = next(((np.array(p), np.array(n)) for p, n in zip(tb['mao'], tb['normal']) if np.linalg.norm(np.array(p)-om, axis=1).max() < AR*1.02), (np.array(tb['mao'][-1]), np.array(tb['normal'][-1])))
+    for i in range(len(x)):
+        q, a = corpo(i); q['quad'] = (QX/LP, (y-a)/LP, ZQ/LP); n = un(NOR[i]); d = un(v3(-.6, 0, .5) if CUR else v3(-.55, 0, -.35)); d = un(d-n*(d@n)); q.update(ch_e=1., mc_e=tuple((no[i]+n*(.030*ESC)-d*.070*ESC)/LP), md_e=tuple(d), mn_e=tuple(-n), co_e=(-1, -.3, -.6) if CUR else (-.25, -1, -.45), dedos_e=26.+16*corre, abre_e=6.)
+        _, _, J, W = resolve(q); k, h = J['rightLowerLeg'], J['hips']+W['hips']@T0[HB['rightUpperLeg']]; e = un(k-h); up = un(v3(.10, 1, .05)-e*(v3(.10, 1, .05)@e)); q.update(ch_d=1., mc_d=tuple((h+(k-h)*.66+up*(.072+.05*max(0, LQ-.18)+(.05 if LQ > .22 and not CUR else 0))*ESC*1.05)/LP), md_d=tuple(un(e+v3(-.45, -.1, 0))), mn_d=tuple(-up), co_d=(1, -.3, .5), dedos_d=22.); o.append(q)
+    o[-1] = o[0]; return (x, o), dict(repete=True, assento=True)
+_mt = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'montaria.json')
+if os.path.exists(_mt): MT = json.load(open(_mt)); CLIPES.update(montado=montado(MT['montado']), montado_andar=montado(MT['montado_andar'], anda=1.), montado_correr=montado(MT['montado_correr'], corre=1.))
+
 # ---------- escrita: trilhas de rotacao, quadril e rosto
 def poe(a, tipo):
     while len(BIN) % 4: BIN.append(0)
@@ -418,7 +442,7 @@ for nome, (ks, ex) in CLIPES.items():
     for q in qs:
         if ex.get('segura') and nome == 'captura': i = len(HQ); f = np.clip((x[i]-.80)*8, 0, 1)*np.clip((2.20-x[i])*8, 0, 1); p = q['mp_d']; q['mp_d'] = (p[0]+.006*f*math.sin(x[i]*2*math.pi*5/.7), p[1]+.008*f*math.sin(x[i]*2*math.pi*6/.7), p[2])      # tremor da forca
         loc, H, J, W = resolve(q); H = H+q.get('dh', 0); LO.append(loc); HQ.append(H); V = pele(loc, H); VS.append(V); JS.append(J); FA.append(q['face'])
-    pousa(LO, HQ, VS)
+    if not ex.get('assento'): pousa(LO, HQ, VS)       # montado: a origem e o assento, nao ha chao
     for loc, H, J in zip(LO, HQ, JS): [RO[i].append(quat(loc.get(i, np.eye(3)))) for i in todos]; V = pele(loc, H); med.append((V[ehum][:, 1].min(), V[:, 1].min(), np.linalg.norm(J['leftHand']-J['rightHand']), J['leftFoot'][1], J['rightFoot'][1]))
     def trilha(no, cam, v, tipo): c = np.ptp(v, axis=0).max() < 1e-5 if tipo != 'PESO' else False; sa.append(dict(input=t1 if c else tt, output=poe(v[:1] if c else v, tipo), interpolation='LINEAR')); ca.append(dict(sampler=len(sa)-1, target=dict(node=no, path=cam)))
     for i, r in RO.items():
