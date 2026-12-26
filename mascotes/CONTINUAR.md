@@ -1,0 +1,348 @@
+# Passagem de trabalho: Soulmonsters em 3D
+
+Para o próximo Claude. Atualizado em 26/12/2026. Leia inteiro antes de modelar.
+
+O trabalho é criar, por código Python, o modelo 3D de cada forma do jogo Soulmonsters: fiel à ficha, em cor chapada de mangá, com 10 caras e 7 animações. A pessoa dona do projeto avalia três mons por vez.
+
+**Resumo de um ciclo:** medir a ficha, escrever `dex/NNN_nome_vivo.py`, gerar, comparar com a arte no visor, corrigir, conferir caras e animações, gravar o carinho, montar a prancha, mostrar e esperar a avaliação.
+
+## 1. Onde estamos
+
+| Item | Situação |
+| --- | --- |
+| Originais do acervo (96) | Todos com versão `_vivo` aprovada |
+| Formas novas aprovadas (12) | 187, 188, 189, 191, 193, 195, 196, 198, 199, 200, 201, 202 |
+| Linha do Leaflynx (`502` a `505`) e montaria do Elyntros | Prontas, sem avaliação da pessoa |
+| Formas do índice ainda sem 3D | **384 de 501** (`python ferramentas/oficina.py faltam`) |
+| Próximo trio, já combinado | **203 Tricórdio, 204 Trincaguarda, 205 Trincasco**: só as fichas foram vistas |
+| Teste no jogo | Nenhum mon `_vivo` foi testado dentro do jogo |
+
+Três avisos sobre números:
+
+- **502, 503 e 504 estão repetidos.** Em `dex/` são Leaflynx, Leapardx e Nagarynx; no índice são Voltabeco, Caraquilha e Cararente. Antes de fazer esses três, pergunte como numerar.
+- 028, 085 a 088, 168 e 949 a 951 já têm modelo, sem número, em `mascotes/` (Rabbito, Dóber, Dobrácula, Dobrim, Dobrinco, Rai, Torrim, Boiote, Grãofo). São do estilo antigo.
+- O índice tem lacunas (não há 206, 208, 210…). Use a lista do comando, não conte de um em um.
+
+**Não mexa em mon aprovado.** Se precisar mudar um módulo comum que ele usa, acrescente uma função nova em vez de alterar a que existe.
+
+## 2. Regras que não se negociam
+
+1. Responda em português do Brasil. Leia também [AGENTS.md](../AGENTS.md): ele vale para o repositório inteiro.
+2. Edite scripts, nunca o arquivo gerado. No máximo 3 gerações ao mesmo tempo.
+3. **Só 3D.** Não proponha Warudo.
+4. Só envie ao git quando a pessoa pedir. O repositório é público: nada de caminhos locais, e-mails, chaves ou código do jogo.
+5. Só personagens originais e nenhum conteúdo sexual. Modelos de outros jogos servem para medir e estudar; nada deles entra no repositório.
+6. Baixar arquivo, instalar programa ou usar outro gerador de imagem ou 3D exige permissão antes.
+7. Diga com franqueza o que não ficou igual à arte e o que não foi testado.
+
+## 3. O que a pessoa gosta e o que já reprovou
+
+Isto veio de reprovações reais. É a parte mais importante do documento.
+
+| Regra | O que aconteceu |
+| --- | --- |
+| **O olho segue a arte.** O anime entra só no traço e no acabamento | Galhombra ganhou olho com branco e cílio e foi recusado; o Raisoberano estava "redondo" |
+| **Boca só se a arte tiver.** Boca em traço é pintura: sem cavidade, sem osso `queixo`, `boca=0` em todas as caras | "você está fazendo cavidades para bocas eles não tem" |
+| **Adulto não tem cara de criança.** Cabeça de 0,12 a 0,22 da altura, olho em fenda, armadura imponente | Lacustrel, Lupunhal e Lupregente refeitos |
+| **Filhote é filhote.** Cabeça grande e baixa, pescoço curto | O Etrupim saiu com pescoço longo |
+| **O focinho segue a espécie.** Felino e morcego têm cara curta; focinho comprido vira lobo | Ossavento e Raisoberano corrigidos |
+| **Cor chapada:** uma cor e uma sombra por material, sem degradê nem brilho | O Elyntros saturado foi recusado |
+| **Corpo do zero, pelas medidas da ficha.** Trocar só a cabeça não resolve | Rabbitknight, Conde e Velocista reprovados e refeitos |
+| **Silhueta forte.** Evolução final parece herói, com cintura fina e formas grandes | "ficou muito fraco", sobre a primeira linha do Leaflynx |
+| **Elmo é elmo.** Descubra na ficha o que é capacete, máscara, pele ou pelo | No Caramund, a parte de cima é capacete e a de baixo é rosto humano |
+
+Ordem de importância das vistas: **frente, depois perfil, por último 45 graus**. Se duas vistas da ficha se contradizem, a frente manda.
+
+Ela costuma responder "Aprovados, siga". Quando aponta um defeito, corrija **só aquilo** e mostre de novo. Não repita uma oferta que ela já ignorou.
+
+## 4. Preparar a máquina
+
+O caminho dos mons usa só Python 3 com `numpy` e `Pillow`; o Blender não entra. Trabalhe de dentro de `mascotes/`:
+
+```bash
+cd mascotes
+python ferramentas/oficina.py            # lista os comandos
+python ferramentas/oficina.py faltam 6   # deve começar em 203, Tricórdio
+```
+
+No Windows com Git Bash:
+
+- `python3` pode não existir e `python` pode não estar no PATH. Ache a instalação e ponha a pasta dela no começo do PATH.
+- Use `PYTHONIOENCODING=utf8`, para os acentos saírem certos em scripts seus. A oficina já faz isso nas gerações.
+- Caminho `/c/...` não funciona dentro de código Python: passe como argumento ou use caminho relativo.
+
+### O visor
+
+`ferramentas/visor/` mostra o mon com o contorno, a luz e o rosto do jogo. Sem isso o julgamento sai errado. **Ele está fora do git**, porque contém código do jogo; existe só no computador onde foi criado.
+
+Se a pasta não existir (outra máquina, clone novo), peça à pessoa a cópia dela. Enquanto isso, `python foto.py saida.png NNN_nome_vivo` dá uma prévia sem o contorno e sem as caras: serve para conferir a forma, não para aprovar.
+
+```bash
+python ferramentas/oficina.py visor liga      # cria .claude/launch.json na raiz do projeto
+python ferramentas/oficina.py visor desliga   # apaga no fim
+```
+
+Depois de `liga`, use `preview_start` com o nome `ver`. A cada nova geração, **navegue de novo** para `http://localhost:8765/`, ou o modelo antigo continua na memória. Em seguida, em `javascript_tool`:
+
+```js
+window.t = [['neutro','espera',0],['neutro','espera',0],['neutro','espera',0]];
+await mostra([
+  {n:'199_tramadraco_cavaleiro_vivo', y:.72, r:.82, z:0, g:[-35,0,-90], q:t},
+  {n:'195_solguarda_vivo',            y:.66, r:.74, z:0, g:[-35,0,90],  q:t},
+  {n:'198_tomoeryu_vivo',             y:.80, r:.88, z:0, g:[-35,0,-90], q:t}], 450)
+```
+
+- Cada linha é um mon; cada item de `q` é `[cara, animação, segundo]`.
+- `y` = altura do centro em metros, `r` = meia altura visível, `z` = centro em profundidade, `g` = ângulos: 0 é a frente, 180 as costas.
+- O último número é o tamanho de cada quadro: **450 para 3 colunas, 270 para 5**, com a janela em 1360 × 1360 (`resize_window`).
+- Guarde variáveis em `window.`, porque `const` não passa de uma chamada para outra. Elas somem quando você navega.
+- Junte navegar, montar e fotografar numa só chamada de `browser_batch`.
+
+Para o rosto, use `r` entre .12 e .30, com `y` na altura do olho.
+
+## 5. O ciclo de um trio, passo a passo
+
+### 5.1 Ver e medir a ficha
+
+```bash
+python ferramentas/oficina.py ficha 203
+python ferramentas/oficina.py regua 203 640,10,1500,380 2
+```
+
+Olhe a ficha inteira primeiro. Depois recorte as vistas com a régua: os números da grade são pixels **da própria ficha**, e são eles que entram no script. Amplie também o rosto (escala 4 ou 5).
+
+Antes de escrever código, anote:
+
+1. Espécie, estágio e o que cada parte é: pele, elmo, pano, corda.
+2. `Y0` (linha do chão), X do centro da frente e X do meio do corpo no perfil.
+3. Para que lado o perfil olha.
+4. Alturas e meias larguras de cabeça, ombro, cintura, quadril, joelho e pé.
+5. Olho: tem branco? Cílio? Qual a inclinação, a forma da íris e da pupila?
+6. Boca: traço, aberta com dentes ou coberta?
+7. As 6 a 8 cores, cada uma com a sua sombra (`python cores.py 203`).
+8. A ação que a ficha mostra: ela vira o ataque.
+
+### 5.2 Escolher de onde partir
+
+Copie a estrutura de um script aprovado do mesmo tipo. Não parta de folha em branco.
+
+| Tipo | Script de exemplo | Módulos |
+| --- | --- | --- |
+| Guerreiro de armadura com arma | `199_tramadraco_cavaleiro_vivo`, `198_tomoeryu_vivo` | `cavaleiro_vivo`, `general_vivo` |
+| Em pé, com boca que abre | `195_solguarda_vivo` | `cavaleiro_vivo`, `rosto_vivo.Cranio` |
+| Criança em pé | `202_tramino_vivo` | `dragao_pipa`, `canino_vivo` |
+| Lobo ou canino em pé | `131_lupunhal_vivo`, `093_etrusvara_vivo` | `lobo_vivo` |
+| Quadrúpede | `189_roscapata_vivo` (com boca), `015_nevagume_vivo` | `canino_vivo` |
+| Potro ou cavalo | `132_luziquino_vivo` | `potro` |
+| Serpente | `034_anaconda_do_retrato_crianca_vivo` | `serpente` |
+| Serpente com braços | `188_rolandor_vivo` | `alado_vivo` |
+| Alado | `193_singravel_vivo`, `030_alvacordo_vivo` | `alado_vivo`, `guerreiro_vivo` |
+| Bebê que flutua | `196_sussurim_vivo`, `201_traminho_vivo` | `voo` |
+| Ave redonda | `075_carquim_vivo` | `vivo.couro` |
+| Pipa | `001_carcara_vivo`, `002_mata_verde_vivo` | `voo` |
+| Inseto de seis pernas | `158_pernalume_vivo` | ossos `meia`, `meia2`, `meia3` |
+| Dama | `078_chavalsa_vivo`, `191_seraf_seda_vivo` | `chas_vivo`, `alado_vivo` |
+
+O [TUTORIAL_ESTILO.md](TUTORIAL_ESTILO.md) tem uma seção com prancha e lições para cada trio já feito. Leia a do tipo que você vai modelar.
+
+### 5.3 Escrever o script
+
+A anatomia é sempre esta. O exemplo completo é `dex/202_tramino_vivo.py`.
+
+```python
+R = ReguaD(.0013, 1000, 770)                 # metros por pixel da ficha, X do meio do corpo no perfil, Y do chão
+K = R.k; p = lambda a, X, Y: tuple(R.p(a * K, X, Y))   # a = distância do meio (vem da frente); X, Y = perfil
+m = Mascote('Tramino', (1024, 1024), 15000, min_tri=300)
+bipede(m, quadril, tronco, cabeca, braco, antebraco, mao, coxa, canela, pe)   # juntas, com p(...)
+m.osso('capa', 'tronco', p(...), True)       # osso extra; True cria o par _E e _D
+
+tronco_(m, R, linhas, (Y_quadril, Y_tronco), pinta)    # corpo numa pele só: (Y, X de trás, X da frente, meia largura)
+cranio(m, R, linhas, cara)                             # cabeça, no mesmo formato
+perna(m, R, ossos, linhas, juntas, pinta)              # braço ou perna numa pele só
+# ... armadura, panos, cordas, cauda ...
+
+anima_bipede(m, repouso, golpe, queda, mexe=..., troca=..., cenas=..., extra=...)
+rv.separa_forro(m); rv.margem(m)             # sempre, antes do olho
+OC, NO = rv.pousa(m, cara, x, y, raio)       # ponto da pele e direção do olho
+pinta, KO, OLHO = amendoa(...)               # o olho
+MED = rv.medidas(...); MED['olho'] = rente(...)
+CARAS = rv.caras(dict(abre=1.5, bravo=.55, pupila=.5, boca=0, sorriso=0), bravo=dict(bravo=1.3))
+if __name__ == '__main__': sys.exit(grava(m, __file__, pinta, MED, CARAS, folga=2))
+```
+
+Convenções que confundem:
+
+- **Eixos:** +x é o lado esquerdo do mon (`_E`), +y é para cima, +z é a frente. A mão direita (`_D`) fica em x negativo.
+- **`Regua` ou `ReguaD`:** `Regua` (em `potro.py`) quando o perfil da ficha olha para a **esquerda**; `ReguaD` (em `canino_vivo.py`) quando olha para a **direita**.
+- **No visor:** para o perfil ficar como na ficha, use g = −90 com `ReguaD` e g = 90 com `Regua`.
+- **`par=True`** espelha a peça. Peça de um lado só leva `par=False`.
+- **Pintura:** é uma função que recebe `t` (`t.x`, `t.y`, `t.z`, a normal `t.n`, e em `chapa` também `t.c` e `t.r` de 0 a 1). `t.cor(rampa, onde)` pinta; a última vence. Volte para a ficha com `R.X(t.z)` e `R.Y(t.y)`.
+- **Triângulos:** os últimos aprovados têm de 9 mil a 13 mil. Fique abaixo de 15 mil.
+- **O ponto mais baixo toca o chão em todo quadro.** Se uma arma ou fita desce mais que o pé, o corpo inteiro sobe e os pés flutuam.
+
+Imports: `from corpos import *` troca `borda`, `gola`, `dedos` e `mecha` pelos dele. Importe esses quatro de novo, do módulo certo, logo depois. Não use `pes`, `par` nem `empunha` como nome de variável: são funções das cenas.
+
+### 5.4 Caixa de peças
+
+| Preciso de | Função | Onde |
+| --- | --- | --- |
+| Placa com espessura | `chapa` (grade de pontos), `grade` | `armadura`, `general_vivo` |
+| Debrum, fio, cordão | `friso`, `fio` | `armadura`, `guerreiro_vivo` |
+| Pétala, pena, folha | `lamina`, `petala`, `folha_` | `armadura`, `lobo_vivo` |
+| Placa em volta do membro | `meia`, `cano` | `lobo_vivo`, `guerreiro_vivo` |
+| Mão aberta, mão em cabo | `dedos`; `fecha`; `punho_v` (cabo em pé) | `guerreiro_vivo`, `alado_vivo` |
+| Pé com armadura, pata | `pe_armado`; `patas`, `pata` | `general_vivo`, `lobo_vivo`, `canino_vivo` |
+| Cara de fera em relevo, cabeça de fera | `mascara`; `fera` | `general_vivo` |
+| Ombreira de dragão, capa rasgada, cristal | `ombro_dragao`, `capa_rasgada`, `cristal` | `cavaleiro_vivo` |
+| Nó de corda grande, nó pequeno | `no_laco`; `no_bola` | `armadura`, `cavaleiro_vivo` |
+| Forro de outra cor | `forro` | `cavaleiro_vivo` |
+| Pano em pontas, asa de pano, asa em leque | `manto`, `asa`, `leque_` | `lobo_vivo`, `general_vivo`, `alado_vivo` |
+| Trança | `tranca` | `etrusco` |
+| Chifre, mecha, labareda | `mecha`; `chifre` | `potro`, `general_vivo` |
+| Bola, elipse | `elip`; `no` (de `feras`) | `vivo`, `feras` |
+| Arma ou escudo sempre em pé | `nivela(m, osso)` | `corpos` |
+| Saia que acompanha as pernas | `saia_segue` | `lynx` |
+
+Para saber os parâmetros, leia a docstring e veja um uso: `grep -n "capa_rasgada(" dex/*_vivo.py`.
+
+### 5.5 Rosto
+
+**Sem boca que abre (a maioria):** pele fechada, traço da boca pintado, `boca=0` em todas as caras. `rv.caras` põe `boca` em várias delas, então zere no fim:
+
+```python
+for c in CARAS.values(): c['boca'] = 0
+```
+
+**Com boca que abre:** só se a ficha mostrar. Osso `queixo` filho de `cabeca`, modelado **de boca fechada**, com céu da boca, língua e dentes, e `rv.fecha_boca(m)` depois das animações. Exemplos: `195_solguarda_vivo`, `189_roscapata_vivo`.
+
+**Olho:** `amendoa` faz o olho sem branco, em folha; `rente` o encosta na pele. `abre` fica perto de 1,45 a 1,6 nesse tipo. `pupila=0` deixa o olho todo preto; use de .3 a .5, ou .02 a .12 em olho de luz. Olho redondo de filhote, com branco: siga o Hiponilo (`009_hiponilo_vivo.py`), com `abre` perto de 1,95.
+
+As 10 caras: neutro, feliz, animado, bravo, triste, assustado, desconfiado, piscadinha, dormindo, ferido.
+
+### 5.6 Animação
+
+`anima_bipede`, `anima_quadrupede`, `anima_voa` e `anima_rasteja` já fazem espera, andar, ataque, dano, vitória e queda. Personalize pelo menos o ataque, a partir da ação da ficha:
+
+- `cenas=dict(ataque=f)` troca a cena inteira. `f(Z, pn)` recebe a pose de espera e devolve `cena((0, Z), (.26, arma), (.48, bate, 'bate'), ..., (1, Z))`. A chegada pode ser `suave`, `cai`, `bate` ou `reto`.
+- `troca=dict(andar=lambda f: {...})` impõe só alguns ossos. `extra` soma por cima. `mexe` balança peças soltas.
+- Chaves da pose: osso = ângulos em graus `(x, y, z)`; `baixa` = quanto agacha; `leva` = avanço do corpo; `**pes((x, y, z, ponta), (...))` = onde cada pé fica plantado.
+- `aponta(m, 'D', cima, frente)` dá as direções do braço e do antebraço; `mira` faz o mesmo em direções do mundo.
+- Em peça pendurada, ângulo x positivo leva a ponta para **trás**. Use isso para tirar rabiola e saia do chão em pose baixa.
+
+### 5.7 Gerar
+
+```bash
+python ferramentas/oficina.py gera 203_tricordio 204_trincaguarda 205_trincasco
+```
+
+"APROVADO: 0 erros" quer dizer que a malha está certa. **Não diz nada sobre a aparência.**
+
+### 5.8 Comparar e corrigir
+
+Abra a ficha e o visor lado a lado, nesta ordem:
+
+1. 45 graus, frente e perfil. Depois costas e o outro 45 graus.
+2. Rosto ampliado, de frente, de lado e a 35 graus.
+3. As 10 caras, em duas linhas de 5.
+4. Momentos de cada animação: andar 0 e .3; ataque em 3 ou 4 tempos; dano .2 e .45; vitória 0 e .5; queda .7, 1.3 e no fim.
+5. O mon novo ao lado de dois aprovados, para ver se parecem do mesmo jogo. O visor só abre `.glb` que esteja em `ferramentas/visor/`: `gera` copia sozinho; os outros, copie de `dex/`.
+
+Pergunte sempre: a silhueta em preto seria reconhecida? Existe alguma peça que a arte não tem? Falta alguma? Algo fura, flutua ou entra no chão?
+
+Conte com duas ou três rodadas. Ajuste os scripts com `troca`, que falha se o trecho não existir exatamente uma vez.
+
+### 5.9 Carinho e conferência final
+
+Gerar de novo **apaga** o clipe `carinho`. Grave por último:
+
+```bash
+python ferramentas/oficina.py carinho 203_tricordio 204_trincaguarda 205_trincasco
+python ferramentas/oficina.py confere 203_tricordio 204_trincaguarda 205_trincasco
+```
+
+- "sem lugar para a mão em [3.5] m" é um limite aceito em mon alto: conte à pessoa e siga.
+- Orelha solta que atrapalha a mão: `SEM="orelha"` antes do comando.
+- `carinho.json` ainda não lista os mons `_vivo`. Os dados deles estão no `extras` do clipe, dentro do `.glb`.
+
+### 5.10 Mostrar
+
+Tire duas fotos de tamanho 450, com os três mons na mesma ordem: a primeira com 45 graus, frente e perfil; a segunda com costas, feliz e bravo. Depois:
+
+```bash
+python ferramentas/oficina.py prancha tutorial/estilo_52_nomes.jpg FOTO1 FOTO2 203:x0,y0,x1,y1 204:... 205:...
+```
+
+FOTO1 e FOTO2 são os arquivos que a captura de tela do navegador salva; o caminho aparece no resultado dela. As quatro medidas são o recorte da arte colorida na ficha. A última prancha é a 51. **Olhe a prancha pronta antes de enviar.**
+
+Na mensagem, diga: o que cada um tem, as diferenças que sobraram em relação à arte, os limites encontrados e que nada foi testado no jogo.
+
+### 5.11 Registrar
+
+1. `TUTORIAL_ESTILO.md`: seção nova com a prancha e de 3 a 5 lições, marcada "(aguardando avaliação)". Troque para "(aprovado)" quando ela aprovar.
+2. `GUIA.md`: acrescente os números ao Lote 9.
+3. Este arquivo: atualize a seção 1.
+4. Sua memória, se tiver: o que foi aprovado e o que está pendente.
+5. `python ferramentas/oficina.py visor desliga`.
+
+## 6. Defeitos que voltam e como resolver
+
+| Sintoma | Causa e solução |
+| --- | --- |
+| O avesso da capa ou do capuz repete a frente | `chapa` espelhada: crie um `forro` separado, com a grade inteira. Peça sem espelho: pinte `t.c > .995` |
+| O forro atravessa o pano | Afaste pela normal do pano, não só em z |
+| Nó de corda vira borrão | Pequeno: `no_bola`. Grande: `no_laco` com raio grande e fio fino |
+| Mecha ou chifre torce | Tubo com `frente` fixa, ou com `corte` igual ao produto da direção pelo lado |
+| Os pés flutuam na queda | Arma em pé: deite aos poucos |
+| Rabiola ou saia entra no chão | Suba com ângulo x positivo na cena, ou `saia_segue` |
+| Cabeça de fera no ombro parece mão | Chifres deitados para trás, focinho curto, eixo perto de `(-.65, -.27, .71)` |
+| Ombreira de dragão parece cavalo | Olho em fenda e seis pares de espinhos para trás |
+| Olho some em máscara clara | Pinte antes uma amêndoa escura, um pouco maior |
+| Olho solto no perfil | Não achate demais a normal; confira a direção de `pousa` |
+| Corpo fura a faixa do peito | Mais colunas (17) e `rente_` |
+| Risco cinza no rosto | Faltou `rv.margem(m)` ou `folga=2` |
+| "malha assimétrica" | Peça de um lado só sem `livre=True` ou `par=False` |
+| "ossos sem peça" | Osso criado e não usado |
+| Elmo parece boina | Quina no meio da frente, sem suavizar, ou testa e queixo em placas separadas |
+
+## 7. Notas para o próximo trio
+
+São primeiras impressões das fichas. Nada foi medido nem modelado. Nas três, o perfil olha para a **esquerda**: use `Regua`.
+
+**203 Tricórdio (Adulto, Fogo).** Guardião canino em pé, de armadura laranja, vinho, ouro e ameixa.
+- Elmo com máscara clara, orelhas e flor-de-lis no topo. **Sem boca:** o que se vê é capacete.
+- As ombreiras são duas cabeças de cão diferentes: a da mão da lança tem a boca fechada; a da mão do escudo rosna, com dentes. São enfeite: não abrem.
+- Peito em coração com gema turquesa, três chaves na cintura, saiote em pontas, rabiola trançada com três losangos.
+- Lança com ponta em losango e escudo em forma de pipa, apoiado no chão. Ataque: estocada comprida com a lança na horizontal.
+- Partida: `198_tomoeryu_vivo` para corpo, saiote, trança e arma em pé.
+
+**204 Trincaguarda (Jovem, Fogo).** Cérbero de quatro patas, mesma paleta.
+- Três cabeças de tamanhos diferentes: a do meio é maior e mais alta, e as outras olham para os lados. A do meio mostra os dentes; as laterais têm boca em traço.
+- **Decida cedo como as três terão expressão.** O sistema do rosto desenha um plano de olho espelhado, para uma cabeça. A saída mais simples é rosto vivo na do meio e olhos pintados, sérios, nas laterais. Conte isso à pessoa.
+- Cauda trançada, curvada sobre o dorso, com três pontas de lança. Peitoral em coração e braceletes.
+- Partida: `189_roscapata_vivo` e a cabeça de `093_etrusvara_vivo`.
+- Faça junto com o Tricórdio: cores, coração, chaves, trança e losango cabem num módulo da família.
+
+**205 Trincasco (Criança, Vento).** Besouro de seis patas, casco em cúpula roxo com ondas rosadas e faixa rosa no meio.
+- Chifre claro que nasce da aba do capacete. Duas presas curvas ao lado da boca.
+- Olhos verdes em meia-lua, severos, com moldura vermelha. A arte mostra a boca aberta com língua: aqui a boca se justifica, pequena.
+- Patas em gancho, vermelhas em cima. Ataque: bate a borda do casco no chão.
+- Partida: `158_pernalume_vivo` para as seis pernas; `anima.Pernas` já move o par do meio.
+
+## 8. Git
+
+- Trabalhe na branch `ambiente-blender-53`. Só faça commit, envio ou junção à `main` quando a pessoa pedir.
+- Antes do commit, na raiz: `python limpar_blend.py --gravar` e uma busca por caminhos locais, e-mails e chaves nos arquivos novos.
+- A `main` tem arquivos de concepts que a branch não tem. Para juntar, faça merge; nunca sobrescreva a `main`. Depois confira se nada ficou de fora.
+- Se o git estiver sem autor configurado, use as variáveis de ambiente `GIT_AUTHOR_*` e `GIT_COMMITTER_*` com os dados do último commit, sem mudar a configuração.
+
+## 9. Onde ler mais
+
+| Arquivo | Para quê |
+| --- | --- |
+| [TUTORIAL_ESTILO.md](TUTORIAL_ESTILO.md) | Rosto vivo e lições de cada trio. O mais útil no dia a dia |
+| [GUIA.md](GUIA.md) | Método da pele, animação, acervo e erros antigos |
+| [TUTORIAL.md](TUTORIAL.md) | Medir pela prancha, com exemplo completo |
+| [../docs/GUIA_PARA_AGENTES.md](../docs/GUIA_PARA_AGENTES.md) | As personagens humanas (Kaela, Kael, Bento) |
+| `refs/soulmons-501/Indice.csv` | Nome, estágio, elemento e família de cada forma |
+
+Quando este documento e um guia antigo discordarem sobre os mons `_vivo`, vale este.

@@ -12,6 +12,7 @@ Personagens 3D cel shading para VTuber, geradas por código no Blender e exporta
 - `vtuber/forma.json`, `kael/forma.json` e `bento/forma.json` guardam as escolhas feitas no editor (`Editor.bat`, `Editor_Kael.bat` e `Editor_Bento.bat`). Não troque esses valores sem a pessoa dona do projeto pedir.
 - Mudou `pintar_roupa.py`? Rode `python pintar_roupa.py` antes.
 - Olhe as imagens geradas. O validador confere a estrutura, não a aparência.
+- Vai continuar os Soulmonsters? Comece por [mascotes/CONTINUAR.md](mascotes/CONTINUAR.md).
 - **Foco atual: só o 3D.** Não proponha nem inicie o teste no Warudo; ele só entra quando a pessoa dona do projeto pedir.
 - Diga o que não foi testado. Até agora, nada foi aberto no Warudo.
 - Mantenha a personagem abaixo de 100 mil triângulos.
