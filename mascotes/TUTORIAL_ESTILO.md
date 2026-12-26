@@ -342,4 +342,285 @@ Ponto de partida, ainda sem teste no jogo: 3.000 a 4.000 para árvore perto do c
 - **`gamba_vivo.py`**: cabeça comum ao 098 e ao 101. O focinho tem de afinar até a luneta; cara chata com um tubo colado não funciona.
 - **Olho do bebê sem branco**: placa em amêndoa, menor que a íris do jogo, então o âmbar a enche inteira.
 
+### Família do Azulim (aprovado)
+
+![Arte, antes e agora: Azulineo, Azulígero, Azulume e Azultor](tutorial/estilo_22_azulim.jpg)
+
+`azul_vivo.py` guarda o que os quatro têm em comum: cores, cabeça de garça, bico e penacho.
+
+- **Cor da família toda de uma vez:** `dois(rampa, sombra, cor)` troca a rampa por uma cor e uma sombra antes de carregar o corpo antigo. O original não muda.
+- **Avesso da asa:** pinte cada cor na própria sombra (`avesso`). Multiplicar a imagem por 0,75 deixa o creme acinzentado.
+- **Pena de papel some de lado:** use `pluma`, que tem volume, e afine a ponta. Pena larga e redonda vira crista de galo.
+- **Máscara de coruja:** puxe os pontos da própria cabeça para fazer os cantos. Placa colada parece tábua.
+- **Bico em gancho:** faça a curva em muitos anéis pequenos; virada brusca dobra a ponta.
+- **Pálpebra dentro de máscara escura:** deixe-a na cor da máscara. Mais clara, vira uma bolha.
+
+### Avelince, Avelince bebê e Orelavela (aprovado)
+
+![Avelince, bebê e Orelavela](tutorial/estilo_23_avelince_orelavela.jpg)
+
+- `vivo.py` reúne o que serve para qualquer mon que parte do corpo antigo: `corpo` (executa o script original com trocas), `dois`, `fina`, `avesso`, `leva`, `afim`, `eixos`, `olho`, `grava`. Importe por último: `voo` e `armadura` têm funções com os mesmos nomes.
+- **Mancha solta na vela:** a folha é torcida, e o verso atravessa a frente. `fina(G)` dobra a grade de 3 colunas e resolve; o degrau na borda pintada some junto.
+- **Felino que parece lontra:** a massa larga estava na altura da boca. Suba o centro do crânio para perto do olho e deixe só o focinho estreito na linha da boca. A franja em pontas fecha a testa.
+- `proporcao` mexe na cabeça depois de pronta: monte a cabeça dentro do corpo e use `afim` para levar olho e boca às medidas finais.
+- Rosto em pelo escuro: pinte a pálpebra um tom acima, em amêndoa, senão o olho fechado some.
+- Carinho da Orelavela: rode com `SEM=orelha`, para a mão não cair na orelha solta.
+
+### Raiatar, Rabiolava e Lunim (aprovado)
+
+![Raiatar, Rabiolava e Lunim](tutorial/estilo_24_raiatar_rabiolava_lunim.jpg)
+
+- **Fita que parece perna:** peças separadas por osso marcam a emenda, e a direção da largura invertia nas curvas. `vivo.fita` faz a rabiola inteira, com peso suave entre os ossos, e não inverte.
+- **Olho sem branco:** `vivo.amendoa` põe a folha em amêndoa e devolve as medidas. Grave com `folga=2`; com `tudo=True` o jogo desenha o olho com branco por cima.
+- Olho em máscara escura: pinte o cílio na pele em volta e a pálpebra um tom acima da máscara.
+- Linha da boca: pinte na borda do queixo, não no crânio. No crânio ela vira linha dupla quando a boca abre.
+- Folha de pano com frente e verso diferentes: use duas folhas (`Plano`), porque o tubo repete meia frente no verso.
+
+### Rabbitknight, Conde e Velocista (reprovado: refazer o corpo)
+
+![Rabbitknight, Conde e Velocista](tutorial/estilo_25_rabbitknight_conde_velocista.jpg)
+
+- **Riscos pretos no rosto são dobras da malha.** Aparecem quando a testa e o focinho se encontram num degrau. Recue a massa da testa, baixe a `solda` do `Cranio` e espace por igual os anéis da frente.
+- **Rosto torto com desenho simétrico:** a diagonal dos quadrados ia para o mesmo lado nas duas metades. Use `m.pecas[-1]['espelho'] = True` no crânio.
+- **Viseira que cobre a boca** (Rabbitknight) vai no osso `queixo`: ela desce quando ele fala. Abertura pequena, senão descola do rosto.
+- **Olho em fenda** (Conde): incline a amêndoa uns 40° e feche o neutro (`abre` .78). As caras de susto abrem de volta.
+- **Boca pequena:** língua em tubo aparece com a boca fechada. Pinte a língua no fundo da boca.
+
+### Conde da Última Hora do zero (aprovado)
+
+![Conde refeito do zero](tutorial/estilo_26_conde_do_zero.jpg)
+
+- **Régua por cima da ficha antes de modelar.** Recorte cada vista, trace uma grade em unidades do modelo e leia as juntas, larguras e pontas direto no desenho.
+- **Capa inteira** (`manto` no script): um pano só, com peso suave entre `tronco`, `capa` e `saia`. Duas metades em ossos separados abrem no meio e viram tiras.
+- **Mecha com sombra de um lado só é lâmina, não tubo.** O tubo repete a mesma pintura nas duas metades; a lâmina tem a coluna 0..1 inteira. Poucas mechas em S, com a parte mais larga antes do meio.
+- **Chevrons das costas e capa usam a mesma superfície** (`costa`), cada camada um pouco mais para fora.
+- **Cauda da casaca abre na diagonal, longe da canela.** Encostada na perna, ela vira calça larga.
+
+### Velocista Relâmpago do zero (aprovado)
+
+![Velocista refeito do zero](tutorial/estilo_27_velocista_do_zero.jpg)
+
+- **Rosto quase humano não é soma de formas.** Somar bolas deixa um vinco ao lado do nariz e vira focinho. A classe `Face` do script desenha a cabeça por seções: altura do topo, da maçã do rosto e do queixo, e meia largura, em cada z.
+- **Sem cavidade nem mandíbula em quem não tem boca que abre.** Antes de modelar, veja se a boca da arte é só um traço. Se for, a pele fecha inteira, a boca é um traço curto pintado na textura e as medidas vão sem `boca` (o traço do jogo pula o meio do rosto, foi feito para focinho). A expressão fica nos olhos.
+- **Todos os anéis com a mesma divisão até a ponta do nariz.** Se a divisão muda na linha do lábio, a malha torce e aparece um risco.
+- **Em cano fechado (`chapa` em volta do membro), a frente e o verso dividem a mesma pintura.** `t.u > .60` ali escurece um lado do membro. Pinte pelo ângulo em volta do eixo.
+- **Boca de bota e manopla em bico**: `cano` recorta a primeira linha por ângulo, numa peça só.
+- **Saiote com osso próprio na cintura** (`fralda`, `rabada`) e `saia_segue`: abre com a corrida. Preso na coxa, ele dobra junto com a perna.
+
+### Rabbitknight do zero (aprovado)
+
+`dex/164_rabbitknight_vivo.py`, prancha `tutorial/estilo_28_rabbitknight_do_zero.jpg`.
+
+- **A máscara cobre a boca: o modelo não tem boca nenhuma.** A expressão fica só nos olhos.
+- **Olho em cunha:** o olho padrão é alto e redondo. Para deitar, divida o eixo do lado (`eixos(NF, GIRO)[0] / LAR`, com `LAR` 1,75), diminua `KO` e feche a pálpebra (`abre` .66). Meça o giro no desenho de frente: o plano do olho virado para o lado já inclina o traço, por isso 17 graus no código viram uns 35 na tela.
+- **Argola é um tubo de seis anéis em volta do braço**, não um `friso` fechado: o friso deixa a emenda à vista no perfil.
+- **Bola lisa** (`esfera`): tubo com sete anéis por latitude. A `bola` comum fica facetada de perto.
+- **Compare na pose de espera**, não só parado de braços caídos: é a pose da arte.
+
+### Mestre dos Fios, Plumico e Rasapena do zero (aprovado)
+
+![Arte, antes e agora do Mestre dos Fios, Plumico e Rasapena](tutorial/estilo_29_mestre_plumico_rasapena.jpg)
+
+`dex/135`, `163` e `176_*_vivo.py`. Dos originais só vieram as animações. Os três têm boca ou bico fechado: nenhuma cavidade.
+
+- **Corpo de pipa:** um corte por altura, com três tabelas (lado, frente, costas). Frente cheia, quina do lado e costas em cumeeira. Nas pontas, o recuo do corte precisa ir a zero junto com a largura, senão a ponta entorta.
+- **Pena grossa:** curva de três pontos que afina até a ponta. Pena que incha no meio vira pétala.
+- **Ponta creme na bochecha é peça, não só pintura:** de frente, a pintura some na curva da cabeça e o rosto fica redondo.
+- **Pálpebra da cor do contorno, não da máscara:** pálpebra creme sobre a pele escura do olho vira um buraco branco quando ele fecha.
+- **Osso sem peça reprova no validador:** se o corpo é inteiriço, deixe uma peça mínima escondida nele, para não perder a animação original.
+
+### Pipas: Carcará, Mata Verde e Gata lunar bebê do zero (aprovado)
+
+![Arte, antes e agora do Carcará, Mata Verde e Gata lunar bebê](tutorial/estilo_30_pipas.jpg)
+
+`dex/001`, `002` e `102_*_vivo.py`. Dos originais só vieram as animações. Bico e bocas fechados, sem cavidade.
+
+- **O perfil decide a pipa:** Carcará e Mata Verde têm frente cheia e costas quase retas; na Gata as quinas do lado vão para trás e as costas são uma pirâmide. O corte por altura ganhou uma tabela para a profundidade da quina.
+- **Olho em bloco preto:** folha convexa rente à pele, como no Brotim. A sobrancelha é pintada no rosto, porque a folha não aceita contorno côncavo. A cor da folha é mais clara que a pele (`ffffe2`), pois o jogo escurece a pálpebra.
+- **Peça de um lado só** (remendo, orelha caída): use o osso já com o sufixo, `asa_E` ou `orelha_D`, e `livre`.
+- **Tubo repete a pintura nos dois lados do eixo `frente`:** para pintar metade clara e metade escura, vire o `frente` para o lado.
+
+### Aves redondas: Carquim, Cristim e Platyx do zero (aprovado)
+
+![Aves redondas](tutorial/estilo_31_aves_redondas.jpg)
+
+Corpo gordo feito em tubos separados mostra a emenda na barriga. Os três usam agora `couro` (em `vivo.py`): uma grade só da cabeça ao quadril, com peso dividido entre os ossos.
+
+- **`couro(m, ossos, G, W, pinta)`**: `G` é a grade da metade +X, `W` o peso de cada ponto em até 3 ossos. `degrau(y, a, b)` faz a passagem suave. A sombra vai por altura (`t.y`), não por osso.
+- **`almofada(G, esp)`**: fecha uma grade em volta, com espessura. As asas de bolso do Carquim são uma almofada que dobra em três ossos.
+- **`cinto(...)`**: cano deitado em volta do corpo. O `friso` torce quando o fio vira para trás e deixa falhas pretas.
+- **Costura fina no peito**: `placa` sem espessura, a .0065 da pele. Com `friso` ela ganha contorno dos dois lados e vira linha dupla.
+- **Raiz das penas**: um punho da cor do corpo, no mesmo osso da asa, esconde a raiz quando o braço estica (Cristim).
+- **Peça de um lado só** (remendo, estilingue): conferir na ficha de que lado fica. A direita da imagem de frente é +X.
+- Os três têm bico fechado: `boca` = 0 em todas as caras, sem cavidade.
+
+### Pequenos: Raio de Sol, Nozinho e Infusim do zero (aprovado)
+
+![Pequenos](tutorial/estilo_32_pequenos.jpg)
+
+- **Corda trançada (Nozinho)**: cada volta é um tubo achatado e fechado. O caminho é o corte da bola por um plano (`tira(n, d, w, sobe)`), e `sobe` diz qual passa por cima. O vão do rosto sai da escolha dos planos: a inclinação em z afasta a tira do rosto na frente e a leva ao meio nas costas.
+- **Rosto fora do centro na ficha**: o jogo espelha o olho, então o rosto fica no meio e só as tiras são assimétricas.
+- **Capuz-pipa (Raio de Sol)**: um pano é uma `chapa` em triângulo, com cor clara e sombra próprias. Não usar `pano` com forro escuro: o forro aparecia por fora.
+- **Olho sem branco em pele clara (Infusim)**: `amendoa(..., oval=True)` dá a pintura, mas a folha tem espessura e ganha contorno quando o olho fecha. Trocar por `placa` na cor da pele, com a mesma pintura.
+- **`elip`**: bolinha oval lisa, para dedo, nó e conta. **`couro`** aceita agora 1, 2 ou 3 ossos.
+- **Grade fechada em volta** (xícara): começar em 180 graus, para a emenda ficar nas costas.
+- **Bolas com tiras em relevo muito finas** brigam com o contorno. Na mão do Nozinho, a volta é pintada.
+- Boca pintada nos três, `boca` = 0, sem cavidade.
+
+### Corpo comprido: Jarabrasa, Folhante e Hipomoranga do zero (aprovado)
+
+![Corpo comprido](tutorial/estilo_33_corpo_comprido.jpg)
+
+- **Olho inclinado que fecha direito**: `rente(m, OC, NO, A, B, giro, k, reto)`, depois de `amendoa`, separa o giro da forma do olho do giro da pálpebra (`reto`). Com os dois iguais e mais de uns 15 graus, a cara feliz parece brava. A folha também perde a espessura, e o olho fechado não deixa contorno. Em cabeça curva, baixar `sobe` (.003) para ela não passar da silhueta.
+- **Argola fechada (Hipomoranga)**: `anilha` faz um tubo com `frente` no eixo do aro e `corte` para fora. O `friso` fechado torce e abre falhas pretas.
+- **Abóbora de gomos**: um `molde` só, com o raio afundando em cada fenda (`fenda(g)`), e as linhas pintadas no mesmo ângulo. Nove gomos põem um no meio da frente e uma fenda no meio das costas.
+- **Asa de morcego**: `morcego(o, raízes, pontas, ...)` abre um pano côncavo entre varetas vizinhas; a barra clara é larga no meio e some nas pontas.
+- **Cabeça de focinho em tubo**: seções ao longo do focinho (z), não anéis por altura.
+- **Seda dobrada (Jarabrasa)**: sombra em triângulos por trecho da fita (`t.v` e `t.u`), poucos e grandes.
+- **Crista e capelo**: as penas dos lados ficam estreitas de frente e longas para trás; largas, viram capacete e tapam o capelo.
+- Sem boca ou boca só em traço, `boca` = 0, sem cavidade. O furo do focinho da Hipomoranga é da arte.
+
+### Serpentes: Anaconda do retrato bebê, criança e Najarcal bebê do zero (aprovado)
+
+![Serpentes](tutorial/estilo_34_serpentes.jpg)
+
+Ferramentas novas em `serpente.py`:
+
+- **`Corpo(m, ossos, juntas, P, barriga)`**: um tubo só, com pesos que passam de um osso para o outro, então o pescoço dobra sem emenda. `barriga` é a direção da barriga em cada ponto. Na pintura, `t.ang` vai de 0 (barriga) a 180 (costas) e `t.s` é o comprimento em metros: oval, losango e sombra saem em medida real, sem esticar.
+- **`vareta(a, b, ang, r, pinta, contas)`**: cano que acompanha a pele no mesmo ângulo e engrossa em cada conta. No rolo deitado, pôr só a do lado de cima.
+- **`no_corda`** (cinco voltas em flor), **`argola`** e **`losango`** (pipa de oito faces planas; em tubo de quatro lados o miolo pintado entorta).
+- **`lente`**: cabeça da linha da Anaconda pela tabela da ficha. A coroa vai para a frente do topo, senão não aparece de frente.
+- **Olho com contorno grosso**: só o rabo do cílio fica pintado na pele. Contorno inteiro fixo vira buraco preto quando o olho fecha. `palpebra` faz a pálpebra continuar o verde da testa.
+- **Capuz em concha (Najarcal)**: duas curvas do perfil, a de fora e a da beira, e a largura lida de frente; `almofada` dá a espessura. O vão entre a cabeça e o gancho do queixo é só forma, sem boca pintada.
+- **Peça de vários ossos de um lado só**: `lowpoly.py` agora respeita `par=False` nas cartas, e a pintura do corpo sai direto da curva (de 2 minutos para 20 segundos).
+
+### Najarcal criança, Brumim e Coromar do zero (aprovado)
+
+![Najarcal criança, Brumim e Coromar](tutorial/estilo_35_najarcal_brumim_coromar.jpg)
+
+- **Contorno da frente vira largura.** A asa do Brumim só tem desenho no perfil; a largura de cada ponto vem do contorno da frente: perto da cabeça manda a profundidade, atrás manda a altura (`X(z, y)`). Assim ela fecha em redoma em vez de virar duas placas retas.
+- **Pano que vira rabiola é uma tira só.** Coluna e pano de baixo do Brumim são a mesma `vela`; separados pareciam um braço com junta.
+- **Peça par que encosta no meio** (golas da Najarcal, debrum do Coromar): ponha uma coluna quase no meio e a última um pouco além dele e mais funda. Sem isso aparece um risco preto na emenda.
+- **`chapa` repete a pintura no verso**: `t.u > .5` não é o verso, é metade da frente. Só `almofada` + `couro` separa frente e verso.
+- **Boca aberta só quando a arte tem.** A bocarra da Najarcal é o repouso (a cara negativa fecha o queixo); o sorriso do Coromar é pintado; o Brumim não tem boca.
+
+### Luziquino, Lumevigia e Nebripasso do zero (aprovado)
+
+![Luziquino, Lumevigia e Nebripasso](tutorial/estilo_36_luziquino_lumevigia_nebripasso.jpg)
+
+- **Potros de casco: `potro.py`.** A `Regua` guarda escala, meio do corpo e chão; tudo é escrito no X, Y lido no perfil. `corpo` faz rabo, tronco e pescoço numa pele só, `perna` faz ombro até o tornozelo com três ossos, `casco` e `mecha` completam. Cores, elmo, peitoral e cauda de ouro da família Lumicerno ficam em `lumicerno_vivo.py`.
+- **Placa que cruza o meio é inteira, sem espelho** (`par=False`). No peitoral, cruzar as duas metades fez o risco preto piorar.
+- **Pálpebra na divisa de duas cores**: pinte uma folga da cor da pálpebra em volta do olho, só um pouco maior que ele. Sem ela o olho fechado vira um bloco; grande demais, vira mancha de panda.
+- **Sombra da barriga pela altura do contorno**, não pela normal: pela normal ela sai em bloco.
+- **Janela vazada**: cada furo da cúpula do Nebripasso é um anel entre a oval e o quadro em volta, com face de dentro.
+
+### Etrupim, Fiafalso e Lobo em pele de cordeiro do zero (aprovado)
+
+![Etrupim, Fiafalso e Lobo em pele de cordeiro](tutorial/estilo_37_etrupim_fiafalso_lobo.jpg)
+
+- **Caninos: `canino_vivo.py`**, em cima do `potro.py`. `ReguaD` lê perfis que olham para a direita; `pata`, `orelha`, `anel`, `nariz`, `floco`, `rolo`, `remendo`, `pipa` e `leque` servem a qualquer fera de quatro patas.
+- **Filhote não tem pescoço à mostra.** A primeira versão do Etrupim seguia a régua, mas o pescoço fino e liso parecia comprido. Cabeça 14% maior e mais baixa (`Cabeca`, régua só da cabeça), pescoço grosso, juba cobrindo os lados, focinho mais curto e olho maior resolveram. Confira a leitura da idade, não só a medida.
+- **Nariz é peça, não pintura.** Pintado na ponta do focinho vira uma tira alta com risco no meio; um botão (`nariz`) resolve.
+- **Desenho com lado (espiral, metade de cada cor) não vai em `chapa` nem em `elip`**: a pintura delas se repete ou espelha. Use `placa`: um disco para a espiral, um gomo de cada cor na bandeirola, com uma placa de tinta maior por baixo fazendo o contorno.
+- **Manto que cobre as costas** (`inteira`) desce da espinha até a barra em cada lado; ponha uma estação a mais na garupa, onde o corpo fura o pano.
+- **Lã facetada**: `floco` de seis faces e quatro anéis. Com mais anéis vira bolinha.
+
+### Lupisco, Gata lunar jovem e Riscaz do zero (aprovado)
+
+![Lupisco, Gata lunar jovem e Riscaz](tutorial/estilo_38_lupisco_gata_riscaz.jpg)
+
+- **Cauda no plano do perfil**: em `m.tubo` com `tang`, passe `corte=[np.cross(t, V(1, 0, 0)) for t in T]` e não passe `frente`. Com o corte paralelo à frente, os anéis se achatam e a cauda some em pedaços.
+- **Máscara em volta do olho** se pinta no plano do próprio olho (`eixos(NO, GIRO)`, medindo a partir de `OC`), não com polígono no perfil. Assim ela acompanha a pálpebra em qualquer ângulo.
+- **Olho em focinho comprido**: afine o focinho de cima para baixo para a lateral virar para a frente. Girar só a normal do olho faz ele flutuar na silhueta.
+- **Casco de papel**: `inteira` com quatro pontos por estação (espinha, vinco, quina, barra) dá as quinas; uma cor por faceta.
+- **Arte e vista de frente discordam?** A frente manda: a gata não leva o pano magenta do braço, que só aparece na pose colorida.
+
+### Nevagume, Brancofaro jovem e Gata lunar criança do zero (aprovado)
+
+![Nevagume, Brancofaro jovem e Gata lunar criança](tutorial/estilo_39_nevagume_brancofaro_gata.jpg)
+
+- **Olho com branco**: não use `amendoa`. Pinte a cara com `olho_solto` (textura comum), chame `plano(OV, giro)` para as medidas e passe a própria `cara` para `grava`. A expressão desenha branco, íris e pálpebra direto na cabeça.
+- **Corda torcida**: a textura do tubo é espelhada, então listra diagonal pintada vira "V". Incline os anéis (`tang` com um pouco de z) e pinte a listra reta, só por `t.v`.
+- **Tubo a 45°**: passe `corte`; sem ele o lado do anel troca de sinal no meio e a peça vira gravata-borboleta.
+- **Arte sentada, modelo em quatro patas**: uma função `S(x, X, Y)` gira os pontos da ficha para a pose de base, e o clipe de espera devolve a pose da arte. Serve para capa, losango e colar.
+- **Folha do olho mordida embaixo** é folha afundada na pele: suba `sobe` aos poucos (.004 mordia, .011 ficou limpo).
+
+### Araruna, Gevardente e Pernalume do zero (aprovado)
+
+![Araruna, Gevardente e Pernalume](tutorial/estilo_40_araruna_gevardente_pernalume.jpg)
+
+- **Retalho não é listra.** Faixas em ziguezague dando a volta no corpo viram suéter. Na Araruna a cor muda também por setor do contorno, e cada setor começa em outra altura.
+- **Fita em dois ossos:** os dois pedaços acabam no mesmo anel (mesmo ponto, raio, `tang` e `corte`), senão o contorno desenha uma linha na emenda.
+- **Crina em lâminas:** as do meio são largas de frente e as dos lados são achatadas, com pontas separadas. Muitas lâminas gordas viram um bloco.
+- **Orelha inclinada:** se a raiz aparecer dobrada, fixe o eixo dos anéis com `tang` e `corte` iguais em todos.
+- **Chifre curvo:** passe os pontos por `suave` antes do `tubo`; com poucos pontos a curva quebra num degrau.
+- **Boca aberta da arte** (Pernalume) é pintura plana, com língua e dentes, sem cavidade.
+
+### Chaspiral, Bocobasto e Reciforte do zero (aprovado)
+
+![Chaspiral, Bocobasto e Reciforte](tutorial/estilo_41_chaspiral_bocobasto_reciforte.jpg)
+
+- **Lado direito diferente do esquerdo:** `tubo` e `elip` espelham a textura. Para roupa de duas cores, pirulito em espiral ou foice com fio de um lado só, use `sem_espelho` (canino_vivo.py).
+- **`couro` sempre cria o par.** Em peça única, marque `par=False` depois; em peça que atravessa o meio, isso também evita a malha dobrada.
+- **Grade que vai de um lado ao outro:** confira o sinal do lado negativo (`abs(sin)` vezes o lado), senão o validador acusa malha assimétrica.
+- **Divisa em V no braço:** meça pelo ângulo em volta do braço, não pela distância ao meio; assim o V fecha igual na frente e no perfil.
+- **Olho flutuando no perfil:** em rosto redondo, baixe `sobe` (.0045) e use a direção quase real da pele.
+
+### Capibaluarte, Chaspiral Imperial e Chavalsa do zero (aprovado)
+
+![Capibaluarte, Chaspiral Imperial e Chavalsa](tutorial/estilo_42_capibaluarte_imperial_chavalsa.jpg)
+
+- **Peças da família Chaspiral crescida** ficam em `chas_vivo.py`: caracol facetado, cartola, mãos, botas, rabiola com guizo e disco do cetro. O `chapeleira.py` continua só dos originais.
+- **Avesso de `chapa`:** use `t.c > .995`. Com `t.u > .5`, metade da face de fora sai pintada como avesso (saiote, joelheira e aba do chapéu).
+- **Losango pendurado (`tubo` de 4 lados):** a frente é `(0, 0, 1)`; com `(1, 0, 0)` ele fica fino de frente e largo no perfil.
+- **Olho escondido pelo focinho:** o focinho tem de ser mais estreito que a testa, com degrau na altura do olho, para o olho aparecer de frente.
+
+### Etrusvara, Lupregente e Lupunhal do zero (aprovado)
+
+![Arte, antes, agora, frente, costas, rosto, feliz e perfil](tutorial/estilo_43_etrusvara_lupregente_lupunhal.jpg)
+
+Três lobos em pé, refeitos pelas medidas das vistas. As peças comuns ficam em `lobo_vivo.py`:
+
+- `manto`: pano em pontas. Cada coluna leva gola, meio e barra; as colunas ímpares são as pontas. Duas ou três camadas dão o volume do Lupunhal e do Lupregente.
+- `meia`: placa em volta da perna, com bico; `patas`: pé de quatro dedos com garra; `flama`: flâmula com a pegada.
+- Em `couro` (e em `perna`), a normal da pintura não aponta a direção do membro. Para pintar chama ou sombra de um lado, use `volta(t, angulo)`.
+- Mecha que nasce na horizontal torce, porque o eixo dela coincide com o da seção: faça com `m.tubo` e frente `(0, 0, 1)`.
+- Flâmula: vire a face para a frente, onde a arte mostra a pegada, mesmo que ela afine no perfil.
+
+### Linha do Leaflynx (aguardando avaliação)
+
+![Frente e costas da linha Leaflynx, Leapardx, Nagarynx e Elyntros](tutorial/estilo_20_leaflynx.jpg)
+
+Quatro mons novos, 502 a 505, que já nascem com rosto vivo. O que é comum à linha fica em `lynx.py`. A primeira versão, fiel à ficha, foi achada "muito fraca". Os desenhos foram refeitos com mais força e o 3D recomeçou do zero.
+
+O que dá força:
+
+- Uma forma enorme que sai do corpo (fitas, víbora, naja, dragões), lida já na silhueta.
+- Massa escura grande e cor viva em poucos pontos.
+- Volume pintado na textura, garras e pontas, e alguma assimetria.
+
+Lições do 3D:
+
+- **Projetar o desenho na textura.** `projeta.py` (classe `Prancha`) busca a cor de cada ponto na frente, no perfil ou nas costas do desenho e troca pela tinta mais próxima. Não confundir com `prancha.py`, que mede a prancha e a compara com o 3D. Rosto e peças pequenas continuam pintados à mão: projetados, viram ruído.
+- **Peças que se afastam não podem dividir a mesma `Pele`.** O braço do Leaflynx puxava o quadril e formava uma membrana. Cada carta guarda a sua `Pele`, então um mon pode ter mais de uma.
+- **O nome do osso liga o balanço.** `cauda`, `fita`, `capa` e outros ganham mola em `corpos.py`. Forma enorme e pesada precisa de outro nome (`naja1`, `vibora1`, `ponta1`) e de um movimento pequeno em `mexe`.
+- **Espada aponta no mundo, não na mão.** Com `nivela`, a pose diz para onde a lâmina aponta e o giro do braço é descontado.
+- **Risco preto em volta do focinho é quina côncava.** Uma massa a mais entre a testa e o focinho resolve.
+- **Saia comprida acompanha a coxa** (`saia_segue`), senão a perna fura o pano ao andar.
+- **Língua fica atrás da frente do queixo**, ou aparece com a boca fechada.
+- **Volume pintado não é cor a mais.** O Elyntros tinha quatro azuis por peça, listras e brilhos, e destoava dos outros mons. Ficou certo com uma cor e uma sombra por material, tons menos saturados (azul `58a9c4` com `3a7c9e`, ouro `f2ae44` com `c67f2a`) e sombra só embaixo e no lado de dentro. Antes de mostrar, ponha o mon ao lado de dois aprovados na mesma imagem.
+
+### Montaria: tamer sentado no braço
+
+![Os quatro tamers no braço do Elyntros](tutorial/estilo_21_montaria.jpg)
+
+`dex/505_elyntros_montaria.py` parte do Elyntros normal: tira a espada, põe uma sela no antebraço direito e o osso `assento`, que fica sempre nivelado. Ordem para refazer:
+
+1. `python mascotes/dex/505_elyntros_montaria.py`
+2. `python mascotes/montaria.py` mede onde a mão segura e grava `leve/montaria.json`
+3. `bash leve/animar.sh` refaz os clipes `montado`, `montado_andar` e `montado_correr`; `python leve/acessorios/balanco.py kaela` (e os outros tres) refaz o balanço da capa, que esbarra no braço da montaria
+4. `python mascotes/montaria.py --confere` mede o encaixe; `montaria_ver.py` mostra
+
+No jogo: a montaria usa a `escala` do extras (2,0); o tamer vira filho do osso `assento`, sem giro nem deslocamento, com escala 1/escala; os dois clipes têm a mesma duração e começam juntos. `velocidade` no extras é a que casa com os pés, em m/s.
+
 `pintada: 1` só serve para o tamanho do Riscotim: a altura da boca é fixa no código do jogo. Nos outros, use mandíbula.

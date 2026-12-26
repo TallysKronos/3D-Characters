@@ -61,7 +61,7 @@ class Pano3:                    # NC x (NJ+1) pontos de controle; tudo em metros
             A[:, l] = top+D[:, l]; ant = A[:, l-1]; fora = un((s.X0[:, l]*[.35, 0, 0]+[0, 0, .12])@Y.T); q = A[:, l]; baixo = q[:, 1] < .012; d = q-ant; d[:, 1] = np.maximum(d[:, 1], .012-ant[:, 1]); h = d*[1, 0, 1]; falta = np.sqrt(np.maximum(0, s.L[:, l-1]**2-d[:, 1]**2)); A[:, l] = np.where(baixo[:, None], ant+d*[0, 1, 0]+fora*falta[:, None], q)
         return A
     def passo(s, x, v, q0, dt, ar=0.):
-        R, P, BP, BN, Rh, braco = q0; A = s.alvo(R, P); topo = A[:, 0]; ac = (A-x)*[26, 5, 26]; ac[..., 1] -= 12; v = ar+(v+ac*dt-ar)*math.exp(-3.2*dt); y = x+v*dt; y[:, 0] = topo; at = Rh@[0, 0, 1.]; ok = BN@at > np.where(braco, .25, -.15); Bp, Bn = BP[ok], BN[ok]; q = s.M@y.reshape(-1, 3); q4, B4 = q.astype('f4'), Bp.astype('f4'); d2 = (q4*q4).sum(1)[:, None]-2*q4@B4.T+(B4*B4).sum(1); n = d2.argmin(1); pp, pn = Bp[n], Bn[n]; perto = d2[np.arange(len(q)), n] < .15**2
+        R, P, BP, BN, Rh, braco = q0; A = s.alvo(R, P); topo = A[:, 0]; ac = (A-x)*[26, 5, 26]; ac[..., 1] -= 12; v = ar+(v+ac*dt-ar)*math.exp(-3.2*dt); y = x+v*dt; y[:, 0] = topo; at = Rh@[0, 0, 1.]; ok = BN@at > (np.where(braco, .25, -.15) if braco.dtype == bool else braco); Bp, Bn = BP[ok], BN[ok]; q = s.M@y.reshape(-1, 3); q4, B4 = q.astype('f4'), Bp.astype('f4'); d2 = (q4*q4).sum(1)[:, None]-2*q4@B4.T+(B4*B4).sum(1); n = d2.argmin(1); pp, pn = Bp[n], Bn[n]; perto = d2[np.arange(len(q)), n] < .15**2
         for it in range(7):
             for l in range(NJ): d = y[:, l+1]-y[:, l]; L = np.linalg.norm(d, axis=1); e = (d/np.maximum(L, 1e-6)[:, None])*(L-s.L[:, l])[:, None]; y[:, l] += e*(.5 if l else 0); y[:, l+1] -= e*(.5 if l else 1)
             d = y[1:]-y[:-1]; L = np.linalg.norm(d, axis=-1); al = np.clip(L, s.H*.86, s.H*1.03); e = d/np.maximum(L, 1e-6)[..., None]*(L-al)[..., None]*.5; e[:, 0] = 0
@@ -110,6 +110,12 @@ class Pano3:                    # NC x (NJ+1) pontos de controle; tudo em metros
             for l in range(NJ): A = A@mat(q[c, l]); Rs.append(A); Ps.append(p); p = p+A@(s.X0[c, l+1]-s.X0[c, l])
         return np.array(Rs), np.array(Ps)
 suave = lambda t: t*t*(3-2*t)
+def montaria(Q, clipe):     # soma ao corpo a superficie do soulmonster em volta do assento; tudo sobe 5 m, porque ali nao ha chao
+    sys.path.insert(0, os.path.join(RA, '..', '..', 'mascotes')); import montaria as mo; m = mo.Monta(); T = m.T[np.isin(m.dono[m.T[:, 0]], ['braco_D', 'antebraco_D', 'tronco', 'dragD1'])]; V = m.visto(clipe, 0)[0][T]; A = np.linalg.norm(np.cross(V[:, 1]-V[:, 0], V[:, 2]-V[:, 0]), axis=1)/2; k = (np.abs(V.mean(1)) < 1.2).all(1); T, A = T[k], A[k]
+    n = np.maximum(1, np.ceil(A/.0012)).astype(int); I = np.repeat(np.arange(len(T)), n); w = np.random.default_rng(1).random((len(I), 2)); w = np.where(w.sum(1, keepdims=True) > 1, 1-w, w); w = np.c_[1-w.sum(1), w]; o = []; sobe = np.array([0, 5., 0])
+    for f, (R, P, B, N, H, b) in enumerate(Q):
+        t = m.visto(clipe, f/FPS)[0][T]; nn = un(np.cross(t[:, 1]-t[:, 0], t[:, 2]-t[:, 0])); o.append((R, P+sobe, np.r_[B, (t[I]*w[..., None]).sum(1)]+sobe, np.r_[N, nn[I]], H, np.r_[np.where(b, .25, -.15), np.full(len(I), -2.)]))
+    return o, m.an[clipe]['extras'].get('velocidade', 0)
 def balanca(q, malhas, base, arq, fala=True):       # malhas: [(pontos, S, T)] do pano, base: superficie lisa, tudo na unidade do desenho
     t = Tamer(f'{RA}/../animados/{q}_leve.glb'); C0 = t.P0[t.HB['chest']]; conv = lambda p: np.stack([-p[..., 0], p[..., 2], p[..., 1]], -1)*.1; S, T = np.meshgrid(np.linspace(0, 1, NC), TJ, indexing='ij'); pn = Pano3(conv(base(S, T))-C0); an = {a['name']: a for a in t.G['animations']}; Q = {n: [(*f, t.braco) for f in t.clipe(a)] for n, a in an.items()}
     Q = {n: [(R, P, B, np.where(t.solta[:, None], un(R@[0, 0, 1.]*[1, 0, 1])*(1 if P[1] > C0[1]*.80 else -1), N), H, b) for R, P, B, N, H, b in v] for n, v in Q.items()}       # abas e caudas soltas so empurram a capa para tras, e so de pe
@@ -120,6 +126,8 @@ def balanca(q, malhas, base, arq, fala=True):       # malhas: [(pontos, S, T)] d
     X['espera'] = ciclo(Q['espera'], brisa, par, 2); X['andar'] = ciclo(Q['andar'], lambda t: np.array([0, 0, an['andar']['extras']['velocidade']*.9]), par, 5); par = X['espera'][0]
     X['escalar'] = ciclo(Q['escalar'], lambda t: 0., par, 3); e = ciclo(Q['escalar_parado'], lambda t: brisa(t*1.6)*.5, X['escalar'][0], 1); X['escalar_parado'] = e+(X['escalar'][0]-e[0]); av = np.gradient(np.array(an['rolar']['extras']['avanco']))*FPS
     X['cair'] = ciclo(Q['cair'], lambda t: np.stack([.5*np.sin(5*math.pi*t+3*on)*al, 0*al*on+3.9, (5.2+.8*np.sin(5*math.pi*t-2.2*al+2*on))*al+0*on], -1), par, 4)      # 5 pi = duas ondas por volta de 0,8 s
+    for n, cl in (('montado', 'espera'), ('montado_andar', 'andar'), ('montado_correr', 'correr')):
+        if n in Q: Qm, vel_ = montaria(Q[n], cl); X[n] = ciclo(Qm, (lambda t: brisa(t*4/2.4)*.6) if not vel_ else (lambda t, u=min(vel_*.9, 3.2): np.array([0, 0, u])), pn.roda(Qm[:1])[0], 2 if not vel_ else 5)-[0, 5., 0]
     for n in ('captura', 'evolucao', 'dano', 'dano_critico', 'levantar', 'rolar', 'subir_borda', 'pular', 'aterrissar', 'carinho_baixo', 'carinho_joelho', 'carinho_joelho_alto', 'carinho_medio', 'carinho_alto', 'carinho_gigante'):
         vento = lambda t: 0.
         if n == 'rolar': vento = lambda t: np.array([0, 0, .7*np.interp(t*FPS, np.arange(len(av)), av)])

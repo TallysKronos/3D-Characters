@@ -128,7 +128,8 @@ class Mascote:
             if 'carta' in q:
                 Q = q['q']; lo, hi = Q.reshape(-1, 2).min(0), Q.reshape(-1, 2).max(0); uv = (Q - lo) / np.maximum(hi - lo, 1e-9); uv[..., 1] = 1 - uv[..., 1]; uv = (uv * [w - 1, h - 1] + [x + .5, y + .5]) / s.atlas
                 for A, a, j, w4 in zip(q['carta'], uv, q['J'], q['W']):
-                    poe(A, a, 0, False, [peso(b, c) for b, c in zip(j, w4)]); poe((A * ESP)[::-1], a[::-1], 0, False, [peso([outro[int(v)] for v in b], c) for b, c in zip(j, w4)][::-1])
+                    poe(A, a, 0, livre, [peso(b, c) for b, c in zip(j, w4)])
+                    if q['par']: poe((A * ESP)[::-1], a[::-1], 0, False, [peso([outro[int(v)] for v in b], c) for b, c in zip(j, w4)][::-1])
                 continue
             if 'placa' in q:
                 A, Q = q['placa'], q['q']; uv = (Q - Q.min(0)) / np.ptp(Q, axis=0); uv[:, 1] = 1 - uv[:, 1]; uv = (uv * [w - 1, h - 1] + [x + .5, y + .5]) / s.atlas
@@ -145,7 +146,7 @@ class Mascote:
             for r in range(len(P) - 1):
                 for c in range(n):
                     a, b, d, e = (r, c), (r, c + 1), (r + 1, c + 1), (r + 1, c)
-                    tri += [(a, b, d), (a, d, e)]
+                    tri += [(a, b, e), (b, d, e)] if q.get('espelho') and c < hn else [(a, b, d), (a, d, e)]      # espelho: a diagonal de um lado e o reflexo da do outro
             for r in (0, len(P) - 1) * q['tampa']:                                   # tampa so a ponta aberta
                 if np.linalg.norm(P[r, 0] - P[r, hn]) > 1e-6: tri += [((r, 0), (r, c), (r, c + 1)) for c in range(1, n - 1)]
             for suf, e in ((('_E', V(1, 1, 1)), ('_D', ESP)) if q['par'] else (('', V(1, 1, 1)),)):
@@ -228,7 +229,7 @@ class Mascote:
         if not s.min_tri <= nt <= s.max_tri: erros.append(f'triangulos fora da faixa do estilo: {nt}')
         if getattr(s, 'pele', None) is None and (J[F].min(1) != J[F].max(1)).any(): erros.append('triangulo ligando dois ossos')
         if c > getattr(s, 'max_cores', 128): erros.append(f'cores demais: {c}')
-        sem = [o[0] for i, o in enumerate(s.ossos) if i and not ((s.J4 == i) & (s.W4 > 0)).any()]
+        sem = [o[0] for i, o in enumerate(s.ossos) if i and o[0] not in getattr(s, 'encaixes', ()) and not ((s.J4 == i) & (s.W4 > 0)).any()]      # encaixes: ossos sem malha, onde o jogo prende alguma coisa
         if sem: erros.append(f'ossos sem peca: {sem}')
         Z = P[~s.livres]
         if np.linalg.norm(Z[:, None] - Z[None] * ESP, axis=2).min(1).max() > 1e-4: erros.append('malha assimetrica')

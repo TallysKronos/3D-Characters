@@ -124,17 +124,18 @@ class Pele:
         P, T = simplifica(P, T, s.tri // 2, w); s.P, s.T = P, T; J4, W4 = s._pesa(P); N = s.normal(P); s.pinta = pinta; C = _cartas(P, T, J4[np.arange(len(P)), W4.argmax(1)])
         for tr, e in C:
             q = P[T[tr]]; ei = [(2, 1), (0, 2), (0, 1)][e // 2]; q2 = q[..., list(ei)]; k = float(np.average(fo(q.mean(1)), weights=1e-9 + np.linalg.norm(np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]), axis=1)))
-            s.m.pecas.append(dict(osso=s.m.ossos[0][0], carta=q, q=q2, J=J4[T[tr]], W=W4[T[tr]], pinta=pinta, par=True, dens=dens * k ** .5, livre=False))
+            s.m.pecas.append(dict(osso=s.m.ossos[0][0], carta=q, q=q2, J=J4[T[tr]], W=W4[T[tr]], pinta=pinta, par=True, dens=dens * k ** .5, livre=False, pele=s))
         return s
 
 def tinta_carta(s, q, w, h):
     """Posicao no volume liso de cada pixel de uma carta (fora dos triangulos repete a beirada) -> Tinta."""
+    if hasattr(q.get('pele'), 'tinta'): return q['pele'].tinta(w, h)               # corpo comprido em grade: a conta sai direto da curva
     Q = q['q']; lo, hi = Q.reshape(-1, 2).min(0), Q.reshape(-1, 2).max(0); e = np.maximum(hi - lo, 1e-9); X = (Q - lo) / e * [w - 1, h - 1]; X[..., 1] = h - 1 - X[..., 1]; uu, vv = np.meshgrid(np.arange(w), np.arange(h)); p = np.stack([uu, vv], -1).reshape(-1, 2).astype(float); melhor = np.full(len(p), -1e9); qual = np.zeros(len(p), int); B = np.zeros((len(p), 3))
     for i, t in enumerate(X):
         d = (t[1, 1] - t[2, 1]) * (t[0, 0] - t[2, 0]) + (t[2, 0] - t[1, 0]) * (t[0, 1] - t[2, 1])
         if abs(d) < 1e-9: continue
         a = ((t[1, 1] - t[2, 1]) * (p[:, 0] - t[2, 0]) + (t[2, 0] - t[1, 0]) * (p[:, 1] - t[2, 1])) / d; b = ((t[2, 1] - t[0, 1]) * (p[:, 0] - t[2, 0]) + (t[0, 0] - t[2, 0]) * (p[:, 1] - t[2, 1])) / d; bc = np.stack([a, b, 1 - a - b], 1); H = abs(d) / np.maximum([np.hypot(*(t[1] - t[2])), np.hypot(*(t[0] - t[2])), np.hypot(*(t[0] - t[1]))], 1e-9); m = (bc * H).min(1); k = m > melhor; melhor[k] = m[k]; qual[k] = i; B[k] = bc[k]
-    fora = melhor < -1.5; B = np.where(fora[:, None], np.clip(B, 0, 1), B); B /= B.sum(1, keepdims=True); P = (q.get('carta0', q['carta'])[qual] * B[..., None]).sum(1); P[:, 0] = np.maximum(P[:, 0], 0); pl = s.pele
+    fora = melhor < -1.5; B = np.where(fora[:, None], np.clip(B, 0, 1), B); B /= B.sum(1, keepdims=True); P = (q.get('carta0', q['carta'])[qual] * B[..., None]).sum(1); P[:, 0] = np.maximum(P[:, 0], 0 if q['par'] else -9); pl = q.get('pele') or s.pele                                       # a pele dona da carta: um mon pode ter mais de uma
     n = pl.normal(P); P = P - n * np.clip(pl.campo(P), -.012, .012)[:, None]; _, dono, S = pl.campo(P, True); t = Tinta(P.reshape(h, w, 3), n.reshape(h, w, 3), uu / max(1, w - 1), vv / max(1, h - 1)); t.s = S.reshape(h, w); dono = dono.reshape(h, w); nm = [g.nome for g in pl.G]
     t.eh = lambda *ns: np.isin(dono, [i for i, x in enumerate(nm) if x in ns]); return t
 
