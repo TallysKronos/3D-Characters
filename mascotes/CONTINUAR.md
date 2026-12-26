@@ -11,10 +11,10 @@ O trabalho é criar, por código Python, o modelo 3D de cada forma do jogo Soulm
 | Item | Situação |
 | --- | --- |
 | Originais do acervo (96) | Todos com versão `_vivo` aprovada |
-| Formas novas aprovadas (12) | 187, 188, 189, 191, 193, 195, 196, 198, 199, 200, 201, 202 |
+| Formas novas aprovadas (33) | 187, 188, 189, 191, 193, 195, 196, 198, 199, 200, 201, 202, 203, 204, 205, 207, 209, 212, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 226, 227, 228, 229, 230 |
 | Linha do Leaflynx (`502` a `505`) e montaria do Elyntros | Prontas, sem avaliação da pessoa |
-| Formas do índice ainda sem 3D | **384 de 501** (`python ferramentas/oficina.py faltam`) |
-| Próximo trio, já combinado | **203 Tricórdio, 204 Trincaguarda, 205 Trincasco**: só as fichas foram vistas |
+| Formas do índice ainda sem 3D | **363 de 501** (`python ferramentas/oficina.py faltam`) |
+| Próximo trio, já combinado | 232 Alvorraia, 233 Atadim, 234 Azulão · Alísio: não começadas |
 | Teste no jogo | Nenhum mon `_vivo` foi testado dentro do jogo |
 
 Três avisos sobre números:
@@ -62,7 +62,7 @@ O caminho dos mons usa só Python 3 com `numpy` e `Pillow`; o Blender não entra
 ```bash
 cd mascotes
 python ferramentas/oficina.py            # lista os comandos
-python ferramentas/oficina.py faltam 6   # deve começar em 203, Tricórdio
+python ferramentas/oficina.py faltam 6   # deve começar em 232, Alvorraia
 ```
 
 No Windows com Git Bash:
@@ -302,11 +302,14 @@ Na mensagem, diga: o que cada um tem, as diferenças que sobraram em relação �
 | Risco cinza no rosto | Faltou `rv.margem(m)` ou `folga=2` |
 | "malha assimétrica" | Peça de um lado só sem `livre=True` ou `par=False` |
 | "ossos sem peça" | Osso criado e não usado |
+| Linha escura atravessa o focinho de quem tem mandíbula | A linha da boca é desenhada na altura `y` de `medidas`: ponha `y` de 3 a 5 mm abaixo do corte do lábio e `sorriso=0` nas caras de boca aberta |
+| Olho fechado some debaixo do elmo | `arco` por volta de .35 em `feliz` e `piscadinha`, e pálpebra de cor diferente do traço |
+| `prancha` não acha a foto | Caminho com mais de 260 letras no Windows: copie a foto para uma pasta curta |
 | Elmo parece boina | Quina no meio da frente, sem suavizar, ou testa e queixo em placas separadas |
 
-## 7. Notas para o próximo trio
+## 7. Notas do trio 203 a 205 (aprovado)
 
-São primeiras impressões das fichas. Nada foi medido nem modelado. Nas três, o perfil olha para a **esquerda**: use `Regua`.
+Foram as primeiras impressões das fichas e serviram de roteiro. O que se aprendeu está em `TUTORIAL_ESTILO.md`. Nas três, o perfil olha para a **esquerda**: use `Regua`.
 
 **203 Tricórdio (Adulto, Fogo).** Guardião canino em pé, de armadura laranja, vinho, ouro e ameixa.
 - Elmo com máscara clara, orelhas e flor-de-lis no topo. **Sem boca:** o que se vê é capacete.

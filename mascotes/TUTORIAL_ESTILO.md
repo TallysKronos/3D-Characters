@@ -685,6 +685,99 @@ Scripts `dex/199`, `195` e `198_*_vivo.py`; ombreira em asa, ombreira de dragão
 - **Pose baixa exige tirar do chão o que pende.** No golpe e na queda, a rabiola sobe junto (`fita1`, `fita2`) e o cabo da arma se inclina.
 - **Boca segue a ficha.** O Solguarda ruge na arte, por isso tem mandíbula. Os outros dois são de elmo e não têm boca.
 
+### Tricórdio, Trincaguarda e Trincasco: a família do cérbero e o besouro (aprovado)
+
+![Prancha](tutorial/estilo_52_tricordio_trincaguarda_trincasco.jpg)
+
+Scripts `dex/203`, `204` e `205_*_vivo.py`; cabeça de cão, coração com gema, chave, nó, losango, pata e gola sem emenda ficam em `cerbero.py`.
+
+- **Três cabeças, um rosto vivo.** O sistema do rosto só anima uma cabeça. No Trincaguarda, a do meio tem olho e mandíbula; as laterais têm olho pintado, sério, e se mexem por osso próprio (`cabeca2_E` e `cabeca2_D`).
+- **Quem tem mandíbula não precisa da linha da boca.** Ela é desenhada na altura `y` de `medidas` e risca o focinho. Ponha `y` de 3 a 5 mm abaixo do corte do lábio.
+- **Enfeite repetido gasta o limite.** O Tricórdio passou de 21 mil triângulos por causa de nós, chaves e cabeças de ombro. Simplifique primeiro o que se repete; `sys.exit` de `grava` só aprova abaixo de 15 mil.
+- **Seis patas em gancho:** cada pata é um `couro` só, do corpo à ponta, com peso em três ossos. O par do meio usa `meia`, `meia2` e `meia3`, e o andar é em tripé (`marcha4`).
+- **Olho debaixo de elmo:** a aba corta o olho em meia-lua sozinha. O arco do olho fechado precisa descer (`arco` .35), senão some atrás dela.
+
+### Tufanocorte, Valdrisa e Velcão: rodas de pipa, asa de vela e lobo (aprovado)
+
+![Prancha](tutorial/estilo_53_tufanocorte_valdrisa_velcao.jpg)
+
+Scripts `dex/207`, `209` e `212_*_vivo.py`; a cabeça do Velcão usa `cerbero.cao` com o focinho mais fino.
+
+- **Asa com frente e verso de cores diferentes:** `chapa` pinta a frente e `forro` põe o avesso, para o lado oposto ao da chapa. Confira de costas: se as cores saírem trocadas, inverta o sinal de `olha` no `forro`.
+- **Enfeite plano vira para fora.** As rodas do Tufanocorte, de lado, sumiam no 45°. Giradas uns 25° para fora, aparecem na frente, no perfil e no 45°.
+- **Elmo com bico:** alongue o crânio inteiro e faça o gancho curto. Gancho grande em crânio redondo vira papagaio.
+- **Olho fechado em pelo preto some.** Pinte uma pálpebra cinza só na área que o olho aberto cobre; maior que isso, ela vira olheira.
+- **Peça grande muda a queda.** Com rodas na cabeça ou asas, use `queda='barriga'` ou caia de joelho, para nada entrar no chão.
+
+### Ventucravo, Verdestrama e Vertim: boca em anel, esgrimista e pescoço comprido (aprovado)
+
+![Prancha](tutorial/estilo_54_ventucravo_verdestrama_vertim.jpg)
+
+Scripts `dex/215`, `216` e `217_*_vivo.py`.
+
+- **Boca sempre aberta na arte:** o lábio do Ventucravo é um anel de `couro` com peso entre `cabeca` e `queixo`. A mandíbula estica o anel, e o fundo da boca é pintado na pele de trás, que nunca abre buraco.
+- **Pescoço comprido:** corpo e pescoço numa pele só, com fatias que vão girando, e a junta `cabeca` na base do pescoço. Assim o Vertim olha e dá cabeçada com o pescoço inteiro.
+- **Tubo com pontinhos pretos:** é o anel torcendo. Dê a `tubo` uma direção perpendicular à vareta.
+- **Folha de `lamina` com ponta amassada:** a ponta estava mais fina que a espessura. Use ponta de 1 a 1,5 ponto e espessura de 2 a 3.
+- **Tubo espelha a textura.** Peça de duas cores, uma de cada lado, sai com uma cor só. Faça com `placa`, como os losangos do Vertim.
+- **`S` já é o seno das cenas.** Não use esse nome para outra função.
+
+### Veskoro, Vesperália e Vespergume: crocodilo de vela, porta-estandarte e asa de um lado só (aprovado)
+
+![Prancha](tutorial/estilo_55_veskoro_vesperalia_vespergume.jpg)
+
+Scripts `dex/218`, `219` e `220_*_vivo.py`.
+
+- **Boca entreaberta em repouso:** se a arte mostra as presas sempre, dê `boca` entre .3 e .4 à cara neutra. As presas nascem na beira do lábio, lida em `Cranio.fatia`.
+- **Olho amarelo de pálpebra pesada:** pinte uma elipse mais clara em volta do olho, presa ao plano dele. Mantenha a folha do olho baixa, senão ela aparece no contorno a 45°.
+- **Casco de placas sobrepostas:** use a própria fatia do corpo, engordada aos poucos para trás. A placa da frente fica por cima.
+- **Asa presa ao braço:** ela gira com o ombro. Mantenha esse ombro perto do repouso em todas as animações e mexa só o antebraço.
+- **Estandarte:** `nivela` deixa a haste em pé em qualquer pose. A bandeira passa à frente das orelhas, que se inclinam para trás.
+- **Avesso de outra cor numa `chapa` espelhada:** use `forro` com a grade que a `chapa` devolve.
+- **Nó de corda pequeno:** bolinhas de quatro anéis e seis lados bastam. Trocar as de `elip` por elas tirou cerca de 2.400 triângulos da Vesperália.
+- **Dois `borda` diferentes:** o de `corpos` cobre o de `general_vivo`. Importe o de `general_vivo` por último.
+
+### Vesperina e as duas primeiras Seraf Seda: flauta na diagonal e aranhas de corda (aprovado)
+
+![Prancha](tutorial/estilo_56_vesperina_serafseda_bebe_crianca.jpg)
+
+Scripts `dex/221_vesperina`, `222_seraf_seda_bebe` e `223_seraf_seda_crianca` (`_vivo.py`).
+
+- **Bastão na diagonal:** modele em pé e passe a inclinação em `nivela(m, 'lanca', (0, 0, -44))`. O lencinho é desenhado já desfazendo essa inclinação, para esvoaçar para o lado.
+- **Olho todo vermelho:** com `longe=4.4` sobra branco nos cantos de uma amêndoa comprida. Com `longe=6` e o giro da pálpebra perto do giro do olho, o branco some.
+- **Varetas sobre uma bola:** a mesma função de contorno serve à pintura e à vareta. Assim a troca de cor cai sempre debaixo do bambu.
+- **Oito patas:** seis andam (`braco`, `meia`, `coxa`). O par erguido e o fio ficam num osso só, `arco`, para o fio nunca se soltar das patas.
+- **Nó de corda:** três gomos lado a lado no eixo da vareta (`fila`) leem melhor que uma bola.
+- **Losango de duas cores:** use placas separadas para cada metade. No tubo de quatro lados, a pintura saiu quase toda creme.
+
+### Seraf Seda jovem, Voto do Elo e Yaguarda: aranha armada, lobo de velo e onça de faixas (aprovado)
+
+![Prancha](tutorial/estilo_57_serafseda_jovem_voto_yaguarda.jpg)
+
+Scripts `dex/224_seraf_seda_jovem`, `226_voto_do_elo` e `227_yaguarda` (`_vivo.py`).
+
+- **Fio claro em pata escura:** pinte pelo ângulo em volta do membro, `volta(t, 28) > .945`. Pela normal, a faixa toma quase toda a frente da pata.
+- **Queda de aranha:** com `queda='barriga'`, as patas longas ficam esticadas na horizontal. Em `deitado`, levante a coxa e o braço (z perto de 74 a 106) e dobre a junta de baixo ao contrário (perto de -80): os joelhos sobem e o corpo encosta no chão. Tombe também o `arco`, senão as asas continuam armadas.
+- **Mão que falta:** `dedos` faz um lado só. Para as duas mãos iguais, passe `par=True`.
+- **Placa que dá a volta na perna:** use `meia` de -180 a 180. Com -172 a 172 sobra uma fresta preta atrás.
+- **Dedo de cor inteira:** a `unha` de `pata` só faz garras. Para dedos marrons, pinte a ponta da própria pata por X.
+- **Painel pendurado sobre a coxa:** o canto de baixo precisa ficar além da meia largura da coxa, senão afunda nela.
+
+### Yaguarion, Yaguim e Algodauro: elmo sobre rosto humano, cabeça em pipa e boi de algodão (aprovado)
+
+![Prancha](tutorial/estilo_58_yaguarion_yaguim_algodauro.jpg)
+
+Scripts `dex/228_yaguarion`, `229_yaguim` e `230_algodauro` (`_vivo.py`).
+
+- **Faixa que cruza o corpo:** faça em relevo, com `faixa` (228). Ela acha a pele do tronco por ângulo e altura (`pele(g, Y, folga)`), e cada faixa tem uma folga diferente para uma passar por cima da outra.
+- **Elmo com queixo de fora:** `boca_humana.rosto` faz o rosto e a boca que abre. Os olhos vivos ficam no elmo.
+- **Orelha em concha:** a curva precisa diminuir junto com a largura da linha. Com curva fixa, a ponta estreita dobra e abre um entalhe.
+- **Pálpebra de `amendoa`:** use a cor do rosto em volta. Preta, o olho fechado vira um buraco.
+- **Algodão-doce:** `elip` tem poucos anéis e parece pedra. Use `nuvem` (230), com nove anéis e 16 lados, e deixe os gomos afastados para o contorno separar um do outro.
+- **Vareta sobre pano curvo:** tire os pontos da mesma função que faz o pano (`fpt`). Em linha reta, a vareta afunda.
+- **Fita que serpenteia em vários ossos:** calcule a direção na fita inteira e só depois corte os trechos, senão a emenda torce.
+- **Bicho de pata curta deitado:** em `deitado`, ponha braço e coxa perto de -80 para o corpo descer até o chão.
+
 ### Linha do Leaflynx (aguardando avaliação)
 
 ![Frente e costas da linha Leaflynx, Leapardx, Nagarynx e Elyntros](tutorial/estilo_20_leaflynx.jpg)
