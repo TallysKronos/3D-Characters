@@ -587,6 +587,104 @@ Três lobos em pé, refeitos pelas medidas das vistas. As peças comuns ficam em
 - Mecha que nasce na horizontal torce, porque o eixo dela coincide com o da seção: faça com `m.tubo` e frente `(0, 0, 1)`.
 - Flâmula: vire a face para a frente, onde a arte mostra a pegada, mesmo que ela afine no perfil.
 
+### Alvacordo, Cavaleiro do retrato e Riscárion do zero (aprovado)
+
+![Prancha](tutorial/estilo_44_alvacordo_cavaleiro_riscarion.jpg)
+
+Scripts `dex/030`, `033` e `184_*_vivo.py`, com o módulo novo `guerreiro_vivo.py`: `dedos` (mão caída, com ou sem garra), `fecha` (mão em volta de um cabo), `cano` (placa em volta de osso inclinado) e `fio`.
+
+- **Elmo que virou boina ou bola:** corte redondo não serve para elmo. No Cavaleiro, faça cortes horizontais com quina no meio da frente (`sin(g) ** 1.12`) e sem suavizar. No Riscárion, ponha a testa e a focinheira como duas placas (`chapa`) sobre a cabeça: o olho fica no vão entre elas.
+- **Olho todo preto em `amendoa`:** `pupila=0` faz a pupila tomar a íris. Use de .3 a .5, com `abre` perto de 1.45.
+- **Olho que some na máscara clara:** pinte uma amêndoa escura na pele, um pouco maior que o olho.
+- **Forro que atravessa o pano da frente:** afaste o forro pela normal do pano, não só em z.
+- **Pelo da nuca rasgado:** `mecha` quase vertical torce. Use `tubo` com frente `(0, 0, 1)`, em camadas, como na juba do peito.
+- O retrato do Cavaleiro é pintado, como na ficha. O espelho ao vivo continua só no `033` original.
+
+### Cidraco, Geordraco e Joanacendra do zero (aprovado)
+
+![Prancha](tutorial/estilo_45_cidraco_geordraco_joanacendra.jpg)
+
+Scripts `dex/079`, `105` e `117_*_vivo.py`, com o módulo novo `general_vivo.py`: `mascara` (cara de fera em relevo), `fera` (cabeça de fera em volume), `elmo` (testa e queixo), `asa` (capa em asa), `pe_armado`, `gola`, `grade`, `chifre` e `rabicho`.
+
+- **Avesso de `chapa`:** use sempre `t.c > .995`. Com `t.u > .55` o forro invade a frente da peça.
+- **Bico do elmo:** só o ponto do meio à frente deixa o elmo redondo. A segunda coluna também avança, bem estreita, e a última fica mais larga que a cabeça.
+- **Cabeça atravessando a placa do queixo:** alargue as colunas do meio da placa e pinte a cabeça de escuro só na faixa do olho.
+- **Cabeça de fera no ombro:** chifre para cima vira dedo de mão. Deite os chifres para trás, junto da ombreira, e use focinho curto e largo.
+- **Nó de corda:** use `no_laco` com raio grande e fio fino; pequeno e grosso, vira uma bola com buracos.
+- Os nomes `pes`, `par` e `empunha` são das cenas de animação: não os reutilize em peças.
+
+### Aurorastro, Bradamara e Lacustrel do zero (aprovado)
+
+![Prancha](tutorial/estilo_46_aurorastro_bradamara_lacustrel.jpg)
+
+Scripts `dex/037`, `055` e `119_*_vivo.py`, com `general_vivo.py`.
+
+- **Cabeça de dragão no ombro:** eixo perto de `(-.65, -.27, .71)` mostra o perfil dela de frente, como na ficha. Virada para a frente, volta a parecer mão.
+- **Forro da capa `asa`:** o avesso não aparece por dentro. Ponha uma segunda `chapa` lilás com os mesmos pontos, .019 m à frente.
+- **Vela com desenho dos dois lados:** duas `chapa` quase juntas, sem pintar o avesso; pintado, ele cria manchas na borda.
+- **Saia de pétalas:** olhe a frente parada. Se tapar as marcas das pernas, estreite as pétalas da frente e leve-as para o lado.
+- **Aro em volta do braço:** deixe o raio uns 5 pontos maior que o do braço, senão a borda sai serrilhada.
+
+### Noctiluna e Joanígnea do zero (aprovado)
+
+![Prancha](tutorial/estilo_47_noctiluna_joanignea.jpg)
+
+Scripts `dex/151` e `178_*_vivo.py`. São os dois últimos originais do acervo.
+
+- **Ficha só em pixel art:** meça na prancha de volta (`dex/pranchas/178_volta.png`).
+- **Aro que dá a volta no corpo:** `friso` torce ao passar pelo lado. Use uma `chapa` em meia rosca, como `aro_` da Joanígnea.
+- **Aro de baixo parece queixo:** se tiver a largura da cúpula, o rosto vira uma boca aberta. Estreite-o e suba mais o arco da frente.
+- **Olho em rosto inclinado:** não achate a normal, senão ele fica solto no perfil. Depois ache o giro que o deixa a prumo com `eixos`.
+- **Olho liso de lanterna:** `pupila=.02` em todas as caras e `oval=True` também em `rente`.
+
+### Riscotim, Roscapata e Sussurim: lote 9, os primeiros sem versão antiga (aprovado)
+
+![Prancha](tutorial/estilo_48_riscotim_roscapata_sussurim.jpg)
+
+Scripts `dex/187`, `189` e `196_*_vivo.py`. Mon novo já nasce com rosto vivo: não existe `dex/NNN.py` sem o `_vivo`.
+
+- **Animação pronta:** `anima_voa` (bebês que flutuam) e `anima_quadrupede` fazem os seis clipes; o carinho entra depois com `carinho.py --grava`.
+- **Rosto de papel dobrado:** cada anel com topo, quina do lado e quilha (`anel_` do Riscotim).
+- **Orelhas diferentes:** peças soltas em `orelha_D` e `orelha_E`, sem espelhar.
+- **Chifre curvo:** `mecha` torce; use tubo com `corte` igual ao produto da direção pelo lado.
+- **Boca com mandíbula só na Roscapata,** porque a arte mostra a boca aberta com presas. As outras duas são pintadas.
+
+### Traminho, Tramino e Tramassauro: família inteira de uma vez (aprovado)
+
+![Prancha](tutorial/estilo_49_traminho_tramino_tramassauro.jpg)
+
+Scripts `dex/201`, `202` e `200_*_vivo.py`; as peças comuns ficam em `dragao_pipa.py` (cores, etiqueta de papel, crista e cor da cauda).
+
+- **Ficha inclinada:** meça os olhos, gire as medidas até o rosto ficar a prumo e modele simétrico. A inclinação volta em `extra` das animações.
+- **Capuz de pano:** abas em `chapa` que seguem a pele por uma função `sup(a, Y)`, cada uma com folga maior que a de baixo.
+- **Faixa sobre o peito:** use muitas colunas (17) e `rente_`; com 5 colunas o corpo fura a faixa.
+- **Cauda de duas cores:** tubo com `frente=(0, 1, 0)` e sem `corte`; com `corte` ao contrário a casca vira do avesso e as cores trocam de lado.
+- **Orelha que faz parte do elmo:** leve a base para dentro do crânio e pinte as duas peças com a mesma função.
+
+### Rolandor, Seraf Seda e Singravel: guerreiros alados de pipa (aprovado)
+
+![Prancha](tutorial/estilo_50_rolandor_seraf_seda_singravel.jpg)
+
+Scripts `dex/188`, `191` e `193_*_vivo.py`; membrana em leque, haste com nós e punho em volta de cabo em pé ficam em `alado_vivo.py`.
+
+- **Arma que apoia no chão:** `nivela(m, 'lanca')` mantém lança, espada e escudo em pé seja qual for o braço. Na `queda`, deite a arma aos poucos; se ela ficar em pé, o corpo inteiro sobe e os pés flutuam.
+- **Serpente com braços:** ossos `tronco`, `pescoco1`, `pescoco2` e `cabeca`, com os braços presos em `pescoco2`; `anima_rasteja` recebe a pose dos braços em `extra` e as cenas próprias em `cenas`.
+- **Faixa de armadura em bico:** estreita e bem funda na frente. Alta demais, vira uma pilha de anéis.
+- **Ombreira de dragão:** olho em fenda e seis pares de espinhos para trás; olho grande e poucos espinhos parecem cavalo. Confira de costas se algum espinho fura a asa.
+- **Cabelo comprido de costas:** a mecha do meio precisa ser larga de lado (`achata` acima de 2), senão a nuca aparece nas frestas.
+- **Imports:** depois de `from corpos import *`, importe de novo `borda`, `gola`, `mecha` e `dedos`, que esse módulo troca.
+
+### Tramadraco cavaleiro, Solguarda e Tomoeryu: cavaleiros com arma e capuz (aprovado)
+
+![Prancha](tutorial/estilo_51_tramadraco_solguarda_tomoeryu.jpg)
+
+Scripts `dex/199`, `195` e `198_*_vivo.py`; ombreira em asa, ombreira de dragão, capa rasgada, cristal, nó redondo e forro ficam em `cavaleiro_vivo.py`.
+
+- **Capuz aberto precisa de forro próprio.** Numa `chapa` espelhada o avesso repete a pintura da frente. `forro` cria uma segunda folha, escura, a partir da mesma grade. Use a grade inteira: sem a última fileira, o dourado aparece de um lado.
+- **Nó pequeno é pintado.** `no_laco` em tamanho de botão vira borrão; `no_bola` é um botão achatado com a trama na textura.
+- **Pose baixa exige tirar do chão o que pende.** No golpe e na queda, a rabiola sobe junto (`fita1`, `fita2`) e o cabo da arma se inclina.
+- **Boca segue a ficha.** O Solguarda ruge na arte, por isso tem mandíbula. Os outros dois são de elmo e não têm boca.
+
 ### Linha do Leaflynx (aguardando avaliação)
 
 ![Frente e costas da linha Leaflynx, Leapardx, Nagarynx e Elyntros](tutorial/estilo_20_leaflynx.jpg)
