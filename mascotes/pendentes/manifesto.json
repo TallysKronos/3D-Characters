@@ -1,0 +1,2597 @@
+{
+  "fps": 24,
+  "formas": [
+    {
+      "key": "sujeira/02-sebarraia/1-baby-piris",
+      "nome": "Píris",
+      "familia": "Sebarraia",
+      "grupo": "sujeira",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Curiosa",
+      "controles": "ponta em gota",
+      "nota": "",
+      "natural": {
+        "acao": "Inclina o corpo para espiar o próprio reflexo, encosta a ponta na superfície e a recolhe",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "ondulação",
+        "acao": "Achata a base e ergue a gota como um ponto de interrogação",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "sujeira/02-sebarraia/2-child-listral",
+      "nome": "Listral",
+      "familia": "Sebarraia",
+      "grupo": "sujeira",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Exibido",
+      "controles": "pontas das asas e pingos",
+      "nota": "",
+      "natural": {
+        "acao": "Dobra uma asa como quem faz uma reverência, troca de lado e plana",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "outro planador",
+        "acao": "Imita a inclinação do vizinho com um pequeno atraso",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "sujeira/02-sebarraia/3-young-marisma",
+      "nome": "Marisma",
+      "familia": "Sebarraia",
+      "grupo": "sujeira",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Cautelosa",
+      "controles": "membranas e filamentos",
+      "nota": "Vista superior direita voltada à direita. Corrigir para a esquerda antes de usar na modelagem.",
+      "natural": {
+        "acao": "Sonda o ar com os fios inferiores, abre as asas em V e deixa as pontas penderem",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "rajada",
+        "acao": "Enrola os fios para dentro e oferece a borda ao vento",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "sujeira/02-sebarraia/4-adult-sebarraia",
+      "nome": "Sebarraia",
+      "familia": "Sebarraia",
+      "grupo": "sujeira",
+      "estagio": "Adult",
+      "royal": false,
+      "temperamento": "Dominante",
+      "controles": "asas e caudas líquidas",
+      "nota": "",
+      "natural": {
+        "acao": "Cava uma onda com as duas asas, sustenta o arco no alto e desliza para baixo",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "filhote na água",
+        "acao": "Faz uma concha com a asa mais próxima para acalmar a água",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "sujeira/03-cotobola/1-baby-fiapo",
+      "nome": "Fiapo",
+      "familia": "Cotobola",
+      "grupo": "sujeira",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Arisco",
+      "controles": "novelo e eixo da bobina",
+      "nota": "",
+      "natural": {
+        "acao": "Rola um quarto de volta sobre o fio, olha pela fresta e desenrola o caminho de volta",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "pisadas",
+        "acao": "Esconde o olho sob a lã e trava a bobina",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "sujeira/03-cotobola/2-child-carrelim",
+      "nome": "Carrelim",
+      "familia": "Cotobola",
+      "grupo": "sujeira",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Atabalhoado",
+      "controles": "duas bobinas e patas",
+      "nota": "",
+      "natural": {
+        "acao": "Tenta enrolar as duas pontas ao mesmo tempo, emperra e libera uma por vez",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "fio esticado",
+        "acao": "Planta as patas, recua o queixo e dá folga a uma bobina",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "sujeira/03-cotobola/3-young-tramurso",
+      "nome": "Tramurso",
+      "familia": "Cotobola",
+      "grupo": "sujeira",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Concentrado",
+      "controles": "punhos, fita e carretéis",
+      "nota": "",
+      "natural": {
+        "acao": "Prende o fio sob uma pata, puxa uma alça com a outra e aperta o nó com os dentes",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "nó solto",
+        "acao": "Inclina as orelhas, cheira o nó e refaz a laçada",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "sujeira/03-cotobola/4-adult-cotobola",
+      "nome": "Cotobola",
+      "familia": "Cotobola",
+      "grupo": "sujeira",
+      "estagio": "Adult",
+      "royal": false,
+      "temperamento": "Protetor",
+      "controles": "quatro carretéis e juba",
+      "nota": "Quatro carretéis no total, dois superiores e dois nos flancos. A versão revisada já elimina os dois excedentes.",
+      "natural": {
+        "acao": "Baixa os dois carretéis superiores, estende os laterais e tece uma barreira curta",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "aliado assustado",
+        "acao": "Fecha os quatro em arco ao redor do aliado sem tocá-lo",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "sujeira/04-rolhama/1-baby-tampim",
+      "nome": "Tampim",
+      "familia": "Rolhama",
+      "grupo": "sujeira",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Desconfiado",
+      "controles": "olho na haste e campânula",
+      "nota": "",
+      "natural": {
+        "acao": "Espia por baixo do próprio aro, gira o olho para trás e sobe um palmo",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "som metálico",
+        "acao": "Recolhe a haste em dois segmentos e fica imóvel",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "sujeira/04-rolhama/2-child-trincola",
+      "nome": "Trincola",
+      "familia": "Rolhama",
+      "grupo": "sujeira",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Metódico",
+      "controles": "cúpula e pernas telescópicas",
+      "nota": "",
+      "natural": {
+        "acao": "Alterna dois testes de peso e inclina a fechadura para ouvir o eco",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "piso oco",
+        "acao": "Encurta as duas pernas e aproxima o aro do chão",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "sujeira/04-rolhama/3-young-brocal",
+      "nome": "Brocal",
+      "familia": "Rolhama",
+      "grupo": "sujeira",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Investigador",
+      "controles": "sonda e apoios articulados",
+      "nota": "",
+      "natural": {
+        "acao": "Varre o solo com a pupila, apoia uma pata em cada lado do alvo e mede a distância",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "reflexo no chão",
+        "acao": "Enrosca a haste, focaliza e dá um toque com a pata dianteira",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "sujeira/04-rolhama/4-adult-rolhama",
+      "nome": "Rolhama",
+      "familia": "Rolhama",
+      "grupo": "sujeira",
+      "estagio": "Adult",
+      "royal": false,
+      "temperamento": "Territorial",
+      "controles": "pistões, sino e olho",
+      "nota": "",
+      "natural": {
+        "acao": "Finca os apoios em sequência, baixa o sino como uma prensa e deixa o aro vibrar",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "intruso",
+        "acao": "Fixa o olho no intruso enquanto os pistões próximos se estendem",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "sujeira/05-ceralume/1-baby-pavio",
+      "nome": "Pavio",
+      "familia": "Ceralume",
+      "grupo": "sujeira",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Medroso",
+      "controles": "orelhas de cera e pavio",
+      "nota": "Ignorar os sinais de tremor flutuantes ao modelar.",
+      "natural": {
+        "acao": "Aproxima as mãos da chama, tenta se aquecer e deixa as orelhas derreterem um pouco",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "vento frio",
+        "acao": "Cobre o pavio com as orelhas e espreita pela fresta",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "sujeira/05-ceralume/2-child-candeia",
+      "nome": "Candeia",
+      "familia": "Ceralume",
+      "grupo": "sujeira",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Prestativa",
+      "controles": "haste curva e lanterna",
+      "nota": "A vista de 45° está próxima do perfil.",
+      "natural": {
+        "acao": "Baixa a luz até perto do chão, segue o balanço com os olhos e endireita o pescoço",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "passos no escuro",
+        "acao": "Oferece a lanterna ao visitante e segura o balanço",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "sujeira/05-ceralume/3-young-velarim",
+      "nome": "Velarim",
+      "familia": "Ceralume",
+      "grupo": "sujeira",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Vigilante",
+      "controles": "asas de cera e cauda",
+      "nota": "A vista de 45° ficou próxima do perfil. Conferir os dois lados da asa.",
+      "natural": {
+        "acao": "Abre uma asa para testar a corrente, ergue a lanterna e recolhe a cauda em leque",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "garoa",
+        "acao": "Faz um pequeno teto com as asas sobre a cabeça",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "sujeira/05-ceralume/4-adult-ceralume",
+      "nome": "Ceralume",
+      "familia": "Ceralume",
+      "grupo": "sujeira",
+      "estagio": "Adult",
+      "royal": false,
+      "temperamento": "Guia solene",
+      "controles": "pescoço, leques e lanternas",
+      "nota": "",
+      "natural": {
+        "acao": "Acende a rota levantando cada lanterna em sequência e pousa as asas atrás do dorso",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "viajante perdido",
+        "acao": "Inclina a cabeça na direção do caminho e mantém uma asa aberta como seta",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "sujeira/06-ferruguelra/1-baby-fagulha",
+      "nome": "Fagulha",
+      "familia": "Ferruguelra",
+      "grupo": "sujeira",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Obstinado",
+      "controles": "bico e pernas curtas",
+      "nota": "",
+      "natural": {
+        "acao": "Experimenta furar o chão com o bico, fica preso um instante e se solta com um tranco",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "pedra dura",
+        "acao": "Esfrega a ponta de lado e examina o risco",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "sujeira/06-ferruguelra/2-child-rebite",
+      "nome": "Rebite",
+      "familia": "Ferruguelra",
+      "grupo": "sujeira",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Apressado",
+      "controles": "dobradiças das asas e agulha",
+      "nota": "",
+      "natural": {
+        "acao": "Abre os leques de uma vez, erra a altura do pouso e corrige com duas batidas curtas",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "brilho de metal",
+        "acao": "Alinha o bico e paira com as pernas dobradas",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "sujeira/06-ferruguelra/3-young-oxilanca",
+      "nome": "Oxilança",
+      "familia": "Ferruguelra",
+      "grupo": "sujeira",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Paciente",
+      "controles": "antenas, cauda e pernas",
+      "nota": "",
+      "natural": {
+        "acao": "Percorre uma emenda com as antenas alternadas e finca a ponta na primeira fresta",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "vibração",
+        "acao": "Baixa a couraça e afasta as antenas para localizar a origem",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "sujeira/06-ferruguelra/4-adult-ferruguelra",
+      "nome": "Ferruguelra",
+      "familia": "Ferruguelra",
+      "grupo": "sujeira",
+      "estagio": "Adult",
+      "royal": false,
+      "temperamento": "Incansável",
+      "controles": "leques de ferrugem e abdome",
+      "nota": "",
+      "natural": {
+        "acao": "Raspa uma crosta com o rostro, abre as nervuras para secar e sacode as bordas",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "chuva",
+        "acao": "Fecha as membranas de fora para dentro e eleva o abdome",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "sujeira/08-cacareco/1-baby-trocim",
+      "nome": "Trocim",
+      "familia": "Cacareco",
+      "grupo": "sujeira",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Avarento",
+      "controles": "moeda e pinças",
+      "nota": "",
+      "natural": {
+        "acao": "Levanta a moeda só o suficiente para olhar em volta e a puxa rente ao chão",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "mão próxima",
+        "acao": "Prende a borda com as duas pinças e vira a face lisa para fora",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "sujeira/08-cacareco/2-child-fechisco",
+      "nome": "Fechisco",
+      "familia": "Cacareco",
+      "grupo": "sujeira",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Vaidoso",
+      "controles": "fecho e chave",
+      "nota": "",
+      "natural": {
+        "acao": "Ensaia abrir a própria fechadura, erra o encaixe e finge que polia a chave",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "outra chave",
+        "acao": "Esconde a sua atrás do casco e espia de lado",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "sujeira/08-cacareco/3-young-baujo",
+      "nome": "Baújo",
+      "familia": "Cacareco",
+      "grupo": "sujeira",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Colecionador",
+      "controles": "alça, tampa e pinças",
+      "nota": "",
+      "natural": {
+        "acao": "Inclina o baú para contar pelo som, abre uma fresta e ajeita o conteúdo",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "objeto brilhante",
+        "acao": "Mede o achado com as pinças antes de abrir a tampa",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "sujeira/08-cacareco/4-adult-cacareco",
+      "nome": "Cacareco",
+      "familia": "Cacareco",
+      "grupo": "sujeira",
+      "estagio": "Adult",
+      "royal": false,
+      "temperamento": "Negociante",
+      "controles": "dobradiça do cofre e chave",
+      "nota": "",
+      "natural": {
+        "acao": "Mostra uma pequena parte do tesouro, pesa uma moeda na pinça e torna a trancar",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "visitante próximo",
+        "acao": "Estende a chave como oferta e a retira com um sorriso",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "sujeira/09-fuligato/1-baby-cisco",
+      "nome": "Cisco",
+      "familia": "Fuligato",
+      "grupo": "sujeira",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Tímido",
+      "controles": "tufo e cauda de fumaça",
+      "nota": "",
+      "natural": {
+        "acao": "Encolhe os olhos sob a franja e enrola a base até ficar quase redondo",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "sopro",
+        "acao": "Estica a ponta na direção da corrente e pisca rápido",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "sujeira/09-fuligato/2-child-breuco",
+      "nome": "Breuco",
+      "familia": "Fuligato",
+      "grupo": "sujeira",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Sonolento",
+      "controles": "patas e sombrinha fechada",
+      "nota": "",
+      "natural": {
+        "acao": "Amassa a fuligem com as patas alternadas, apoia o queixo e cochila",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "pingo de chuva",
+        "acao": "Sacode a orelha atingida e puxa a sombrinha para a testa",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "sujeira/09-fuligato/3-young-sombrisco",
+      "nome": "Sombrisco",
+      "familia": "Fuligato",
+      "grupo": "sujeira",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Furtivo",
+      "controles": "ombros, vareta dorsal e cauda",
+      "nota": "No perfil, a sombrinha parece flutuar. Conferir a ligação com o dorso antes de modelar.",
+      "natural": {
+        "acao": "Estica as patas à frente, achata o dorso sob a sombrinha e dobra a cauda sobre o flanco",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "passo próximo",
+        "acao": "Recolhe as garras e vira apenas as orelhas para o ruído",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "sujeira/09-fuligato/4-adult-fuligato",
+      "nome": "Fuligato",
+      "familia": "Fuligato",
+      "grupo": "sujeira",
+      "estagio": "Adult",
+      "royal": false,
+      "temperamento": "Dissimulado",
+      "controles": "sombrinha e plumas de fuligem",
+      "nota": "",
+      "natural": {
+        "acao": "Abre a copa devagar, esconde os olhos atrás da aba e reaparece do outro lado",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "sol forte",
+        "acao": "Inclina a copa para acompanhar a sombra e acomoda as patas",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "sujeira/10-salicraca/1-baby-salim",
+      "nome": "Salim",
+      "familia": "Salicraca",
+      "grupo": "sujeira",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Envergonhado",
+      "controles": "bocal e nadadeiras",
+      "nota": "",
+      "natural": {
+        "acao": "Enche o bocal, segura um espirro e se comprime quando a gota escapa",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "respingo",
+        "acao": "Fecha os olhos e usa uma nadadeira como viseira",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "sujeira/10-salicraca/2-child-jorrim",
+      "nome": "Jorrim",
+      "familia": "Salicraca",
+      "grupo": "sujeira",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Brincalhão",
+      "controles": "dois sifões e patas",
+      "nota": "",
+      "natural": {
+        "acao": "Alterna a pressão dos dois tubos como uma fonte e tenta acompanhar as gotas",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "outra fonte",
+        "acao": "Responde com dois pulsos curtos e um longo",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "sujeira/10-salicraca/3-young-reciforte",
+      "nome": "Reciforte",
+      "familia": "Salicraca",
+      "grupo": "sujeira",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Precavido",
+      "controles": "placas do casco e três tubos",
+      "nota": "",
+      "natural": {
+        "acao": "Testa os três tubos em ordem e afasta uma pata para drenar o casco",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "maré baixa",
+        "acao": "Recolhe o pescoço e inclina as saídas para preservar água",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "sujeira/10-salicraca/4-adult-salicraca",
+      "nome": "Salicraca",
+      "familia": "Salicraca",
+      "grupo": "sujeira",
+      "estagio": "Adult",
+      "royal": false,
+      "temperamento": "Guardião da maré",
+      "controles": "tubos dorsais e nadadeiras",
+      "nota": "Fixar a posição dos cinco tubos maiores e dos quatro menores no casco. A distribuição varia no perfil.",
+      "natural": {
+        "acao": "Assenta as nadadeiras, expande a garganta e distribui pressão do centro às bordas",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "cardume próximo",
+        "acao": "Desvia o pescoço e reduz os pulsos para uma cascata suave",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "fome/01-viscoleque/1-baby-gotim",
+      "nome": "Gotim",
+      "familia": "Viscoleque",
+      "grupo": "fome",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Guloso",
+      "controles": "língua e base gelatinosa",
+      "nota": "",
+      "natural": {
+        "acao": "Apalpa o chão com a língua, estica até perder o equilíbrio e recolhe a língua de uma vez",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "cheiro doce",
+        "acao": "Ergue a frente e ondula a língua seguindo o cheiro",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "fome/01-viscoleque/2-child-gomingua",
+      "nome": "Gomíngua",
+      "familia": "Viscoleque",
+      "grupo": "fome",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Determinado",
+      "controles": "hastes e membrana elástica",
+      "nota": "As estrelas brancas são brilhos na superfície. Ignorar o relevo de estrela da argila.",
+      "natural": {
+        "acao": "Firma as hastes, varre as migalhas com a língua e relaxa a membrana",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "migalha distante",
+        "acao": "Tensiona só o lado do alvo e inclina o rosto para medir o alcance",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "fome/01-viscoleque/3-young-estilingo",
+      "nome": "Estilingo",
+      "familia": "Viscoleque",
+      "grupo": "fome",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Competitivo",
+      "controles": "braços de goma e base espiral",
+      "nota": "",
+      "natural": {
+        "acao": "Puxa os dois lados como estilingue, testa a tensão e volta em três oscilações menores",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "rival à vista",
+        "acao": "Estica os braços para parecer maior sem desprender a base",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "fome/01-viscoleque/4-adult-viscoleque",
+      "nome": "Viscoleque",
+      "familia": "Viscoleque",
+      "grupo": "fome",
+      "estagio": "Adult",
+      "royal": false,
+      "temperamento": "Teatral",
+      "controles": "leques e língua em fita",
+      "nota": "",
+      "natural": {
+        "acao": "Abana o ar para trazer aromas, descreve um arco com a língua e fecha os leques",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "aroma desagradável",
+        "acao": "Cruza os leques diante do rosto e afasta o cheiro num golpe curto",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "fome/02-tramburgo/1-baby-bolsim",
+      "nome": "Bolsim",
+      "familia": "Tramburgo",
+      "grupo": "fome",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Esquivo",
+      "controles": "borda da bolsa e orelhas",
+      "nota": "A frente mostra duas orelhas, mas só uma aparece de costas. Conferir a implantação das duas pela frente.",
+      "natural": {
+        "acao": "Eleva um olho acima da borda, procura uma saída e escorrega para dentro",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "voz próxima",
+        "acao": "Só as orelhas emergem e se orientam em direções opostas",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "fome/02-tramburgo/2-child-fundofalso",
+      "nome": "Fundofalso",
+      "familia": "Tramburgo",
+      "grupo": "fome",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Travesso",
+      "controles": "capa e fundo da bolsa",
+      "nota": "",
+      "natural": {
+        "acao": "Oferece a fruta, some com ela sob a capa e mostra a palma vazia",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "olhar curioso",
+        "acao": "Puxa a barra sobre o esconderijo e olha para o lado oposto",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "fome/02-tramburgo/3-young-duplucio",
+      "nome": "Duplúcio",
+      "familia": "Tramburgo",
+      "grupo": "fome",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Fanfarrão",
+      "controles": "abas xadrez e bolsa inferior",
+      "nota": "",
+      "natural": {
+        "acao": "Abre a capa para mostrar a bolsa vazia, contrai o ventre e deixa o segundo fundo sorrir",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "barulho na bolsa",
+        "acao": "Aperta a aba contra o corpo e assobia disfarçando",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "fome/02-tramburgo/4-adult-tramburgo",
+      "nome": "Tramburgo",
+      "familia": "Tramburgo",
+      "grupo": "fome",
+      "estagio": "Adult",
+      "royal": false,
+      "temperamento": "Ilusionista",
+      "controles": "boca abdominal, capa e dedos",
+      "nota": "",
+      "natural": {
+        "acao": "Equilibra a fruta na ponta dos dedos, deixa cair na boca inferior e fecha a capa",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "público por perto",
+        "acao": "Abre a capa em leque e faz uma reverência sem perder a fruta",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "fome/04-orvalatriz/1-baby-plic",
+      "nome": "Plic",
+      "familia": "Orvalatriz",
+      "grupo": "fome",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Ansioso",
+      "controles": "língua e corpo de gota",
+      "nota": "",
+      "natural": {
+        "acao": "Estica a língua atrás de uma gota, encurva o topo e quica ao engolir",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "primeiro pingo",
+        "acao": "Aponta a língua para cima e arregala os olhos",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "fome/04-orvalatriz/2-child-lamborvalho",
+      "nome": "Lamborvalho",
+      "familia": "Orvalatriz",
+      "grupo": "fome",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Atento",
+      "controles": "língua, hastes e beiral",
+      "nota": "",
+      "natural": {
+        "acao": "Inclina o telhado para reunir orvalho e lambe a gota da borda mais baixa",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "vento lateral",
+        "acao": "Abre a base das patas e vira o beiral contra a corrente",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "fome/04-orvalatriz/3-young-pingulha",
+      "nome": "Pingulha",
+      "familia": "Orvalatriz",
+      "grupo": "fome",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Minucioso",
+      "controles": "patas de agulha e pingentes",
+      "nota": "A vista de 45° ficou próxima ao perfil. Conferir a distribuição das cinco patas visíveis pela frente.",
+      "natural": {
+        "acao": "Toca a superfície com uma ponta, espera a água parar e recolhe a gota com a língua",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "ondulação",
+        "acao": "Suspende uma pata e acompanha a frente da onda com o olho",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "fome/04-orvalatriz/4-adult-orvalatriz",
+      "nome": "Orvalatriz",
+      "familia": "Orvalatriz",
+      "grupo": "fome",
+      "estagio": "Adult",
+      "royal": false,
+      "temperamento": "Cerimoniosa",
+      "controles": "oito patas e dois telhados",
+      "nota": "Manter oito patas, quatro por lado, como no desenho original. A argila mostra só seis na frente.",
+      "natural": {
+        "acao": "Nivela a copa inferior, transfere uma gota do alto e curva a língua para recebê-la",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "chuva forte",
+        "acao": "Finca quatro pares de patas e inclina as duas copas em sentidos opostos",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "fome/05-trovocal/1-baby-bufim",
+      "nome": "Bufim",
+      "familia": "Trovocal",
+      "grupo": "fome",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Dorminhoco",
+      "controles": "bochechas e patas",
+      "nota": "",
+      "natural": {
+        "acao": "Infla as bochechas dormindo, deixa a cabeça cair e recupera o apoio",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "estalo",
+        "acao": "Abre um olho por um instante e volta ao sono",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "fome/05-trovocal/2-child-roncaboca",
+      "nome": "Roncaboca",
+      "familia": "Trovocal",
+      "grupo": "fome",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Risonho",
+      "controles": "dois foles faciais",
+      "nota": "",
+      "natural": {
+        "acao": "Enche uma bochecha de cada vez, prende o ar e solta um ronco que sacode os laços",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "risada",
+        "acao": "Responde com duas baforadas desiguais",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "fome/05-trovocal/3-young-folejo",
+      "nome": "Folejo",
+      "familia": "Trovocal",
+      "grupo": "fome",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Elétrico",
+      "controles": "pernas sanfonadas e bochechas",
+      "nota": "",
+      "natural": {
+        "acao": "Comprime as pernas ao inspirar, cresce de repente e amortece o retorno",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "batida rítmica",
+        "acao": "Marca o contratempo com os calcanhares e um fole",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "fome/05-trovocal/4-adult-trovocal",
+      "nome": "Trovocal",
+      "familia": "Trovocal",
+      "grupo": "fome",
+      "estagio": "Adult",
+      "royal": false,
+      "temperamento": "Regente",
+      "controles": "cornetas e garganta",
+      "nota": "",
+      "natural": {
+        "acao": "Expande o peito, orienta as cornetas em direções opostas e sustenta uma nota grave",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "eco distante",
+        "acao": "Vira uma corneta para escutar e responde com a outra",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "fome/06-fornalodonte/1-baby-migalho",
+      "nome": "Migalho",
+      "familia": "Fornalodonte",
+      "grupo": "fome",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Curioso",
+      "controles": "crosta e pezinhos",
+      "nota": "",
+      "natural": {
+        "acao": "Tenta enxergar a mordida nas costas, gira sobre um pé e balança a cabeça",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "farelo no chão",
+        "acao": "Baixa o nariz até a migalha e a empurra sem querer",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "fome/06-fornalodonte/2-child-paofossil",
+      "nome": "Pãofóssil",
+      "familia": "Fornalodonte",
+      "grupo": "fome",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Pacato",
+      "controles": "placas da crosta e pescoço",
+      "nota": "",
+      "natural": {
+        "acao": "Ergue as placas em sequência para arejar o miolo e esconde o nariz sob a primeira",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "chuvisco",
+        "acao": "Sobrepõe as placas como telhas e encolhe as patas",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "fome/06-fornalodonte/3-young-crostrito",
+      "nome": "Crostrito",
+      "familia": "Fornalodonte",
+      "grupo": "fome",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Aplicado",
+      "controles": "punhos de pão e cauda",
+      "nota": "Modelar uma única cauda central, como nas costas e no perfil. A frente sugere duas pontas.",
+      "natural": {
+        "acao": "Amassa uma porção imaginária com golpes alternados e usa a cauda como contrapeso",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "cheiro de pão",
+        "acao": "Encosta os punhos no peito e aspira de olhos fechados",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "fome/06-fornalodonte/4-adult-fornalodonte",
+      "nome": "Fornalodonte",
+      "familia": "Fornalodonte",
+      "grupo": "fome",
+      "estagio": "Adult",
+      "royal": false,
+      "temperamento": "Anfitrião",
+      "controles": "forno peitoral, placas e garras",
+      "nota": "",
+      "natural": {
+        "acao": "Apoia as garras, abre o forno do peito e regula o calor com o movimento das placas",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "filhote com frio",
+        "acao": "Abaixa o peito até a altura do pequeno e abriga o lado exposto",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "fome/07-caravelume/1-baby-remim",
+      "nome": "Remim",
+      "familia": "Caravelume",
+      "grupo": "fome",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Aventureiro",
+      "controles": "remos e losango",
+      "nota": "",
+      "natural": {
+        "acao": "Rema dos dois lados com força desigual, começa a girar e corrige o rumo",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "correnteza",
+        "acao": "Abre os remos em cruz para frear",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "fome/07-caravelume/2-child-viraquilha",
+      "nome": "Viraquilha",
+      "familia": "Caravelume",
+      "grupo": "fome",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Audaz",
+      "controles": "quilha e pipa dorsal",
+      "nota": "",
+      "natural": {
+        "acao": "Mergulha o focinho, deixa a pipa em pé e retorna à superfície com um meneio",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "mudança de vento",
+        "acao": "Ajusta o mastro primeiro e compensa com o remo oposto",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "fome/07-caravelume/3-young-velavolta",
+      "nome": "Velavolta",
+      "familia": "Caravelume",
+      "grupo": "fome",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Acrobata",
+      "controles": "vela e nadadeiras",
+      "nota": "",
+      "natural": {
+        "acao": "Inclina a vela, ergue uma nadadeira e ensaia uma curva sobre a outra",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "crista de onda",
+        "acao": "Arqueia o corpo e fecha as nadadeiras junto ao ventre",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "fome/07-caravelume/4-adult-caravelume",
+      "nome": "Caravelume",
+      "familia": "Caravelume",
+      "grupo": "fome",
+      "estagio": "Adult",
+      "royal": false,
+      "temperamento": "Capitão",
+      "controles": "velas, leme e cauda",
+      "nota": "",
+      "natural": {
+        "acao": "Desfralda as velas da frente para trás, eleva a proa e acomoda a cauda",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "embarcação pequena",
+        "acao": "Reduz o balanço e vira a vela para bloquear a rajada",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "fome/08-bordalume/1-baby-pespim",
+      "nome": "Pespim",
+      "familia": "Bordalume",
+      "grupo": "fome",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Desastrado",
+      "controles": "fio e pernas",
+      "nota": "",
+      "natural": {
+        "acao": "Levanta um pé preso na linha, olha para baixo e dá uma voltinha para se soltar",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "ponta puxada",
+        "acao": "Abre o bico e finca os dois pés",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "fome/08-bordalume/2-child-cerzibico",
+      "nome": "Cerzibico",
+      "familia": "Bordalume",
+      "grupo": "fome",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Dedicado",
+      "controles": "bico-agulha e carretel",
+      "nota": "Cabeça em 45° próxima ao perfil.",
+      "natural": {
+        "acao": "Belisca o fio, dá dois pontos no ar e confere a tensão com a cabeça inclinada",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "tecido rasgado",
+        "acao": "Aponta o bico para a borda e desenrola um palmo de fio",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "fome/08-bordalume/3-young-alfineteiro",
+      "nome": "Alfineteiro",
+      "familia": "Bordalume",
+      "grupo": "fome",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Perfeccionista",
+      "controles": "argolas das asas e linhas",
+      "nota": "Vista de 45° próxima ao perfil.",
+      "natural": {
+        "acao": "Compara as duas pontas, passa uma por dentro da alça e ajusta com o bico",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "nó torto",
+        "acao": "Estabiliza a linha sob a pata e desfaz a volta com cuidado",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "fome/08-bordalume/4-adult-bordalume",
+      "nome": "Bordalume",
+      "familia": "Bordalume",
+      "grupo": "fome",
+      "estagio": "Adult",
+      "royal": false,
+      "temperamento": "Artesão",
+      "controles": "asas bordadas e bobinas",
+      "nota": "Conferir a rotação das asas abertas e o trajeto do fio no perfil.",
+      "natural": {
+        "acao": "Abre as penas como tear, conduz o fio de uma ponta à outra e estica o bordado",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "companheiro desalinhado",
+        "acao": "Oferece a ponta solta e penteia o ar com o bico",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "fome/09-loucatlas/1-baby-ervilim",
+      "nome": "Ervilim",
+      "familia": "Louçatlas",
+      "grupo": "fome",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Espantado",
+      "controles": "tampa e esfera verde",
+      "nota": "",
+      "natural": {
+        "acao": "Levanta a tampa com a testa, espia e segura a louça antes de fechar",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "tilintar",
+        "acao": "Deixa uma fresta e olha de um lado para o outro",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "fome/09-loucatlas/2-child-praterrante",
+      "nome": "Praterrante",
+      "familia": "Louçatlas",
+      "grupo": "fome",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Cuidadoso",
+      "controles": "prato dorsal e ervilha",
+      "nota": "",
+      "natural": {
+        "acao": "Inclina as pernas em sequência para fazer a ervilha circular e a centraliza",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "esbarrão",
+        "acao": "Compensa o impacto com os joelhos do lado oposto",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "fome/09-loucatlas/3-young-travessal",
+      "nome": "Travessal",
+      "familia": "Louçatlas",
+      "grupo": "fome",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Orgulhoso",
+      "controles": "asas e pratos",
+      "nota": "Conferir a rotação da cabeça na vista frontal.",
+      "natural": {
+        "acao": "Dá impulso aos pratos com os pulsos, olha de um para o outro e corrige a inclinação",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "prato oscilando",
+        "acao": "Concentra o olhar no prato e acelera um único pulso",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "fome/09-loucatlas/4-adult-loucatlas",
+      "nome": "Louçatlas",
+      "familia": "Louçatlas",
+      "grupo": "fome",
+      "estagio": "Adult",
+      "royal": false,
+      "temperamento": "Equilibrista",
+      "controles": "bacia e pratos orbitais",
+      "nota": "",
+      "natural": {
+        "acao": "Faz os pratos trocarem de altura enquanto mantém a esfera no centro da bacia",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "terreno instável",
+        "acao": "Espalha os pés e aproxima os pratos da borda",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "fome/10-equinoxia/1-baby-fitim",
+      "nome": "Fitim",
+      "familia": "Equinóxia",
+      "grupo": "fome",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Preguiçoso",
+      "controles": "laço e rolinho",
+      "nota": "",
+      "natural": {
+        "acao": "Aperta a volta de tecido como cobertor, boceja e afunda a bochecha",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "corrente fria",
+        "acao": "Puxa a ponta sobre o rosto e esconde o nariz",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "fome/10-equinoxia/2-child-fiapoente",
+      "nome": "Fiapoente",
+      "familia": "Equinóxia",
+      "grupo": "fome",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Dividido",
+      "controles": "duas cabeças e fita",
+      "nota": "Conferir laços e curva da fita entre vistas.",
+      "natural": {
+        "acao": "A cabeça desperta tenta espiar longe, sente a outra dormir e afrouxa a fita",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "ruído súbito",
+        "acao": "Acordada olha para a fonte e a sonolenta aperta os olhos",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "fome/10-equinoxia/3-young-lacanoite",
+      "nome": "Laçanoite",
+      "familia": "Equinóxia",
+      "grupo": "fome",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Cúmplice",
+      "controles": "curva central e dois laços",
+      "nota": "Conferir continuidade do corpo entre as duas cabeças.",
+      "natural": {
+        "acao": "Eleva a cabeça adormecida numa volta de fita, confere seu sono e baixa a alça",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "luz intensa",
+        "acao": "Usa a curva superior como sombra sobre o rosto adormecido",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "fome/10-equinoxia/4-adult-equinoxia",
+      "nome": "Equinóxia",
+      "familia": "Equinóxia",
+      "grupo": "fome",
+      "estagio": "Adult",
+      "royal": false,
+      "temperamento": "Serena",
+      "controles": "fita em oito e duas jubas",
+      "nota": "A curva da fita mudou em relação ao desenho. Priorizar a referência original.",
+      "natural": {
+        "acao": "Transfere uma onda lenta entre as cabeças, uma desperta enquanto a outra repousa",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "mudança de luz",
+        "acao": "As duas se aproximam no cruzamento e trocam a direção do olhar",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "abandono/01-baritonte/1-baby-sussurim",
+      "nome": "Sussurim",
+      "familia": "Baritonte",
+      "grupo": "abandono",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Comunicativo",
+      "controles": "tromba e orelhas",
+      "nota": "",
+      "natural": {
+        "acao": "Ergue a trombinha, chama baixinho e espera de orelhas abertas",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "resposta distante",
+        "acao": "Vira uma orelha de cada vez e inclina a cabeça",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "abandono/01-baritonte/2-child-ecofante",
+      "nome": "Ecofante",
+      "familia": "Baritonte",
+      "grupo": "abandono",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Sociável",
+      "controles": "orelhas de sino e tromba",
+      "nota": "",
+      "natural": {
+        "acao": "Faz as orelhas reverberarem alternadas e acompanha o ritmo com a tromba",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "passos conhecidos",
+        "acao": "Abre as orelhas e oferece a ponta da tromba",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "abandono/01-baritonte/3-young-clarimante",
+      "nome": "Clarimante",
+      "familia": "Baritonte",
+      "grupo": "abandono",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Entusiasmado",
+      "controles": "foles das orelhas e tromba",
+      "nota": "",
+      "natural": {
+        "acao": "Abre os dois foles, sopra um chamado longo e escuta a volta do som",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "chamado fraco",
+        "acao": "Faz concha de um lado e abaixa a tromba para ouvir",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "abandono/01-baritonte/4-adult-baritonte",
+      "nome": "Baritonte",
+      "familia": "Baritonte",
+      "grupo": "abandono",
+      "estagio": "Adult",
+      "royal": true,
+      "temperamento": "Sentinela",
+      "controles": "diapasão, punhos e leques",
+      "nota": "Vista superior direita voltada à direita. Corrigir para a esquerda antes de usar na modelagem.",
+      "natural": {
+        "acao": "Encosta a base do diapasão no solo, aguarda a vibração e ergue os leques",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "passos distantes",
+        "acao": "Gira o tronco na direção do som mantendo as mãos alinhadas na haste",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "abandono/02-duplarcano/1-baby-breuzim",
+      "nome": "Breuzim",
+      "familia": "Duplarcano",
+      "grupo": "abandono",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Carente",
+      "controles": "pontas do capuz e mãos",
+      "nota": "Vista de 45° voltada para a direita.",
+      "natural": {
+        "acao": "Espreita por cima das mãos, acena com uma ponta e espera resposta",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "sombra próxima",
+        "acao": "Aproxima a mão da sombra e relaxa os ombros",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "abandono/02-duplarcano/2-child-sombrirmao",
+      "nome": "Sombrirmão",
+      "familia": "Duplarcano",
+      "grupo": "abandono",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Brincalhão",
+      "controles": "guia e companheiro de sombra",
+      "nota": "Vista de 45° voltada à direita. Fixar a guia na mão esquerda do personagem.",
+      "natural": {
+        "acao": "Finge lançar uma pista, deixa a sombra sair na frente e recolhe a folga da guia",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "sombra atrasada",
+        "acao": "Olha por cima do ombro e estende a mão esquerda para convidar",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "abandono/02-duplarcano/3-young-lacombra",
+      "nome": "Laçombra",
+      "familia": "Duplarcano",
+      "grupo": "abandono",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Dançarino",
+      "controles": "laço e silhueta escura",
+      "nota": "A cabeça aparece de lado na vista frontal. Conferir orientação e fixação da sombra.",
+      "natural": {
+        "acao": "Conduz um giro com o pulso e espera o parceiro terminar meio tempo depois",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "parceiro imóvel",
+        "acao": "Oferece a outra ponta do laço e marca o ritmo com o pé",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "abandono/02-duplarcano/4-adult-duplarcano",
+      "nome": "Duplarcano",
+      "familia": "Duplarcano",
+      "grupo": "abandono",
+      "estagio": "Adult",
+      "royal": true,
+      "temperamento": "Maestro",
+      "controles": "cordões e braços da sombra",
+      "nota": "Manter a perna flexionada e conferir o cordão nas costas.",
+      "natural": {
+        "acao": "Abre os braços, rege uma réplica ampliada na sombra e encerra os dois gestos juntos",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "aliado sozinho",
+        "acao": "Inclina a máscara e abre espaço sob o manto com o braço livre",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "abandono/03-velarco/1-baby-fitico",
+      "nome": "Fitico",
+      "familia": "Velarco",
+      "grupo": "abandono",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Aconchegado",
+      "controles": "cauda e fita",
+      "nota": "",
+      "natural": {
+        "acao": "Aperta a própria cauda contra o peito e afrouxa o abraço ao expirar",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "cheiro familiar",
+        "acao": "Levanta uma orelha sem desfazer o círculo",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "abandono/03-velarco/2-child-mimifita",
+      "nome": "Mimifita",
+      "familia": "Velarco",
+      "grupo": "abandono",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Afetuoso",
+      "controles": "duas fitas e cauda",
+      "nota": "Duas fitas na frente. Nas costas, alinhar a altura das fitas com a vista frontal.",
+      "natural": {
+        "acao": "Estende uma fita como cumprimento e deixa a segunda completar o abraço no ar",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "aceno",
+        "acao": "Retribui com a ponta da fita mais próxima",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "abandono/03-velarco/3-young-abracarte",
+      "nome": "Abraçarte",
+      "familia": "Velarco",
+      "grupo": "abandono",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Entusiasmado",
+      "controles": "arcos de fita e corpo serpentino",
+      "nota": "",
+      "natural": {
+        "acao": "Forma um coração com as pontas, confere o vão e se enrola no centro",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "visitante tímido",
+        "acao": "Abre o arco inferior até criar uma passagem",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "abandono/03-velarco/4-adult-velarco",
+      "nome": "Velarco",
+      "familia": "Velarco",
+      "grupo": "abandono",
+      "estagio": "Adult",
+      "royal": true,
+      "temperamento": "Protetor",
+      "controles": "aros de fita e braços",
+      "nota": "",
+      "natural": {
+        "acao": "Desenrola as fitas em grande círculo, sustenta o abrigo e recolhe as pontas em pares",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "companheiro em fuga",
+        "acao": "Afasta os arcos da frente e guarda as laterais",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "abandono/04-portaleza/1-baby-batentim",
+      "nome": "Batentim",
+      "familia": "Portaleza",
+      "grupo": "abandono",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Esperançoso",
+      "controles": "orelhas, argola e patas",
+      "nota": "",
+      "natural": {
+        "acao": "Finge dormir à porta, levanta as sobrancelhas e espia entre as patas",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "chave girando",
+        "acao": "Ergue as orelhas e puxa o queixo para trás",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "abandono/04-portaleza/2-child-portacao",
+      "nome": "Portacão",
+      "familia": "Portaleza",
+      "grupo": "abandono",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Receptivo",
+      "controles": "dorso em arco e cauda",
+      "nota": "Costas omitem a cauda. Usar o perfil como guia do arco e da cauda.",
+      "natural": {
+        "acao": "Abaixa a frente para cumprimentar, deixa o vão livre e balança a cauda",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "alguém atravessando",
+        "acao": "Firma as quatro patas e ergue o arco até a passagem ficar livre",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "abandono/04-portaleza/3-young-soleirao",
+      "nome": "Soleirão",
+      "familia": "Portaleza",
+      "grupo": "abandono",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Porteiro",
+      "controles": "folhas da porta e orelhas",
+      "nota": "Usar o perfil para posicionar as duas portas entre as patas dianteiras e traseiras.",
+      "natural": {
+        "acao": "Abre uma folha só para espiar, abre a segunda e verifica a soleira",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "passagem ocupada",
+        "acao": "Mantém as portas abertas e acompanha o visitante com os olhos",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "abandono/04-portaleza/4-adult-portaleza",
+      "nome": "Portaleza",
+      "familia": "Portaleza",
+      "grupo": "abandono",
+      "estagio": "Adult",
+      "royal": false,
+      "temperamento": "Inabalável",
+      "controles": "portão, argolas e pescoço",
+      "nota": "",
+      "natural": {
+        "acao": "Assenta o peso nos quatro apoios, abre o portão devagar e faz uma saudação curta",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "batida na porta",
+        "acao": "Inclina a cabeça até uma argola e escuta antes de abrir",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "abandono/05-sinetriz/1-baby-selim",
+      "nome": "Selim",
+      "familia": "Sinetriz",
+      "grupo": "abandono",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Impaciente",
+      "controles": "aba do envelope e patas",
+      "nota": "Ignorar sinais flutuantes acima da cabeça. Vista de 45° à direita.",
+      "natural": {
+        "acao": "Sobe na borda, espia o horizonte e escorrega de volta para o selo",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "papel farfalhando",
+        "acao": "Abre os olhos e segura a aba com as duas patas",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "abandono/05-sinetriz/2-child-cartacoruja",
+      "nome": "Cartacoruja",
+      "familia": "Sinetriz",
+      "grupo": "abandono",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Responsável",
+      "controles": "asas dobradas e lacre",
+      "nota": "Vista de 45° voltada para a direita.",
+      "natural": {
+        "acao": "Alisa as dobras do envelope, confere o lacre com o bico e fecha as asas",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "destinatário próximo",
+        "acao": "Oferece o peito selado e inclina a cabeça",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "abandono/05-sinetriz/3-young-postalua",
+      "nome": "Postálua",
+      "familia": "Sinetriz",
+      "grupo": "abandono",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Mensageira",
+      "controles": "penas de papel e cartas",
+      "nota": "",
+      "natural": {
+        "acao": "Solta as cartas num arco, separa uma com a garra e reorganiza as restantes",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "assobio",
+        "acao": "Inclina a asa interna e vira a face sem perder a carta",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "abandono/05-sinetriz/4-adult-sinetriz",
+      "nome": "Sinetriz",
+      "familia": "Sinetriz",
+      "grupo": "abandono",
+      "estagio": "Adult",
+      "royal": true,
+      "temperamento": "Solene",
+      "controles": "lança, escudo e asas",
+      "nota": "Vista de 45° voltada para a direita. Manter a lança na mão direita.",
+      "natural": {
+        "acao": "Recolhe a lança à direita, apresenta o escudo lacrado e curva a cabeça",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "sinal de entrega",
+        "acao": "Abre as asas em dois tempos e oferece a face do selo",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "abandono/06-ninhorbita/1-baby-fofim",
+      "nome": "Fofim",
+      "familia": "Ninhórbita",
+      "grupo": "abandono",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Apegado",
+      "controles": "patas e manta",
+      "nota": "Vista de 45° voltada para a direita.",
+      "natural": {
+        "acao": "Amassa a manta, puxa uma dobra até o nariz e deita a testa nela",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "toque na manta",
+        "acao": "Aperta uma ponta e solta a outra para dividir",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "abandono/06-ninhorbita/2-child-ninhoco",
+      "nome": "Ninhoco",
+      "familia": "Ninhórbita",
+      "grupo": "abandono",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Acolhedor",
+      "controles": "anel e almofada",
+      "nota": "Vista de 45° à direita. Conferir número de pés.",
+      "natural": {
+        "acao": "Comprime a borda do ninho, afofa o centro e deixa o vão aberto",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "criatura cansada",
+        "acao": "Inclina o anel para facilitar a entrada e firma os pés",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "abandono/06-ninhorbita/3-young-aconchelo",
+      "nome": "Aconchelo",
+      "familia": "Ninhórbita",
+      "grupo": "abandono",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Cuidadoso",
+      "controles": "espiral e mãos",
+      "nota": "",
+      "natural": {
+        "acao": "Estica a manta entre as mãos, ajeita uma ponta e embala o espaço interno",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "bocejo próximo",
+        "acao": "Baixa o pescoço e diminui o balanço aos poucos",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "abandono/06-ninhorbita/4-adult-ninhorbita",
+      "nome": "Ninhórbita",
+      "familia": "Ninhórbita",
+      "grupo": "abandono",
+      "estagio": "Adult",
+      "royal": false,
+      "temperamento": "Paciente",
+      "controles": "aros, mãos e berço",
+      "nota": "",
+      "natural": {
+        "acao": "Contrarrotaciona os aros, mantém o berço nivelado e dá um impulso suave com a mão",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "movimento no berço",
+        "acao": "Freia os aros e aproxima as mãos por baixo",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "abandono/07-caravano/1-baby-nodico",
+      "nome": "Nodico",
+      "familia": "Caravanó",
+      "grupo": "abandono",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Apressado",
+      "controles": "laço dorsal e fardo",
+      "nota": "",
+      "natural": {
+        "acao": "Tenta espiar a carga por cima do ombro, perde o apoio e endireita o laço",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "fardo escorregando",
+        "acao": "Encolhe o pescoço e empurra a carga com o dorso",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "abandono/07-caravano/2-child-pendano",
+      "nome": "Pendanó",
+      "familia": "Caravanó",
+      "grupo": "abandono",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Cantador",
+      "controles": "cauda e três bolsas",
+      "nota": "Ângulo superior direito próximo ao perfil. Usar três volumes na cauda.",
+      "natural": {
+        "acao": "Marca três tempos com o pescoço e deixa cada bolsa responder com atraso",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "ritmo próximo",
+        "acao": "Ergue um pé na pausa e retoma com uma nota curta",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "abandono/07-caravano/3-young-passolongo",
+      "nome": "Passolongo",
+      "familia": "Caravanó",
+      "grupo": "abandono",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Prestativo",
+      "controles": "hastes e alças",
+      "nota": "Conferir a profundidade das hastes laterais no perfil.",
+      "natural": {
+        "acao": "Levanta uma ponta do suporte, compara o peso dos lados e ajusta a passada",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "volume solto",
+        "acao": "Estende o pescoço para conferir a amarra e abaixa o suporte",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "abandono/07-caravano/4-adult-caravano",
+      "nome": "Caravanó",
+      "familia": "Caravanó",
+      "grupo": "abandono",
+      "estagio": "Adult",
+      "royal": false,
+      "temperamento": "Líder de caravana",
+      "controles": "cauda elevada e seis bolsas",
+      "nota": "Usar o perfil para a cauda e as seis bolsas. A projeção da cauda muda nas costas.",
+      "natural": {
+        "acao": "Percorre as seis bolsas com o olhar e equilibra o peso com um arco lento da cauda",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "caravana parada",
+        "acao": "Firma as patas e abaixa primeiro as bolsas mais distantes",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "abandono/08-camaroteao/1-baby-banquim",
+      "nome": "Banquim",
+      "familia": "Camaroteão",
+      "grupo": "abandono",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Envergonhado",
+      "controles": "almofada e borlas",
+      "nota": "",
+      "natural": {
+        "acao": "Ergue a borda da almofada, espia e deixa as borlas tocarem o chão",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "passos fortes",
+        "acao": "Recolhe as patas e deixa só a ponta da cauda de fora",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "abandono/08-camaroteao/2-child-assentim",
+      "nome": "Assentim",
+      "familia": "Camaroteão",
+      "grupo": "abandono",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Hospitaleiro",
+      "controles": "assento e cauda",
+      "nota": "",
+      "natural": {
+        "acao": "Testa o assento flexionando as quatro patas e convida com um movimento da cauda",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "visitante cansado",
+        "acao": "Abaixa o lado mais próximo e estabiliza a almofada",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "abandono/08-camaroteao/3-young-anfitriao",
+      "nome": "Anfitrião",
+      "familia": "Camaroteão",
+      "grupo": "abandono",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Anfitrião",
+      "controles": "três níveis e patas traseiras",
+      "nota": "Seguir o perfil para distinguir os braços lisos das patas traseiras com anéis.",
+      "natural": {
+        "acao": "Acomoda os três encostos com um balanço curto e abre o sorriso quando ficam alinhados",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "alguém subindo",
+        "acao": "Trava os braços e compensa atrás sem inclinar os bancos",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "abandono/08-camaroteao/4-adult-camaroteao",
+      "nome": "Camaroteão",
+      "familia": "Camaroteão",
+      "grupo": "abandono",
+      "estagio": "Adult",
+      "royal": true,
+      "temperamento": "Majestoso",
+      "controles": "torres, manoplas e bandeira",
+      "nota": "",
+      "natural": {
+        "acao": "Ergue os punhos como cortinas, abre o peito e saúda a plateia com uma vênia",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "aplausos",
+        "acao": "Mantém as torres verticais e põe uma manopla junto ao coração",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "abandono/09-madrigalia/1-baby-bolsinho",
+      "nome": "Bolsinho",
+      "familia": "Madrigália",
+      "grupo": "abandono",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Escondido",
+      "controles": "bainha, laço e mãozinhas",
+      "nota": "Vista superior direita voltada à direita. Manter o losango no lado indicado pela frente.",
+      "natural": {
+        "acao": "Emerge até os olhos, testa a borda com os dedos e afunda no tecido",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "voz suave",
+        "acao": "Sobe um pouco mais e solta uma mão para acenar",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "abandono/09-madrigalia/2-child-zelavulto",
+      "nome": "Zelavulto",
+      "familia": "Madrigália",
+      "grupo": "abandono",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Carinhoso",
+      "controles": "bolsa, filhote e cauda",
+      "nota": "Vista de 45° voltada para a direita.",
+      "natural": {
+        "acao": "Embala o filhote com os antebraços, confere o rosto e repousa as mãos na borda",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "filhote inquieto",
+        "acao": "Encosta o focinho na testa dele e desacelera a cauda",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "abandono/09-madrigalia/3-young-vigilia",
+      "nome": "Vigília",
+      "familia": "Madrigália",
+      "grupo": "abandono",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Atenta",
+      "controles": "orelhas, bolsa e filhote",
+      "nota": "Vista de 45° voltada para a direita.",
+      "natural": {
+        "acao": "Abre a bolsa para o pequeno espiar, procura perigo e relaxa a abertura",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "galho estalando",
+        "acao": "Orelhas viram primeiro e as mãos protegem a borda enquanto o pequeno se abaixa",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "abandono/09-madrigalia/4-adult-madrigalia",
+      "nome": "Madrigália",
+      "familia": "Madrigália",
+      "grupo": "abandono",
+      "estagio": "Adult",
+      "royal": false,
+      "temperamento": "Maternal",
+      "controles": "cauda crescente e três filhotes",
+      "nota": "Na vista de 45° o tronco ficou quase frontal. Usar o perfil para a profundidade da bolsa.",
+      "natural": {
+        "acao": "Confere cada rosto da esquerda à direita e embala a bolsa num arco curto",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "um filhote acorda",
+        "acao": "Inclina a orelha para ele e amortece o movimento dos outros dois",
+        "quadros": 60
+      }
+    },
+    {
+      "key": "abandono/10-rasgatempo/1-baby-voltim",
+      "nome": "Voltim",
+      "familia": "Rasgatempo",
+      "grupo": "abandono",
+      "estagio": "Baby",
+      "royal": false,
+      "temperamento": "Eufórico",
+      "controles": "mola e ponta curva",
+      "nota": "A vista de 45° ficou próxima do perfil.",
+      "natural": {
+        "acao": "Encolhe duas voltas, espicha a cabeça para espiar e volta quicando baixinho",
+        "quadros": 72,
+        "foto": [
+          40,
+          46
+        ]
+      },
+      "reacao": {
+        "gatilho": "convite para brincar",
+        "acao": "Desenrola a ponta e faz dois pulos no lugar",
+        "quadros": 36
+      }
+    },
+    {
+      "key": "abandono/10-rasgatempo/2-child-disparolo",
+      "nome": "Disparolo",
+      "familia": "Rasgatempo",
+      "grupo": "abandono",
+      "estagio": "Child",
+      "royal": false,
+      "temperamento": "Irrequieto",
+      "controles": "espirais das pernas e cauda",
+      "nota": "O focinho está quase de perfil no ângulo de 45°.",
+      "natural": {
+        "acao": "Comprime as molas dianteiras em reverência e passa a tensão às traseiras",
+        "quadros": 84,
+        "foto": [
+          47,
+          53
+        ]
+      },
+      "reacao": {
+        "gatilho": "objeto rolando",
+        "acao": "Trava o olhar e inclina o corpo para a largada",
+        "quadros": 42
+      }
+    },
+    {
+      "key": "abandono/10-rasgatempo/3-young-retrovento",
+      "nome": "Retrovento",
+      "familia": "Rasgatempo",
+      "grupo": "abandono",
+      "estagio": "Young",
+      "royal": false,
+      "temperamento": "Competitivo",
+      "controles": "aros e duas fitas",
+      "nota": "Vista de 45° próxima do perfil. Conferir a fixação das fitas pelas costas.",
+      "natural": {
+        "acao": "Gira os aros em falso, alinha as fitas na corrente de ar e finca os pés",
+        "quadros": 96,
+        "foto": [
+          54,
+          60
+        ]
+      },
+      "reacao": {
+        "gatilho": "passagem de um rival",
+        "acao": "Segue o rival com o focinho e carrega o peso nas patas traseiras",
+        "quadros": 48
+      }
+    },
+    {
+      "key": "abandono/10-rasgatempo/4-adult-rasgatempo",
+      "nome": "Rasgatempo",
+      "familia": "Rasgatempo",
+      "grupo": "abandono",
+      "estagio": "Adult",
+      "royal": true,
+      "temperamento": "Disciplinado",
+      "controles": "foice dupla, ombreiras e fita",
+      "nota": "Usar a frente para o comprimento da foice dupla. A arma não gira por completo no perfil.",
+      "natural": {
+        "acao": "Pivota a haste nas duas mãos, freia as lâminas na horizontal e deixa o laço completar um oito",
+        "quadros": 120,
+        "foto": [
+          67,
+          73
+        ]
+      },
+      "reacao": {
+        "gatilho": "desafio à distância",
+        "acao": "Orienta uma lâmina para baixo e inclina o elmo sem avançar",
+        "quadros": 60
+      }
+    }
+  ]
+}
