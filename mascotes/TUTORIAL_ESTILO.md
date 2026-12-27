@@ -778,6 +778,240 @@ Scripts `dex/228_yaguarion`, `229_yaguim` e `230_algodauro` (`_vivo.py`).
 - **Fita que serpenteia em vários ossos:** calcule a direção na fita inteira e só depois corte os trechos, senão a emenda torce.
 - **Bicho de pata curta deitado:** em `deitado`, ponha braço e coxa perto de -80 para o corpo descer até o chão.
 
+### Alvorraia, Atadim e Azulão · Alísio: arraia de vela, bebê enfaixado e cavalo alado (aprovado)
+
+![Prancha](tutorial/estilo_59_alvorraia_atadim_azulao_alisio.jpg)
+
+Scripts `dex/232_alvorraia`, `233_atadim` e `234_azulao_alisio` (`_vivo.py`).
+
+- **Peça que muda de lugar entre as vistas:** a vareta do Atadim é um arco de lado a lado na frente e uma linha no perfil. Dois braços que saem do nó, um para cada lado, atendem às duas vistas (`sobre` acha a pele do lombo).
+- **Faixa pintada em volta de uma ponta** vira alvo quando vista de costas. Pinte só a metade de cima, em arco.
+- **Desenho que passa do corpo para a perna:** use a mesma função de máscara nas duas peles (`peito`, no 234), senão a emenda aparece.
+- **Sombra pintada por limites retos** deixa um quadrado na bochecha. Corte na diagonal.
+- **Crina de frente:** as fitas precisam abrir para os lados além da cabeça, senão somem atrás dela. O avesso verde-água vai pintado na beira de baixo.
+- **Asa com frente e perfil em alturas diferentes:** a ponta fica no meio-termo, mais perto da frente.
+
+### Azulão · Monção, Chifre de Zokk e Bobim: besouro de guarda-chuva, ave-arraia e caracol-coelho (aprovado)
+
+![Prancha](tutorial/estilo_60_azulao_moncao_chifre_de_zokk_bobim.jpg)
+
+Scripts `dex/235_azulao_moncao`, `236_chifre_de_zokk` e `237_bobim` (`_vivo.py`).
+
+- **Avesso de chapa repete a pintura da frente.** Guarde a grade que `chapa` devolve e passe para `forro`: orelha, capuz e cúpula ganham avesso de cor própria.
+- **Cúpula e capuz são uma chapa só, de lado a lado** (`par=False`, grade de -a até +a). Com `par=True` aparece uma linha de contorno no meio.
+- **Beira que fecha num ponto** deixa um risco escuro. Termine a última coluna com alguma largura.
+- **Ponta de tubo curvo que vira um nó:** a direção `frente` ficou paralela ao tubo naquele trecho. No chifre deitado, use `(0, 1, 0)`.
+- **Queda de quem voa:** `queda='frente'` deixa o corpo em pé sobre o bico. Passe `deita=` com a pose de barriga no chão.
+- **Pálpebra:** um tom só um pouco mais claro que a pele. Muito clara, parece mancha no olho fechado.
+
+### Boialuz, Bolhim e Botolume: pipa viva, baleia-bolha e boto de vela (aprovado)
+
+![Prancha](tutorial/estilo_61_boialuz_bolhim_botolume.jpg)
+
+Scripts `dex/238_boialuz`, `239_bolhim` e `240_botolume` (`_vivo.py`).
+
+- **Desenho que não é igual dos dois lados** (onda da testa, panos alternados): `molde` e `tubo` espelham sempre a pintura. Faça a pele com `couro` na volta inteira e troque `m.pecas[-1]['par'] = False`; `t.x` passa a ter sinal.
+- **`rv.pousa` não funciona na pele de `couro`.** Calcule o ponto e a direção do olho pela própria conta da forma (`sup` no 239, `fr` no 238).
+- **Boquinha numa bola:** pinte a boca na barriga e cubra com uma tampa no osso `queixo`. Com o eixo acima do centro da bola, a tampa gira para baixo e entra na barriga. As beiras da tampa ficam afundadas, senão sobra um contorno preto.
+- **Bicho inteiro numa peça só:** o primeiro osso pode se chamar `cabeca`, e o olho fica preso nele.
+- **Leque de lado na frente:** incline o leque para o lado em que a foto de 45° o vê aberto.
+
+### Brancofaro, Brasca e Brotim do zero (aprovado)
+
+![Brancofaro, Brasca e Brotim](tutorial/estilo_62_brancofaro_brasca_brotim.jpg)
+
+- **Juba de poucas mechas largas**: muitas mechas finas viram franja de ouriço. Aumente a massa de baixo e ponha só quatro pares de mechas gordas na beira.
+- **Listra de pelo é polígono com bico**, não ziguezague em volta do membro: o ziguezague vira suéter.
+- **Peça presa no ombro** (colar, argola, verga) precisa ficar para fora da pele: medida só pela ficha, some dentro da juba ou do braço.
+- **Risco reto na boca**: é a linha que o jogo desenha. Quando a boca já é modelada e tem lábio em onda, ponha `fim` à frente da ponta da cara, e a linha some.
+- **Tampa da boca**: afunde também a beira de cima (`r in (0, 1)`), senão o contorno risca a boca aberta.
+- **Cabelo que pende para o lado na frente e para trás no perfil**: leve-o na diagonal; as duas vistas e o 45° da arte ficam certos juntos.
+- **Quadrúpede pesado caído de barriga**: a pata de trás em pé levanta o corpo todo. Gire o `pe` ao contrário da coxa até a sola deitar.
+
+### Cacau bebê, Cacau adulto e Caligíbis do zero (aprovado)
+
+![Cacau bebê, Cacau adulto e Caligíbis](tutorial/estilo_63_cacau_bebe_cacau_adulto_caligibis.jpg)
+
+- **Compare também com a arte colorida, não só com as linhas**: nas linhas a boca do bebê está fechada; na colorida ela está aberta, com língua, e é ela que dá a cara do bicho.
+- **Boca redonda e aberta**: o maxilar modelado abre um vão reto. Pinte a boca aberta na cabeça e cubra com uma tampa no `queixo`, com o pivô acima da boca, no meio da cabeça.
+- **Íris quase preta**: o tamanho da íris é fixo no jogo. Para o olho parecer todo escuro, escureça os três tons da íris e aumente `pupila`.
+- **Nó preto no meio do cordão**: o `friso` torce onde a curva passa pela direção de referência. Use a normal do plano da curva como frente do anel (`fio`, nos dois Cacaus).
+- **Folha que some de lado ou de costas**: a face dela tem de ficar atravessada em relação à direção em que cresce. Folha aberta para o lado e para trás, com a face em pé, aparece nas duas vistas.
+- **Casca que abre**: duas metades presas na crista, com forro escuro por dentro; a nervura do meio fica no tronco e esconde a emenda.
+
+### Calquim, Canticripta e Caracol + pneu do zero (aprovado)
+
+![Calquim, Canticripta e Caracol + pneu](tutorial/estilo_64_calquim_canticripta_caracol_pneu.jpg)
+
+- **Tampa de boca com contorno solto em volta**: afunde bem a beira da tampa no rosto (no Calquim, 5 unidades da ficha) e deixe só o meio para fora.
+- **Bolinha que parece quadrada**: `elip` tem poucos anéis para peça grande. Use mais anéis no tubo (`bola`, no Calquim).
+- **Asa com beira em degraus**: não suavize a linha da beira; interpole reto entre os pontos da ficha.
+- **Asas em par picotadas por trás**: elas estão se cruzando perto da ponta. Abra a de trás e feche a da frente alguns graus.
+- **Casca grande em cima de bicho pequeno**: no ataque ela engole os olhos. Incline pouco a casca e leve o corpo inteiro para a frente.
+- **Perfil da ficha desenhado em 45°**: confira com a frente antes de medir. No Caracol a cabeça foi levada para a frente da casca.
+
+### Caracol + pneu (Criança), Cavalume e Cernebravio do zero (aprovado)
+
+![Caracol + pneu, Cavalume e Cernebravio](tutorial/estilo_65_caracol_crianca_cavalume_cernebravio.jpg)
+
+- **Pneu, roda e tambor**: torneie um `tubo` no eixo x, com a lista de (largura, raio), e pinte por raio e ângulo. Ponha a emenda da pintura embaixo (`frente` = (0, -1, 0)), ou a seta da frente sai deformada.
+- **Pétalas que se cruzam**: o avesso de uma fura a outra. Dê a cada uma a raiz e a ponta um pouco mais à frente ou atrás.
+- **Pano em volta de um canto vivo**: uma chapa só faz uma cunha preta no canto. Use duas, uma do lado e outra atrás, cada uma com o seu desenho.
+- **Folha de carvalho**: largura que oscila três vezes ao longo do eixo. A mesma conta serve para a folha modelada e para a pintada no pano.
+- **Olho sumido embaixo de máscara**: comece as folhas da bochecha atrás do olho e suba a sobrancelha antes de aumentar o olho.
+- **Listra pintada até a ponta do corpo**: na ponta ela vira um círculo. Pare a listra antes.
+
+### Cervarco e Cervoráculo (Bebê e Criança), do zero (aprovado)
+
+![Cervarco e Cervoráculo](tutorial/estilo_66_cervarco_cervoraculo_bebe_crianca.jpg)
+
+- **Olho com branco nos cantos**: na `amendoa` a íris ocupa toda a abertura. `olho_claro` (nos três scripts) põe uma folha da cor da pele, maior que o olho, e encaixa nela a abertura inteira. O branco aparece e a pálpebra fechada não vira mancha.
+- **Pata reta dobra ao menor agachamento.** A `espera` comum abaixa 5% da perna, e a pata reta da ficha aparece dobrada. Troque a cena por uma que quase não abaixa (`cenas=dict(espera=reta)`) e ponha a junta 2 ou 3 unidades à frente da linha da pata, para o joelho dobrar para o lado certo.
+- **Leque aberto de perfil e de costas**: em concha. A vareta do meio sobe e as dos lados vão para trás.
+- **Folha sobre o lombo**: `chapa` que segue a curva do corpo, com altura crescente até passar por fora da coxa. Folha plana afunda e vira listra.
+- **Corda presa em dois lugares** (galhada e mão): `couro` com o peso passando de um osso ao outro. Pipa segura pelas duas mãos: metade em cada palma, com os braços girando só no eixo x para não abrir no meio.
+- **Veja as costas da ficha antes de modelar**: o leque simétrico e a couraça de trás só aparecem lá.
+
+### Cervoráculo (Jovem), Contrapira e Coroabissal, do zero (aprovado)
+
+![Cervoráculo jovem, Contrapira e Coroabissal](tutorial/estilo_67_cervoraculo_jovem_contrapira_coroabissal.jpg)
+
+- **Boca larga que fecha sem fresta (Coroabissal)**: cabeça e papo usam as mesmas fatias do corpo, cortadas na mesma altura (`anel_b(X, corta)`). Fechada, a silhueta é uma só; aberta, aparece o interior escuro.
+- **Maxilar fino (Jovem)**: o topo da peça fica escondido dentro da cabeça. Se ele encosta na borda, surge um risco vermelho com a boca fechada.
+- **Capa sem emenda (Contrapira)**: `chapa` que dá a volta inteira deixa uma linha preta onde fecha. Use `molde` com meia volta espelhada, um cordão fechado na borda e `forro` por dentro.
+- **Pé virado para trás**: na queda, o tornozelo precisa girar o contrário do giro da perna, senão o pé aponta para cima.
+- **Placa curva na testa**: a primeira fila segue a pele vista de frente (`frente(a, Y, h)`), não a fatia da ponta, que é quase um ponto e faz a barra atravessar a cabeça.
+- **Galhada comprida para trás**: some um giro para a frente no dano e na vitória, senão as velas entram no lombo.
+
+### Corolho, Guerreiro da balança e Cravofenda, do zero (aprovado)
+
+![Corolho, Guerreiro da balança e Cravofenda](tutorial/estilo_68_corolho_guerreiro_da_balanca_cravofenda.jpg)
+
+- **Vela em meia-lua (Corolho)**: três linhas da base ao bico (a de fora, a do meio estufada e a de dentro) dão a forma nas três vistas. O pano creme é só pintura na metade de dentro.
+- **Filhote de uma linha pronta**: aproveite do adulto as cores, o nó, a corda e o leque; refaça corpo, olho e boca para ficar com cara de criança.
+- **Íris maior sem mexer no olho**: no `olho_claro`, baixe o fator de `s`. A abertura continua a mesma.
+- **Balança que pende**: haste, trave e pratos em ossos separados. O prato gira ao contrário da haste e continua pendurado no golpe.
+- **Pálpebra sobre máscara clara**: use um tom mais escuro que a máscara, senão o olho fechado parece um buraco.
+- **Pipa armada (Cravofenda)**: um pano na frente e outro atrás, unidos pela mesma beira de cima. De perfil aparece o volume, e as varetas cobrem as emendas.
+- **Queda de bruços**: fita presa nas costas aponta para o céu. Gire-a cerca de -60 graus durante a queda.
+
+### Dirubastião, Dunelo e Eclipsarro, do zero (aprovado)
+
+![Dirubastião, Dunelo e Eclipsarro](tutorial/estilo_69_dirubastiao_dunelo_eclipsarro.jpg)
+
+- **Arco de balista em perspectiva**: na 3/4 o arco parece ir de trás para a frente, mas a vista de frente mostra que ele abre de lado a lado. Faça como na frente e leve as pontas um pouco para trás.
+- **Peça chata que a ficha mostra inteira em todas as vistas** (disco do Eclipsarro, estandarte): não há posição que atenda todas. Na diagonal, a uns 45 graus, ela aparece de frente, de lado, de costas e na 3/4 da arte; só some na 3/4 do outro lado.
+- **Disco pintado**: não use `tubo` com anéis no mesmo lugar, que borra a pintura. Use `chapa` em anéis (centro até a beira) e deixe a emenda num trecho de cor lisa.
+- **Retalhos de pano**: quadriculado miúdo vira fantasia de arlequim. Use pedaços grandes, com a divisa levemente ondulada, e cubra metade com as faixas claras.
+- **Queda de barriga**: gire as pernas até a altura do quadril menos a da barriga caber no comprimento da perna (perto de 60 graus). Girar pouco deixa o corpo apoiado nas patas; girar só as de trás deixa essas no ar.
+
+### Entreflor, Espirrodante e Esporilho, do zero (aprovado)
+
+![Entreflor, Espirrodante e Esporilho](tutorial/estilo_70_entreflor_espirrodante_esporilho.jpg)
+
+- **Cabeça deitada na ponta de um braço**: o `tubo` espelha a pintura em volta do eixo `frente`. Com o focinho para o lado, use `frente=(0, 1, 0)`; com `(0, 0, 1)` o olho sai dobrado, um em cima do outro.
+- **Peito de penas**: penas soltas em relevo viram bolotas. Faça uma placa só, com a beira em V, que acompanha o corpo, e risque as penas nela.
+- **Faixas sobre o corpo**: com menos de 4 unidades de folga a beira some dentro da pele e a faixa parece rasgada.
+- **Lâmina com verso**: o `forro` reto engrossa a ponta e a deixa quadrada. Afaste só as linhas do meio e junte frente e verso na ponta.
+- **Caracol com roda na frente**: o eixo da roda aponta para a frente e a cabeça sai adiante dela. De frente a cabeça cobre o centro da roda; a ficha esconde a cabeça nessa vista.
+- **Nomes iguais em módulos diferentes**: `vivo` e `corpos` têm, cada um, a sua `dois`. Importe a de `corpos` por último.
+
+### Etruslança, Festarrio e Freyalince, do zero (aprovado)
+
+![Etruslança, Festarrio e Freyalince](tutorial/estilo_71_etruslanca_festarrio_freyalince.jpg)
+
+- **Divisa de cor num corpo que faz curva**: escolher a cor pela posição na ficha não serve quando o corpo desce. Meça, em cada fatia, a altura entre as costas e a barriga, e use muitas fatias na conta (14 por trecho); com poucas a divisa sai em degraus.
+- **Lâmina que a ficha mostra inteira na frente e no perfil**: gire o plano dela uns 35 graus, com a frente como prioridade. Some só na 3/4 do outro lado.
+- **Vela grande presa à cabeça**: bate bem menos que uma asa. Com a batida normal ela rasga na emenda com o topo.
+- **Manto que vira asa**: um osso por lado, preso na altura do ombro. Abrir 74 graus no bote já dá a silhueta da arte.
+- **Presas com a boca fechada**: a ponta do dente de cima não pode passar da mandíbula, senão aparece no rosto neutro.
+
+### Galofuso, Gevim e Gevisco, do zero (aprovado)
+
+![Galofuso, Gevim e Gevisco](tutorial/estilo_72_galofuso_gevim_gevisco.jpg)
+
+- **Arma presa ao braço**: vai num osso próprio, filho do antebraço. O cordão que a liga ao ombro é uma pele com peso nos dois ossos, então estica sem abrir quando o braço avança.
+- **Bola com focinho**: some à esfera um relevo suave na altura da boca e use a mesma conta na tampa do queixo, senão ela afunda ou flutua.
+- **Boquinha de bebê**: presas pequenas nos cantos e boca larga em cima. Presas grandes no meio viram um borrão de longe.
+- **Orelha que se vê por trás**: o avesso repete a cor de fora; o vermelho de dentro é uma aba separada, embaixo da barra.
+- **Mon cheio de peças**: conte os triângulos por osso antes de cortar. Varas, aros e raios de roda aguentam menos lados sem mudar o desenho.
+
+### Gravurso criança, Gravurso jovem e Grifarca, do zero (aprovado)
+
+![Gravurso criança, Gravurso jovem e Grifarca](tutorial/estilo_73_gravurso_grifarca.jpg)
+
+- **Pano dobrado sobre o corpo**: descreva três curvas (beira de cima, barriga e beira de baixo). A curva do meio dá a folga e evita que o corpo fure o pano.
+- **Perna de cor lisa**: sombreie só o lado de dentro. Sombra pela inclinação da malha desenha uma faixa reta no joelho.
+- **Focinho escuro com boca aberta**: dê altura à parte de cima do focinho e baixe a mandíbula de verdade, senão a boca vira um risco.
+- **Asa listrada de vareta**: as listras seguem as penas e abrem em leque. Pinte a mesma conta nos dois lados e não duplique a pele se a chapa já tem espessura.
+- **Urso pesado**: cabeça baixa, à frente do peito, e o ponto mais alto nas costas. O ataque ergue as duas patas e desaba com o peso.
+
+### Grifim, Grifote e Hipolanterna, do zero (aprovado)
+
+![Grifim, Grifote e Hipolanterna](tutorial/estilo_74_grifim_grifote_hipolanterna.jpg)
+
+- **Mecha torta de um lado só**: passe `par=False`. Com o valor vazio, uma mecha fora do centro sai espelhada e o topete vira um par de chifres.
+- **Corpo de pipa**: um losango com dobra na frente e costas quase planas. As asinhas são chapas à parte, presas na beira.
+- **Pano puxado pela mão**: uma pele com peso na mão e no corpo. Quando o braço mexe, o pano e o cordão acompanham sem abrir.
+- **Asa de vareta**: a beira entre duas pontas é uma curva para dentro, e a lua creme é pintada mais larga no meio de cada vão.
+- **Bico sobre juba**: pinte o bico por uma elipse. Um corte reto parece uma faixa amarrada no rosto.
+- **Queda de quem tem cauda para trás**: dobre a cauda na pose caída, senão ela vira apoio e o corpo fica no ar.
+
+### Ibisco e os Javalis guerreiros, do zero (aguardando avaliação)
+
+![Ibisco e Javalis guerreiros](tutorial/estilo_75_ibisco_javali.jpg)
+
+- **Crina listrada**: a listra creme vai na face que olha para cima e para a frente (`.8 * n.y + .6 * n.z`). Só pela altura, as mechas do lado saem inteiras creme.
+- **Casco fendido**: dois troncos de cone na vertical, com a sola reta. Dedos deitados parecem pantufas.
+- **Crânio com focinho**: a altura da massa do focinho tem de ser igual ao `eixo_y` do `rv.Cranio`. Fora do eixo, ele não acha onde a boca começa.
+- **Olho sob a sobrancelha pesada**: vire o plano do olho para a frente e puxe-o um pouco para fora. Seguindo a pele do lado, de frente só sobra uma fresta.
+- **Babador comprido**: dê a ele um osso próprio e dobre-o na queda, senão a ponta segura o corpo no ar.
+- **Pintura feita dentro de um laço**: ela só roda no fim. Passe a variável do laço como valor padrão (`s=s`).
+
+### Lácrulo, Lobumbrário e Lunafauce, do zero (aprovado)
+
+![Lácrulo, Lobumbrário e Lunafauce](tutorial/estilo_76_lacrulo_lobumbrario_lunafauce.jpg)
+
+- **Casco se mede em arcos.** No Lácrulo, uma função devolve o ponto da casca por fatia do perfil e ângulo (0 = crista, 90 = beira). Varetas, faixas em X e nós usam essa mesma função e por isso encostam na casca.
+- **Tubo solto pinta metade e espelha a outra em volta da `frente`.** Pescoço com barriga clara e costas escuras precisa da `frente` no plano da curva, e nunca paralela ao tubo. Com `frente` lateral, as costas do Lunafauce saíam creme.
+- **Cauda de fita comprida é uma peça só.** Três chapas em três ossos deixam um risco preto em cada emenda. Um `couro` fechado (frente e verso no mesmo laço), com peso nos três ossos e `par=False, livre=True`, dobra sem emenda.
+- **Largura de fita acompanha a curva.** Leve a direção da largura de um ponto ao seguinte, tirando só a parte que corre pela fita. Recalcular em cada ponto pelo "para cima" torce a fita na dobra.
+- **Braço enorme pede cabeça baixa.** No Lobumbrário, a cabeça fica abaixo dos ombros e a crista sobe por trás das orelhas: a força vem dos ombros e das garras.
+
+### Lunarrufo, Makaréu e Makarim, do zero (aprovado)
+
+![Lunarrufo, Makaréu e Makarim](tutorial/estilo_77_lunarrufo_makareu_makarim.jpg)
+
+- **Família divide peças em módulo.** `maka.py` guarda o que se repete na linha do Makaréu: leque de nadadeira (`leque`), pata palmada (`pata`), corda trancada, nós, losango, narina e fita. Makaronda e Makim devem partir dele.
+- **Leque é base, pontas e recorte.** Diga onde a nadadeira nasce e onde ficam as pontas; `barriga` afunda (positivo) ou estufa (negativo) cada gomo. `t.q` é o gomo e `t.f` a distância até a vareta, para pintar aro, vareta e lua.
+- **Vela única vista de frente é abaulada.** A meia-lua do Lunarrufo tem a crista no meio e as beiras a 74 pontos de cada lado. Um lado espelhado fecha a frente e o perfil da ficha.
+- **Vareta passa por fora do pano**, com folga de uns 6 pontos. No mesmo lugar, a espessura do pano a engole.
+- **Broto de chifre claro e redondo em cima do olho parece outro olho.** Faça em ponta e com anéis.
+- **Losango e outras placas soltas não podem ficar de quina no 45°.** Vire a largura para o lado contrário ao da câmera do jogo.
+- **Mandíbula de crocodilo é funda.** O Makaréu voltou por falta de mandíbula: era uma faixa fina de dentes encostada no pescoço. Confira a queixada de perto, com a boca aberta: aumente o raio de baixo do focinho no `Cranio`, ponha queixo em ponta e friso na quina (pontos de `Kr.baixo`) e recue o pescoço por baixo dela.
+- **Espinho de nuca pede volume** (`potro.mecha`), não lâmina: de perfil a lâmina some.
+
+### Makaronda, Makim e Marenove, do zero (aprovado)
+
+![Makaronda, Makim e Marenove](tutorial/estilo_78_makaronda_makim_marenove.jpg)
+
+- **`potro.mecha` não multiplica a largura pela régua.** O primeiro número de cada ponto já é metro: escreva `22 * K`. Sem isso o espinho foi parar a 22 m, apareceu como um cisco no ar e jogou o mon para fora da tela no andar e na queda.
+- **Cisco no ar ou mon que some na queda:** olhe o mínimo e o máximo dos vértices do `.glb` antes de mexer na animação.
+- **Bola com capuz em gancho:** abaixe o lombo atrás do gancho (`baixa`, no Makim). Numa bola perfeita o gancho some dentro dela.
+- **Tampa da boca numa bola:** ponha o eixo do queixo acima do centro. A tampa entra na barriga ao abrir, em vez de sobrar por fora.
+- **Osso sem peça derruba a geração** (`zero-size array`). Todo osso com mola precisa de alguma peça presa nele.
+- **Linha dourada em couraça é cano por cima da pele** (`M.fio`), não pintura: pintada em tubo de poucos lados, ela sai picotada.
+- **Campânula aberta é um tubo só:** suba pelo lado de fora até a beira e volte por dentro. As faces de dentro já saem viradas para o lado certo.
+
+### Marivela, Melicódia bebê e Melicódia criança, do zero (aprovado)
+
+![Marivela, Melicódia bebê e Melicódia criança](tutorial/estilo_79_marivela_melicodia.jpg)
+
+- Asa ou pano de grade torta (a beira de cima e a de baixo com passos diferentes) deforma o desenho no verso: refazer a grade com 13 colunas iguais antes da `chapa`.
+- `rv.pousa` não lê peça de `couro`: usar `pousa_couro` (337 e 338), que empresta a grade só durante a conta.
+- Corpo facetado como a Melicódia bebê: um painel de `m.placa` por face, com risco marrom nas quinas e `liso` nas emendas que a arte não mostra.
+- `couro` com densidade alta demais leva mais de dois minutos para pintar; 1,7 bastou na Marivela.
+
 ### Linha do Leaflynx (aguardando avaliação)
 
 ![Frente e costas da linha Leaflynx, Leapardx, Nagarynx e Elyntros](tutorial/estilo_20_leaflynx.jpg)
@@ -815,3 +1049,37 @@ Lições do 3D:
 No jogo: a montaria usa a `escala` do extras (2,0); o tamer vira filho do osso `assento`, sem giro nem deslocamento, com escala 1/escala; os dois clipes têm a mesma duração e começam juntos. `velocidade` no extras é a que casa com os pés, em m/s.
 
 `pintada: 1` só serve para o tamanho do Riscotim: a altura da boca é fixa no código do jogo. Nos outros, use mandíbula.
+
+### Melicódia jovem, Miralcaide e Nimbala, do zero (aprovado)
+
+![Melicódia jovem, Miralcaide e Nimbala](tutorial/estilo_80_melicodia_miralcaide_nimbala.jpg)
+
+- **Perfil para a direita:** use `ReguaD` de `canino_vivo.py` (Miralcaide) no lugar da `Regua`.
+- **Pincas de inseto são a mandíbula dele.** Na Melicódia jovem elas têm osso próprio (`presa`) e abrem no ataque.
+- **V de caneleira pintado pela normal sai serrilhado.** Calcule o ângulo pela posição em volta do eixo da perna.
+- **Peça que prende arma fica por fora do manto.** O losango do ombro sumiu debaixo dos leques até sair para 62 pontos do meio.
+- **Vela em meia-lua:** uma curva de dentro (vareta e beira) e outra de fora, com as mesmas pontas; a pintura vai por `t.r` (Nimbala).
+- **Confira a grafia do nome com `PYTHONIOENCODING=utf-8 python ferramentas/oficina.py faltam`.** O terminal troca o acento, e Melicódia já saiu errada uma vez.
+
+### Nimbim, Ofirastro e Ofirisco, do zero (aprovado)
+
+![Nimbim, Ofirastro e Ofirisco](tutorial/estilo_81_nimbim_ofirastro_ofirisco.jpg)
+
+- **Serpente nova:** parta do Ofirastro (350). O corpo é um `sp.Corpo` só, da ponta do rabo à cabeça; ele junta mandíbula (`Cranio`), vareta que muda de lado (`cana_`) e losango colado na pele (`losa`).
+- **Vareta com ângulo por ponto:** `c.ponto(x, ang[:, None])` aceita um ângulo para cada ponto; na roda ela corre por cima, no pescoço pelas costas.
+- **Ponta que aparece larga na frente e no perfil:** gire a placa na diagonal para o lado da câmera de 45°; na outra diagonal ela some de quina.
+- **Cordão que sobe do meio do corpo é filho do `tronco`.** Filho do pescoço, ele tomba junto na queda.
+- **Cílio preto pintado longe do olho fica solto quando o olho fecha.** Num olho grande e redondo, deixe só o contorno do olho vivo.
+- **Pipa que dobra (Nimbim):** pano, vareta e nós saem de `couro` com o mesmo peso por distância do meio; assim a vareta não descola da beira.
+- **Vão entre dois chifres:** as colunas das costas contornam o chifre por fora (`MEIO`); em linha reta elas tapam o vão.
+
+### Ossirrex, Paleórix e Bastião, do zero (aprovado)
+
+![Ossirrex, Paleórix e Bastião](tutorial/estilo_82_ossirrex_paleorix_bastiao.jpg)
+
+- **Tiranossauro de ossos:** parta do Ossirrex (353). `vert` faz a vértebra em carretel, `espinho` a lâmina de cima, e as costelas são argolas inteiras de `M.fio` por fora de um tubo só, a membrana.
+- **Bípede de corpo deitado:** a queda, o andar e o ataque prontos foram feitos para tronco em pé. Troque por `cenas` próprias (`giro`, `tomba`, `anda`).
+- **Tubo que torce no meio da curva:** passe `corte` a `m.tubo` (o `cano_` já passa). Sem ele, o lado do anel muda de sinal quando a direção cruza o eixo, e a peça fica com cintura.
+- **Braços diferentes (Paleórix):** ossos em par, peças soltas em `_E` e `_D`. O golpe `garra` bate com o braço D; a queixada fóssil abre num osso próprio (`garra`).
+- **Couraça de pangolim (Bastião):** `cas(X, g, h)` dá o ponto da cúpula e `fila` estende as escamas de trás para a frente. Quatro ou cinco escamas grandes por fileira; seis estreitas viram listras.
+- **Recorte de frente:** as escamas da cúpula somem de frente. Três lâminas em ponta no ombro devolvem a silhueta da arte.
