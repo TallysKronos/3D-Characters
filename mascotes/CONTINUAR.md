@@ -11,10 +11,12 @@ O trabalho é criar, por código Python, o modelo 3D de cada forma do jogo Soulm
 | Item | Situação |
 | --- | --- |
 | Originais do acervo (96) | Todos com versão `_vivo` aprovada |
-| Formas novas aprovadas (12) | 187, 188, 189, 191, 193, 195, 196, 198, 199, 200, 201, 202 |
+| Formas novas aprovadas (147) | 187, 188, 189, 191, 193, 195, 196, 198, 199, 200, 201, 202, 203, 204, 205, 207, 209, 212, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 226, 227, 228, 229, 230, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 244, 245, 248, 250, 251, 252, 256, 257, 265, 267, 268, 271, 272, 273, 274, 275, 276, 278, 282, 286, 288, 289, 290, 291, 292, 293, 295, 297, 298, 300, 301, 305, 306, 308, 309, 310, 312, 314, 318, 319, 321, 323, 325, 326, 327, 328, 329, 330, 331, 333, 337, 338, 339, 343, 345, 347, 350, 351, 353, 354, 355, 356, 362, 363, 365, 366, 367, 370, 371, 374, 376, 377, 378, 379, 381, 384, 385, 386, 387, 388, 389, 390, 391, 392, 398, 401, 402, 403, 404, 405, 411, 413, 414, 417, 418, 419, 420, 421, 423, 424, 425, 426 e 427 |
+| Fora do índice, aprovadas (4) | 962 (Plim), 963 (Sondim), 964 (Batísca) e 965 (Quebramar), prancha 97. Linha do tubarão-martelo dos sinos: os números são provisórios e as fichas não dizem o elemento |
+| Fora do índice, a refazer (3) | 966 (Umbrasol), 967 (Brasalvor) e 968 (Dobrespério), prancha 98. A pessoa sentiu falta de imponência, sobretudo no Umbrasol e no Brasalvor, e achou os detalhes duros. Lordes das trevas: os números são provisórios e as fichas não dizem fase nem elemento |
 | Linha do Leaflynx (`502` a `505`) e montaria do Elyntros | Prontas, sem avaliação da pessoa |
-| Formas do índice ainda sem 3D | **384 de 501** (`python ferramentas/oficina.py faltam`) |
-| Próximo trio, já combinado | **203 Tricórdio, 204 Trincaguarda, 205 Trincasco**: só as fichas foram vistas |
+| Formas do índice ainda sem 3D | **249 de 501** (`python ferramentas/oficina.py faltam`) |
+| Próximo trio, pela ordem da lista | 429 (Abissolume, Adulto, Água), 430 (Abrineve, Adulto, Gelo) e 432 (Algodossel, Adulto, Natureza): não começadas. Pranchas de três vistas feitas pelo Codex em `dex/pranchas/NNN_volta.png` |
 | Teste no jogo | Nenhum mon `_vivo` foi testado dentro do jogo |
 
 Três avisos sobre números:
@@ -62,7 +64,7 @@ O caminho dos mons usa só Python 3 com `numpy` e `Pillow`; o Blender não entra
 ```bash
 cd mascotes
 python ferramentas/oficina.py            # lista os comandos
-python ferramentas/oficina.py faltam 6   # deve começar em 203, Tricórdio
+python ferramentas/oficina.py faltam 6   # deve começar em 429, Abissolume
 ```
 
 No Windows com Git Bash:
@@ -139,6 +141,7 @@ Copie a estrutura de um script aprovado do mesmo tipo. Não parta de folha em br
 | Alado | `193_singravel_vivo`, `030_alvacordo_vivo` | `alado_vivo`, `guerreiro_vivo` |
 | Bebê que flutua | `196_sussurim_vivo`, `201_traminho_vivo` | `voo` |
 | Ave redonda | `075_carquim_vivo` | `vivo.couro` |
+| Monstro marinho com patas palmadas | `328_makarim_vivo`, `327_makareu_vivo` | `maka` |
 | Pipa | `001_carcara_vivo`, `002_mata_verde_vivo` | `voo` |
 | Inseto de seis pernas | `158_pernalume_vivo` | ossos `meia`, `meia2`, `meia3` |
 | Dama | `078_chavalsa_vivo`, `191_seraf_seda_vivo` | `chas_vivo`, `alado_vivo` |
@@ -262,6 +265,7 @@ python ferramentas/oficina.py confere 203_tricordio 204_trincaguarda 205_trincas
 
 - "sem lugar para a mão em [3.5] m" é um limite aceito em mon alto: conte à pessoa e siga.
 - Orelha solta que atrapalha a mão: `SEM="orelha"` antes do comando.
+- Mon de pé com arma alta: a altura conta a arma, e a cabeça pode sair do alcance em 0,6, 1,5 e 2,2 m. Prenda as penas ou placas do ombro num osso `ombro` (lá a mão pode pousar; no `tronco`, não) e confira de novo.
 - `carinho.json` ainda não lista os mons `_vivo`. Os dados deles estão no `extras` do clipe, dentro do `.glb`.
 
 ### 5.10 Mostrar
@@ -272,7 +276,7 @@ Tire duas fotos de tamanho 450, com os três mons na mesma ordem: a primeira com
 python ferramentas/oficina.py prancha tutorial/estilo_52_nomes.jpg FOTO1 FOTO2 203:x0,y0,x1,y1 204:... 205:...
 ```
 
-FOTO1 e FOTO2 são os arquivos que a captura de tela do navegador salva; o caminho aparece no resultado dela. As quatro medidas são o recorte da arte colorida na ficha. A última prancha é a 51. **Olhe a prancha pronta antes de enviar.**
+FOTO1 e FOTO2 são os arquivos que a captura de tela do navegador salva; o caminho aparece no resultado dela. As quatro medidas são o recorte da arte colorida na ficha. A última prancha é a 98. **Olhe a prancha pronta antes de enviar.**
 
 Na mensagem, diga: o que cada um tem, as diferenças que sobraram em relação à arte, os limites encontrados e que nada foi testado no jogo.
 
@@ -302,11 +306,14 @@ Na mensagem, diga: o que cada um tem, as diferenças que sobraram em relação �
 | Risco cinza no rosto | Faltou `rv.margem(m)` ou `folga=2` |
 | "malha assimétrica" | Peça de um lado só sem `livre=True` ou `par=False` |
 | "ossos sem peça" | Osso criado e não usado |
+| Linha escura atravessa o focinho de quem tem mandíbula | A linha da boca é desenhada na altura `y` de `medidas`: ponha `y` de 3 a 5 mm abaixo do corte do lábio e `sorriso=0` nas caras de boca aberta |
+| Olho fechado some debaixo do elmo | `arco` por volta de .35 em `feliz` e `piscadinha`, e pálpebra de cor diferente do traço |
+| `prancha` não acha a foto | Caminho com mais de 260 letras no Windows: copie a foto para uma pasta curta |
 | Elmo parece boina | Quina no meio da frente, sem suavizar, ou testa e queixo em placas separadas |
 
-## 7. Notas para o próximo trio
+## 7. Notas do trio 203 a 205 (aprovado)
 
-São primeiras impressões das fichas. Nada foi medido nem modelado. Nas três, o perfil olha para a **esquerda**: use `Regua`.
+Foram as primeiras impressões das fichas e serviram de roteiro. O que se aprendeu está em `TUTORIAL_ESTILO.md`. Nas três, o perfil olha para a **esquerda**: use `Regua`.
 
 **203 Tricórdio (Adulto, Fogo).** Guardião canino em pé, de armadura laranja, vinho, ouro e ameixa.
 - Elmo com máscara clara, orelhas e flor-de-lis no topo. **Sem boca:** o que se vê é capacete.

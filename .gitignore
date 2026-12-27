@@ -17,3 +17,5 @@ leve/provas/*_poses.png
 leve/provas/*_rosto.png
 leve/provas/*_vistas.png
 leve/provas/*_comparacao_*.png
+# caches e fotos soltas dos guardas (guardas/tudo.sh refaz)
+guardas/_dados/
