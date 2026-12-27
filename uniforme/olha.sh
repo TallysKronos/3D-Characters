@@ -1,0 +1,3 @@
+# gera de novo so as pecas pedidas e monta a folha. uso: bash olha.sh pasta peca,peca [lado] [sem_gerar]
+cd "$(dirname "$0")"; O="$1"; . ../blender.sh 2>/dev/null; [ -n "$B" ] || { cd ..; . ./blender.sh; cd uniforme; }
+for n in masculino feminino robusto; do ( [ -n "$4" ] || for q in ${2//,/ }; do python acessorios.py $n $q sem_capa </dev/null 2>&1 | grep -A9 Trace; done; rm -rf "$O/z_$n"; mkdir -p "$O/z_$n"; timeout 100 "$B" -b --factory-startup --python ver_acessorios.py -- $n "$O/z_$n" $2 ${3:-480} </dev/null 2>&1 | grep -E "Error|line "; python folhinha.py "$O/z_$n.jpg" 4 ${3:-480} "$O/z_$n/"*_???.png ) & done; wait
