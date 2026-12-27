@@ -1197,6 +1197,97 @@ Peças comuns em `recifer.py`: casco, corda, amarra, nó da sorte, trança, band
 - **Queda:** dobre os pingentes (`gola`, `pano`) para cima, senão eles seguram o corpo no ar.
 - **Carinho:** `SEM="queixo"`.
 
+### Família do Trovocal, 1029 a 1032 (aguardando avaliação)
+
+![Família do Trovocal](tutorial/estilo_118_familia_trovocal.jpg)
+
+- **Kit do fole**: `dex/fole.py` traz a bochecha de gomos (`melao`), a sanfona, a corneta de flor e o laço. Cores, olho e movimento estão em `fole_vivo.py`.
+- **Olho que vive fechado (`olho_s`)**: o arco grosso é pintado numa folha própria (`folha_p`). A folha antiga espelha o desenho de cima para baixo: serve para olho aberto, não para arco.
+- **Folha do olho com os pesos da pele (`pesap` guarda, `folha_p` usa)**: presa só na cabeça, ela some dentro da bochecha quando a pele enche.
+- **Olho de lado**: em cúpula, leve o olho para fora e aumente o primeiro valor de `solta`; senão ele some no perfil.
+- **Brilho de um lado só (`brilho_p`)**: folha solta, sem `par`. Pintado na pele espelhada, ele sai em dobro.
+- **Partes que enchem (`infla`)**: desloca ossos no tempo, com atraso. Vale para bochecha, corneta e papo.
+- **Barriga no chão (`assoalho`)**: o fundo tem osso próprio que não desce; o corpo amassa em vez de erguer as patas. Em corpo comprido, use `gira=0`, senão a ponta fura o chão.
+- **Anca nas costas (`junta`)**: contorno pintado na pele onde a coxa encosta.
+- **Massa grande e redonda**: poucas `bolha`; muitas fatias juntas deixam degraus.
+- **Carinho**: `LIMPO=1`. 1029 `SEM="buf|pata"`; 1030 `SEM="buf|laco|canela|coxa|pe"`; 1031 `SEM="mao|antebraco|zig|fol|laco|pe|canela|coxa"`; 1032 `SEM="corn|sino|papo|laco|canela|coxa|pe"`.
+
+### Viagem do Canhastro: montar, decolar, virar estrela e pilotar (aprovada)
+
+![Viagem do Canhastro](tutorial/estilo_117_viagem_canhastro.jpg)
+
+Gere nesta ordem: `python dex/1028_canhastro_viagem.py`, `python viagem.py`, `python viagem.py --confere`. O segundo lê o primeiro: mudou o Canhastro, regere os três tamers.
+
+- `dex/1028_canhastro_viagem.glb` é o mesmo modelo do 1028, com outros clipes e cinco ossos a mais: `assento`, `jato_canhao_E/D` e `jato_prop_E/D` (boca de cada propulsor; o fogo sai no +y do osso).
+- `viagem/tamer_masculino.glb`, `_feminino` e `_robusto` têm só ossos e clipes `viagem_<clipe>`. Ligue ao tamer de `../uniforme/animados/` pelo **nome** do osso.
+- O tamer é filho de `assento`, escala 1/`escala`, sem giro nem deslocamento. Os dois clipes tocam no mesmo relógio, também na subida e na descida.
+
+Ordem: `montar` → `espera`/`andar` → `decolar` → (carregamento) → `chegar_espaco` → voo → `entrar_planeta` → `mergulho` → (carregamento) → `pousar` → `espera` → `desmontar`. Parar no espaço: `voo_freia` → `voo_parado` → `voo_arranca` → `voo`.
+
+Cada clipe leva em `extras` o que o jogo precisa:
+
+- `repete` e `vira`: se é ciclo e qual clipe vem depois. A última pose de um é a primeira do outro.
+- `raiz`: lista `[tempo, lado, alto, frente]` em metros. O clipe fica no lugar; quem sobe ou desce é o objeto, por essa lista.
+- `pivo`: altura do quadril em metros. No espaço, gire o objeto em torno desse ponto.
+- `decolar`: `liga` (acende), `sai` (deixa o chão), `estrela` (some e vira estrela). `pousar`: `toca`.
+
+**Pilotar:** `voo`, `voo_rapido`, `voo_esquerda`, `voo_direita`, `voo_sobe` e `voo_desce` têm a mesma duração e a mesma fase. Toque todos no mesmo tempo e misture os pesos pelo controle. A inclinação já está no clipe: o jogo só gira o rumo.
+
+O que deu errado e a regra que ficou:
+
+1. **Transição com `'bate'` gira o tronco 25° no primeiro quadro.** Freada e arrancada usam curva suave e duram 1,4 a 1,5 s.
+2. **Mão fixa num ponto do chifre passa por trás do ombro e o braço vira.** A mão corre pelo chifre, sempre 17 cm à frente do ombro, e o corpo se inclina até alcançar (`preso`).
+3. **Joelho e cotovelo com direção fixa viram do avesso** quando o membro aponta para ela. A direção sai do próprio membro (`anda`).
+4. **Limitar a perna quadro a quadro dá tranco no quadril.** O caminho é limitado uma vez, alisado, e só então os pés são resolvidos (`rampa`).
+5. O robusto não alcança o pescoço: segura os chifres também no chão.
+
+Fogo, estrela, atmosfera, planeta e carregamento são efeitos do jogo.
+
+### Família do Canhastro, 1025 a 1028 (aprovada)
+
+![Família do Canhastro](tutorial/estilo_116_familia_canhastro.jpg)
+
+- **Kit do espaço**: `dex/astro.py` traz o canhão oco (`canhao_`), o propulsor com lâmina, as garras, os espinhos dentro da pele e o rabo. Cores, olho e pintura de metal estão em `astro_vivo.py`.
+- **Canhão**: a boca é um disco escuro à parte e os aros acesos são pintura (`boca_a`), medida pela distância ao eixo. A boca vai no osso `mao`; sem isso, o validador acusa mão sem peça.
+- **Rabo no meio do corpo**: tronco próprio, sem `par`. Espelhado, ele sai duplicado.
+- **Risco verde do rosto (`risco_p`)**: a grossura é medida no espaço, sobre a pele. Medida só de frente, a tinta borra na lateral.
+- **Olho feroz**: a moldura preta é pintada na pele e a pálpebra é da mesma cor. Fechado, vira uma fresta.
+- **Bolha com brilho branco**: faça de peça solta (`FO`), não de pele fundida; na pele os brilhos somem.
+- **Apontar um rabo de quatro ossos**: não tente no olho. Procure os giros por conta, com a direção do canhão, o lugar da boca e a distância até o corpo como medida.
+- **Queda no visor**: o último instante do clipe volta ao começo. Fotografe 0,05 s antes.
+- **Carinho**: sempre com `LIMPO=1`. 1025 com `SEM="rab|rabo|orelha"`; 1026 e 1027 com `SEM="mao|antebraco|asa|foguete|cauda|pe|canela|coxa"`; 1028 com `SEM="mao|prop|cauda|pe|canela|coxa"`.
+
+### Família da Orvalatriz, 1021 a 1024 (aguardando avaliação)
+
+![Família da Orvalatriz](tutorial/estilo_115_familia_orvalatriz.jpg)
+
+- **Kit de orvalho**: `dex/orvalho.py` traz a gota pendurada, a gota deitada no pano, a perna de agulha, a tenda, o telhado de pagode, o fio de contas e a placa em folha. Cores, olho e a classe `Aranha` estão em `orvalho_vivo.py`.
+- **Tenda por colunas (`Tenda`)**: diga os pontos de cada nervura, do alto à barra, da frente para trás. `em(c, v)` devolve o ponto e a direção do pano, para pousar gotas e nós.
+- **Coluna que nasce no meio**: a `casca_` com `par` cola em a = 0 toda coluna cujo primeiro ponto está no meio. A `Tenda` afasta as outras 1,2; sem isso, o pano inteiro some.
+- **Pagode (`telhado`)**: oito cantos, para haver canto na beira de frente, de lado e a 45 graus. Entre os cantos a beira recua e desce (`sag`). O forro escuro fica abaixo da beira, senão atravessa o telhado.
+- **Quantas patas**: some as vistas. No Lamborvalho a frente mostra seis e o perfil quatro, então são oito, duas escondidas. A Pingulha tem cinco e a Orvalatriz oito.
+- **Língua reta para a frente**: de frente ela vira um toco. Deixe cair até a altura do desenho de frente e curve só a ponta.
+- **Olho que é quase todo íris (`cheia`)**: encolha a medida do jogo no lado e no alto. Olho amendoado: `caras_o`, que também sobe a pálpebra de baixo.
+- **Pingente da barriga**: `ergue(m, ['gc'], .004, pes=(...))` dobra o que passaria dos pés; sem isso ele levantava a aranha até 11%.
+- **`M.L` já existe** na `Maquina` (comprimento da perna): a língua usa `ln`.
+- **Carinho**: sempre com `LIMPO=1`. 1021 com `SEM="li"`; 1022 e 1023 com `SEM="li|fio|vara|g|coxa|pe|copa"`; 1024 com `SEM="li|g|coxa|pe"`.
+
+### Família do Tramburgo, 1017 a 1020 (aprovada)
+
+![Família do Tramburgo](tutorial/estilo_114_familia_tramburgo.jpg)
+
+- **Kit de truque**: `dex/truque.py` traz a capa de duas faces, as pétalas do laço, o cata-vento, o rabanete, a borla, o guizo e a boca da barriga. Cores, xadrez, olho e movimento estão em `truque_vivo.py`.
+- **Capa (`casca_`)**: uma grade só, com a face de fora em `t.v < .5` e o avesso no resto. Deixe a queda em sino e a barra mais grossa que o pano; cone reto parece papelão.
+- **Xadrez**: `xadrez(nu, nv, diag)`. Na capa em losango, a grade nasce no canto de cima, então o xadrez já sai em losangos.
+- **Boca da barriga (`riso`)**: folha colada na barriga, com a metade de baixo presa no osso `labio`. A faixa escura do meio só cresce quando o lábio desce. Escavar a pele deixou a boca serrilhada.
+- **Peça que some e volta (`fruta`)**: ela segue a mão, vai para dentro do corpo e volta quando a mão está perto, sem salto.
+- **Braço de um lado só (`Braco`)**: diga aonde vai o punho, em medidas do desenho. Serve para o terceiro braço.
+- **Pano com muitos ossos (`pesos`)**: cada ponto guarda os três ossos mais fortes.
+- **Guizo na ponta da capa (`ergue`)**: sem isso ele passava dos pés e erguia o corpo do chão.
+- **Peça que gira sem parar**: na espera, use um balanço. Uma volta incompleta dá um salto quando o clipe recomeça.
+- **Olho único no meio (`olho_c`)**: grave com `grava_c`, como na Rolhama.
+- **Carinho**: sempre com `LIMPO=1`. 1017 com `SEM="laco|olho"`; 1018 com `SEM="omb|cot|pul|rab|capa|fio|cauda|fundo"`; 1019 com `SEM="capa|aba|labio|barriga|braco|antebraco|mao"`; 1020 com `SEM="omb|cot|pul|rab|ded|capa|borla|aba|cauda|pa|labio|barriga|braco|antebraco|mao"`. No 1019 e no 1020 não há lugar para a mão com 2,2 e 3,5 m.
+
 ### Família do Viscoleque, 1013 a 1016 (aprovada)
 
 ![Família do Viscoleque](tutorial/estilo_113_familia_viscoleque.jpg)

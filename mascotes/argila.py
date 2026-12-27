@@ -84,6 +84,7 @@ class Argila:
             def tinge(t, f=f): t.oc = t.dobra; return f(t)
             ch = _chave(gs, tri[n], s.k.get(n, grao), s.U)
             for i, (tr, e) in enumerate(pl._cartas(P, T, J4[np.arange(len(P)), W4.argmax(1)])): m.pecas.append(dict(osso=nomes[0], carta=P[T[tr]] * [lado, 1, 1], q=P[T[tr]][..., list([(2, 1), (0, 2), (0, 1)][e // 2])], J=J4[T[tr]], W=W4[T[tr]], pinta=tinge, par=n not in s.um, dens=dens, livre=n in s.um, pele=None)); m.pecas[-1]['pele'] = Carta(m, dict(m.pecas[-1], pele=p, carta=P[T[tr]]), f'{ch}_{i}')
+        G = N = np.zeros((2, 2, 3)); v = np.zeros(2)                         # mon feito so de pele, sem lamina nem tubo
         for tag, G, par, faces in s.F:
             O, onde, f, dens = folhas[tag] if tag in folhas else folhas[tag.rstrip('0123456789')]; n, k = G.shape[:2]; v = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G, axis=0), axis=2).max(1))]; L = v[-1]; v = v / L; la = np.linalg.norm(np.diff(G, axis=1), axis=2).sum(1).max()
             O = [O] if isinstance(O, str) else O; e = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1)); g = np.array([np.ones(n)] + [e((v - j) / .3 + .5) for j in onde] + [np.zeros(n)]); W = (g[:-1] - g[1:]).T; W = np.c_[W, np.zeros((n, 3 - len(O)))].round(3); I = np.array([nomes.index(o + '_E' if o + '_E' in nomes else o) for o in O] + [0] * (3 - len(O)))

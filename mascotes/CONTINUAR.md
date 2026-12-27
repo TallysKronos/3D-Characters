@@ -28,6 +28,11 @@ O trabalho é criar, por código Python, o modelo 3D de cada forma do jogo Soulm
 | Fora do índice, família do Fuligato (4) | 1005 (Cisco, bebê), 1006 (Breuco, criança), 1007 (Sombrisco, jovem) e 1008 (Fuligato, adulto), prancha 111, **APROVADA**. `pendentes/sujeira/09-fuligato`, com nove clipes. Números provisórios. Próxima: `sujeira/10-salicraca` |
 | Fora do índice, família da Salicraca (4) | 1009 (Salim, bebê), 1010 (Jorrim, criança), 1011 (Reciforte dos sifões, jovem; não é o caranguejo 180) e 1012 (Salicraca, adulta), prancha 112, **aprovados**. `pendentes/sujeira/10-salicraca`, com nove clipes. Números provisórios. Próximas: as famílias de `pendentes/fome` |
 | Fora do índice, família do Viscoleque (4) | 1013 (Gotim, bebê), 1014 (Gomíngua, criança), 1015 (Estilingo, jovem) e 1016 (Viscoleque, adulto), prancha 113, **aprovados**. `pendentes/fome/01-viscoleque`, com nove clipes. Números provisórios. Próxima: `pendentes/fome/02-tramburgo` |
+| Fora do índice, família do Tramburgo (4) | 1017 (Bolsim, bebê), 1018 (Fundofalso, criança), 1019 (Duplúcio, jovem) e 1020 (Tramburgo, adulto), prancha 114, **aprovados**. `pendentes/fome/02-tramburgo`, com nove clipes. Números provisórios. Próxima: `pendentes/fome/04-orvalatriz` |
+| Fora do índice, família da Orvalatriz (4) | 1021 (Plic, bebê), 1022 (Lamborvalho, criança), 1023 (Pingulha, jovem) e 1024 (Orvalatriz, adulta), prancha 115, **aguardando avaliação**. `pendentes/fome/04-orvalatriz`, com nove clipes. Números provisórios. Próxima: `pendentes/fome/05-trovocal` |
+| Fora do índice, família do Canhastro (4) | 1025 (Orbitim, bebê), 1026 (Propulim, criança), 1027 (Jatastra, jovem) e 1028 (Canhastro, adulto), prancha 116, **aprovados**. Alienígena pedido à parte, fora de `pendentes/`; nove clipes. Nomes e números provisórios, inventados aqui |
+| Viagem do Canhastro (montar, decolar, voar, pousar) | `dex/1028_canhastro_viagem.py` e depois `viagem.py`; prancha 117 e `tutorial/viagem_canhastro.gif`, **aprovada**. Três tamers, 18 clipes cada. Não testada no jogo |
+| Fora do índice, família do Trovocal (4) | 1029 (Bufim, bebê), 1030 (Roncaboca, criança), 1031 (Folejo, jovem) e 1032 (Trovocal, adulto), prancha 118, **aguardando avaliação**. `pendentes/fome/05-trovocal`, com nove clipes. Números provisórios. Próxima: `pendentes/fome/06-fornalodonte` |
 | Próximo trio, pela ordem da lista | 429 (Abissolume, Adulto, Água), 430 (Abrineve, Adulto, Gelo) e 432 (Algodossel, Adulto, Natureza): não começadas. Pranchas de três vistas feitas pelo Codex em `dex/pranchas/NNN_volta.png` |
 | Teste no jogo | Nenhum mon `_vivo` foi testado dentro do jogo |
 
@@ -288,7 +293,7 @@ Tire duas fotos de tamanho 450, com os três mons na mesma ordem: a primeira com
 python ferramentas/oficina.py prancha tutorial/estilo_52_nomes.jpg FOTO1 FOTO2 203:x0,y0,x1,y1 204:... 205:...
 ```
 
-FOTO1 e FOTO2 são os arquivos que a captura de tela do navegador salva; o caminho aparece no resultado dela. As quatro medidas são o recorte da arte colorida na ficha. A última prancha é a 113. **Olhe a prancha pronta antes de enviar.**
+FOTO1 e FOTO2 são os arquivos que a captura de tela do navegador salva; o caminho aparece no resultado dela. As quatro medidas são o recorte da arte colorida na ficha. A última prancha é a 118. **Olhe a prancha pronta antes de enviar.**
 
 Na mensagem, diga: o que cada um tem, as diferenças que sobraram em relação à arte, os limites encontrados e que nada foi testado no jogo.
 
