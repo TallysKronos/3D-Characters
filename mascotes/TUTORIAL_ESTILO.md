@@ -1197,6 +1197,21 @@ Peças comuns em `recifer.py`: casco, corda, amarra, nó da sorte, trança, band
 - **Queda:** dobre os pingentes (`gola`, `pano`) para cima, senão eles seguram o corpo no ar.
 - **Carinho:** `SEM="queixo"`.
 
+### Famílias de Rosalua: Luarosa, 1033 a 1036, e Magnolito, 1037 a 1040 (aprovadas)
+
+![Família da Luarosa](tutorial/estilo_119_familia_luarosa.jpg)
+![Família do Magnolito](tutorial/estilo_120_familia_magnolito.jpg)
+
+- **Kit da flor**: `dex/nectar.py` traz pétala, saia de pétalas, fita de duas faces, vidro e cuia. Cores, olho e movimento estão em `nectar_vivo.py`.
+- **Kit da rocha**: `dex/rocha.py` faz pedra de faces planas (`pedra`), diapasão, anel e punho. `rocha_vivo.py` pinta uma cor por face (`pedras`). Cada bloco fica num osso só: pedra não dobra.
+- **Olho aceso sem branco (`olho_p`)**: a folha tem o tamanho da íris. `foco` e `zoom` deslocam só a pupila; `arco=True` pinta o olho sorrindo no fundo, e ele aparece quando o jogo fecha o olho.
+- **Corpo torto na ficha (Tinim)**: o olho do jogo é espelhado, então o corpo nasce endireitado e todo clipe devolve os 22 graus. Tire foto com o clipe `espera`, não em repouso.
+- **Olho em face funda**: some de perfil. Deixe o fundo da face abaulado e vire cada olho 20 graus para fora.
+- **Vinco entre gomos (`vinco`)**: risco lilás onde muda o dono do pixel na pele.
+- **Braço que passa por cima do corpo**: procure a pose por busca, medindo se o punho entra na pele. Em `pose_pontos`, o deslocamento usa a chave `~osso`; `@~osso` só vale dentro do clipe.
+- **Fita comprida em golpe**: ponta com vários ossos somados salta muito entre quadros; dê mais tempo ao golpe e use ritmo suave.
+- **Carinho**: `LIMPO=1`, com o `SEM` de cada um. 1033 `b1|b2|mao|vidro`; 1034 `f[0-9]`; 1035 `f[0-9]|a[0-9]|gota`; 1036 `f[0-9]|t[0-9]|a[0-9]|pingo`; 1037 `pe|fork`; 1038 `coxa|pe|fork|cauda`; 1039 e 1040 `coxa|aa|bb|pe|fork|gema|solta`.
+
 ### Família do Trovocal, 1029 a 1032 (aguardando avaliação)
 
 ![Família do Trovocal](tutorial/estilo_118_familia_trovocal.jpg)

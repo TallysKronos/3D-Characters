@@ -33,6 +33,8 @@ O trabalho é criar, por código Python, o modelo 3D de cada forma do jogo Soulm
 | Fora do índice, família do Canhastro (4) | 1025 (Orbitim, bebê), 1026 (Propulim, criança), 1027 (Jatastra, jovem) e 1028 (Canhastro, adulto), prancha 116, **aprovados**. Alienígena pedido à parte, fora de `pendentes/`; nove clipes. Nomes e números provisórios, inventados aqui |
 | Viagem do Canhastro (montar, decolar, voar, pousar) | `dex/1028_canhastro_viagem.py` e depois `viagem.py`; prancha 117 e `tutorial/viagem_canhastro.gif`, **aprovada**. Três tamers, 18 clipes cada. Não testada no jogo |
 | Fora do índice, família do Trovocal (4) | 1029 (Bufim, bebê), 1030 (Roncaboca, criança), 1031 (Folejo, jovem) e 1032 (Trovocal, adulto), prancha 118, **aguardando avaliação**. `pendentes/fome/05-trovocal`, com nove clipes. Números provisórios. Próxima: `pendentes/fome/06-fornalodonte` |
+| Fora do índice, família da Luarosa (4) | 1033 (Nuvim, bebê), 1034 (Meliris, criança), 1035 (Gotalva, jovem) e 1036 (Luarosa, adulta), alienígenas do planeta Rosalua, prancha 119, **APROVADA**. Nove clipes. Nomes e números provisórios |
+| Fora do índice, família do Magnolito (4) | 1037 (Tinim, bebê), 1038 (Diapaco, criança), 1039 (Ferrosso, jovem) e 1040 (Magnolito, adulto), alienígenas do planeta Rosalua, prancha 120, **APROVADA**. Nove clipes. Nomes e números provisórios |
 | Próximo trio, pela ordem da lista | 429 (Abissolume, Adulto, Água), 430 (Abrineve, Adulto, Gelo) e 432 (Algodossel, Adulto, Natureza): não começadas. Pranchas de três vistas feitas pelo Codex em `dex/pranchas/NNN_volta.png` |
 | Teste no jogo | Nenhum mon `_vivo` foi testado dentro do jogo |
 
@@ -293,7 +295,7 @@ Tire duas fotos de tamanho 450, com os três mons na mesma ordem: a primeira com
 python ferramentas/oficina.py prancha tutorial/estilo_52_nomes.jpg FOTO1 FOTO2 203:x0,y0,x1,y1 204:... 205:...
 ```
 
-FOTO1 e FOTO2 são os arquivos que a captura de tela do navegador salva; o caminho aparece no resultado dela. As quatro medidas são o recorte da arte colorida na ficha. A última prancha é a 118. **Olhe a prancha pronta antes de enviar.**
+FOTO1 e FOTO2 são os arquivos que a captura de tela do navegador salva; o caminho aparece no resultado dela. As quatro medidas são o recorte da arte colorida na ficha. A última prancha é a 120. **Olhe a prancha pronta antes de enviar.**
 
 Na mensagem, diga: o que cada um tem, as diferenças que sobraram em relação à arte, os limites encontrados e que nada foi testado no jogo.
 
