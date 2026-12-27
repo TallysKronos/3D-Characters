@@ -1197,7 +1197,34 @@ Peças comuns em `recifer.py`: casco, corda, amarra, nó da sorte, trança, band
 - **Queda:** dobre os pingentes (`gola`, `pano`) para cima, senão eles seguram o corpo no ar.
 - **Carinho:** `SEM="queixo"`.
 
-### Família do Fuligato, 1005 a 1008 (aguardando avaliação)
+### Família do Viscoleque, 1013 a 1016 (aprovada)
+
+![Família do Viscoleque](tutorial/estilo_113_familia_viscoleque.jpg)
+
+- **Kit de goma**: `dex/goma.py` traz a língua, a poça, a tenda de goma sobre o chão, o pano em pregas, o leque, o laço macio e a bolha. Cores, olho e pesos estão em `goma_vivo.py`.
+- **Pano macio**: poucas dobras (`fr` 4 ou 5), fundura baixa (`amp` 15 a 27), `dobra` até .30 e barra ondulada (`onda` 11 a 19). Com `amp` 46 e `dobra` .85, o pano virou painéis duros e colados.
+- **Sombra do pano**: escuro em cima, claro na barra, e a linha entre os dois segue a dobra.
+- **Olho branco com íris (`olho_b`)**: meça largura e altura na prancha. Olho bravo é largo e inclinado (`giro` 17 a 20, `brabo` perto de .6). Subir só o `brabo` deixa o olho alto e estreito. O cílio do canto vem do desenho de olho do jogo.
+- **Peça em par fora do eixo** (leques, pano, fita): ponha tudo numa diagonal. A frente, o perfil e as costas batem ao mesmo tempo.
+- **Leque que dobra**: cinco ossos no mesmo ponto, um por fatia (`reparte`). Para cobrir o rosto, gire o braço e desvire a folha (`ge` e `gd` em `LE`); sem isso, ela fica de quina.
+- **Tenda sobre a cabeça**: a cúpula do pano precisa passar um pouco da cabeça. Encostada nela, aparecem riscos escuros nas costas.
+- **Língua comprida**: confira em cada quadro qual é o ponto mais baixo; se for a língua, ela levanta o corpo.
+- **Carinho**: 1013 com `SEM="li"`, 1014 com `SEM="li|haste|laco"`, 1015 com `SEM="queixo|braco|mao|laco|pinha|esp"` e 1016 com `SEM="queixo|mao|le|ld|fita|saia|rabo"`, sempre com `LIMPO=1`.
+
+### Família da Salicraca, 1009 a 1012 (aprovada)
+
+![Família da Salicraca](tutorial/estilo_112_familia_salicraca.jpg)
+
+- **Kit de tartaruga**: `dex/mare.py` traz a cúpula do casco (`Concha`, com pontos em graus e altura), a treliça em relevo, a barra lisa ou de espuma, a crista, o tubo de sal com bocal e a nadadeira. Cores, olho e gestos estão em `mare_vivo.py`.
+- **Tubos que mudam de lugar entre as vistas**: ponha a fileira na diagonal do casco. Ela bate com a frente, o perfil e as costas ao mesmo tempo. No 45° do lado oposto, os tubos ficam mais juntos.
+- **Espuma em volta da fileira**: um cordão na frente e outro atrás (`crista_`). Um cordão só, no meio, some atrás dos tubos.
+- **Nadadeira**: a grossura fica perto da largura. Lâmina fina some quando vista de frente.
+- **Olho parado pintado** (apertado no Salim, fechado no Reciforte): desenhe em `pinta_` e use `SO` nas caras de olho fechado. O arco 6 tira a pálpebra do jogo do desenho; quando o olho abre, ele cobre a pintura.
+- **`aperta` do olho**: valor menor que 1 aumenta o desenho do jogo. Se o olho sair recortado na beira, suba para 1.
+- **Pressão da água**: `pulso(c=.05)` sobe cada tubo pelo próprio eixo. A base desce dentro do casco, para não abrir fresta.
+- **Carinho**: 1009 com `SEM="coxa|pe|tub"` e os outros com `SEM="coxa|pef|pet|tub|rabo"`, sempre com `LIMPO=1`.
+
+### Família do Fuligato, 1005 a 1008 (APROVADA)
 
 ![Família do Fuligato](tutorial/estilo_111_familia_fuligato.jpg)
 

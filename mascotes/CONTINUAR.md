@@ -25,7 +25,9 @@ O trabalho é criar, por código Python, o modelo 3D de cada forma do jogo Soulm
 | Fora do índice, família da Ceralume (4) | 993 (Pavio, bebê), 994 (Candeia, criança), 995 (Velarim, jovem) e 996 (Ceralume, adulta), prancha 108, **aprovada**. `pendentes/sujeira/05-ceralume`, com nove clipes. Números provisórios. Próxima: `sujeira/06-ferruguelra` |
 | Fora do índice, família da Ferruguelra (4) | 997 (Fagulha, bebê), 998 (Rebite, criança), 999 (Oxilança, jovem) e 1000 (Ferruguelra, adulta), prancha 109, **APROVADA**. `pendentes/sujeira/06-ferruguelra`, com nove clipes. Números provisórios. Próxima: `sujeira/08-cacareco` |
 | Fora do índice, família do Cacareco (4) | 1001 (Trocim, bebê), 1002 (Fechisco, criança), 1003 (Baújo, jovem) e 1004 (Cacareco, adulto), prancha 110, **APROVADA**. `pendentes/sujeira/08-cacareco`, com nove clipes. Números provisórios. Próxima: `sujeira/09-fuligato` |
-| Fora do índice, família do Fuligato (4) | 1005 (Cisco, bebê), 1006 (Breuco, criança), 1007 (Sombrisco, jovem) e 1008 (Fuligato, adulto), prancha 111, **aguardando avaliação**. `pendentes/sujeira/09-fuligato`, com nove clipes. Números provisórios. Próxima: `sujeira/10-salicraca` |
+| Fora do índice, família do Fuligato (4) | 1005 (Cisco, bebê), 1006 (Breuco, criança), 1007 (Sombrisco, jovem) e 1008 (Fuligato, adulto), prancha 111, **APROVADA**. `pendentes/sujeira/09-fuligato`, com nove clipes. Números provisórios. Próxima: `sujeira/10-salicraca` |
+| Fora do índice, família da Salicraca (4) | 1009 (Salim, bebê), 1010 (Jorrim, criança), 1011 (Reciforte dos sifões, jovem; não é o caranguejo 180) e 1012 (Salicraca, adulta), prancha 112, **aprovados**. `pendentes/sujeira/10-salicraca`, com nove clipes. Números provisórios. Próximas: as famílias de `pendentes/fome` |
+| Fora do índice, família do Viscoleque (4) | 1013 (Gotim, bebê), 1014 (Gomíngua, criança), 1015 (Estilingo, jovem) e 1016 (Viscoleque, adulto), prancha 113, **aprovados**. `pendentes/fome/01-viscoleque`, com nove clipes. Números provisórios. Próxima: `pendentes/fome/02-tramburgo` |
 | Próximo trio, pela ordem da lista | 429 (Abissolume, Adulto, Água), 430 (Abrineve, Adulto, Gelo) e 432 (Algodossel, Adulto, Natureza): não começadas. Pranchas de três vistas feitas pelo Codex em `dex/pranchas/NNN_volta.png` |
 | Teste no jogo | Nenhum mon `_vivo` foi testado dentro do jogo |
 
@@ -286,7 +288,7 @@ Tire duas fotos de tamanho 450, com os três mons na mesma ordem: a primeira com
 python ferramentas/oficina.py prancha tutorial/estilo_52_nomes.jpg FOTO1 FOTO2 203:x0,y0,x1,y1 204:... 205:...
 ```
 
-FOTO1 e FOTO2 são os arquivos que a captura de tela do navegador salva; o caminho aparece no resultado dela. As quatro medidas são o recorte da arte colorida na ficha. A última prancha é a 111. **Olhe a prancha pronta antes de enviar.**
+FOTO1 e FOTO2 são os arquivos que a captura de tela do navegador salva; o caminho aparece no resultado dela. As quatro medidas são o recorte da arte colorida na ficha. A última prancha é a 113. **Olhe a prancha pronta antes de enviar.**
 
 Na mensagem, diga: o que cada um tem, as diferenças que sobraram em relação à arte, os limites encontrados e que nada foi testado no jogo.
 

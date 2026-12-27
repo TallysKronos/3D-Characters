@@ -94,7 +94,9 @@ def acha(m, S, tam, nao=None):                         # sem lugar bom num gigan
         for p in X[j]:                                 # soulmonster maior que o tamer: palma na vertical
             d = (abs(X[:, 0]-p[0]) < .055) & (abs(X[:, 1]-yg) < .14) & (X[:, 2] > p[2]-.15); e = X[d]; z = e[:, 2].max()
             if nao[d].mean() > (.15 if m.bip else .4) or ((abs(X[:, 0]-p[0]) < .06) & (abs(X[:, 1]-yg) < .16) & (X[:, 2] > z+.03)).sum() > 3: continue
-            fr = e[n[d][:, 2] > .2][:, 2]; ru = z-np.median(fr) if len(fr) else .1; cand.append(('frente', np.array([p[0], yg, z]), ru, m.cabe[d].mean()-m.mole[d].mean()*.5-m.braco[d].mean()*(1.5 if S < 2 else .3), d))
+            fr = e[n[d][:, 2] > .2][:, 2]; ru = z-np.median(fr) if len(fr) else .1
+            if os.environ.get('LIMPO') and ru > .08: continue
+            cand.append(('frente', np.array([p[0], yg, z]), ru, m.cabe[d].mean()-m.mole[d].mean()*.5-m.braco[d].mean()*(1.5 if S < 2 else .3), d))
         cand.sort(key=lambda q: q[2]-.05*q[3])
         for mo, p, ru, ca, d in cand[:6]:
             pen = 0.
