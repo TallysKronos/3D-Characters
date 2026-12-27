@@ -11,11 +11,11 @@ O trabalho é criar, por código Python, o modelo 3D de cada forma do jogo Soulm
 | Item | Situação |
 | --- | --- |
 | Originais do acervo (96) | Todos com versão `_vivo` aprovada |
-| Formas novas aprovadas (102) | 187, 188, 189, 191, 193, 195, 196, 198, 199, 200, 201, 202, 203, 204, 205, 207, 209, 212, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 226, 227, 228, 229, 230, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 244, 245, 248, 250, 251, 252, 256, 257, 265, 267, 268, 271, 272, 273, 274, 275, 276, 278, 282, 286, 288, 289, 290, 291, 292, 293, 295, 297, 298, 300, 301, 305, 306, 308, 309, 310, 312, 321, 323, 325, 326, 327, 328, 329, 330, 331, 333, 337, 338, 339, 343, 345, 347, 350, 351, 353, 354, 355 |
-| Prontas, sem avaliação da pessoa | 314, 318, 319 (prancha 75) |
+| Formas novas aprovadas (126) | 187, 188, 189, 191, 193, 195, 196, 198, 199, 200, 201, 202, 203, 204, 205, 207, 209, 212, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 226, 227, 228, 229, 230, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 244, 245, 248, 250, 251, 252, 256, 257, 265, 267, 268, 271, 272, 273, 274, 275, 276, 278, 282, 286, 288, 289, 290, 291, 292, 293, 295, 297, 298, 300, 301, 305, 306, 308, 309, 310, 312, 314, 318, 319, 321, 323, 325, 326, 327, 328, 329, 330, 331, 333, 337, 338, 339, 343, 345, 347, 350, 351, 353, 354, 355, 356, 362, 363, 365, 366, 367, 370, 371, 374, 376, 377, 378, 379, 381, 384, 385, 386, 387, 388, 389, 390 |
+| Prontas, sem avaliação da pessoa | 391, 392, 398 (prancha 90) |
 | Linha do Leaflynx (`502` a `505`) e montaria do Elyntros | Prontas, sem avaliação da pessoa |
-| Formas do índice ainda sem 3D | **291 de 501** (`python ferramentas/oficina.py faltam`) |
-| Próximo trio, pela ordem da lista | 356 Fulguar (Adulto dragão, Elétrico; mesma linha do Bastião 355), 362 Piriló (Bebê, Vento; linha do Saci), 363 Pivico (Bebê, Fogo; linha do Galo de combate) |
+| Formas do índice ainda sem 3D | **267 de 501** (`python ferramentas/oficina.py faltam`) |
+| Próximo trio, pela ordem da lista | 401 (Torronco Bastão, Adulto, Terra), 402 (Torvargo, Adulto, Sombra) e 403 (Torvargo, Bebê, Sombra): não começadas |
 | Teste no jogo | Nenhum mon `_vivo` foi testado dentro do jogo |
 
 Três avisos sobre números:
@@ -63,7 +63,7 @@ O caminho dos mons usa só Python 3 com `numpy` e `Pillow`; o Blender não entra
 ```bash
 cd mascotes
 python ferramentas/oficina.py            # lista os comandos
-python ferramentas/oficina.py faltam 6   # deve começar em 321, Lácrulo
+python ferramentas/oficina.py faltam 6   # deve começar em 401, Torronco Bastão
 ```
 
 No Windows com Git Bash:
@@ -275,7 +275,7 @@ Tire duas fotos de tamanho 450, com os três mons na mesma ordem: a primeira com
 python ferramentas/oficina.py prancha tutorial/estilo_52_nomes.jpg FOTO1 FOTO2 203:x0,y0,x1,y1 204:... 205:...
 ```
 
-FOTO1 e FOTO2 são os arquivos que a captura de tela do navegador salva; o caminho aparece no resultado dela. As quatro medidas são o recorte da arte colorida na ficha. A última prancha é a 75. **Olhe a prancha pronta antes de enviar.**
+FOTO1 e FOTO2 são os arquivos que a captura de tela do navegador salva; o caminho aparece no resultado dela. As quatro medidas são o recorte da arte colorida na ficha. A última prancha é a 90. **Olhe a prancha pronta antes de enviar.**
 
 Na mensagem, diga: o que cada um tem, as diferenças que sobraram em relação à arte, os limites encontrados e que nada foi testado no jogo.
 
