@@ -1,7 +1,7 @@
 """Exporta as armaduras: python exporta.py set nome [base]   (base = refaz tambem o tamer dividido; so precisa se o uniforme ou os clipes mudarem)
  saida/base/<nome>.glb            tamer animado com o uniforme dividido em malhas que o jogo esconde: Casaco, Bolsa, Punhos, Calca, Maos, Botas, Cabelo e Rosto
  saida/<set>/<nome>/<peca>.glb    uma peca, com o mesmo esqueleto e os mesmos nomes de ossos, sem clipes; extras.esconde diz quais malhas do tamer somem
- veste(nome, pecas, saida)        junta tamer e pecas num arquivo so, para conferir em movimento (pecas = ['brasalvor/luvas', ...])"""
+ veste(nome, pecas, saida)        junta tamer e pecas num arquivo so, para conferir em movimento (pecas = ['brasalvor/luvas', ...] ou o caminho de um .glb)"""
 import sys, io, json, struct, importlib, pickle, numpy as np
 from forja import *; import vrm; from PIL import Image
 PARTES = dict(Casaco=('casaco', 'forro', 'manga', 'cinto', 'pelo', 'faixa', 'dragona', 'insignia', 'puxador', 'aro', 'lente', 'tira'), Bolsa=('bolsa', 'aba', 'botaob'), Punhos=('punho',), Calca=('bacia', 'perna', 'joelheira'), Maos=('mao',), Botas=('bota', 'sola'))
@@ -77,7 +77,7 @@ def peca(st, n, q):
 def veste(n, pecas, sai):
     g = abre(f'{AQ}/saida/base/{n}.glb'); G = g.G; some = set(); J = [G['nodes'][j]['name'] for j in G['skins'][0]['joints']]
     for x in pecas:
-        h = abre(f'{AQ}/saida/{x.split("/")[0]}/{n}/{x.split("/")[1]}.glb'); H = h.G; some |= set(H['extras']['esconde']); assert J == [H['nodes'][j]['name'] for j in H['skins'][0]['joints']]; assert abs(dado(g, G['skins'][0]['inverseBindMatrices'])-dado(h, H['skins'][0]['inverseBindMatrices'])).max() < 1e-5
+        h = abre(x if x.endswith('.glb') else f'{AQ}/saida/{x.split("/")[0]}/{n}/{x.split("/")[1]}.glb'); H = h.G; some |= set(H['extras']['esconde']); assert J == [H['nodes'][j]['name'] for j in H['skins'][0]['joints']]; assert abs(dado(g, G['skins'][0]['inverseBindMatrices'])-dado(h, H['skins'][0]['inverseBindMatrices'])).max() < 1e-5
         while len(g.B) % 4: g.B.append(0)
         o, bv, ac, im, tx, mt, ms = len(g.B), *[len(G[k]) for k in ('bufferViews', 'accessors', 'images', 'textures', 'materials', 'meshes')]; g.B += h.B
         G['bufferViews'] += [dict(v, byteOffset=v['byteOffset']+o) for v in H['bufferViews']]; G['accessors'] += [dict(a, bufferView=a['bufferView']+bv) for a in H['accessors']]; G['images'] += [dict(i, bufferView=i['bufferView']+bv) for i in H['images']]; G['textures'] += [dict(t, source=t['source']+im) for t in H['textures']]

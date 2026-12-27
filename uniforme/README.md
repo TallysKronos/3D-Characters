@@ -206,6 +206,10 @@ Abrir no jogo (nem os tamers, nem a câmera e os clipes de foto), sentar em um m
 
 Quatro sets em cinco peças que se misturam entre si e com o uniforme: veja [armaduras/README.md](armaduras/README.md).
 
+## Traje espacial
+
+Traje único, com capacete de vidro, para as viagens a outros planetas: veja [traje_espacial/README.md](traje_espacial/README.md).
+
 ## Antes de publicar
 
 Os `.blend` de `saida/` guardam o caminho local: rode `python limpar_blend.py --gravar` na raiz antes do commit.
