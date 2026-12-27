@@ -11,7 +11,7 @@ Três tamers feitos por código a partir das pranchas em `refs/`. Edite os scrip
 | Texturas | 2048² e 1024² | 2048² e 1024² | 2048² e 1024² |
 | Influências por vértice | até 4, soma 1 | até 4, soma 1 | até 4, soma 1 |
 | Controles do rosto | 57 | 57 | 57 |
-| Animações | 28 | 28 | 28 |
+| Animações | 34 | 34 | 34 |
 | Altura com cabelo | 1,71 m | 1,69 m | 1,71 m |
 
 Triângulos, juntas, pesos e texturas lidos do GLB reimportado (`prova.py`, modo `confere`).
@@ -24,8 +24,8 @@ Triângulos, juntas, pesos e texturas lidos do GLB reimportado (`prova.py`, modo
 | `saida/nome/nome.vrm` | jogo: mesmo formato dos `.vrm` de `leve/` (17 expressões + 57 controles, molas no cabelo) |
 | `acessorios/nome/peca.glb` | jogo: mesmo formato, ossos e dados em `extras` de `leve/acessorios/` |
 | `animados/nome_chapeu.glb` e `saida/nome/nome_chapeu.vrm` | jogo: cabelo acomodado, para usar com 7 dos 8 chapéus |
-| `animados/fantasias/nome_look_variante.glb` e `saida/fantasias/nome_look_variante.vrm` | jogo: tamer já vestido com a fantasia, com 28 clipes no `.glb` |
-| `saida/nome/nome.blend` e `.glb` | edição: os mesmos 28 clipes, em trilhas (frente +Z no `.glb`) |
+| `animados/fantasias/nome_look_variante.glb` e `saida/fantasias/nome_look_variante.vrm` | jogo: tamer já vestido com a fantasia, com 34 clipes no `.glb` |
+| `saida/nome/nome.blend` e `.glb` | edição: os mesmos 34 clipes, em trilhas (frente +Z no `.glb`) |
 
 Os dois GLB dão a mesma pose (diferença máxima de 0,02 mm em dois quadros de cada clipe, `iguais.py`).
 
@@ -33,21 +33,53 @@ Os dois GLB dão a mesma pose (diferença máxima de 0,02 mm em dois quadros de 
 
 | | Atuais | Uniforme |
 |---|---|---|
-| Animações | 27 | as mesmas 27, mais `correr` |
+| Animações | 27 | as mesmas 27, mais `correr` e 6 transições |
 | Controles do rosto | 57 | os mesmos 57 |
 | VRM | sim | sim |
 | Pano, cabelo e bolsa com movimento próprio | no motor do atual | casaco, cabelo, bolsa e puxador, com desvio das pernas |
-| Fantasias | 3, com 2 opções de cabeça | as mesmas 3, com as mesmas 2 opções (18 arquivos por formato), nos 28 clipes |
-| 24 acessórios | sim | os mesmos 24 (32 arquivos por corpo), com a capa nos 28 clipes |
+| Fantasias | 3, com 2 opções de cabeça | as mesmas 3, com as mesmas 2 opções (18 arquivos por formato), nos 34 clipes |
+| 24 acessórios | sim | os mesmos 24 (32 arquivos por corpo), com a capa nos 34 clipes |
 
 Fluidez (`medir.py`): todo clipe que repete emenda em 0,0 mm. O tranco (mudança brusca de giro entre quadros) é menor ou igual ao do Kael na maioria. Fica acima em `escalar` e `escalar_parado` nos três, `montado_correr` (masculino e feminino), `montado` (masculino), `aterrissar` (feminino), `dano` e `levantar` (robusto); a maior diferença é de 7.
+
+## Andar, correr, pular e transições
+
+`locomocao.py` substitui `andar`, `correr`, `pular`, `cair` e `aterrissar` e acrescenta seis transições. O ciclo de corrida segue as poses clássicas: contato, baixo, passagem, alto (perna de trás esticada) e voo.
+
+| Clipe | Duração | Sai de → entra em | Dados em `extras` |
+|---|---|---|---|
+| `andar` | 0,93 s, repete | | `velocidade` 1,27 / 1,32 / 1,05 m/s |
+| `correr` | 0,53 s, repete | | `velocidade` 4,04 / 4,19 / 3,34 m/s |
+| `parado_andar`, `andar_parado` | 0,50 e 0,57 s | `espera` ↔ `andar` | `avanco`, `distancia`, `de`, `para` |
+| `parado_correr` | 0,80 s | `espera` → `correr` | idem |
+| `andar_correr`, `correr_andar` | 0,73 e 0,80 s | `andar` ↔ `correr` | idem |
+| `frear` | 1,07 s | `correr` → `espera` | idem |
+| `pular` | 0,57 s | `espera` → `cair` | `sai` 0,167 s (antes 0,37), `topo` 0,567 s, `altura` |
+| `cair` | 0,87 s, repete | | |
+| `aterrissar` | 0,80 s | `cair` → `espera` | `pisa` |
+
+Velocidades na ordem masculino, feminino, robusto.
+
+- **Transições:** `avanco` é quanto a origem já andou, em metros, a cada 1/30 s. O jogo move o tamer por ele, senão o pé escorrega. Começam e terminam no tempo 0 do ciclo (calcanhar esquerdo encostando): o melhor é trocar nesse ponto; em outro, misture os dois clipes por uns 0,1 s.
+- **`velocidade` mudou** em `andar` e `correr`: leia de `extras`, não de um valor fixo.
+- **60 quadros por segundo** nesses 11 clipes do `.glb` do tamer e das fantasias. `avanco` e `altura` continuam por 1/30 s. Capa, câmera e `.blend` seguem em 30, com a mesma duração.
+- Emenda com o clipe seguinte: 0,0 mm (`mede_loco.py`). Apoiado, o pé escorrega até 9 mm por quadro, em média; no instante em que encosta ou sai do chão, até 8 cm.
+
+    python animar.py nome loco
+    python mede_loco.py nome
+    python anima_fantasias.py nome loco
+    python loco_capa.py nome          # so esses 11 clipes da capa, cerca de 2 min
+    python foto_capa.py nome
+    python camera.py nome
+
+`correr.py` ficou só para os guardas de rota, que usam a corrida antiga. Prova: `provas/anim_locomocao.gif`.
 
 ## Acessórios
 
 As peças vêm de `leve/acessorios/`, sem alterar nada lá; `acessorios.py` só troca o corpo em que elas se apoiam.
 
 - Cada peça vai presa ao osso escrito em `extras`. `cabelo: chapeu` pede o tamer `_chapeu`; `solto` pede o normal.
-- A capa tem 35 ossos e 28 clipes próprios, com os nomes e durações dos clipes do tamer: toque juntos.
+- A capa tem 35 ossos e 34 clipes próprios, com os nomes e durações dos clipes do tamer: toque juntos.
 - Ajustes daqui: alças da mochila e das asas acompanham o ombro do casaco; coleira do masculino passa por baixo das lentes; capa suavizada no tempo e assentada quando a pessoa está sentada ou ajoelhada.
 - Atravessamento das peças paradas (`folga.py`): no nível de Kael, Kaela e Bento. As piores continuam sendo a bolsa (27 a 31% dos pontos em `aterrissar`), o escudo do robusto (21% em `montado_andar`) e as máscaras Pavioz e Sussurim de frente (14 a 23% em `rolar` e `dano_critico`).
 - Capa: a barra fica a 16 cm do chão no masculino, 17 no feminino e 21 no robusto (Kael: 15). Os trancos são menores que os dos tamers atuais em quase todos os clipes. Em `rolar` ela atravessa mais: até 31% dos pontos no masculino, 20% no robusto e 15% no feminino (Kael, 13%). Em `dano_critico` a barra entra até 4 cm no chão. Montado, ela fica quase parada.
@@ -132,7 +164,7 @@ Dentro desta pasta, com no máximo 3 Blenders abertos:
     bash provas.sh PASTA_TEMPORARIA
 
 - `gerar.py` monta malha, pesos e pintura. As medidas da prancha estão em `medidas.py`.
-- `animar.py` usa o motor de `leve/animar.py` sem alterá-lo, acrescenta `correr.py` e resolve casaco, joelhos, braços, bolsa e cabelo (`colide.py`). Só mexeu no pano? `bash pano.sh so=rolar so=levantar`.
+- `animar.py` usa o motor de `leve/animar.py` sem alterá-lo, acrescenta `locomocao.py` e resolve casaco, joelhos, braços, bolsa e cabelo (`colide.py`). Só mexeu no pano? `bash pano.sh so=rolar so=levantar`.
 - `vrm.py` grava o `.vrm`; `montar.py`, o `.blend` e o `.glb`; `prova.py` reimporta e fotografa.
 - `filme.py` fotografa os clipes, `tira.py` monta tiras e `gif.py`, os GIFs. O comentário no topo de cada um diz como usar.
 

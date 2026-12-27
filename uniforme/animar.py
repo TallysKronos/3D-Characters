@@ -21,14 +21,15 @@ def de_m(R, Q):
     return O
 def slerp(a, b, t):
     c = a@b; b = b if c >= 0 else -b; c = min(1, abs(c)); g = math.acos(c); return a if g < 1e-5 else (math.sin((1-t)*g)*a+math.sin(t*g)*b)/math.sin(g)
-def poses(n, foto=False):
-    """roda o motor do jogo e devolve {clipe: (tempo, rot por osso, quadril, controles, extras)}. foto=True: so os clipes de tirar foto, somados as poses ja guardadas (rapido)"""
+def poses(n, foto=False, loco=False):
+    """loco=True: so andar, correr, pular, cair e aterrissar (locomocao.py), do mesmo jeito que foto. Senao, roda o motor do jogo e devolve {clipe: (tempo, rot por osso, quadril, controles, extras)}. foto=True: so os clipes de tirar foto, somados as poses ja guardadas (rapido)"""
     g, I = vrm.constroi(n, True); t = f'{AQ}/_dados/T_{n}{"_foto" if foto else ""}.vrm'; g.grava(t); s = open(f'{AQ}/../leve/animar.py', encoding='utf8').read(); c = '# ---------- escrita: trilhas'; assert s.count(c) == 1; cj = f'{AQ}/_dados/{n}_camera.json'; ft = f'CAMJ = {cj!r}\n'+open(f'{AQ}/foto.py', encoding='utf8').read()+'\n' if os.path.exists(cj) else ''; sai = f'{AQ}/_dados/T_{n}{"_foto" if foto else ""}.glb'
-    if foto: i, f = s.index('# -- escalar e rolar'), s.index("sen = pele(*resolve(s1)[:2]); print('LEAN'"); s = s[:i]+'CLIPES = {}\n'+ft+s[s.index(c):f]
-    else: s = s.replace(c, open(f'{AQ}/correr.py', encoding='utf8').read()+ft+c)
+    if loco: ft = open(f'{AQ}/locomocao.py', encoding='utf8').read()+'\n'; sai = sai.replace('.glb', '_loco.glb')
+    if foto or loco: i, f = s.index('# -- escalar e rolar'), s.index("sen = pele(*resolve(s1)[:2]); print('LEAN'"); s = s[:i]+'CLIPES = {}\n'+ft+s[s.index(c):f]
+    else: s = s.replace(c, open(f'{AQ}/{"locomocao" if os.path.exists(f"{AQ}/locomocao.py") else "correr"}.py', encoding='utf8').read()+'\n'+ft+c)
     av = sys.argv; sys.argv = ['animar.py', t, sai]
-    with open(f'{AQ}/_dados/{n}_{"foto" if foto else "motor"}.txt', 'w', encoding='utf8') as f, contextlib.redirect_stdout(f): exec(compile(s, 'leve/animar.py', 'exec'), dict(__name__='motor', __file__=os.path.abspath(f'{AQ}/../leve/animar.py')))
-    sys.argv = av; d = open(sai, 'rb').read(); o = {}; L = struct.unpack('<I', d[12:16])[0]; G = json.loads(d[20:20+L]); B = d[28+L:]; nj = len(I['ordem']); o = pickle.load(open(f'{AQ}/_dados/{n}_poses.pkl', 'rb')) if foto else {}
+    with open(f'{AQ}/_dados/{n}_{"foto" if foto else "loco" if loco else "motor"}.txt', 'w', encoding='utf8') as f, contextlib.redirect_stdout(f): exec(compile(s, 'leve/animar.py', 'exec'), dict(__name__='motor', __file__=os.path.abspath(f'{AQ}/../leve/animar.py')))
+    sys.argv = av; d = open(sai, 'rb').read(); o = {}; L = struct.unpack('<I', d[12:16])[0]; G = json.loads(d[20:20+L]); B = d[28+L:]; nj = len(I['ordem']); o = pickle.load(open(f'{AQ}/_dados/{n}_poses.pkl', 'rb')) if foto or loco else {}
     def le(i): a = G['accessors'][i]; v = G['bufferViews'][a['bufferView']]; return np.frombuffer(B, '<f4', a['count']*dict(SCALAR=1, VEC3=3, VEC4=4)[a['type']], v['byteOffset']).reshape(a['count'], -1).astype(float)
     for a in G['animations']:
         T = max((le(s['input'])[:, 0] for s in a['samplers']), key=len); R = np.tile([0., 0, 0, 1], (len(T), nj, 1)); H = None; W = None
@@ -50,6 +51,21 @@ def alisa(R, I, repete):
             m = min(5, 2+int(d[i]//35)); a, b = max(0, i-m+1), min(F-1, i+m); q0, q1 = R[a, j].copy(), R[b, j].copy(); n += 1
             for k in range(a+1, b): u = (k-a)/(b-a); u = u*u*(3-2*u); R[k, j] = slerp(q0, q1, u)
     return n
+VIZ = dict(parado_andar=('espera', 'andar'), andar_parado=('andar', 'espera'), andar_correr=('andar', 'correr'), correr_andar=('correr', 'andar'), parado_correr=('espera', 'correr'), frear=('correr', 'espera'), pular=('espera', 'cair'), aterrissar=('cair', 'espera'))
+def costura(fim, ordem, n=8):
+    """casaco, cabelo, bolsa e bracos comecam e acabam exatamente onde esta o clipe vizinho: a diferenca some aos poucos em n quadros. Pernas e quadril ja casam"""
+    solto = [j for j, b in enumerate(ordem) if not any(p in b for p in ('Leg', 'Foot', 'Toes', 'Hips', 'Root', 'Eye'))]
+    for c, (a, b) in VIZ.items():
+        if c not in fim or a not in fim or b not in fim: continue
+        T, Q, H, W, ex = fim[c]; Q = Q.copy(); F = len(T); m = min(n, F//2)
+        for ponta, alvo in ((0, fim[a][1][-1]), (1, fim[b][1][0])):
+            for j in solto:
+                k0 = F-1 if ponta else 0; q0 = q2m(Q[k0, j]); D = alvo[j]; d = q2m(D)@q0.T
+                if abs(d-np.eye(3)).max() < 1e-5: continue
+                dq = m2q(d); dq = dq if dq[3] >= 0 else -dq
+                for i in range(m): u = i/m; w = 1-u*u*(3-2*u); k = k0-i if ponta else i; r = m2q(q2m(slerp(np.array([0, 0, 0, 1.]), dq, w))@q2m(Q[k, j])); Q[k, j] = r if r@Q[k, j] >= 0 else -r
+        fim[c] = (T, Q, H, W, ex)
+    return fim
 class Corpo:
     """esqueleto e malha exata, para medir chao e pano"""
     def __init__(s, n): s.g, I = vrm.constroi(n); s.__dict__.update(I); s.n = n; s.Ra = np.array([I['R'][b] for b in s.ordem]); s.Pa = np.array([I['A'][b] for b in s.ordem]); s.T0 = np.array([I['T'][b]-(I['T'][I['pai'][b]] if I['pai'][b] else 0) for b in s.ordem]); s.pi = [s.ix[I['pai'][b]] if I['pai'][b] else -1 for b in s.ordem]; s.dono = s.JO[np.arange(len(s.JO)), s.WE.argmax(1)]
@@ -68,6 +84,22 @@ class Corpo:
 SEG = ('Front', 'Side', 'Back')
 LADO = dict(masculino=(.45, .06, .78), feminino=(.45, .06, .78), robusto=(.70, .14, .92))
 VENTO = dict(andar=.02, correr=.13, montado_andar=.04, montado_correr=.14)
+def subida(nome, T, ex):
+    """quanto o ar levanta casaco e cabelo na queda (0 a 1), por quadro"""
+    l = lambda x: np.clip(x, 0, 1)**2*(3-2*np.clip(x, 0, 1))
+    if nome == 'cair': return 1+.16*np.sin(4*np.pi*T/T[-1])
+    if nome == 'pular': return l((T-ex['topo']+.20)/.20)
+    return 1-l((T-ex['pisa'])/.16) if nome == 'aterrissar' else np.zeros(len(T))
+def denso(T, Q, H, W, ex):
+    """30 -> 60 quadros por segundo, com curva suave entre os quadros: andar, correr e pulo giram muito de um quadro para o outro"""
+    def m(v):
+        v = np.asarray(v, float); a = np.concatenate([v[-2:-1], v, v[1:2]]) if ex.get('repete') else np.concatenate([2*v[:1]-v[1:2], v, 2*v[-1:]-v[-2:-1]]); o = np.zeros((2*len(v)-1,)+v.shape[1:]); o[::2] = v; o[1::2] = (-a[:-3]+9*a[1:-2]+9*a[2:-1]-a[3:])/16; return o
+    Q = np.array(Q, float)
+    for i in range(1, len(Q)): Q[i] *= np.where((Q[i]*Q[i-1]).sum(-1) < 0, -1, 1)[:, None]
+    if ex.get('repete'):                               # a volta pode trocar o sinal: usa o vizinho certo na emenda
+        z = np.where((Q[0]*Q[-1]).sum(-1) < 0, -1, 1)[:, None]; a = np.concatenate([Q[-2:-1]*z, Q, Q[1:2]*z])
+    else: a = np.concatenate([2*Q[:1]-Q[1:2], Q, 2*Q[-1:]-Q[-2:-1]])
+    q = np.zeros((2*len(Q)-1,)+Q.shape[1:]); q[::2] = Q; q[1::2] = (-a[:-3]+9*a[1:-2]+9*a[2:-1]-a[3:])/16; q /= np.linalg.norm(q, axis=-1, keepdims=True); t = np.linspace(T[0], T[-1], 2*len(T)-1); return t, q, m(H), np.clip(m(W), 0, 1)
 def giro(x, y): return EIX@(np.array([[math.cos(rad(y)), 0, math.sin(rad(y))], [0, 1, 0], [-math.sin(rad(y)), 0, math.cos(rad(y))]])@rx(rad(x)))@EIX.T       # graus em volta dos eixos da prancha, como em poses.py
 def oscila(ac, eq, dt, w, z, rep, fora=None, lim=.35):
     """massa e mola em dois eixos: ac = empurrao por quadro, eq = repouso. Repete o ciclo ate a emenda fechar"""
@@ -96,7 +128,7 @@ def pano(s_, C, nome, T, Q, H, ex):
         if rep: q = np.concatenate([p[-6:-1]-(p[-1]-p[0]), p, p[1:6]+(p[-1]-p[0])]); a = np.gradient(np.gradient(liso(q, 3), dt, axis=0), dt, axis=0)[5:-5]
         else: a = np.gradient(np.gradient(liso(p, 5), dt, axis=0), dt, axis=0)
         return np.clip(a, -28, 28)
-    ang = {}; L0, L1, L2 = LADO[C.n]; vento = VENTO.get(nome, 0.); G9 = np.array([0, -9.8, 0])
+    ar = subida(nome, T, ex); ang = {}; L0, L1, L2 = LADO[C.n]; vento = VENTO.get(nome, 0.); G9 = np.array([0, -9.8, 0])
     fl = {}; ab = {}
     for l, s in (('Left', -1), ('Right', 1)):
         d = np.einsum('fji,fj->fi', Rh, P[:, ix[l+'LowerLeg']]-P[:, ix[l+'UpperLeg']]); d0 = C.T0[ix[l+'LowerLeg']]; f = (np.degrees(np.arctan2(-d[:, 2], -d[:, 1])-math.atan2(-d0[2], -d0[1]))+75) % 360-75; f = np.clip(f, -45, 150); fl[l] = liso(f, 5) if not rep else f; ab[l] = np.clip(np.degrees(np.arctan2(s*d[:, 0], np.hypot(d[:, 1], d[:, 2]))-math.atan2(s*d0[0], math.hypot(d0[1], d0[2]))), -10, 75)
@@ -108,7 +140,7 @@ def pano(s_, C, nome, T, Q, H, ex):
         sen = nome in SENTA; f1, f2 = (np.minimum(fr*L2+b5, 72), np.minimum(fr*.10, 8)-g*.20) if sen else (fr*L2+b5, fr*.10-g*.50)
         base = dict(Front=((-f1, -sb*aa*.45), (-f2, 0*q)), Side=((-fr*.42-g*L0+tr*.35, -sb*(aa*.75+fr*L1)), (g*.2, 0*q)), Back=((tr*.80-cd*.35-g*.05, -sb*aa*.3), (tr*.15-cd*.35-g*.12, 0*q)))
         for sg, o in (('Front', (s*.35, -1)), ('Side', (s*1., 0)), ('Back', (s*.35, 1))):
-            fo = un(np.array(o, float)); emp = loc[:, [0, 2]]/1.0; eq = np.zeros((F, 2)); eq[:, 1] += vento*(1. if sg == 'Back' else .35 if sg == 'Side' else -.0); x1 = oscila(emp*.9, eq, dt, 13., .42, rep, fo, .30); x2 = oscila(emp*.7-np.gradient(np.gradient(x1, dt, axis=0), dt, axis=0)*.35, eq*.8, dt, 10.5, .38, rep, fo, .34)
+            fo = un(np.array(o, float)); emp = loc[:, [0, 2]]/1.0; eq = np.zeros((F, 2)); eq[:, 1] += vento*(1. if sg == 'Back' else .35 if sg == 'Side' else -.0); eq += ar[:, None]*fo*dict(Front=.10, Side=.26, Back=.24)[sg]; x1 = oscila(emp*.9, eq, dt, 13., .42, rep, fo, .30); x2 = oscila(emp*.7-np.gradient(np.gradient(x1, dt, axis=0), dt, axis=0)*.35, eq*.8, dt, 10.5, .38, rep, fo, .34)
             for k, x in ((1, x1), (2, x2)): bx, by = base[sg][k-1]; rot[f'{l}Coat{sg}{k}'] = np.array([rz(x[i, 0])@rx(-x[i, 1])@giro(liso(bx, 3)[i] if False else bx[i], by[i]) for i in range(F)])
     # colisao: perna, chao e parede
     for b, r in rot.items(): R[:, ix[b]] = r
@@ -119,7 +151,7 @@ def pano(s_, C, nome, T, Q, H, ex):
     fd, ad = fl['Right'], ab['Right']; x = oscila(loc[:, [0, 2]]*.55, np.zeros((F, 2)), dt, 17., .4, rep, np.array([1., 0]), .14); rot['Bag'] = np.array([rz(x[i, 0])@rx(-x[i, 1])@giro(-max(fd[i], 0)*.34, max(fd[i], 0)*.12+max(ad[i], 0)*.35) for i in range(F)])
     # cabelo e puxador: seguem a cabeca (ou o peito) com atraso
     def solto(b, p, fora, w, z, lim, forca, filho=None, grav=.10):
-        Rp = W[:, ix[p]]; a = ac(P[:, ix[b]]); lo = np.einsum('fji,fj->fi', Rp, -a)*forca; gl = np.einsum('fji,j->fi', Rp, np.array([0, -1., 0])); wl = np.einsum('fji,j->fi', Rp, np.array([0, 0, 1.])); eq = gl[:, [0, 2]]*grav+wl[:, [0, 2]]*vento*.7; eq[:, 0] += gl[:, 0]*(1.1 if nome in FOTO and C.n == 'feminino' and p == 'Head' else 0); fo = un(np.array(fora, float)) if fora else None; lim = lim*(1.7 if nome in FOTO and C.n == 'feminino' and p == 'Head' else 1); fo = None if nome in FOTO and C.n == 'feminino' and p == 'Head' else fo; x = oscila(lo[:, [0, 2]], eq, dt, w, z, rep, fo, lim); rot[b] = np.array([rz(q[0])@rx(-q[1]) for q in x])
+        Rp = W[:, ix[p]]; a = ac(P[:, ix[b]]); lo = np.einsum('fji,fj->fi', Rp, -a)*forca; gl = np.einsum('fji,j->fi', Rp, np.array([0, -1., 0])); wl = np.einsum('fji,j->fi', Rp, np.array([0, 0, 1.])); eq = gl[:, [0, 2]]*grav+wl[:, [0, 2]]*vento*.7; eq[:, 0] += gl[:, 0]*(1.1 if nome in FOTO and C.n == 'feminino' and p == 'Head' else 0); fo = un(np.array(fora, float)) if fora else None; eq = eq+ar[:, None]*fo*.75*lim if fora and p == 'Head' else eq; lim = lim*(1.7 if nome in FOTO and C.n == 'feminino' and p == 'Head' else 1); fo = None if nome in FOTO and C.n == 'feminino' and p == 'Head' else fo; x = oscila(lo[:, [0, 2]], eq, dt, w, z, rep, fo, lim); rot[b] = np.array([rz(q[0])@rx(-q[1]) for q in x])
         if filho: x2 = oscila(lo[:, [0, 2]]*.8-np.gradient(np.gradient(x, dt, axis=0), dt, axis=0)*.3, eq*.6, dt, w*.8, z, rep, fo, lim*1.15); rot[filho] = np.array([rz(q[0])@rx(-q[1]) for q in x2])
     curto = dict(masculino=.45, feminino=1., robusto=.35)[C.n]
     solto('HairFringe', 'Head', (0, -1), 17., .40, .13*curto, .55*curto); solto('HairSideLeft', 'Head', (-1, 0), 14., .36, .22*curto, .75*curto, 'HairSideLeft2'); solto('HairSideRight', 'Head', (1, 0), 14., .36, .22*curto, .75*curto, 'HairSideRight2'); solto('HairBack', 'Head', (0, 1), 13., .36, .24*curto, .75*curto, 'HairBack2', .08)
@@ -130,6 +162,7 @@ def pano(s_, C, nome, T, Q, H, ex):
         if rep: q[-1] = q[0] if q[-1]@q[0] > 0 else -q[0]
         Q[:, ix[b]] = q
     return Q
+LOCO = ('andar', 'correr', 'pular', 'cair', 'aterrissar', 'parado_andar', 'andar_parado', 'andar_correr', 'correr_andar', 'parado_correr', 'frear')
 FOTO = ('foto_levar', 'foto_mirar', 'foto_clicar', 'foto_baixar')
 def presas(nome, T, ex):
     """quanto cada mao esta presa a alguma coisa (mon, montaria, parede, borda) em cada quadro"""
@@ -154,8 +187,9 @@ def anima(n, so_pano=False, so=()):
     c = f'{AQ}/_dados/{n}_poses.pkl'; o = pickle.load(open(c, 'rb')) if so_pano else poses(n); velho = pickle.load(open(f'{AQ}/_dados/{n}_final.pkl', 'rb')) if so else {}; fila = sorted([k for k in o if not so or k in so], key=lambda k: -len(o[k][0]))
     with ProcessPoolExecutor(2) as p: r = {a: (b, t) for a, b, t in p.map(um, [(n, k, o[k]) for k in fila])}
     for k in r: print(n, r[k][1])
-    fim = {k: r[k][0] if k in r else velho[k] for k in o}; pickle.dump(fim, open(f'{AQ}/_dados/{n}_final.pkl', 'wb')); g, I = vrm.constroi(n); G = g.G; G['animations'] = []; od = I['ordem']; no = next(i for i, x in enumerate(G['nodes']) if x['name'] == 'Rosto')
+    fim = {k: r[k][0] if k in r else velho[k] for k in o}; fim = costura(fim, vrm.constroi(n)[1]['ordem']) if not so or set(so) & set(LOCO) else fim; pickle.dump(fim, open(f'{AQ}/_dados/{n}_final.pkl', 'wb')); g, I = vrm.constroi(n); G = g.G; G['animations'] = []; od = I['ordem']; no = next(i for i, x in enumerate(G['nodes']) if x['name'] == 'Rosto')
     for nome, (T, Q, H, W, ex) in fim.items():
+        if nome in LOCO: T, Q, H, W = denso(T, Q, H, W, ex)
         sa, ca = [], []; tt = g.dado(T.astype('<f4'), 'SCALAR', True); t1 = g.dado(np.zeros(1, '<f4'), 'SCALAR', True)
         def trilha(j, cam, v, tipo):
             p = np.ptp(v, axis=0).max() < 1e-5; v = v[:1] if p else v; sa.append(dict(input=t1 if p else tt, output=g.dado(v.astype('<f4').reshape(-1) if tipo == 'SCALAR' else v.astype('<f4'), tipo), interpolation='LINEAR')); ca.append(dict(sampler=len(sa)-1, target=dict(node=j, path=cam)))
@@ -169,4 +203,5 @@ def anima(n, so_pano=False, so=()):
     os.makedirs(f'{AQ}/animados', exist_ok=True); g.grava(f'{AQ}/animados/{n}.glb'); vrm.constroi(n, True, True)[0].grava(f'{AQ}/saida/{n}/{n}.vrm'); print(n, len(o), 'clipes', os.path.getsize(f'{AQ}/animados/{n}.glb')//1024, 'KB')
 if __name__ == '__main__':
     if 'foto' in sys.argv: poses(sys.argv[1], True); anima(sys.argv[1], True, FOTO)
+    elif 'loco' in sys.argv: poses(sys.argv[1], loco=True); anima(sys.argv[1], True, [a[3:] for a in sys.argv if a.startswith('so=')] or LOCO)
     else: poses(sys.argv[1]) if 'so_poses' in sys.argv else anima(sys.argv[1], 'so_pano' in sys.argv, [a[3:] for a in sys.argv if a.startswith('so=')])

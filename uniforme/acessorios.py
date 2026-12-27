@@ -60,7 +60,16 @@ def tpose(n):                                            # malha na pose T e os 
     for x in g['nodes']:
         if 'Coat' in x['name'] or x['name'] == 'Bag': x['name'] = 'Roupa_'+x['name']
         if x['name'] == 'Uniforme': x['name'] = 'Roupa'
-    os.makedirs(f'{AQ}/_dados', exist_ok=True); return _guarda(g, B, f'{AQ}/_dados/{n}_tpose.glb')
+    import animar; fa = {}
+    def meio(i):                                         # andar, correr, pulo e transicoes sao gravados a 60; a capa e a camera contam em 30 quadros por segundo
+        if i not in fa:
+            a = g['accessors'][i]; v = g['bufferViews'][a['bufferView']]; k = a['count']; w = dict(SCALAR=1, VEC3=3, VEC4=4)[a['type']]; o = v.get('byteOffset', 0)+a.get('byteOffset', 0); x = np.frombuffer(bytes(B[o:o+4*w*k]), '<f4').reshape(k, w)[::2].tobytes()
+            while len(B) % 4: B.append(0)
+            g['bufferViews'].append(dict(buffer=0, byteOffset=len(B), byteLength=len(x))); B.extend(x); g['accessors'].append(dict(a, bufferView=len(g['bufferViews'])-1, byteOffset=0, count=(k+1)//2)); fa[i] = len(g['accessors'])-1
+        return fa[i]
+    for a in g['animations']:
+        if a['name'] in animar.LOCO: a['channels'] = [c for c in a['channels'] if c['target']['path'] != 'weights']; u = sorted({c['sampler'] for c in a['channels']}); a['samplers'] = [a['samplers'][i] for i in u]; [c.update(sampler=u.index(c['sampler'])) for c in a['channels']]; [s.update(input=meio(s['input']), output=meio(s['output'])) for s in a['samplers'] if g['accessors'][s['input']]['count'] > 1 and g['accessors'][s['output']]['count'] == g['accessors'][s['input']]['count']]
+    g['buffers'][0]['byteLength'] = len(B); os.makedirs(f'{AQ}/_dados', exist_ok=True); return _guarda(g, B, f'{AQ}/_dados/{n}_tpose.glb')
 CICLOS = ('espera', 'andar', 'correr', 'escalar', 'escalar_parado', 'cair', 'montado', 'montado_andar', 'montado_correr')
 PARADO = ('montado', 'carinho_baixo', 'carinho_joelho', 'carinho_joelho_alto')      # sentado ou ajoelhado sem sair do lugar: a capa assenta em vez de se debater na barra do casaco
 def alisa(x, Q, ciclo, parado=False, L=None):                                  # tira o tremor do pano no tempo, no espaco do peito: 1,6 quadro nos ciclos, 0,9 nos outros; comeco e fim ficam onde estavam
@@ -80,7 +89,10 @@ def balanco(n):                                          # o simulador de leve/,
     for a, b in (("f'{RA}/../animados/{q}_leve.glb'", repr(tpose(n).replace('\\', '/'))), ("; par = X['espera'][0]\n", "; par = X['espera'][0]\n    X['correr'] = ciclo(Q['correr'], lambda t: np.array([0, 0, min(3.2, an['correr']['extras']['velocidade']*.9)]), X['andar'][0], 6)\n"),
         ('P[1] > C0[1]*.80', 'P[1] > C0[1]*.50'),                          # ajoelhado, a barra do casaco tambem empurra a capa
         ("QO = {n: pn.ossos(x, Q[n])", "X = {n: alisa(x, Q[n], n in CICLOS, n in PARADO, pn.L if n in PARADO and n != 'montado' else None) for n, x in X.items()}; QO = {n: pn.ossos(x, Q[n])")): assert s.count(a) >= 1, a; s = s.replace(a, b, 1)
-    d = dict(__file__=f'{LA}/balanco.py', __name__='balanco_uniforme', alisa=alisa, CICLOS=CICLOS, PARADO=PARADO); exec(compile(s, 'balanco_uniforme', 'exec'), d); return d
+    import animar; V = {k: v for k, v in animar.VIZ.items() if k not in ('pular', 'aterrissar')}      # transicoes: a capa sai do clipe anterior e chega no seguinte, com o vento da velocidade de cada quadro
+    if "for n in ('captura'," in s:
+        for a, b in (("'pular', 'aterrissar', 'carinho_baixo'", "'pular', 'aterrissar', *VIZ_, 'carinho_baixo'"), ("        if n == 'pular': va =", "        if n in VIZ_: vt = np.gradient(np.array(an[n]['extras']['avanco']))*FPS; vento = lambda t: np.array([0, 0, min(3.2, .9*np.interp(t*FPS, np.arange(len(vt)), vt))])\n        if n == 'pular': va ="), ("X['cair'][0] if n == 'aterrissar' else par; x =", "X['cair'][0] if n == 'aterrissar' else X[VIZ_[n][0]][0] if n in VIZ_ else par; x ="), ("(X['cair'][0] if n == 'pular' else par)*k", "(X['cair'][0] if n == 'pular' else X[VIZ_[n][1]][0] if n in VIZ_ else par)*k")): assert s.count(a) == 1, a; s = s.replace(a, b)
+    d = dict(VIZ_=V, __file__=f'{LA}/balanco.py', __name__='balanco_uniforme', alisa=alisa, CICLOS=CICLOS, PARADO=PARADO); exec(compile(s, 'balanco_uniforme', 'exec'), d); return d
 def acerta_tempo(n, arq):                                # a capa toca junto com o tamer: mesma duracao, senao sai de compasso nos ciclos (montado_andar e montado_correr)
     def le(f): b = open(f, 'rb').read(); L = struct.unpack('<I', b[12:16])[0]; return json.loads(b[20:20+L]), bytearray(b[28+L:])
     t, _ = le(f'{AQ}/animados/{n}.glb'); g, B = le(arq); fim = lambda j, x: max(j['accessors'][q['input']]['max'][0] for q in x['samplers']); D = {x['name']: fim(t, x) for x in t['animations']}

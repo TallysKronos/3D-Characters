@@ -25,11 +25,11 @@ for g in a[6:]:
     for x in ids:
         x.animation_data.action = None
         for t in x.animation_data.nla_tracks: t.is_solo = False; t.mute = t.name.split('.')[0] != nome
-    tr = next(t for x in ids for t in x.animation_data.nla_tracks if t.name.split('.')[0] == nome); F = round(tr.strips[0].frame_end); qs = [round(float(t)*30) for t in ts.split(',')] if ts else list(range(0, F+(0 if ex.get('repete') else 1), PASSO)); pa = ex.get('parede'); bo = ex.get('borda'); sen = 'assento' in ex; muro.hide_render = pa is None; sela.hide_render = not sen; chao.hide_render = sen
+    tr = next(t for x in ids for t in x.animation_data.nla_tracks if t.name.split('.')[0] == nome); I0 = round(tr.strips[0].frame_start); F = round(tr.strips[0].frame_end)-I0; qs = [round(float(t)*30) for t in ts.split(',')] if ts else list(range(0, F+(0 if ex.get('repete') else 1), PASSO)); pa = ex.get('parede'); bo = ex.get('borda'); sen = 'assento' in ex; muro.hide_render = pa is None; sela.hide_render = not sen; chao.hide_render = sen
     if pa is not None: muro.scale = (1.4, 1.2, bo) if bo else (1.4, .05, 2.6); muro.location = (0, pa+(.601 if bo else .026), bo/2 if bo else 1.3)
     if sen: sela.location = (0, 0, -.205)
     for k, f in enumerate(qs):
-        f = min(f, F); sc.frame_set(f); t = f/30; av = ex.get('avanco'); av = av[min(len(av)-1, f)] if av else 0; al = ex.get('altura'); al = al[min(len(al)-1, f)] if isinstance(al, list) else 0; rz = ex.get('raiz'); rz = rz[min(len(rz)-1, f)] if rz else (0, 0); arm.location = (0, av+rz[0], rz[1]+al); bpy.context.view_layer.update()
+        f = min(f, F); sc.frame_set(f+I0); t = f/30; av = ex.get('avanco'); av = av[min(len(av)-1, f)] if av else 0; al = ex.get('altura'); al = al[min(len(al)-1, f)] if isinstance(al, list) else 0; rz = ex.get('raiz'); rz = rz[min(len(rz)-1, f)] if rz else (0, 0); arm.location = (0, av+rz[0], rz[1]+al); bpy.context.view_layer.update()
         for i, o in enumerate(faixas): o.hide_render = pa is None; o.location = (0, (pa or 0)+(.0005 if bo else .0245)+(.024 if bo else 0), ((i*.22-t*ex.get('sobe', 0)) % 2.64-.05) if not bo else (i*.22+.1 if i*.22+.1 < bo else -9))
         for q in GI:
             r = math.radians(q); e = math.radians(8); dv = Vector((math.sin(r)*math.cos(e), math.cos(r)*math.cos(e), math.sin(e))); c = Vector((0, arm.location.y*.9, .40 if sen else .92+arm.location.z*(.8 if bo else .55))); esc = 2.25 if not bo else 2.9

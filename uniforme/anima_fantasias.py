@@ -130,7 +130,9 @@ def anima(n, look, var, so=()):
             for j, R in FEITO[n, look, c, cl].items():
                 q = amacia(np.array([m2q(a) for a in R]), bool(ex.get('repete')))
                 Q[:, j] = q
-        guarda[cl] = (T, Q, H, Wm, ex); sa, ca = [], []; tt = g.dado(T.astype('<f4'), 'SCALAR', True); t1 = g.dado(np.zeros(1, '<f4'), 'SCALAR', True)
+        guarda[cl] = (T, Q, H, Wm, ex)
+        if cl in animar.LOCO: T, Q, H, Wm = animar.denso(T, Q, H, Wm, ex)
+        sa, ca = [], []; tt = g.dado(T.astype('<f4'), 'SCALAR', True); t1 = g.dado(np.zeros(1, '<f4'), 'SCALAR', True)
         def trilha(j, cam, v, tipo):
             p = np.ptp(v, axis=0).max() < 1e-5; v = v[:1] if p else v; sa.append(dict(input=t1 if p else tt, output=g.dado(v.astype('<f4').reshape(-1) if tipo == 'SCALAR' else v.astype('<f4'), tipo), interpolation='LINEAR')); ca.append(dict(sampler=len(sa)-1, target=dict(node=j, path=cam)))
         for j, b in enumerate(od):
@@ -139,7 +141,7 @@ def anima(n, look, var, so=()):
         trilha(C.ix['Hips'], 'translation', H, 'VEC3'); trilha(no, 'weights', Wm, 'SCALAR'); G['animations'].append(dict(name=cl, samplers=sa, channels=ca, extras=ex))
     pickle.dump(guarda, open(f'{AQ}/_dados/{nome}_final.pkl', 'wb')); os.makedirs(f'{AQ}/animados/fantasias', exist_ok=True); g.grava(f'{AQ}/animados/fantasias/{nome}.glb'); print(nome, len(fim), 'clipes', os.path.getsize(f'{AQ}/animados/fantasias/{nome}.glb')//1024, 'KB', {c: np.round(r, 3).tolist() for c, r in raios.items()})
 if __name__ == '__main__':
-    foto = 'foto' in sys.argv; a = [x for x in sys.argv[1:] if x != 'foto']; from fantasias import LOOKS
+    foto = 'foto' in sys.argv; loco = 'loco' in sys.argv; a = [x for x in sys.argv[1:] if x not in ('foto', 'loco')]; from fantasias import LOOKS
     for l, vs in LOOKS.items():
         for v in vs:
-            if (len(a) < 2 or a[1] == l) and (len(a) < 3 or a[2] == v): anima(a[0], l, v, animar.FOTO if foto else ())
+            if (len(a) < 2 or a[1] == l) and (len(a) < 3 or a[2] == v): anima(a[0], l, v, animar.FOTO if foto else animar.LOCO if loco else ())

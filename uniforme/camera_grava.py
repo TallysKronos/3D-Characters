@@ -59,6 +59,7 @@ def alca_de(a):                                          # elos de um clipe; rod
     import hashlib, inspect; n, nome, cam, ini, voltas = a; t, al, D, d = prepara(n); h = hashlib.md5(b''.join(np.round(np.asarray(x, float), 7).tobytes() for q in cam for x in q)+b''.join(np.round(ini[l], 7).tobytes() for l in 'ed')+al.nuca.tobytes()+(repr((voltas, NS, C.SUB))+inspect.getsource(C.elos)).encode()); arq = f'{guardado(n, nome, t, D)[:-4]}_{h.hexdigest()[:12]}_alca.npy'
     if os.path.exists(arq): z = np.load(arq); return nome, [dict(e=q[0], d=q[1]) for q in z]
     o = C.elos(al, t.quadros(nome), cam, D['alca'], ini, voltas, bracos=not nome.startswith('foto_')); np.save(arq, np.array([[q['e'], q['d']] for q in o])); return nome, o
+VIZ = {k: v for k, v in animar.VIZ.items() if k not in ('pular', 'aterrissar')}      # transicoes: de que clipe saem e em qual entram
 def calcula(n, so=None):
     from concurrent.futures import ProcessPoolExecutor
     t, al, D, d = prepara(n, True); an = {k: a.get('extras', {}) for k, a in t.an.items() if not so or k in so}; foto = [k for k in an if k.startswith('foto_')]; res = {}; S = {}; cam = {}
@@ -66,11 +67,11 @@ def calcula(n, so=None):
         for nome, s, fo in p.map(um, [(n, k) for k in sorted((k for k in an if k not in foto), key=lambda k: -max(t.G['accessors'][q['input']]['count'] for q in t.an[k]['samplers']))]): S[nome] = s; res[nome] = fo
         S['espera'] = S['espera']-S['espera'][0]
         def une(x, y, ini): F = len(x); m = min(12, F//2); k = suave(1-np.arange(F)/m) if ini else suave((np.arange(F)-(F-1-m))/m); return x+(y-(x[0] if ini else x[-1]))*k[:, None]
-        ini = {k: 'cair' if k == 'aterrissar' else 'escalar_parado' if k == 'subir_borda' else 'dano_critico' if k == 'levantar' else None for k in S if not an[k].get('repete')}; 
+        ini = {k: 'cair' if k == 'aterrissar' else 'escalar_parado' if k == 'subir_borda' else 'dano_critico' if k == 'levantar' else VIZ[k][0] if k in VIZ and VIZ[k][0] != 'espera' else None for k in S if not an[k].get('repete')}; 
         if 'escalar' in S: S['escalar_parado'] = une(une(S['escalar_parado'], S['escalar'][0], True), S['escalar'][0], False)
         for k in sorted(ini, key=lambda k: k != 'dano_critico'):
             z = np.zeros(3) if ini[k] is None else S[ini[k]][-1 if k == 'levantar' else 0]; S[k] = segura(une(S[k], z, True), an[k], len(S[k]))
-            if k != 'dano_critico': S[k] = une(S[k], S['cair'][0] if k == 'pular' else np.zeros(3), False)
+            if k != 'dano_critico': S[k] = une(S[k], S['cair'][0] if k == 'pular' else S[VIZ[k][1]][0] if k in VIZ else np.zeros(3), False)
         for k, s in S.items(): cam[k] = [C.balanca(al, d, a, b, f, b*.4) for a, b, f in s]
         for k in foto:
             Q = t.quadros(k); F = len(Q); o = []
@@ -84,7 +85,7 @@ def calcula(n, so=None):
         ciclos = [k for k in cam if an[k].get('repete')]; E.update(J(ciclos, {}, {k: 2 if k in ('espera', 'foto_mirar') else 4 for k in ciclos}))
         for k in ciclos:                                 # fecha a emenda
             F = len(E[k]); dif = {l: E[k][0][l]-E[k][-1][l] for l in 'ed'}; E[k] = [{l: e[l]+dif[l]*(f/(F-1)-.5) for l in 'ed'} for f, e in enumerate(E[k])]
-        rep = E['espera'][0]; olho = E['foto_mirar'][0]; E_ = lambda k: E[k][0] if k in E else rep; inicio = {'aterrissar': E_('cair'), 'subir_borda': E_('escalar_parado'), 'foto_clicar': olho, 'foto_baixar': olho}; fim = {'pular': E_('cair'), 'foto_levar': olho, 'foto_clicar': olho}
+        rep = E['espera'][0]; olho = E['foto_mirar'][0]; E_ = lambda k: E[k][0] if k in E else rep; inicio = {**{k: E_(a) for k, (a, b) in VIZ.items() if k in cam}, 'aterrissar': E_('cair'), 'subir_borda': E_('escalar_parado'), 'foto_clicar': olho, 'foto_baixar': olho}; fim = {**{k: E_(b) for k, (a, b) in VIZ.items() if k in cam}, 'pular': E_('cair'), 'foto_levar': olho, 'foto_clicar': olho}
         resto = [k for k in cam if k not in ciclos and k != 'levantar']; E.update(J(resto, {k: inicio.get(k, rep) for k in resto})); E.update(J(['levantar'], dict(levantar=E['dano_critico'][-1])) if 'levantar' in cam else {})
     for k in resto+['levantar']*('levantar' in cam):
         F = len(E[k]); x = {l: segura(np.array([e[l] for e in E[k]]), an[k], F) for l in 'ed'}; m = min(12, F//2)

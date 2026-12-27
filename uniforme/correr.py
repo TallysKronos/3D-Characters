@@ -1,4 +1,4 @@
-# trecho executado dentro do leve/animar.py (mesmas funcoes e medidas): corrida que repete, com os pes plantados e fase de voo
+# trecho executado dentro do leve/animar.py (mesmas funcoes e medidas): corrida que repete, com os pes plantados e fase de voo. Hoje so os guardas de rota usam este arquivo; os tamers usam locomocao.py.
 TC, DC, SC = 20, .36, (.84 if not GORDO else .68)       # quadros por ciclo, parte do ciclo com o pe no chao, quanto o pe recua apoiado (em pernas)
 def pe_correndo(p):
     ini = -.42*SC
