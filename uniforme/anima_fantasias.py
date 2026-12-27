@@ -1,5 +1,5 @@
 """Os 24 clipes nas fantasias: o corpo repete o clipe do tamer de uniforme e a cauda, a fita e as abas do casaco balancam por conta propria (massa, mola, chao, parede e pernas).
-uso: python anima_fantasias.py nome [look] [variante]   -> animados/fantasias/nome_look_variante.glb. Rode fantasias.py antes"""
+uso: python anima_fantasias.py nome [look] [variante]   -> animados/fantasias/nome_look_variante.glb. Rode fantasias.py antes. Com foto no fim: so soma os clipes de tirar foto"""
 import os; os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
 import sys, json, pickle, math, numpy as np, vrm, animar
 from animar import q2m, m2q, un; AQ = vrm.AQ
@@ -109,7 +109,7 @@ def amacia(q, rep, teto=11.):                            # tira tranco: alisa so
         if rep: q[-1] = q[0]*(1 if q[-1]@q[0] >= 0 else -1)
         q = liga(q)
     return q
-def anima(n, look, var):
+def anima(n, look, var, so=()):
     nome = f'{n}_{look}_{var}'; D = pickle.load(open(f'{AQ}/_dados/{nome}.pkl', 'rb')); fim = pickle.load(open(f'{AQ}/_dados/{n}_final.pkl', 'rb')); C = Corpo(n, D); g = C.g; G = g.G; base = vrm.constroi(n)[1]['ordem']; cap = Capsulas(C); G['animations'] = []; no = next(i for i, x in enumerate(G['nodes']) if x['name'] == 'Rosto'); od = C.ordem; med = {}; guarda = {}
     raios = {}
     for c in D['cadeias']:
@@ -118,12 +118,14 @@ def anima(n, look, var):
             j = C.ix[c[:-1]+str(k-1)]; q = np.nonzero(C.dono == j)[0]; a, b = C.A[c[:-1]+str(k-1)], C.A[c[:-1]+str(k)]
             if len(q): d = b-a; t = np.clip((C.V[q]-a)@d/(d@d), 0, 1); m = t > .5; r[k] = float(np.quantile(np.linalg.norm(C.V[q]-a-t[:, None]*d, axis=1)[m], .9)) if m.any() else .01
         raios[c] = r if 'aba' not in c else [.01]*4
+    velho = pickle.load(open(f'{AQ}/_dados/{nome}_final.pkl', 'rb')) if so else {}
     for cl, (T, Q0, H, Wm, ex) in fim.items():
         F = len(T); Q = np.tile([0., 0, 0, 1], (F, len(od), 1))
         for j, b in enumerate(od):
             if b in base: Q[:, j] = Q0[:, base.index(b)]
         W, P = C.mundo(q2m(Q), H)
-        for c in D['cadeias']:
+        if so and cl not in so: T, Q, H, Wm, ex = velho[cl]      # clipe ja pronto
+        for c in D['cadeias'] if not so or cl in so else ():
             if (n, look, c, cl) not in FEITO: FEITO[n, look, c, cl] = cadeia(C, cap, c, cl, T, W, P, ex, raios[c])      # capuz e mascara usam a mesma cauda
             for j, R in FEITO[n, look, c, cl].items():
                 q = amacia(np.array([m2q(a) for a in R]), bool(ex.get('repete')))
@@ -137,7 +139,7 @@ def anima(n, look, var):
         trilha(C.ix['Hips'], 'translation', H, 'VEC3'); trilha(no, 'weights', Wm, 'SCALAR'); G['animations'].append(dict(name=cl, samplers=sa, channels=ca, extras=ex))
     pickle.dump(guarda, open(f'{AQ}/_dados/{nome}_final.pkl', 'wb')); os.makedirs(f'{AQ}/animados/fantasias', exist_ok=True); g.grava(f'{AQ}/animados/fantasias/{nome}.glb'); print(nome, len(fim), 'clipes', os.path.getsize(f'{AQ}/animados/fantasias/{nome}.glb')//1024, 'KB', {c: np.round(r, 3).tolist() for c, r in raios.items()})
 if __name__ == '__main__':
-    a = sys.argv[1:]; from fantasias import LOOKS
+    foto = 'foto' in sys.argv; a = [x for x in sys.argv[1:] if x != 'foto']; from fantasias import LOOKS
     for l, vs in LOOKS.items():
         for v in vs:
-            if (len(a) < 2 or a[1] == l) and (len(a) < 3 or a[2] == v): anima(a[0], l, v)
+            if (len(a) < 2 or a[1] == l) and (len(a) < 3 or a[2] == v): anima(a[0], l, v, animar.FOTO if foto else ())

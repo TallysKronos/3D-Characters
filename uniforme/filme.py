@@ -1,6 +1,6 @@
 """Filma os clipes do GLB animado, com o contorno que o jogo desenha. blender -b --factory-startup --python filme.py -- arquivo.glb pasta prefixo lado passo giro,giro clipe[:t,t,..] ...
 As pecas paradas de veste.py, presas a ossos, tambem aparecem.
-passo = pular quantos quadros (2 = 15 por segundo). Grava pasta/prefixo_clipe_giro_NNN.png. clipe:t,t = so esses segundos. FACES=1 aproxima o rosto"""
+passo = pular quantos quadros (2 = 15 por segundo). Grava pasta/prefixo_clipe_giro_NNN.png. clipe:t,t = so esses segundos. FACES=1 aproxima o rosto; FACES=.7 mostra 70 cm em volta dele"""
 import bpy, sys, os, json, struct, math
 from mathutils import Vector
 a = sys.argv[sys.argv.index('--')+1:]; glb, S, pre, LADO, PASSO, GI = a[0], a[1], a[2], int(a[3]), int(a[4]), [float(x) for x in a[5].split(',')]; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.context.scene.render.fps = 30; bpy.ops.import_scene.gltf(filepath=glb); sc = bpy.context.scene; sc.render.fps = 30; arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); ms = [o for o in bpy.data.objects if o.type == 'MESH' and (o.find_armature() or o.parent_type == 'BONE')]; d = open(glb, 'rb').read(); EX = {x['name']: x.get('extras', {}) for x in json.loads(d[20:20+struct.unpack('<I', d[12:16])[0]]).get('animations', [])}
@@ -34,5 +34,5 @@ for g in a[6:]:
         for q in GI:
             r = math.radians(q); e = math.radians(8); dv = Vector((math.sin(r)*math.cos(e), math.cos(r)*math.cos(e), math.sin(e))); c = Vector((0, arm.location.y*.9, .40 if sen else .92+arm.location.z*(.8 if bo else .55))); esc = 2.25 if not bo else 2.9
             if bo: c.z = 1.35; c.y = .3
-            if os.environ.get('FACES'): c = arm.matrix_world@arm.pose.bones['Head'].head+Vector((0, 0, .09)); esc = .36
+            if os.environ.get('FACES'): c = arm.matrix_world@arm.pose.bones['Head'].head+Vector((0, 0, .09)); esc = float(os.environ['FACES']) if '.' in os.environ['FACES'] else .36
             cam.location = c+dv*6; cam.rotation_euler = dv.to_track_quat('Z', 'Y').to_euler(); cam.data.ortho_scale = esc; sc.render.filepath = f'{S}/{pre}_{nome}_{int(q)}_{k:03d}.png'; bpy.ops.render.render(write_still=True)

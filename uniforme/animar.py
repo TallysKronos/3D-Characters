@@ -1,5 +1,5 @@
 """Animacoes dos tamers de uniforme: roda o motor de leve/animar.py (sem altera-lo) nas medidas de cada corpo e poe por cima corrida, movimento de casaco, bolsa e cabelo, e o alisamento dos trancos.
-uso: python animar.py nome [so_pano]   -> animados/nome.glb e saida/nome/nome.vrm.  so_poses = so roda o motor (uns 3 min) e guarda em _dados/; so_pano = parte dessas poses (rapido)"""
+uso: python animar.py nome [so_pano]   -> animados/nome.glb e saida/nome/nome.vrm.  so_poses = so roda o motor (uns 3 min) e guarda em _dados/; so_pano = parte dessas poses (rapido); foto = so os clipes de tirar foto, sem tocar nos outros (rode camera.py nome mede antes)"""
 import os; os.environ.setdefault('OPENBLAS_NUM_THREADS', '1'); os.environ.setdefault('MKL_NUM_THREADS', '1')
 import sys, json, struct, math, pickle, contextlib, numpy as np, vrm, colide
 AQ = vrm.AQ; EIX = vrm.EIX; rad = math.radians; un = vrm.un
@@ -21,11 +21,14 @@ def de_m(R, Q):
     return O
 def slerp(a, b, t):
     c = a@b; b = b if c >= 0 else -b; c = min(1, abs(c)); g = math.acos(c); return a if g < 1e-5 else (math.sin((1-t)*g)*a+math.sin(t*g)*b)/math.sin(g)
-def poses(n):
-    """roda o motor do jogo e devolve {clipe: (tempo, rot por osso, quadril, controles, extras)}"""
-    g, I = vrm.constroi(n, True); t = f'{AQ}/_dados/T_{n}.vrm'; g.grava(t); s = open(f'{AQ}/../leve/animar.py', encoding='utf8').read(); c = '# ---------- escrita: trilhas'; assert s.count(c) == 1; s = s.replace(c, open(f'{AQ}/correr.py', encoding='utf8').read()+c); sai = f'{AQ}/_dados/T_{n}.glb'; av = sys.argv; sys.argv = ['animar.py', t, sai]
-    with open(f'{AQ}/_dados/{n}_motor.txt', 'w', encoding='utf8') as f, contextlib.redirect_stdout(f): exec(compile(s, 'leve/animar.py', 'exec'), dict(__name__='motor', __file__=os.path.abspath(f'{AQ}/../leve/animar.py')))
-    sys.argv = av; d = open(sai, 'rb').read(); L = struct.unpack('<I', d[12:16])[0]; G = json.loads(d[20:20+L]); B = d[28+L:]; nj = len(I['ordem']); o = {}
+def poses(n, foto=False):
+    """roda o motor do jogo e devolve {clipe: (tempo, rot por osso, quadril, controles, extras)}. foto=True: so os clipes de tirar foto, somados as poses ja guardadas (rapido)"""
+    g, I = vrm.constroi(n, True); t = f'{AQ}/_dados/T_{n}{"_foto" if foto else ""}.vrm'; g.grava(t); s = open(f'{AQ}/../leve/animar.py', encoding='utf8').read(); c = '# ---------- escrita: trilhas'; assert s.count(c) == 1; cj = f'{AQ}/_dados/{n}_camera.json'; ft = f'CAMJ = {cj!r}\n'+open(f'{AQ}/foto.py', encoding='utf8').read()+'\n' if os.path.exists(cj) else ''; sai = f'{AQ}/_dados/T_{n}{"_foto" if foto else ""}.glb'
+    if foto: i, f = s.index('# -- escalar e rolar'), s.index("sen = pele(*resolve(s1)[:2]); print('LEAN'"); s = s[:i]+'CLIPES = {}\n'+ft+s[s.index(c):f]
+    else: s = s.replace(c, open(f'{AQ}/correr.py', encoding='utf8').read()+ft+c)
+    av = sys.argv; sys.argv = ['animar.py', t, sai]
+    with open(f'{AQ}/_dados/{n}_{"foto" if foto else "motor"}.txt', 'w', encoding='utf8') as f, contextlib.redirect_stdout(f): exec(compile(s, 'leve/animar.py', 'exec'), dict(__name__='motor', __file__=os.path.abspath(f'{AQ}/../leve/animar.py')))
+    sys.argv = av; d = open(sai, 'rb').read(); o = {}; L = struct.unpack('<I', d[12:16])[0]; G = json.loads(d[20:20+L]); B = d[28+L:]; nj = len(I['ordem']); o = pickle.load(open(f'{AQ}/_dados/{n}_poses.pkl', 'rb')) if foto else {}
     def le(i): a = G['accessors'][i]; v = G['bufferViews'][a['bufferView']]; return np.frombuffer(B, '<f4', a['count']*dict(SCALAR=1, VEC3=3, VEC4=4)[a['type']], v['byteOffset']).reshape(a['count'], -1).astype(float)
     for a in G['animations']:
         T = max((le(s['input'])[:, 0] for s in a['samplers']), key=len); R = np.tile([0., 0, 0, 1], (len(T), nj, 1)); H = None; W = None
@@ -116,7 +119,7 @@ def pano(s_, C, nome, T, Q, H, ex):
     fd, ad = fl['Right'], ab['Right']; x = oscila(loc[:, [0, 2]]*.55, np.zeros((F, 2)), dt, 17., .4, rep, np.array([1., 0]), .14); rot['Bag'] = np.array([rz(x[i, 0])@rx(-x[i, 1])@giro(-max(fd[i], 0)*.34, max(fd[i], 0)*.12+max(ad[i], 0)*.35) for i in range(F)])
     # cabelo e puxador: seguem a cabeca (ou o peito) com atraso
     def solto(b, p, fora, w, z, lim, forca, filho=None, grav=.10):
-        Rp = W[:, ix[p]]; a = ac(P[:, ix[b]]); lo = np.einsum('fji,fj->fi', Rp, -a)*forca; gl = np.einsum('fji,j->fi', Rp, np.array([0, -1., 0])); wl = np.einsum('fji,j->fi', Rp, np.array([0, 0, 1.])); eq = gl[:, [0, 2]]*grav+wl[:, [0, 2]]*vento*.7; fo = un(np.array(fora, float)) if fora else None; x = oscila(lo[:, [0, 2]], eq, dt, w, z, rep, fo, lim); rot[b] = np.array([rz(q[0])@rx(-q[1]) for q in x])
+        Rp = W[:, ix[p]]; a = ac(P[:, ix[b]]); lo = np.einsum('fji,fj->fi', Rp, -a)*forca; gl = np.einsum('fji,j->fi', Rp, np.array([0, -1., 0])); wl = np.einsum('fji,j->fi', Rp, np.array([0, 0, 1.])); eq = gl[:, [0, 2]]*grav+wl[:, [0, 2]]*vento*.7; eq[:, 0] += gl[:, 0]*(1.1 if nome in FOTO and C.n == 'feminino' and p == 'Head' else 0); fo = un(np.array(fora, float)) if fora else None; lim = lim*(1.7 if nome in FOTO and C.n == 'feminino' and p == 'Head' else 1); fo = None if nome in FOTO and C.n == 'feminino' and p == 'Head' else fo; x = oscila(lo[:, [0, 2]], eq, dt, w, z, rep, fo, lim); rot[b] = np.array([rz(q[0])@rx(-q[1]) for q in x])
         if filho: x2 = oscila(lo[:, [0, 2]]*.8-np.gradient(np.gradient(x, dt, axis=0), dt, axis=0)*.3, eq*.6, dt, w*.8, z, rep, fo, lim*1.15); rot[filho] = np.array([rz(q[0])@rx(-q[1]) for q in x2])
     curto = dict(masculino=.45, feminino=1., robusto=.35)[C.n]
     solto('HairFringe', 'Head', (0, -1), 17., .40, .13*curto, .55*curto); solto('HairSideLeft', 'Head', (-1, 0), 14., .36, .22*curto, .75*curto, 'HairSideLeft2'); solto('HairSideRight', 'Head', (1, 0), 14., .36, .22*curto, .75*curto, 'HairSideRight2'); solto('HairBack', 'Head', (0, 1), 13., .36, .24*curto, .75*curto, 'HairBack2', .08)
@@ -127,11 +130,13 @@ def pano(s_, C, nome, T, Q, H, ex):
         if rep: q[-1] = q[0] if q[-1]@q[0] > 0 else -q[0]
         Q[:, ix[b]] = q
     return Q
+FOTO = ('foto_levar', 'foto_mirar', 'foto_clicar', 'foto_baixar')
 def presas(nome, T, ex):
     """quanto cada mao esta presa a alguma coisa (mon, montaria, parede, borda) em cada quadro"""
     z = np.zeros(len(T)); u = z+1
     if nome.startswith('escalar'): return dict(Left=u, Right=u)
     if nome.startswith('montado'): return dict(Left=u, Right=z)
+    if nome.startswith('foto_'): return dict(Left=20*u, Right=20*u)      # as duas maos vao para a camera: so o cotovelo pode mudar
     if nome == 'subir_borda': q = np.clip((1.55-T)/.12, 0, 1); return dict(Left=q, Right=q)
     if nome.startswith('carinho'): a, b = ex['segura']; return dict(Left=z, Right=np.clip(np.minimum(T-a+.22, b+.22-T)/.12, 0, 1))
     return dict(Left=z, Right=z)
@@ -162,4 +167,6 @@ def anima(n, so_pano=False, so=()):
     for nome, (T, Q, H, W, ex) in fim.items(): R, P = C.mundo(q2m(Q), H); d['r_'+nome] = (EIX.T@(R@C.Ra)@EIX).astype('<f4'); d['p_'+nome] = (P@EIX).astype('<f4'); d['m_'+nome] = W.astype('<f4'); d['t_'+nome] = T.astype('<f4'); d['e_'+nome] = json.dumps(ex)
     np.savez_compressed(f'{AQ}/_dados/{n}_clipes.npz', **d)      # para o montar.py: giro (da pose de repouso) e lugar de cada osso no Blender
     os.makedirs(f'{AQ}/animados', exist_ok=True); g.grava(f'{AQ}/animados/{n}.glb'); vrm.constroi(n, True, True)[0].grava(f'{AQ}/saida/{n}/{n}.vrm'); print(n, len(o), 'clipes', os.path.getsize(f'{AQ}/animados/{n}.glb')//1024, 'KB')
-if __name__ == '__main__': poses(sys.argv[1]) if 'so_poses' in sys.argv else anima(sys.argv[1], 'so_pano' in sys.argv, [a[3:] for a in sys.argv if a.startswith('so=')])
+if __name__ == '__main__':
+    if 'foto' in sys.argv: poses(sys.argv[1], True); anima(sys.argv[1], True, FOTO)
+    else: poses(sys.argv[1]) if 'so_poses' in sys.argv else anima(sys.argv[1], 'so_pano' in sys.argv, [a[3:] for a in sys.argv if a.startswith('so=')])

@@ -11,7 +11,7 @@ Três tamers feitos por código a partir das pranchas em `refs/`. Edite os scrip
 | Texturas | 2048² e 1024² | 2048² e 1024² | 2048² e 1024² |
 | Influências por vértice | até 4, soma 1 | até 4, soma 1 | até 4, soma 1 |
 | Controles do rosto | 57 | 57 | 57 |
-| Animações | 24 | 24 | 24 |
+| Animações | 28 | 28 | 28 |
 | Altura com cabelo | 1,71 m | 1,69 m | 1,71 m |
 
 Triângulos, juntas, pesos e texturas lidos do GLB reimportado (`prova.py`, modo `confere`).
@@ -24,8 +24,8 @@ Triângulos, juntas, pesos e texturas lidos do GLB reimportado (`prova.py`, modo
 | `saida/nome/nome.vrm` | jogo: mesmo formato dos `.vrm` de `leve/` (17 expressões + 57 controles, molas no cabelo) |
 | `acessorios/nome/peca.glb` | jogo: mesmo formato, ossos e dados em `extras` de `leve/acessorios/` |
 | `animados/nome_chapeu.glb` e `saida/nome/nome_chapeu.vrm` | jogo: cabelo acomodado, para usar com 7 dos 8 chapéus |
-| `animados/fantasias/nome_look_variante.glb` e `saida/fantasias/nome_look_variante.vrm` | jogo: tamer já vestido com a fantasia, com 24 clipes no `.glb` |
-| `saida/nome/nome.blend` e `.glb` | edição: os mesmos 24 clipes, em trilhas (frente +Z no `.glb`) |
+| `animados/fantasias/nome_look_variante.glb` e `saida/fantasias/nome_look_variante.vrm` | jogo: tamer já vestido com a fantasia, com 28 clipes no `.glb` |
+| `saida/nome/nome.blend` e `.glb` | edição: os mesmos 28 clipes, em trilhas (frente +Z no `.glb`) |
 
 Os dois GLB dão a mesma pose (diferença máxima de 0,02 mm em dois quadros de cada clipe, `iguais.py`).
 
@@ -33,12 +33,12 @@ Os dois GLB dão a mesma pose (diferença máxima de 0,02 mm em dois quadros de 
 
 | | Atuais | Uniforme |
 |---|---|---|
-| Animações | 23 | as mesmas 23, mais `correr` |
+| Animações | 27 | as mesmas 27, mais `correr` |
 | Controles do rosto | 57 | os mesmos 57 |
 | VRM | sim | sim |
 | Pano, cabelo e bolsa com movimento próprio | no motor do atual | casaco, cabelo, bolsa e puxador, com desvio das pernas |
-| Fantasias | 3, com 2 opções de cabeça | as mesmas 3, com as mesmas 2 opções (18 arquivos por formato), nos 24 clipes |
-| 24 acessórios | sim | os mesmos 24 (32 arquivos por corpo), com a capa nos 24 clipes |
+| Fantasias | 3, com 2 opções de cabeça | as mesmas 3, com as mesmas 2 opções (18 arquivos por formato), nos 28 clipes |
+| 24 acessórios | sim | os mesmos 24 (32 arquivos por corpo), com a capa nos 28 clipes |
 
 Fluidez (`medir.py`): todo clipe que repete emenda em 0,0 mm. O tranco (mudança brusca de giro entre quadros) é menor ou igual ao do Kael na maioria. Fica acima em `escalar` e `escalar_parado` nos três, `montado_correr` (masculino e feminino), `montado` (masculino), `aterrissar` (feminino), `dano` e `levantar` (robusto); a maior diferença é de 7.
 
@@ -47,7 +47,7 @@ Fluidez (`medir.py`): todo clipe que repete emenda em 0,0 mm. O tranco (mudança
 As peças vêm de `leve/acessorios/`, sem alterar nada lá; `acessorios.py` só troca o corpo em que elas se apoiam.
 
 - Cada peça vai presa ao osso escrito em `extras`. `cabelo: chapeu` pede o tamer `_chapeu`; `solto` pede o normal.
-- A capa tem 35 ossos e 24 clipes próprios, com os nomes e durações dos clipes do tamer: toque juntos.
+- A capa tem 35 ossos e 28 clipes próprios, com os nomes e durações dos clipes do tamer: toque juntos.
 - Ajustes daqui: alças da mochila e das asas acompanham o ombro do casaco; coleira do masculino passa por baixo das lentes; capa suavizada no tempo e assentada quando a pessoa está sentada ou ajoelhada.
 - Atravessamento das peças paradas (`folga.py`): no nível de Kael, Kaela e Bento. As piores continuam sendo a bolsa (27 a 31% dos pontos em `aterrissar`), o escudo do robusto (21% em `montado_andar`) e as máscaras Pavioz e Sussurim de frente (14 a 23% em `rolar` e `dano_critico`).
 - Capa: a barra fica a 16 cm do chão no masculino, 17 no feminino e 21 no robusto (Kael: 15). Os trancos são menores que os dos tamers atuais em quase todos os clipes. Em `rolar` ela atravessa mais: até 31% dos pontos no masculino, 20% no robusto e 15% no feminino (Kael, 13%). Em `dano_critico` a barra entra até 4 cm no chão. Montado, ela fica quase parada.
@@ -57,6 +57,49 @@ As peças vêm de `leve/acessorios/`, sem alterar nada lá; `acessorios.py` só 
     python veste.py nome saida.glb peca [peca...]
 
 `veste.py` junta tamer e peças num arquivo, só para ver. A capa leva uns 6 minutos por corpo. Imagens: `provas/acessorios_*.jpg`, `provas/mascaras_*.jpg`, `provas/capa.jpg` e `provas/anim_capa.gif`.
+
+## Câmera fotográfica
+
+`camera_rastreador.glb`, da prancha `refs/rastreador_camera.webp`, em `acessorios/nome/`, para masculino, feminino e robusto. 1.342 triângulos com a alça (a câmera sozinha tem 1.026), cores chapadas, sem marca. Cada corpo tem a sua: a alça, os dedos e o balanço são medidos nele.
+
+A peça é um arquivo só para os dois estados, pendurada e na mão. Ela funciona como a capa: tem ossos próprios e um clipe para cada clipe do tamer, com o mesmo nome e a mesma duração. Prenda no osso `chest` e **toque os dois juntos, no mesmo tempo**. Quem leva a câmera do peito para o olho é o próprio clipe: o jogo não troca de osso nem de peça.
+
+| Clipe | Duração | Dados em `extras` | Depois |
+|---|---|---|---|
+| `foto_levar` | 1,00 s | `pega` 0,333 s: a mão direita fecha na câmera; `no_olho` 0,8 s | `foto_mirar` |
+| `foto_mirar` | 3,20 s, repete | | |
+| `foto_clicar` | 0,60 s | **`clique` 0,1667 s: instante da foto** | `foto_mirar` |
+| `foto_baixar` | 1,30 s | `solta` 0,70 s: a câmera volta a balançar no peito | `espera` |
+
+- Entre `pega` e `solta` a câmera segue a mão direita (`mao: rightHand`). `foto.lente`, nos dados da peça, é a ponta da lente no espaço do osso `Camera`, para o jogo pôr o flash.
+- `foto_levar` começa e `foto_baixar` termina na mesma pose dos outros clipes. O rosto (olho direito fechado, boca aberta) vem nos clipes do tamer.
+- Flash, som e interface ficam para o jogo.
+- Os quatro clipes também estão na capa, no tamer `_chapeu`, nas fantasias e em `saida/`. Os clipes que já existiam não mudaram (`confere_foto.py`, contra cópias de antes).
+
+Refazer, nesta ordem:
+
+    python camera.py nome mede
+    python animar.py nome foto
+    python camera.py nome
+    python foto_capa.py nome
+    python anima_fantasias.py nome foto
+    python confere_foto.py
+
+O `_chapeu` e os arquivos de `saida/` seguem o caminho de sempre (`acessorios.py nome nenhum sem_capa` e `montar.py`). `camera_modelo.py` desenha a câmera, `foto.py` tem os quatro gestos, `camera.py` e `camera_grava.py` calculam alça, dedos e balanço. Provas: `provas/camera_*.jpg`, `provas/camera_foto.gif` e `provas/camera_foto_todos.gif`.
+
+O que ainda atravessa: só os clipes de parede passam de 8 mm, porque entre o peito e o muro não cabe a câmera.
+
+| | masculino | feminino | robusto |
+|---|---|---|---|
+| `escalar` | 6 mm | 9 mm | 63 mm |
+| `escalar_parado` | 0 mm | 4 mm | 40 mm |
+| `subir_borda` | 35 mm | 27 mm | 56 mm |
+
+No robusto isso dura o clipe inteiro ao escalar: a barriga já encosta no muro. O punho da manga encosta na tampa da bolsa ao pegar a câmera. A medida é da câmera contra o corpo; alça e mãos foram conferidas só por imagem.
+
+Diferenças da prancha: a lente segue o desenho pequeno da câmera e é mais curta que a do quadro grande; a boca aberta aparece de lado e a 60°, e de frente fica atrás das mãos; o olho fechado curva para baixo, porque o rosto não tem controle para o arco de sorriso.
+
+A câmera foi medida sobre a roupa principal. Com a capa (masculino) e com seis das 18 fantasias (duas por corpo), conferi por imagem poses de `foto_levar` e `foto_mirar` e ficou bem. As outras fantasias, as máscaras avulsas, mochila e os outros acessórios juntos com ela não foram conferidos.
 
 ## Fantasias
 
@@ -114,7 +157,7 @@ Medido quadro a quadro; no pior ponto:
 
 ## Não testado
 
-Abrir no jogo, sentar em um mon de verdade, carinho em um mon de verdade e o contorno do jogo.
+Abrir no jogo (nem os tamers, nem a câmera e os clipes de foto), sentar em um mon de verdade, carinho em um mon de verdade e o contorno do jogo.
 
 ## Diferenças em relação às pranchas
 
