@@ -1175,6 +1175,73 @@ Peças comuns em `recifer.py`: casco, corda, amarra, nó da sorte, trança, band
 - **Aro na beira de um pano (Pivico):** desça o aro uns 5 pontos e puxe-o para a frente da pele; na mesma linha ele fica enterrado.
 - **Asinha em ponta:** a raiz de cima precisa ficar para fora do corpo naquela altura, senão o perfil mostra só uma lasca.
 
+### Umbrasol, refeito pelo volume cinza (aprovado)
+
+![Umbrasol refeito](tutorial/estilo_99_umbrasol.jpg)
+
+- **Volume antes da cor:** meça a prancha cinza, modele em `dex/umbrasol_corpo.py` e mostre sem pintura. Só depois vêm cor, ossos e rosto.
+- **`argila.py`** funde os gomos numa pele só (`g`), faz tubos, aros, mechas e leques (asa e saia) e monta tudo com pesos macios (`monta`).
+- **Ordem ao mudar a forma:** `python dex/umbrasol_corpo.py` primeiro (faz as peles em paralelo e guarda), depois a geração. As peles e as cartas ficam em `ferramentas/_saida/peles/`; com elas prontas, a geração leva cerca de 45 segundos.
+- **Pupila de lorde:** fixa em .35 em todas as caras. A pupila grande de "animado" e "triste" tira a imponência.
+- **Golpe com quatro braços:** abra mais o par de cima que o de baixo, senão as garras se atravessam.
+
+### Brasalvor, refeito pelo volume cinza (aprovado)
+
+![Brasalvor refeito](tutorial/estilo_100_brasalvor.jpg)
+
+- **Juba:** mechas longas que se soltam da massa, em dois tamanhos e com ponta em S. Mecha curta e grossa vira presa ou capacete com espinhos.
+- **Barba:** pontas abertas e fundidas. Tiras penduradas viram tentáculo.
+- **Labareda pintada:** `chama` faz quatro tons em volta de um eixo; a largura em dente de serra dá línguas de fogo. Faixa por comprimento da mecha vira cenoura.
+- **Mandíbula em pele contínua:** o queixo é uma peça própria (`queixo`), com céu da boca pintado na cabeça e presas em tubos.
+- **Passada:** a espera põe uma pata à frente com `cenas=dict(espera=...)`; o volume fica simétrico.
+- **Queda:** dobre os pingentes (`gola`, `pano`) para cima, senão eles seguram o corpo no ar.
+- **Carinho:** `SEM="queixo"`.
+
+### Família dos bois-celeiro, 977 a 980 (aprovada)
+
+![Família dos bois-celeiro](tutorial/estilo_104_familia_bois_celeiro.jpg)
+
+- **Kit comum**: `dex/palha.py` faz a volta de palha em pontas (`saiote`), o telhado em andares (`telhado`), a aba sobre os olhos (`aba`), o cesto e os arcos (`cesto`, `vime`), a borla (`pendao`) e o chifre em lâmina (`lamina`); `palha_vivo.py` guarda cores, golpes e o olho branco.
+- **Palha é volta inteira, não mecha solta**: mechas separadas viraram folhas coladas. Um anel com a beira em pontas lê como pelo, e a sombra em bicos na raiz de cada volta separa as camadas.
+- **Chifre em lâmina**: dê a beira de dentro e a de fora em cada altura; o corte em losango faz a quina, e duas cores mais um filete claro mostram as faces.
+- **Olho com branco**: `olhar` (em `palha_vivo.py`) faz a folha da cor da pele e deixa o jogo desenhar branco, íris e pálpebra. `cai` endireita a inclinação da pálpebra.
+- **Um olho só sob a franja**: `um=True` põe a folha só do lado esquerdo. Ela não pode cruzar o meio do rosto, porque o jogo espelha o desenho e aparece um segundo olho.
+- **Boca escavada**: nenhuma volta de barba pode nascer dentro dela; comece a barba abaixo do lábio.
+- **Carga que é o corpo**: o celeiro precisa aparecer inteiro. As pernas de trás começam abaixo do meio do cesto; se subirem até o telhado, tapam a massa do bicho.
+- **Volta larga na textura**: a peça mais larga define a nitidez de todas. Corte a volta em dois panos.
+- **Carinho**: 977 com `SEM="tufo"`, 978 com `SEM="laco|rabo"`, 979 com `SEM="pingo|fitinha|rabo"`, 980 com `SEM="pingo|rabo"`.
+
+### Família do Mofofo, 973 a 976 (aprovado)
+
+![Família do Mofofo](tutorial/estilo_103_familia_mofofo.jpg)
+
+- **Kit comum**: `dex/bolor.py` faz o cogumelo que derrete (`cogu`), a gota (`pingo`), a mecha macia (`pena`) e a volta de mechas (`camada`); `bolor_vivo.py` guarda as cores, o rasgo creme sobre verde (`rasgo`) e o olho amarelo.
+- **Manto de mechas**: poucas e largas. Com muitas mechas finas o volume virou palha; com metade delas e o dobro da largura, virou manto. A mecha abre em S e cai em gancho (`abre` e `desce`).
+- **Cogumelo visto de frente**: inclinar a copa para trás (`up` com z negativo) mostra o forro lima, como no desenho.
+- **Rosto debaixo de aba**: a frente da aba sobe (`sobe`) e, no golpe e na queda, o tronco inclina pouco e a cabeça compensa para trás. Senão o chapéu tapa o rosto.
+- **Carinho em figura de pé**: a mão nunca vai no tronco. O osso com nome começado em `manto` (manga larga, cogumelo da frente) é o que dá lugar para ela nos tamanhos grandes. Para repetir: 973 com `SEM="pingo"`, 974 com `SEM="cogu|cauda|petala|folha|roda"`, 975 com `SEM="cogu|roda|asa"`, 976 com `SEM="cogua"`.
+
+### Família do Pingo: Pingo, Nozinho, Vazante e Nódechorume (aprovado)
+
+![Família do Pingo](tutorial/estilo_102_familia_pingo.jpg)
+
+- **Kit da família**: `dex/chorume.py` faz corda (aberta ou fechada, sem emenda), conta, borla em gomos, anel de canhão com fundo escuro, garra e remendo de um lado só; `chorume_vivo.py` pinta, põe o olho e tem o golpe `disparo` (recolhe, aponta, leva o coice).
+- **Capuz com rosto fundo**: a abertura é uma cunha que cresce para a frente (gomo `cava`, com `frente=(0, 1, 0)`), entre a viseira e o queixo do capuz. Cortar com uma bola deixa a viseira com cara de bico de pato.
+- **Rosto preto**: o jogo desenha o olho fechado com traço escuro, que some. Feliz, dormindo e piscadinha viram fresta acesa.
+- **O rosto tem de aparecer no perfil**: a beira de corda recua nos lados e avança no alto e embaixo.
+- **Canhão oco**: o braço termina antes do fundo (`ponta=.2`), e a boca não pode encostar na barriga.
+- **Ponta de capuz de um lado só** nasce cortada no eixo: a cúpula do capuz precisa cobrir o corte.
+
+### Dobrespério, refeito pelo volume cinza (aprovado)
+
+![Dobrespério refeito](tutorial/estilo_101_dobresperio.jpg)
+
+- **Manga de morcego:** `foice` em `dex/dobresperio_corpo.py` liga uma borda de fora lisa a uma borda de dentro em recortes. Leque de nervuras retas vira folha seca. Um segundo pano por cima dá o gancho de fora.
+- **Braços diferentes de cada lado:** `A.um.update(bracoE=1, bracoD=-1)` faz a pele de um lado só. Modele sempre com `a > 0`; o motor espelha.
+- **Barba:** penas soltas em camadas, da mais comprida para a mais curta. Volumes fundidos parecem derretidos.
+- **Saia de sino:** cone que abre de uma cintura fina, inclinado 21 graus. Perfil arredondado vira cúpula.
+- **Ataque:** a saia badala para a frente e mostra a boca do sino; o badalo vai atrasado.
+
 ### Umbrasol, Brasalvor e Dobrespério, do zero (a refazer: perderam imponência, detalhes duros)
 
 ![Umbrasol, Brasalvor e Dobrespério](tutorial/estilo_98_umbrasol_brasalvor_dobresperio.jpg)
