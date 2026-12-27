@@ -232,7 +232,7 @@ class Mascote:
         sem = [o[0] for i, o in enumerate(s.ossos) if i and o[0] not in getattr(s, 'encaixes', ()) and not ((s.J4 == i) & (s.W4 > 0)).any()]      # encaixes: ossos sem malha, onde o jogo prende alguma coisa
         if sem: erros.append(f'ossos sem peca: {sem}')
         Z = P[~s.livres]
-        if np.linalg.norm(Z[:, None] - Z[None] * ESP, axis=2).min(1).max() > 1e-4: erros.append('malha assimetrica')
+        if max(np.linalg.norm(Z[i:i + 500, None] - Z[None] * ESP, axis=2).min(1).max() for i in range(0, len(Z), 500)) > 1e-4: erros.append('malha assimetrica')
         chao = {}
         for nome, t, poses in s.anims: chao[nome] = round(min(float(s.pose_pontos(ps)[:, 1].min()) for ps in poses), 3)
         if min(chao.values()) < -.03: erros.append(f'atravessa o chao: {chao}')
@@ -261,8 +261,10 @@ class Mascote:
             r = matriz(ps.get(o, (0, 0, 0)))
             if pai: Rp, tp = M[pai]; M[o] = (Rp @ r, Rp @ (p - pos[pai]) + tp)
             else: M[o] = (r, p + V(*ps.get('pos', (0, 0, 0))))
-            if getattr(s, 'pele', None) is None: m = J == i; R[m] = (P[m] - p) @ M[o][0].T + M[o][1]; continue
-            for c in range(3): m = (s.J4[:, c] == i) & (s.W4[:, c] > 0); R[m] += ((P[m] - p) @ M[o][0].T + M[o][1]) * s.W4[m, c, None]
+            if getattr(s, 'pele', None) is None: m = J == i; R[m] = (P[m] - p) @ M[o][0].T + M[o][1]
+        if getattr(s, 'pele', None) is not None:                                # todos os ossos de uma vez
+            A = np.array([M[o][0] for o, _, _ in s.ossos]); b = np.array([M[o][1] - M[o][0] @ p for o, _, p in s.ossos])
+            for c in range(3): j = s.J4[:, c]; R += ((A[j] @ P[..., None])[..., 0] + b[j]) * np.maximum(s.W4[:, c, None], 0)
         return R
 
 
