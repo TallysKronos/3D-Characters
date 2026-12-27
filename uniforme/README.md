@@ -202,6 +202,10 @@ Abrir no jogo (nem os tamers, nem a câmera e os clipes de foto), sentar em um m
 - Sola sem o recorte do salto; discos dos ombros menos visíveis de frente.
 - Pernas e braços simétricos (a prancha varia um pouco de um lado para o outro).
 
+## Armaduras
+
+Quatro sets em cinco peças que se misturam entre si e com o uniforme: veja [armaduras/README.md](armaduras/README.md).
+
 ## Antes de publicar
 
 Os `.blend` de `saida/` guardam o caminho local: rode `python limpar_blend.py --gravar` na raiz antes do commit.
