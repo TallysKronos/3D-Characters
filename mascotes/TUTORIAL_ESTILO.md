@@ -1197,6 +1197,97 @@ Peças comuns em `recifer.py`: casco, corda, amarra, nó da sorte, trança, band
 - **Queda:** dobre os pingentes (`gola`, `pano`) para cima, senão eles seguram o corpo no ar.
 - **Carinho:** `SEM="queixo"`.
 
+### Família do Fuligato, 1005 a 1008 (aguardando avaliação)
+
+![Família do Fuligato](tutorial/estilo_111_familia_fuligato.jpg)
+
+- **Kit de fumaça**: `dex/fumaca.py` faz o rolo contínuo que engrossa e se enrola (`rolo`), o gancho que nasce da massa (`gancho`), a franja de gomos numa peça só (`franja`), a orelha de gato (`orelha`), as mechas da própria pele (`mechas`) e a sombrinha aberta (`sombrinha`) ou fechada (`fechada`). Cores, olho e gestos estão em `fumaca_vivo.py`.
+- **Cabeça e cauda no mesmo rolo**: `reto=(Y1, Y2)` deixa os anéis deitados até Y1. Sem isso, a cabeça do Cisco entortava para acompanhar a curva da cauda.
+- **Fumaça em massa**: anca e ganchos ficam numa pele separada (`fumo`), com fusão pequena (5). Com fusão grande, as voltas somem e vira um caroço.
+- **Sombra por volta**: `voltas_` escurece a metade de baixo do rolo mais perto de cada pixel. A sombra pela normal deixava as costas parecendo um bloco.
+- **Sombrinha com ossos**: `copa_ossos` cria o miolo, uma vareta por ponta e um pingo em cada uma. `Copa` abre, fecha e inclina, e o pano segue as duas varetas vizinhas. Para fechar por inteiro, `peso` acompanha o ângulo de cada vareta em relação ao cabo.
+- **Pingos em pé**: `prumo` nos ossos `gota`, senão eles giram com a copa.
+- **Franja que cobre os olhos**: ela gira em volta do centro da cabeça, não do topo, para a testa não furar.
+- **Osso que desliza nos quadrúpedes**: `desliza_em` entra por último, porque a emenda dos gestos só entende giros. As garras do Sombrisco se recolhem assim.
+- **Quem flutua**: o ponto mais baixo é sempre levado ao chão. Para subir, use `salto`; a classe `Fiapo` faz essa conversão.
+- **Quadro no visor**: o tempo de cada ação é em segundos. O instante igual à duração volta ao começo; para ver o fim da queda, peça um pouco antes.
+- **Carinho**: 1005 com `SEM="topete|cauda|franja|orelha"`, 1006 com `SEM="coxa|pe|pluma|guarda|fita|rabo"`, 1007 com `SEM="coxa|canela|pe_|mao|unhas|vara|copa|raio|gota|cauda|penacho"`, 1008 com `SEM="coxa|canela|pe_|mao|vara|copa|raio|gota|pluma|lobo|queixo"`; nos dois últimos, também `LIMPO=1`, que recusa um ponto embaixo dos pingos da sombrinha. O filtro casa pelo começo do nome: `pe` pega `pescoco`, use `pe_`.
+
+### Família do Cacareco, 1001 a 1004 (APROVADA)
+
+![Família do Cacareco](tutorial/estilo_110_familia_cacareco.jpg)
+
+- **Kit de cofre**: `dex/cofre.py` faz a barra chanfrada (`viga`), a argola (`anel`), a pata de caranguejo numa peça só (`pata`), a chave (`chave_`), a chapa (`chapa`) e o buraco da fechadura (`buraco`). Cores, olho e gestos estão em `cofre_vivo.py`.
+- **Buraco de fechadura é geometria**: pintado no centro de uma chapa em leque, ele sai serrilhado. `buraco` recorta a forma e fica nítido de perto.
+- **Olho preto com íris amarela**: o jogo pinta a íris no olho inteiro. `olho_a` escurece a metade de cima e a pálpebra desce (`bravo` .85 no neutro). A amêndoa toda preta só aparece de longe.
+- **Caranguejo**: a classe `Caranguejo` prende todas as patas no chão e traz espera, passo, dano, vitória e queda. `H` é a altura da barriga em metros.
+- **Gesto que encosta em alguma coisa se mede**: calcule onde estão a ponta da garra, da chave e a moeda no quadro certo antes de gerar. No olho, a chave parecia longe da fechadura e a moeda sumia atrás da garra.
+- **Carinho**: 1001 com `SEM="coxa|pe"`, 1002 com `SEM="coxa|pe|mao|chave|fecho"`, 1003 com `SEM="coxa|pe|mao|chave|alca|argola|tira|polegar"`, 1004 com `SEM="coxa|pe|mao|chave|pano|solta"`.
+
+### Família da Ferruguelra, 997 a 1000 (APROVADA)
+
+![Família da Ferruguelra](tutorial/estilo_109_familia_ferruguelra.jpg)
+
+- **Kit de ferro**: `dex/ferro.py` faz o segmento de armadura (`gomo`, `gomos`), a porca com furos (`porca`), a garra, a lâmina (`espinho`) e o pano com furo de verdade entre duas nervuras (`pano`). As cores, o olho e os gestos estão em `ferro_vivo.py`.
+- **Leque que fecha sem rasgar**: `reparte(m, A, centro, u, v, [(graus, osso), ...])`, depois de `A.monta`, divide o peso de cada ponto entre os dois raios vizinhos.
+- **Pássaro de duas pernas**: a classe `Passaro` prende os pés no chão. Com peso 0 em `'@E'` e `'@D'`, ele paira.
+- **Olho medido fora da cabeça**: se um dos cantos do olho passa da borda da peça, a direção sai errada e o olho vai parar de lado. Confira a linha `olho` que a geração escreve: o último número precisa ser bem maior que zero.
+- **Tampa plana preta**: a tampa de uma peça fechada precisa de uma leve inclinação (12 no desenho), senão uma parte sai virada e aparece preta.
+- **Armadura é gomo e sombra**: com poucos segmentos compridos, o corpo parecia de borracha. Mais gomos curtos, junta escura e a metade de baixo em vinho devolveram o ferro.
+- **Gola vista de perfil**: as pontas da beira varrem para trás. Só com a medida da frente, elas caíam como gomos grossos.
+- **Pé erguido em metros**: na classe `Maquina`, a altura do pé é em metros. Um valor de perna inteira estica a pata para cima do corpo.
+- **Carinho**: 997 com `SEM="bico|coxa|pe"`, 998 com `SEM="asa|dobra|raio|coxa|canela|pe_"`, 999 com `SEM="fita|elitro|tronco|quadril|cauda"`, 1000 com `SEM="leque|gola"`.
+
+### Família da Ceralume, 993 a 996 (aprovada)
+
+![Família da Ceralume](tutorial/estilo_108_familia_ceralume.jpg)
+
+- **Kit de cera**: `dex/cera.py` faz a mecha larga (`tufo`), a volta de mechas (`coroa`), a gota, a poça ondulada (`poca`), a chama, a lanterna e a asa de membrana. As cores e pinturas estão em `cera_vivo.py`.
+- **Gesto de quadrúpede**: `Quatro(...).gesto(nome, quadros, (quadro, pose), ...)` mantém os pés plantados. `'@E'` e `'@D'` são os pés de trás, `'@bE'` e `'@bD'` os da frente, sempre com cinco números: lado, alto, frente, ponta e peso.
+- **Lanterna pendurada**: `prumo(m, ossos)` a deixa na vertical, qualquer que seja a pose da asa ou da haste.
+- **Peça que se levanta tem pele própria**: a orelha do Pavio, colada ao corpo, esticava como tábua ao cobrir a chama. Separada, dobra bem e ganha a linha de contorno do desenho. A haste da Candeia só se curva, então fica na pele da cabeça.
+- **Franja só onde o desenho tem**: com mechas em volta de todo o corpo, a Candeia parecia uma ovelha. Gola no peito, duas mechas na anca e o flanco liso devolveram o cervo.
+- **Queda de quadrúpede**: dobre as patas até o corpo baixar e levante a cauda comprida, senão ela atravessa o chão.
+- **Carinho**: 993 com `SEM="pavio|chama|chamap|orelhap"`, 994 com `SEM="haste1|haste2|haste3|lant|pinga"`, 995 com `SEM="fitaa1|fitaa2|fitab1|fitab2|asa|punho|asap|pinga"`, 996 com `SEM="asa|punho|asap|leque|lant"`.
+
+### Família da Rolhama, 989 a 992 (aprovada)
+
+![Família da Rolhama](tutorial/estilo_107_familia_rolhama.jpg)
+
+- **Kit de metal**: `dex/campanula.py` faz a peça torneada (`torno`), o aro com rebites (`aro_`), a mangueira (`mangueira`), a chapa de fechadura (`chapa`) e a perna de pistão (`pistao`). Os rebites são pintados no lugar guardado por `rebites`; só os da silhueta da Trincola têm relevo. O nome `sino.py` já era de outro mon.
+- **Osso que desliza**: numa pose, `'~osso': (x, y, z)` desloca o osso em metros. `lowpoly.py` só grava isso para quem usa; os outros mons saem iguais, byte a byte (provado no 986).
+- **Perna de pistão**: `Maquina`, em `campanula_vivo.py`, planta o pé, aponta o quadril para ele e reparte entre os segmentos o que falta ou sobra. `'pos'` com y negativo encolhe as pernas; `'@pé': (lado, alto, frente, ponta, peso)` move um pé. A bota segue a perna e só a sapata fica reta: por isso são ossos separados.
+- **Um olho só**: o jogo desenha o rosto em |x|, e um olho no meio sai espelhado, com dois brilhos. `globo` e `grava_c` gravam os pontos do olho 1,2 m ao lado, e a matriz do osso `olho` os traz de volta. Em cena nada sai do lugar.
+- **Pupila em fenda**: `fenda_=(.92, .62)` encolhe os eixos da medida do olho; a pupila fica mais alta que larga, e o brilho estica junto.
+- **Cúpula que abre**: a saia dela desce por dentro do aro, e um fundo escuro fecha o interior.
+- **Sem olho na arte**: a Trincola só tem o buraco da chave. Ele faz o papel de olho e fecha com uma tampinha dourada.
+- **Carinho**: 989 com `SEM="haste|tampa|argola"`, 990 com `SEM="argola|coxa|canela|bota|pe"`, 991 com `SEM="haste|pinga|bico|pino|tanque|coxa|canela|bota|pe"`, 992 com `SEM="haste|pinga|sino|laco|pino|coxa|canela|bota|pe"`.
+
+### Família da Cotobola, 985 a 988 (aprovado)
+
+![Família da Cotobola](tutorial/estilo_106_familia_cotobola.jpg)
+
+- **Kit comum**: `dex/novelo.py` faz a nuvem de algodão numa casca só (`nuvem`), o carretel (`carretel`, `disco`), a faixa de lã que passa por três pontos da bola (`tres`), o andar de pelo inclinado (`pelo`), a mecha de duas pontas vivas (`mec`) e a fita (`fita`). `novelo_vivo.py` guarda cores, a sombra gomo a gomo (`nuvem_`), a cor mecha a mecha (`pelo_`), o olho ciano (`fenda`) e o giro no próprio eixo (`eixo_`).
+- **Nuvem**: os gomos do rosto ficam em peças separadas, à frente da massa; é o contorno entre elas que desenha a cara. Gomo pequeno demais atrás abre vale fundo, e o contorno vira mancha preta.
+- **Pelo comprido**: cada andar é uma volta inteira, e o ângulo vai virando da nuca (para trás) à garupa (para o chão). O corpo de dentro precisa ser bem menor, senão aparece no lugar das mechas.
+- **Peça assimétrica**: se nenhuma peça for espelhada, a conferência da malha para. O fio do Fiapo é espelhado por isso.
+- **Fio no chão**: `firma` desfaz o giro do corpo, e o ponto em volta do qual a nuvem rola foi escolhido para ela tocar o piso nos dois jeitos.
+- **Carretéis da Cotobola**: são quatro. O giro parte de um ponto dentro do tronco, para os dos flancos abrirem na barreira e virem à frente no abraço.
+- **Carinho**: 985 com `SEM="tufos|aro|eixo"`, 986 com `SEM="fita|carr|ficha"`, 987 com `SEM="fita|carr|no|rabo|orelha"`, 988 com `SEM="carr|roda|rabo"`.
+
+### Família da Sebarraia, 981 a 984 (aprovada)
+
+![Família da Sebarraia](tutorial/estilo_105_familia_sebarraia.jpg)
+
+- **Kit comum**: `dex/manta.py` faz o corpo e a cauda numa volta só (`tronco`), o fio que engorda e termina em gota (`fio`), a asa em lâmina com beira recortada (`asa`), a faceta (`leque`) e o focinho em losango (`losango`). `manta_vivo.py` guarda cores, o olho branco sem pupila (`olho`) e os gestos (`gesto`).
+- **Clipes natural e reacao**: `gesto(m, nome, quadros, (quadro, pose), ...)`. A pose se soma à espera, e o começo e o fim encostam nela depois das molas; sem isso a cauda dava um tranco de até 18% da altura na volta. `confere` cobra os nove clipes de 981 em diante.
+- **Quem encosta no piso é o ponto mais baixo**: um fio que sobe ou desce muito leva o corpo junto. Se o corpo pular no gesto, diminua o balanço do fio mais comprido.
+- **Fio preso nas duas pontas**: dê ao último trecho o osso da asa onde ele termina (`('quadril', 'fitad', 'asa')`), senão ele solta quando a asa bate.
+- **Corpo e cauda na mesma peça**: cortar em duas deixa um risco de contorno na emenda.
+- **Asa que some no 45°**: se o plano dela fica a 45°, a vista a corta de quina. Ajuda inclinar menos e deixar as pontas mais para trás.
+- **Olho perdido na prancha**: a prancha 3D da Marisma não mostra olho; o desenho original tem uma fenda branca, e foi ela que valeu.
+- **Carinho**: 981 com `SEM="fita"`, 982 com `SEM="fita|ponta|asa"`, 983 com `SEM="fita|ponta"`, 984 com `SEM="fita|ponta|leme"`.
+
 ### Família dos bois-celeiro, 977 a 980 (aprovada)
 
 ![Família dos bois-celeiro](tutorial/estilo_104_familia_bois_celeiro.jpg)

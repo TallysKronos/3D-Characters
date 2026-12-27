@@ -52,7 +52,7 @@ def carinho(n):
     return f'== {n}' + ('' if ok else '  FALHOU') + '\n' + '\n'.join(x[:190] for x in (r.stdout + ('' if ok else r.stderr)).splitlines()[-4:]), 0 if ok else 1
 
 def confere(n):
-    b = open(os.path.join(M, 'dex', n + '_vivo.glb'), 'rb').read(); g = json.loads(b[20:20 + struct.unpack('<I', b[12:16])[0]]); a = [x['name'] for x in g['animations']]; r = g['materials'][0].get('extras', {}).get('rosto', {}); falta = [c for c in CLIPES if c not in a]
+    b = open(os.path.join(M, 'dex', n + '_vivo.glb'), 'rb').read(); g = json.loads(b[20:20 + struct.unpack('<I', b[12:16])[0]]); a = [x['name'] for x in g['animations']]; r = g['materials'][0].get('extras', {}).get('rosto', {}); falta = [c for c in CLIPES + (['natural', 'reacao'] if int(re.match(r'\d+', n)[0]) >= 981 else []) if c not in a]
     e = ([f'faltam clipes {falta}'] if falta else []) + ([f"{len(r.get('expressoes', {}))} caras"] if len(r.get('expressoes', {})) != 10 else []) + (['sem textura limpa'] if 'imagem' not in r else []); return f"{n}: {'; '.join(e) or 'certo'}", len(e)
 
 def faltam():

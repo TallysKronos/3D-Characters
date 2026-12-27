@@ -19,6 +19,13 @@ O trabalho é criar, por código Python, o modelo 3D de cada forma do jogo Soulm
 | Fora do índice, família do Pingo (4) | 969 (Pingo, bebê), 970 (Nozinho, criança), 971 (Vazante, jovem) e 972 (Nódechorume, adulto), prancha 102, **aprovado**. Feitos pelas pranchas 3D (cor e argila) que a pessoa mandou. Números provisórios; elemento não informado. **Já existe outro Nozinho, o 027**: os arquivos deste são `970_nozinho_vivo` e `nozinho2_corpo.py`, e o 027 não foi tocado |
 | Fora do índice, família do Mofofo (4) | 973 (Mofofo, bebê), 974 (Franjinha, criança), 975 (Umbrela, jovem) e 976 (Bolorenda, adulta), prancha 103, **aprovado**. Feitos pelo desenho colorido (só de frente) e pelas quatro pranchas de argila que a pessoa mandou; a cor das costas foi deduzida. Números provisórios; elemento não informado |
 | Fora do índice, família dos bois-celeiro (4) | 977 (Fardinho, bebê), 978 (Cestouro, criança), 979 (Celetouro, jovem) e 980 (Paiotouro, adulto), prancha 104, **aprovado**. Feitos pelas quatro pranchas coloridas e quatro de argila que a pessoa mandou. Nomes e números provisórios, escolhidos aqui; elemento não informado |
+| Fora do índice, família da Sebarraia (4) | 981 (Píris, bebê), 982 (Listral, criança), 983 (Marisma, jovem) e 984 (Sebarraia, adulta), prancha 105, **aprovado**. Primeira das 27 famílias de `pendentes/` (`sujeira/02-sebarraia`), com nove clipes (`natural` e `reacao`). Números provisórios |
+| Fora do índice, família da Cotobola (4) | 985 (Fiapo, bebê), 986 (Carrelim, criança), 987 (Tramurso, jovem) e 988 (Cotobola, adulta), prancha 106, **aprovado**. `pendentes/sujeira/03-cotobola`, com nove clipes. Números provisórios. Próxima: `sujeira/04-rolhama` |
+| Fora do índice, família da Rolhama (4) | 989 (Tampim, bebê), 990 (Trincola, criança), 991 (Brocal, jovem) e 992 (Rolhama, adulta), prancha 107, **aprovada**. `pendentes/sujeira/04-rolhama`, com nove clipes e pernas de pistão. Números provisórios. Próxima: `sujeira/05-ceralume` |
+| Fora do índice, família da Ceralume (4) | 993 (Pavio, bebê), 994 (Candeia, criança), 995 (Velarim, jovem) e 996 (Ceralume, adulta), prancha 108, **aprovada**. `pendentes/sujeira/05-ceralume`, com nove clipes. Números provisórios. Próxima: `sujeira/06-ferruguelra` |
+| Fora do índice, família da Ferruguelra (4) | 997 (Fagulha, bebê), 998 (Rebite, criança), 999 (Oxilança, jovem) e 1000 (Ferruguelra, adulta), prancha 109, **APROVADA**. `pendentes/sujeira/06-ferruguelra`, com nove clipes. Números provisórios. Próxima: `sujeira/08-cacareco` |
+| Fora do índice, família do Cacareco (4) | 1001 (Trocim, bebê), 1002 (Fechisco, criança), 1003 (Baújo, jovem) e 1004 (Cacareco, adulto), prancha 110, **APROVADA**. `pendentes/sujeira/08-cacareco`, com nove clipes. Números provisórios. Próxima: `sujeira/09-fuligato` |
+| Fora do índice, família do Fuligato (4) | 1005 (Cisco, bebê), 1006 (Breuco, criança), 1007 (Sombrisco, jovem) e 1008 (Fuligato, adulto), prancha 111, **aguardando avaliação**. `pendentes/sujeira/09-fuligato`, com nove clipes. Números provisórios. Próxima: `sujeira/10-salicraca` |
 | Próximo trio, pela ordem da lista | 429 (Abissolume, Adulto, Água), 430 (Abrineve, Adulto, Gelo) e 432 (Algodossel, Adulto, Natureza): não começadas. Pranchas de três vistas feitas pelo Codex em `dex/pranchas/NNN_volta.png` |
 | Teste no jogo | Nenhum mon `_vivo` foi testado dentro do jogo |
 
@@ -279,7 +286,7 @@ Tire duas fotos de tamanho 450, com os três mons na mesma ordem: a primeira com
 python ferramentas/oficina.py prancha tutorial/estilo_52_nomes.jpg FOTO1 FOTO2 203:x0,y0,x1,y1 204:... 205:...
 ```
 
-FOTO1 e FOTO2 são os arquivos que a captura de tela do navegador salva; o caminho aparece no resultado dela. As quatro medidas são o recorte da arte colorida na ficha. A última prancha é a 104. **Olhe a prancha pronta antes de enviar.**
+FOTO1 e FOTO2 são os arquivos que a captura de tela do navegador salva; o caminho aparece no resultado dela. As quatro medidas são o recorte da arte colorida na ficha. A última prancha é a 111. **Olhe a prancha pronta antes de enviar.**
 
 Na mensagem, diga: o que cada um tem, as diferenças que sobraram em relação à arte, os limites encontrados e que nada foi testado no jogo.
 

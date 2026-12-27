@@ -211,6 +211,8 @@ class Mascote:
                 sm.append(dict(input=tt, output=acc(q, 'VEC4', 5126))); ch.append(dict(sampler=len(sm) - 1, target=dict(node=i, path='rotation')))
             d = np.array([s.ossos[0][2] + V(*ps.get('pos', (0, 0, 0))) for ps in poses], '<f4')
             sm.append(dict(input=tt, output=acc(d, 'VEC3', 5126))); ch.append(dict(sampler=len(sm) - 1, target=dict(node=0, path='translation')))
+            for i, (o, pai, p) in enumerate(s.ossos):                          # osso que desliza (pistao): '~osso' = quanto anda a partir do lugar, em metros
+                if pai and any('~' + o in ps for _, _, Q in s.anims for ps in Q): sm.append(dict(input=tt, output=acc(np.array([p - pos[pai] + V(*ps.get('~' + o, (0, 0, 0))) for ps in poses], '<f4'), 'VEC3', 5126))); ch.append(dict(sampler=len(sm) - 1, target=dict(node=i, path='translation')))
             an.append(dict(name=nome, samplers=sm, channels=ch))
         o = io.BytesIO(); Image.fromarray(T).save(o, 'PNG', optimize=True); im = buf(o.getvalue())
         G = dict(asset=dict(version='2.0', generator='mascotes/lowpoly.py'), extensionsUsed=['KHR_materials_unlit'], scene=0, scenes=[dict(nodes=[nb + 1])], nodes=N,
@@ -259,7 +261,7 @@ class Mascote:
         M = {}; P, J = s.dados['P'], s.dados['J']; R = np.zeros_like(P); pos = {o[0]: o[2] for o in s.ossos}
         for i, (o, pai, p) in enumerate(s.ossos):
             r = matriz(ps.get(o, (0, 0, 0)))
-            if pai: Rp, tp = M[pai]; M[o] = (Rp @ r, Rp @ (p - pos[pai]) + tp)
+            if pai: Rp, tp = M[pai]; M[o] = (Rp @ r, Rp @ (p - pos[pai] + V(*ps.get('~' + o, (0, 0, 0)))) + tp)
             else: M[o] = (r, p + V(*ps.get('pos', (0, 0, 0))))
             if getattr(s, 'pele', None) is None: m = J == i; R[m] = (P[m] - p) @ M[o][0].T + M[o][1]
         if getattr(s, 'pele', None) is not None:                                # todos os ossos de uma vez

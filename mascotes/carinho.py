@@ -87,7 +87,9 @@ def acha(m, S, tam, nao=None):                         # sem lugar bom num gigan
         for p in X[i]:                                 # mao por cima: a palma ocupa 9 x 17 cm
             d = (abs(X[:, 0]-p[0]) < .045) & (X[:, 2] > p[2]-.09) & (X[:, 2] < p[2]+.08)&(X[:, 1] > p[1]-.12); e = X[d]; y = e[:, 1].max(); so = (abs(X[:, 0]-p[0]) < .05) & (abs(X[:, 2]-p[2]-.02) < .13) & (X[:, 1] > y+.03) & (X[:, 1] < y+.45)
             if (S > 1.4 and m.cabe[d].mean() < .5) or not YMIN-.02 <= y <= YMAX+.04 or so.sum() > 3 or nao[d].mean() > .4: continue      # tem coisa em cima, ou e quase tudo cauda
-            cima = e[n[d][:, 1] > .2][:, 1]; ru = y-np.median(cima) if len(cima) else .1; cand.append(('cima', np.array([p[0], y, p[2]]), ru+max(0, y-YMAX)*3+max(0, YMIN-y)*3, m.cabe[d].mean()-m.mole[d].mean()-m.braco[d].mean()*(1.5 if S < 2 else .3), d))
+            cima = e[n[d][:, 1] > .2][:, 1]; ru = y-np.median(cima) if len(cima) else .1
+            if os.environ.get('LIMPO') and ru > .08: continue      # so ponto liso: nada fino pendurado em cima (pingo de sombrinha)
+            cand.append(('cima', np.array([p[0], y, p[2]]), ru+max(0, y-YMAX)*3+max(0, YMIN-y)*3, m.cabe[d].mean()-m.mole[d].mean()-m.braco[d].mean()*(1.5 if S < 2 else .3), d))
         j = np.nonzero(~nao & (n[:, 2] > .35) & (abs(X[:, 1]-yg) < .06))[0]; j = j[np.linspace(0, len(j)-1, min(len(j), 30)).astype(int)] if len(j) else j
         for p in X[j]:                                 # soulmonster maior que o tamer: palma na vertical
             d = (abs(X[:, 0]-p[0]) < .055) & (abs(X[:, 1]-yg) < .14) & (X[:, 2] > p[2]-.15); e = X[d]; z = e[:, 2].max()
