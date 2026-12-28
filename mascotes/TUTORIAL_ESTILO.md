@@ -23,6 +23,16 @@ Forma, olho, cor, detalhe, rosto vivo. Pintura não conserta silhueta.
 
 ## Parte 1: Soulmonsters
 
+### Balancorda, montaria que leva o tamer na rede (aprovado)
+
+![Balancorda](tutorial/estilo_122_balancorda.jpg)
+
+- **Rede que balança de verdade:** a rede tem osso próprio, na lista `pendura`, e fica a prumo quando o corpo inclina. As cordas têm só duas fileiras, uma presa no corpo e outra na rede: ficam retas em qualquer pose.
+- **Corda por cima do pano:** ponha a corda na superfície da vela, medida ponto a ponto (`sobre`). Corda solta afunda no pano e aparece picotada.
+- **Peças do mesmo lugar, mesmo peso:** vela, corda e nó usam uma conta só, pelo lugar (`poe`). Com um osso por peça, a corda descola do pano no golpe.
+- **Juba:** cada mecha nasce na pele (`J`), larga e com ponta. Mecha colada em cima de um ovo parece casca.
+- **Tamer sentado:** meça o braço antes. As duas cordas da frente ficam a mais de um braço uma da outra, então ele senta perto de uma, segura nela por dentro e descansa a outra mão na coxa.
+
 ### Passo 1: refino automático
 
 ```bash
@@ -267,6 +277,36 @@ Ponto de partida, ainda sem teste no jogo: 3.000 a 4.000 para árvore perto do c
 
 - A paleta da ficha começa pelo tom mais escuro. Usado como cor principal, ele apaga a planta: a casca da Pomareira é `6A4231` na ficha, mas a cor mais usada no desenho é perto de `CA956E`. Meça na prancha.
 - As pranchas têm frente, perfil e costas, mais peças soltas e crescimento. Falta a vista de cima, que é a mais próxima da câmera do jogo em plantas baixas.
+
+### Linha do Tiquim: Tiquim, Casquim, Batuqueiro, Rufarão e Marasqui (aprovado)
+
+![Linha do Tiquim](tutorial/estilo_123_tiquim.jpg)
+
+- **Braço que toca instrumento:** a mão persegue o ponto do golpe (`Torto.leva`), e `Torto.falta` diz quanto sobrou. Girar o braço no olho erra o contato ou tapa o rosto.
+- **Pata comprida de siri:** o `Caranguejo` comum estica a canela como pistão, e em pata longa ela descola da coxa. Use o `Pernado` do Marasqui (`dex/1050_marasqui_vivo.py`): peças rígidas, ponta no lugar, junta que dobra. Veja de perto ataque, dano, vitória e queda.
+- **Montaria com sela:** o casco precisa de cintura onde a perna desce. Teste o tamer antes de fechar o volume. O tornozelo fica atrás da correia do estribo; em cima dela, a correia corta a bota.
+- **`casca_` com a primeira fileira toda em `a = 0`:** a peça inteira é achatada no meio. Comece a grade um pouco para fora.
+- **Topo redondo na pele contínua:** fatias deitadas saem em degraus. Faça a calota com fatias da frente para trás.
+
+### Montarias de cabine: Bastiatu e Abissonda (aprovado)
+
+![Bastiatu e Abissonda](tutorial/estilo_124_montarias.jpg)
+
+- **Tampa que fecha:** modele fechada, rente ao casco, e abra por conta (sobe, tomba). Fechar é desfazer a conta, então o encaixe sai exato.
+- **Tampa aberta:** confira de frente e de lado com o corpo robusto, o mais alto. Inclinada demais, ela mostra o forro de frente; baixa demais, tapa os olhos.
+- **Peça transparente:** o jogo lê uma malha opaca por mon. O vidro vai em outro `.glb`, com as posições contadas a partir do osso que o carrega.
+- **Boca em pele redonda:** focinho em fatias finas de elipsoide e recorte em 16 linhas. Com 5 linhas o lábio sai serrilhado.
+- **Cauda perto da cabine:** meça a menor distância entre as duas em todos os clipes, não só no golpe.
+
+### Guerreiros de arma grande (prancha 125, aprovada)
+
+![Lobo-Pastor, Ornitorrinco-Remador e Tigre-de-Cristal](tutorial/estilo_125_guerreiros.jpg)
+
+- **Arma de duas mãos:** prenda a arma numa mão só e recalcule a outra em cada quadro, a partir de onde a pegada foi parar (`tranca` em `1054_remador_vivo.py`). Assim a mão nunca solta, nem entre dois quadros-chave.
+- **Escudo grande:** mova o escudo em pé, por deslocamento (`Fera` em `1055_tigre_vivo.py`), e meça a folga até a perna em todos os clipes. A perna que passa no andar é o pior caso.
+- **Pano com avesso:** faça a volta completa na malha e pinte pelo `t.u`, não pela normal. Se a grade foi invertida para a face olhar para fora, o `t.u` também inverte.
+- **Peça que arrasta no chão:** quem toca primeiro o chão levanta o corpo todo. Na queda, suba rabo, aba e ponta de arma.
+- **Juba:** mecha que acaba dentro do volume vira cabeça de urso. A ponta tem de sair da silhueta.
 
 ## Conferir
 
@@ -1196,6 +1236,18 @@ Peças comuns em `recifer.py`: casco, corda, amarra, nó da sorte, trança, band
 - **Passada:** a espera põe uma pata à frente com `cenas=dict(espera=...)`; o volume fica simétrico.
 - **Queda:** dobre os pingentes (`gola`, `pano`) para cima, senão eles seguram o corpo no ar.
 - **Carinho:** `SEM="queixo"`.
+
+### Família do Fornalodonte, 1041 a 1044 (aprovada)
+
+![Família do Fornalodonte](tutorial/estilo_121_familia_fornalodonte.jpg)
+
+- **Kit de pão**: `dex/pao.py` faz fatias grossas sobre um casco em ovo (`laje`, `Domo.telha`) e a pele torta costurada (`torta`, para o corpo mordido do Migalho). Cores, flor, ossos das fatias e boca estão em `pao_vivo.py`.
+- **Vão entre os tijolos**: `cresce` alto fecha tudo. No adulto, 1.05 deixa a brasa pintada na pele aparecer.
+- **Flor em placa dobrada**: medir no plano da placa encolhe a metade que dobra. Use a direção no plano e a distância no espaço (`laje_`).
+- **Boca aberta que fecha (`labio`)**: o peso do queixo cresce do lábio de cima ao de baixo, e a boca achata por igual. Contorno pintado pela medida (`boca_p`), não pelo gomo.
+- **Boca aberta de perfil**: só aparece se o focinho e o queixo forem mais finos que a boca e passarem à frente da cara; senão, a parede do focinho a esconde.
+- **Punho redondo grande**: dois juntos na frente do peito viram outra silhueta. Na queda, abra e apoie um de cada lado; na reação, leve ao queixo.
+- **Carinho**: `LIMPO=1`; `SEM` 1041 `pe|pet|queixo`, 1042 e 1044 `coxa|aa|pe|t[a-z0-9]*|porta|queixo`, 1043 `mao|rabo|queixo`.
 
 ### Famílias de Rosalua: Luarosa, 1033 a 1036, e Magnolito, 1037 a 1040 (aprovadas)
 

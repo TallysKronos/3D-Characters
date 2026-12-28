@@ -35,6 +35,12 @@ O trabalho é criar, por código Python, o modelo 3D de cada forma do jogo Soulm
 | Fora do índice, família do Trovocal (4) | 1029 (Bufim, bebê), 1030 (Roncaboca, criança), 1031 (Folejo, jovem) e 1032 (Trovocal, adulto), prancha 118, **aguardando avaliação**. `pendentes/fome/05-trovocal`, com nove clipes. Números provisórios. Próxima: `pendentes/fome/06-fornalodonte` |
 | Fora do índice, família da Luarosa (4) | 1033 (Nuvim, bebê), 1034 (Meliris, criança), 1035 (Gotalva, jovem) e 1036 (Luarosa, adulta), alienígenas do planeta Rosalua, prancha 119, **APROVADA**. Nove clipes. Nomes e números provisórios |
 | Fora do índice, família do Magnolito (4) | 1037 (Tinim, bebê), 1038 (Diapaco, criança), 1039 (Ferrosso, jovem) e 1040 (Magnolito, adulto), alienígenas do planeta Rosalua, prancha 120, **APROVADA**. Nove clipes. Nomes e números provisórios |
+| Fora do índice, família do Fornalodonte (4) | 1041 (Migalho, bebê), 1042 (Pãofóssil, criança), 1043 (Crostrito, jovem) e 1044 (Fornalodonte, adulto), prancha 121, **aprovada**. Nove clipes. Números provisórios |
+| Fora do índice, montaria da rede (1) | 1045 (Balancorda, adulto), prancha 122, **aprovada**. Nove clipes, osso `assento` na rede. Nome e número provisórios; elemento não informado. Tamer sentado: `balanco.py` grava `balanco/tamer_*.glb` para os três corpos |
+| Fora do índice, linha do Tiquim (5) | 1046 a 1050 (Tiquim bebê, Casquim criança, Batuqueiro jovem, Rufarão adulto, Marasqui montaria), prancha 123, **aprovada**. Fichas em `refs/opus-15/`. O Batuqueiro tem dois caminhos: Rufarão ou Marasqui. Números provisórios. Kit: `dex/batuque.py` (volume) e `batuque_vivo.py` (cor, olho e movimento). Tamer na sela do Marasqui: `sela.py` grava `sela/tamer_*.glb` para os três corpos. |
+| Fora do índice, montarias (2) | 1051 Bastiatu e 1052 Abissonda, prancha 124, **aprovada**. Números provisórios. Tamer na cabine: `cabine.py bastiatu` e `cabine.py abissonda` gravam `cabine/<montaria>/tamer_*.glb` para os três corpos. A bolha da Abissonda é transparente e vai à parte, em `dex/1052_abissonda_bolha.glb`, presa ao osso `bolha`. |
+| Fora do índice, guerreiros de `opus-15` (3) | 1053 Lobo-Pastor, 1054 Ornitorrinco-Remador e 1055 Tigre-de-Cristal, prancha 125, **aprovada**. Nomes descritivos e números provisórios. Faltam cinco formas de `opus-15`: Nervalume, Azulão, Solim, Solescolta e Rai Sombra de Asa |
+| Quinze novos de `refs/opus-15/` | Ler antes `refs/opus-15/Guia-Opus-15.md`. Ordem: linha do Tiquim (Tiquim, Casquim, Batuqueiro, Rufarão, Marasqui), montarias Bastiatu e Abissonda, Lobo-Pastor, Ornitorrinco-Remador e Tigre-de-Cristal (nomes descritivos), Nervalume, Azulão, Solim, Solescolta e Rai Sombra de Asa. Números provisórios a partir de 1046: os da pasta (025, 030, 042, 050) já são de outras formas em `dex/` |
 | Próximo trio, pela ordem da lista | 429 (Abissolume, Adulto, Água), 430 (Abrineve, Adulto, Gelo) e 432 (Algodossel, Adulto, Natureza): não começadas. Pranchas de três vistas feitas pelo Codex em `dex/pranchas/NNN_volta.png` |
 | Teste no jogo | Nenhum mon `_vivo` foi testado dentro do jogo |
 
@@ -295,7 +301,7 @@ Tire duas fotos de tamanho 450, com os três mons na mesma ordem: a primeira com
 python ferramentas/oficina.py prancha tutorial/estilo_52_nomes.jpg FOTO1 FOTO2 203:x0,y0,x1,y1 204:... 205:...
 ```
 
-FOTO1 e FOTO2 são os arquivos que a captura de tela do navegador salva; o caminho aparece no resultado dela. As quatro medidas são o recorte da arte colorida na ficha. A última prancha é a 120. **Olhe a prancha pronta antes de enviar.**
+FOTO1 e FOTO2 são os arquivos que a captura de tela do navegador salva; o caminho aparece no resultado dela. As quatro medidas são o recorte da arte colorida na ficha. A última prancha é a 125. **Olhe a prancha pronta antes de enviar.**
 
 Na mensagem, diga: o que cada um tem, as diferenças que sobraram em relação à arte, os limites encontrados e que nada foi testado no jogo.
 
