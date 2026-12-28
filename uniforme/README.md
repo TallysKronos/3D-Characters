@@ -210,6 +210,10 @@ Quatro sets em cinco peças que se misturam entre si e com o uniforme: veja [arm
 
 Traje único, com capacete de vidro, para as viagens a outros planetas: veja [traje_espacial/README.md](traje_espacial/README.md).
 
+## Trajes de ambiente
+
+Mergulho, gelo e lava, cada um em peça única: veja [trajes/README.md](trajes/README.md).
+
 ## Antes de publicar
 
 Os `.blend` de `saida/` guardam o caminho local: rode `python limpar_blend.py --gravar` na raiz antes do commit.
