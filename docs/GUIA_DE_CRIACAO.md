@@ -1,6 +1,6 @@
 # Guia de criação: como fazer peças magníficas
 
-Para você, Opus 5.6, que vai criar neste repositório sem ter visto o que veio antes. Aqui está o método que produziu os trajes, as armas, os cajados e as animações aprovados: como olhar, medir, modelar, pintar, criticar e entregar.
+Para você, Opus 5.6, que vai criar neste repositório sem ter visto o que veio antes. Aqui está o método que produziu os trajes, as armas, os cajados e as animações aprovados: como olhar, medir, modelar, pintar, criticar e entregar. As seções 1 a 16 tratam de trajes, armas e movimento dos tamers; a parte 2, dos Soulmonsters. O padrão, o método e a crítica das seções 1 a 6, 9 a 11, 13 e 14 valem para tudo.
 
 A qualidade não vem de uma função secreta. Vem de três hábitos:
 
@@ -16,7 +16,7 @@ A qualidade não vem de uma função secreta. Vem de três hábitos:
 | Espada, arco, escudo, cajado | [uniforme/armas/README.md](../uniforme/armas/README.md) |
 | Traje de peça única | [uniforme/trajes/README.md](../uniforme/trajes/README.md) |
 | Animação de tamer | [uniforme/README.md](../uniforme/README.md) |
-| Soulmonster | [mascotes/CONTINUAR.md](../mascotes/CONTINUAR.md) e [mascotes/TUTORIAL_ESTILO.md](../mascotes/TUTORIAL_ESTILO.md) |
+| Soulmonster | A [parte 2](#parte-2-soulmonsters) deste guia, e depois os três documentos que ela indica |
 | NPC | [guardas/README.md](../guardas/README.md) |
 | Personagem de VTuber | [docs/GUIA_PARA_AGENTES.md](GUIA_PARA_AGENTES.md) |
 
@@ -444,3 +444,261 @@ Para começar uma sessão nova, a pessoa pode colar isto e completar o que está
 > Se não houver prancha, peça ao Codex os desenhos em cor e em argila e me mostre antes de modelar. Depois faça o inventário, meça na régua, modele uma peça completa e critique antes de seguir. Compare com o desenho de frente, a 45°, de perfil e de costas, e corrija até uma rodada sair sem defeito visível. Confira nos três corpos e no Blender.
 >
 > Me mostre o desenho ao lado do 3D e diga o que ficou diferente e o que não foi testado. Não mude nada aprovado e não envie ao GitHub sem eu pedir.
+
+---
+
+# Parte 2: Soulmonsters
+
+Um mon não é um traje sem gente dentro. Tem corpo, rosto e temperamento próprios, e a pessoa dona do projeto percebe na hora quando a criatura virou um boneco genérico.
+
+![Do volume cinza ao mon com rosto e movimento](criacao/mon_exemplo.jpg)
+
+*O mon de exemplo da seção 21: volume cinza, cinco ângulos, cinco das dez caras e cinco momentos de animação. É simples de propósito: mostra o caminho, não o nível de riqueza. O nível está nas pranchas de `mascotes/tutorial/`.*
+
+## 17. Antes de começar um mon
+
+Leia nesta ordem:
+
+1. [mascotes/CONTINUAR.md](../mascotes/CONTINUAR.md), inteiro: o que está pronto, o que foi reprovado, os comandos e os defeitos que voltam.
+2. Em [mascotes/TUTORIAL_ESTILO.md](../mascotes/TUTORIAL_ESTILO.md), só a seção da família mais parecida com a sua. O documento é longo; procure com `grep -n "^###"`.
+3. Em [mascotes/GUIA.md](../mascotes/GUIA.md), "Método da pele contínua" e "Movimento". A tabela "As regras", no começo, é do estilo antigo de peças soltas. **Não a use em mon novo.**
+
+**Há dois jeitos de construir no repositório:**
+
+| Jeito | Quem usa | Quando |
+|---|---|---|
+| Volume cinza com `Argila`, depois cor e movimento, em dois arquivos | Os lordes refeitos (966 a 968) e tudo de 969 em diante | **Mon novo. É o que este guia ensina** |
+| `ReguaD`, `tronco_`, `cranio` e `bipede`, num arquivo só (seção 5.3 do CONTINUAR.md) | A maioria dos `_vivo` até o 965 | Para corrigir um mon que já nasceu assim |
+
+Tudo roda em Python puro, sem Blender. Trabalhe de dentro de `mascotes/`.
+
+## 18. O que faz um Soulmonster ser bom
+
+- **Uma ideia, exagerada.** Diga em uma frase: *bicho + objeto + temperamento*. "Boi que carrega um celeiro nas costas." "Bebê gelatina com um linguão que vive no chão." Se a frase serve para dez criaturas, falta ideia.
+- **A silhueta conta a ideia.** Pinte de preto, reduza a 60 pixels. A ideia ainda aparece?
+- **Corpo em pele contínua.** Ombro, coxa e pescoço nascem do tronco. Peças soltas são para o que é solto: concha, folha, corda, arma.
+- **O olho segue a arte.** Fenda, bola preta, olho aceso, fechado: copie o formato. O traço de anime entra só no acabamento.
+- **Boca só se a arte tiver.** Se é um traço, é pintura.
+- **O corpo obedece ao material.** Gelatina estica, pedra não dobra, pano atrasa, vela pinga. O movimento nasce daí.
+- **A família se reconhece.** Bebê, criança, jovem e adulto dividem cor, símbolo e uma forma. O que muda é proporção, postura e função do objeto.
+
+**Proporção por fase**
+
+| Fase | Cabeça | Olho | Postura | Triângulos dos feitos (menor, mediana, maior) |
+|---|---|---|---|---|
+| Bebê | Quase o corpo todo | Grande e redondo, ou o da arte | Senta, rola, pula | 1.444 / 3.986 / 12.342 |
+| Criança | Grande e baixa, pescoço curto | Grande | Curiosa, desajeitada | 1.216 / 7.872 / 12.302 |
+| Jovem | Média | Mais estreito | Ágil, inclinada para a ação | 2.638 / 11.234 / 18.706 |
+| Adulto | 0,12 a 0,22 da altura, quando é figura em pé | Fenda sob sobrancelha com volume | Peso, base larga, ombro forte | 3.914 / 16.100 / 29.952 |
+
+Medido nas formas 966 a 1055. O limite combinado para os grandes e trabalhados é 30 mil.
+
+**Adulto com cabeça grande e olho redondo é a reprovação mais comum.** Confira antes de qualquer detalhe. **Focinho comprido em felino ou morcego** vira lobo.
+
+## 19. Do desenho ao volume cinza
+
+1. **Desenho.** Se a pessoa mandou ficha, ela manda. Se não, peça ao Codex duas pranchas do mesmo mon, em frente, perfil e costas: cor (`dex/pranchas/NNN_3d.png`) e argila (`NNN_argila.png`). Modelo de pedido: [966_3d.pedido](../mascotes/dex/pranchas/966_3d.pedido).
+2. **Inventário e régua**, como na seção 5. Anote a linha do chão, o meio da frente e o meio do perfil. No perfil, veja para que lado o mon olha.
+3. **Número.** Olhe no CONTINUAR.md qual é o último usado. Número e nome inventados são provisórios: diga isso à pessoa.
+4. **Volume** em `dex/nome_corpo.py`, sem cor nenhuma.
+5. **Compare o cinza com o desenho** em frente, 45°, perfil e costas. Corrija aqui: é barato. Depois da pintura, não é.
+6. **Lorde, montaria ou forma muito imponente:** mostre o volume cinza à pessoa e espere antes de pintar.
+
+**As coordenadas** são as do desenho: `a` = distância do meio para o lado, `Y` = para baixo, como na imagem, `z` = para a frente. `Argila(metros_por_ponto, linha_do_chao)` converte o resto.
+
+| A forma é | Use | Onde |
+|---|---|---|
+| Massa do corpo, bochecha, barriga, coxa | `bolha`, `g` (gomos que se fundem) | `goma`, `argila` |
+| Buraco: boca, capuz, órbita | gomo com `cava=True`; `boca_d` | `argila`, `pao` |
+| Pé, mão, olho saltado, botão | `ovo` | `cofre` |
+| Braço, folha, chifre, cauda, pata em ponta | `tronco`, `gota`, `folha` | `manta`, `batuque`, `mare` |
+| Cordão, borla, conta | `corda`, `borla` | `chorume` |
+| Peça de torno: vidro, sino, casco | `torno`, `bojo` | `campanula`, `nectar` |
+| Pelo e juba em mechas largas | `mecha`, `pena`, `mec` | `argila`, `bolor`, `novelo` |
+| Asa de panos e nervuras | `leque`, `asa` | `argila`, `manta` |
+| Concha, pétala, laço, pedra, fatia | `lente`, `petala`, `pedra`, `laje` | `batuque`, `truque`, `rocha`, `pao` |
+
+Cada kit em `dex/` abre com uma linha dizendo o que tem. Veja todas de uma vez:
+
+```bash
+cd mascotes
+head -qn 1 dex/cofre.py dex/campanula.py dex/chorume.py dex/bolor.py dex/palha.py dex/manta.py dex/novelo.py dex/cera.py dex/ferro.py dex/fumaca.py dex/mare.py dex/goma.py dex/truque.py dex/orvalho.py dex/fole.py dex/nectar.py dex/rocha.py dex/pao.py dex/rede.py dex/batuque.py
+```
+
+Família nova com material novo pede kit novo: `dex/material.py` para a forma e `material_vivo.py` para cor, olho e movimento. Não mude os kits existentes: há mon aprovado em cima deles.
+
+## 20. Cor, rosto e movimento
+
+**Cor.** Uma função por peça. `t.cor(cor, onde)` pinta, e a última vence. Dentro dela, `P_(A, t)` devolve `a, Y, z` do desenho: a mesma medida que você leu na régua serve para a barriga, a boca e a mancha. Cor chapada, uma sombra dura, contorno do jogo.
+
+**Rosto.** O jogo desenha o olho a cada quadro. O modelo entrega a posição, a direção e as dez caras.
+
+| O olho da arte é | Função | Onde |
+|---|---|---|
+| Branco, com íris em pé | `olho_v`, `olho_b` | `pao_vivo`, `goma_vivo` |
+| Aceso, sem branco | `olho_p`, `olho_n` | `nectar_vivo`, `batuque_vivo` |
+| Fechado, em arco | `olho_s` | `fole_vivo` |
+| Um só, no meio | `globo` com `grava_c`; `olho_c` | `campanula_vivo`; `truque_vivo` |
+| Meio escondido por franja | `olhar(..., um=True)` | `palha_vivo` |
+
+Há funções com o mesmo nome em kits diferentes, e o último `import` vence. Confira de onde vem a sua.
+
+- `solta=(x, y, z)` vira o olho: aumente o primeiro valor se ele some no perfil.
+- Boca em traço: `boca=0` nas dez caras. Com `caras_g`, já sai assim.
+- Boca de verdade: osso `queixo`, filho da cabeça, céu da boca escuro e `rv.fecha_boca(m)` no fim. Exemplo: `dex/1041_migalho_vivo.py`.
+
+**Movimento.** São nove clipes, mais os de montaria:
+
+| Clipe | O que tem de mostrar |
+|---|---|
+| `espera` | Respiração e temperamento; a ponta das peças atrasada |
+| `andar` | Pé que empurra o chão, peso que cai. O bebê pode pular |
+| `ataque` | A ação **deste** mon, com o objeto dele. Nunca um golpe genérico |
+| `dano`, `queda` | Tranco e recuo; queda em quatro tempos, com o rosto visível no fim |
+| `vitoria` | Alegria do jeito dele |
+| `natural` | Uma pequena cena sozinho: o que ele faz quando ninguém olha |
+| `reacao` | Percebe algo perto |
+| `carinho` | Gravado por último, com um comando |
+| montaria | Só em quem carrega o tamer; veja abaixo |
+
+As poses são dicionários pequenos que se somam: `{**no, **C(...), **F(...), 'salto': .02}`. Um ângulo em graus por osso; `@~osso` desliza, em metros; `@f_E` leva o pé; `pos` move o corpo; `salto` tira do chão. Folha, orelha, cauda e pano recebem a mesma curva da cabeça **com atraso** e um pouco maior.
+
+**Montaria.** O tamer sai de um programa próprio, para os três corpos. Copie o caso parecido: na sela, `sela.py`; na rede, `balanco.py`; na cabine, `cabine.py`; em voo, `voo_tamer.py`. As notas estão no TUTORIAL_ESTILO.md.
+
+## 21. Exemplo completo, que roda
+
+Primeiro o volume. Salve como `mascotes/dex/exemplo_corpo.py`:
+
+```python
+"""Volume do mon de exemplo. a = lado, Y = para baixo (como na imagem), z = para a frente, em pontos do desenho; chao em Y 450."""
+from pao import *
+A = Argila(.0014, 450); g = A.g                                            # metros por ponto, linha do chao
+bolha(g, 'corpo', 'barriga', (0, 330, 0), 150, 104, 138, 30)               # centro, meia largura, meia altura, meia profundidade, quanto funde
+bolha(g, 'corpo', 'cabeca', (0, 214, 6), 172, 134, 154, 34)
+bolha(g, 'corpo', 'bochecha', (96, 262, 84), 62, 48, 60, 26)
+g('corpo', 'coto', [(0, 96, 0, 40, 36), (0, 70, -4, 20, 18)], 24)          # de onde nasce o broto
+ovo(A, 'pe', (74, 424, 44), 50, 27, 70, 16, 9, True)                       # True = faz o par
+tronco(A, 'braco', [(128, 302, 16, 16, 16), (168, 322, 34, 25, 23), (186, 352, 50, 27, 24), (186, 374, 56, .5, .5)], 12, True, 3, (0, 0, 1))
+tronco(A, 'folha', [(4, 84, -4, 8, 7), (34, 40, -6, 30, 11), (84, 6, -14, 46, 13), (144, 0, -26, 32, 9), (194, 18, -36, .5, .5)], 12, True, 3, (0, -.45, 1))
+ovo(A, 'coxa', (72, 392, 26), 30, 30, 30, 10, 6, True)                     # quase escondida: da um quadril ao pe
+A.k.update(corpo=.0095); TRI = dict(corpo=2600)
+if __name__ == '__main__': foto(A, TRI, 'exemplo', .70)
+```
+
+Depois a cor, o rosto e o movimento, em `mascotes/dex/9001_exemplo_vivo.py`:
+
+```python
+"""Mon de exemplo do guia: broto bebe, com folhas que demoram a acompanhar o corpo."""
+import os, sys
+AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(AQUI), AQUI]
+from pao_vivo import *
+import exemplo_corpo as mc
+A = mc.A; p = lambda *q: tuple(A.p(*q))
+VD, VDE, CRM, CRME, FO_, FOE_, ROS, TRC = map(c1, ('38b59c', '1f7f7c', 'fdebc8', 'e3bd94', 'f2a33c', 'c96a26', 'f58f7c', '3a2430'))      # cor e sombra
+# 1. ossos: nome, pai, junta, par
+m = Mascote('Exemplo', (1024, 1024), 15000, min_tri=300)
+for n_, pai, c, d in (('quadril', None, (0, 400, 0), 0), ('cabeca', 'quadril', (0, 300, 0), 0), ('folha', 'cabeca', (6, 84, -4), 1), ('ponta', 'folha', (100, 18, -16), 1), ('braco', 'quadril', (130, 304, 18), 1), ('coxa', 'quadril', (72, 376, 20), 1), ('pe', 'coxa', (74, 424, 30), 1)): m.osso(n_, pai, p(*c), *([True] if d else []))
+# 2. pintura: cor chapada, uma sombra dura; a ultima vence
+def corpo_(t):
+    a, Y, z = P_(A, t); b = abs(a); t.cor(VD); t.cor(VDE, Y > 388 - .0012 * b ** 2 + .10 * z)
+    t.cor(CRM, (z > 0) & (np.hypot(b / 92, (Y - 356) / 66) < 1)); t.cor(CRME, (z > 0) & (np.hypot(b / 92, (Y - 356) / 66) < 1) & (Y > 402))
+    t.cor(ROS, (z > 0) & (np.hypot((b - 118) / 21, (Y - 268) / 11) < 1)); t.cor(TRC, (z > 0) & (linha_(b, Y, [(0, 277), (12, 275), (24, 266)]) < 2.6)); return t.img
+def folha_(t): t.cor(FO_); t.cor(FOE_, (t.n[..., 1] < -.25) | (abs((t.u * 2) % 1 - .5) < .02)); return t.img
+def mao_(t): t.cor(VD); t.cor(VDE, t.n[..., 1] < -.25); t.cor(CRM, t.v > .56); t.cor(CRME, (t.v > .56) & (t.n[..., 1] < -.25)); return t.img      # mao de outra cor: o braco aparece no perfil
+FO = dict(folha=(('folha', 'ponta'), (.52,), folha_, 1.3), braco=u1('braco', mao_, 1.1), coxa=u1('coxa', liso(VDE, VDE), .3), pe=u1('pe', liso(CRM, CRME, -.25), 1.1))
+PL = A.monta(m, mc.TRI, lambda parte, nome, q: 'cabeca', dict(corpo=(corpo_, 1.6)), FO)
+pesap(m, A, PL, 'corpo', ('cabeca', 'quadril'), lambda a, Y, z: [suave_((Y - 268) / 84)])      # a pele passa da cabeca ao quadril sem dobra seca
+# 3. movimento: poses pequenas que se somam
+M = Maquina(m, {'f_E': ('coxa_E', [], 'pe_E', []), 'f_D': ('coxa_D', [], 'pe_D', [])}); no = M.no
+C = lambda y=0., x=0, g=0, z=0: {**D_('cabeca', 0, y), 'cabeca': (x, g, z)}; Q = lambda x=0, y=0, z=0: {'quadril': (x, y, z)}
+F = lambda z=0, x=0: {**par_('folha', x, 0, z), **par_('ponta', x * 1.3, 0, z * 1.5)}; B = lambda z=0, x=0: par_('braco', x, 0, z)
+P = lambda x=0, y=0, z=0, g=0: {'@f_E': (x, y, z, g, 1), '@f_D': (-x, y, z, g, 1)}                    # pes: lado, alto, frente, ponta
+esp = lambda t: {**no, **C(.008 * S(t), 1.5 * S(t, 1, -.1), 0, 1.5 * S(t, 1, .2)), **F(5 * S(t, 1, -.2)), **B(4 * S(t, 1, -.1)), **P()}; Z = esp(0)
+def andar(t): s = S(t, 2, -.12); return {'@f_E': anda(.10, t, 1.5, .55, .56, 16), '@f_D': anda(.10, t + .5, 1.5, .55, .56, 16), 'pos': (0, .010 * s, 0), **Q(4, 5 * S(t), 6 * S(t)), **C(.010 * s, 0, -5 * S(t), -5 * S(t, 1, -.08)), **F(11 * S(t, 2, -.28)), 'braco_E': (-24 * S(t, 1, .2), 0, 6), 'braco_D': (24 * S(t, 1, .2), 0, -6)}
+arma = {'pos': (0, 0, -.05), **Q(-10), **C(-.045, -8), **F(26, -10), **B(16, 20), **P()}                       # antecipa: encolhe
+bate = {'pos': (0, .03, .17), **Q(22), **C(.030, 6), **F(-24, -30), **B(34, -30), 'salto': .02, **P(.01, 0, .10, 8)}  # cabecada
+ataque = cena((0, Z), (.30, arma), (.40, {**arma, **C(-.055, -11)}), (.55, bate, 'bate'), (.64, {**bate, **F(20, 16)}), (.84, {**Q(-4), **C(-.012), **F(-8), **B(4), **P()}), (1, Z))
+susto = {'pos': (0, 0, -.07), **Q(-15, 8, 6), **C(-.040, -6), **F(30, 14), **B(40), **P(0, 0, -.05)}
+dano = cena((0, Z), (.15, susto, 'bate'), (.42, {'pos': (0, 0, -.05), **Q(6, -4, -4), **C(.022), **F(-14), **B(8), **P()}), (1, Z))
+def vitoria(t): h, g = max(0., S(t, 2)), max(0., -S(t, 2)); return {'salto': .14 * h, **Q(-5 * h, 0, 7 * S(t)), **C(.030 * h - .040 * g, 0, 9 * S(t, 1, .1)), **F(26 * h - 16 * g), **B(80 * h + 14), **P(.02 * h, .10 * h, 0, 20 * h)}
+fim = {'pos': (0, -.045, 0), **Q(-4, 0, 7), **C(-.060, 5, 0, 12), **F(-34, 12), **B(8, -10), **P(.03, 0, .06)}
+queda = cena((0, Z), (.14, susto, 'bate'), (.34, {**Q(-4, 0, -8), **C(.020, -5), **F(14), **B(24), **P()}), (.56, {**fim, **C(-.085, 9, 0, 15)}, 'cai'), (.68, {**fim, **C(-.045, 3, 0, 9), **F(-18, 6)}, 'bate'), (.80, fim), (1, fim))
+M.faz(dict(espera=2.4, andar=.7, ataque=1.1, dano=.8, vitoria=1.2, queda=1.7), espera=esp, andar=andar, ataque=ataque, dano=dano, vitoria=vitoria, queda=queda)
+M.gesto('natural', 72, (12, {**C(.01, -10, 14), **F(16)}), (26, {**C(-.03, 10, -16), **F(-14)}), (40, {**C(.02, -6, 0, 10), **F(24), **B(50)}), (56, {**C(-.01, 4), **F(-8), **B(6)}))
+M.gesto('reacao', 36, (5, {**C(.03, -10), **F(34), **B(36)}, 'bate'), (14, {**Q(6), **C(-.01, 6, 14), **F(6)}), (26, {**C(0, 0, -8), **F(-8)}))
+# 4. rosto: olho desenhado pelo jogo; boca so em traco, entao boca=0 nas dez caras
+rv.separa_forro(m); rv.margem(m); pinta, MED = olho_v(m, A, PL, 'exemplo', 72, 222, 34, 42, 0, volta='38b59c', parte='corpo', solta=(1.15, .5, 1))
+CARAS = caras_g(-.05, 1.4, 1.1)
+if __name__ == '__main__': sys.exit(grava(m, __file__, pinta, MED, CARAS, folga=2))
+```
+
+```bash
+cd mascotes
+python dex/exemplo_corpo.py                                   # volume cinza em ferramentas/_saida/volexemplo.png
+python ferramentas/oficina.py gera 9001_exemplo               # 4.652 triangulos, 0 erros
+python foto.py saida.png 9001_exemplo_vivo pose=espera L=380  # frente, 45, perfil, costas
+python tira.py tira.png 9001_exemplo_vivo giro=50 quadros=8   # uma linha por clipe
+python flutua.py 9001_exemplo_vivo                            # pes no chao e emenda do laco
+python pisada.py 9001_exemplo_vivo                            # escorregao do pe e velocidade para o jogo
+python ferramentas/oficina.py carinho 9001_exemplo            # sempre por ultimo: gerar de novo apaga
+python ferramentas/oficina.py confere 9001_exemplo            # clipes, dez caras, aprovados intactos
+```
+
+**Rode sempre o `_corpo.py` antes de `gera`** quando mudar a forma: ele prepara as peles em paralelo.
+
+O que a crítica pegou neste exemplo, mesmo com "0 erros" desde a primeira versão:
+
+| O que se viu | Conserto |
+|---|---|
+| Folhas deitadas: de frente eram dois riscos | Virar a largura para a frente, no último argumento do `tronco` |
+| Sombra embaixo da bochecha em recorte duro | Uma sombra só, pela altura, com curva |
+| Pés que só subiam e desciam | Osso de coxa e `anda(...)`: o pé empurra para trás |
+| Braço sumia no perfil, da cor do corpo | Mão creme |
+| Na queda, a cara no chão escondia o rosto | Menos giro da cabeça, corpo tombado de lado |
+
+**É este o trabalho.** O validador aprovou todas as versões. Só o olho reprovou.
+
+## 22. Crítica própria de mon
+
+Além da lista da seção 10:
+
+- [ ] A frase da ideia ainda aparece na silhueta?
+- [ ] Frente, perfil e costas ao lado da arte, na mesma altura: larguras de cabeça, ombro, cintura e pé batem?
+- [ ] A idade está certa? Adulto parece adulto?
+- [ ] O olho tem a forma da arte? Aparece no perfil e a 45°?
+- [ ] As dez caras são diferentes entre si? Em `dormindo` e `feliz`, o traço aparece contra a cor da pele?
+- [ ] Alguma peça que a arte não tem? Alguma que falta?
+- [ ] Os pés tocam o chão em todos os clipes? Alguma ponta mais baixa levanta o corpo?
+- [ ] O golpe seria reconhecido sem saber o nome do mon?
+- [ ] Ao lado de dois aprovados, parece do mesmo jogo?
+
+**Olhe com o contorno e a luz do jogo**, no visor (CONTINUAR.md, seção 4). `foto.py` serve para a forma, não para aprovar. O visor não está no git; se faltar, peça a pasta à pessoa e diga que a aprovação visual ficou pendente. `foto.py` com `poses=1` ainda falha em mon que tem `natural` e `reacao`: use `tira.py`.
+
+| Sintoma | Causa provável | Conserto |
+|---|---|---|
+| Topo do corpo em degraus | Muitas fatias juntas | Poucas `bolha` maiores |
+| Contorno do jogo vira mancha preta | Gomos pequenos com vale fundo | Mais fusão, ou menos gomos |
+| Pele rasga ou dobra seca | Peso muda de osso de repente | `pesap` com `suave_` e faixa mais larga |
+| Olho some dentro da pele, sem erro | Direção calculada de frente em focinho estreito | `olho_n(..., de=(z, normal))` |
+| Mechas viram folhas, dentes ou tentáculos | Finas, muitas ou penduradas | Poucas, largas, nascidas da pele |
+| Corpo pula no gesto | Uma fita ou arma ficou mais baixa que o pé | Diminua o balanço dela |
+| Mão do carinho sem lugar | Peça solta na frente | `SEM="osso|osso"` antes do comando |
+| Mon fraco ao lado do desenho | Volume tímido | Volte ao cinza e exagere; não ponha mais detalhe |
+
+## 23. Mostrar e registrar
+
+Mostre a família inteira ou três mons por vez, numa prancha com a arte ao lado de 45°, frente, perfil, costas e duas caras (`oficina.py prancha`, CONTINUAR.md, seção 5.10). Diga o que ficou diferente da arte e que nada foi testado no jogo.
+
+Depois da resposta, registre no TUTORIAL_ESTILO.md (prancha, lições, situação) e no CONTINUAR.md (número, nome, próxima). Guarde também o `SEM` usado no carinho: sem ele, a próxima pessoa não consegue regerar igual.
+
+**Exercício de calibração para mons:** rode o exemplo da seção 21; depois abra `dex/migalho_corpo.py`, `dex/1041_migalho_vivo.py` e a [prancha da família](../mascotes/tutorial/estilo_121_familia_fornalodonte.jpg) e ligue cada linha a uma parte da imagem. Por fim, transforme o exemplo em outra criatura, com outra ideia, mudando só o volume e um golpe. Apague tudo no fim: os dois `.py`, o `.glb` e a textura em `dex/`, e a cópia em `ferramentas/visor/`.
+
+## 24. Pedido pronto para Soulmonster
+
+> Leia `AGENTS.md`, `docs/GUIA_DE_CRIACAO.md` (com atenção à parte 2) e `mascotes/CONTINUAR.md`. Faça o exercício de calibração para mons antes de criar.
+>
+> Quero [nome ou ideia do mon], fase [bebê, criança, jovem ou adulto], a partir de [ficha ou descrição]. [Se for montaria, diga como o tamer vai.]
+>
+> Se não houver ficha, peça ao Codex as pranchas em cor e em argila e me mostre antes de modelar. Faça primeiro o volume cinza e compare com o desenho em frente, perfil e costas. Só depois ponha cor, rosto com dez caras e os clipes. O ataque e a cena `natural` têm de ser só dele.
+>
+> Confira no visor, com o contorno do jogo, e ao lado de dois mons aprovados. Me mostre a prancha e diga o que ficou diferente e o que não foi testado. Não mude mon aprovado e não envie ao GitHub sem eu pedir.
