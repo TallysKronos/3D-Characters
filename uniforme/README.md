@@ -74,6 +74,29 @@ Velocidades na ordem masculino, feminino, robusto.
 
 `correr.py` ficou só para os guardas de rota, que usam a corrida antiga. Prova: `provas/anim_locomocao.gif`.
 
+## Cabelos a mais
+
+Opções que o jogador troca. O cabelo de sempre não muda, nem o rosto. Por enquanto há uma, só no masculino: `repicado` (repicado solto), do desenho `refs/cabelos/repicado.png` e da argila `repicado-argila.png`. São 13.507 triângulos, 4.634 deles do cabelo.
+
+- `animados/cabelos/masculino_repicado.glb`: tamer inteiro com os 34 clipes de sempre. Só o balanço do cabelo aumentou, porque as mechas são mais compridas.
+- `animados/cabelos/masculino_repicado_chapeu.glb`: para as peças com `cabelo: chapeu`.
+- **Peças que cobrem a cabeça** trazem o cabelo dentro do arquivo, então cada uma tem uma versão com o repicado; as de sempre não mudam:
+  - `saida/cabelos/repicado/armaduras/<set>_capacete.glb` (41), no lugar de `capacete.glb`. As outras quatro peças do set são as mesmas. O tamer dividido em malhas é `saida/cabelos/repicado/base.glb`.
+  - `saida/cabelos/repicado/trajes/<traje>_vestido.glb` (6) e `<traje>_traje.glb` (4; `gelo` e `lava_sem_capacete` usam o traje de sempre).
+  - `animados/fantasias/masculino_<look>_<variação>_repicado.glb` (6).
+- A ponta da franja passa por cima das máscaras de rosto inteiro.
+
+    python cabelos.py repicado [pasta da comparacao]
+    python cabelos.py repicado anima
+    python cabelos_pecas.py repicado base
+    python cabelos_pecas.py repicado armaduras [set ...]
+    python cabelos_pecas.py repicado trajes [traje ...]
+    python cabelos_pecas.py repicado fantasias
+
+Armadura nova? Rode `armaduras <set>`: a franja é acomodada medindo o próprio elmo. Tiara ou capuz largo entra em `LIVRE`.
+
+Prova: `provas/cabelo_repicado.jpg`, `provas/cabelo_repicado.gif` e `provas/cabelo_repicado_pecas.jpg`.
+
 ## Acessórios
 
 As peças vêm de `leve/acessorios/`, sem alterar nada lá; `acessorios.py` só troca o corpo em que elas se apoiam.
