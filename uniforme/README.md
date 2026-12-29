@@ -204,7 +204,7 @@ Abrir no jogo (nem os tamers, nem a câmera e os clipes de foto), sentar em um m
 
 ## Armaduras
 
-Sete armaduras, quatro roupas e trinta trajes em cinco peças que se misturam entre si e com o uniforme: veja [armaduras/README.md](armaduras/README.md). As 27 armas estão em [armas/README.md](armas/README.md).
+Sete armaduras, quatro roupas e trinta trajes em cinco peças que se misturam entre si e com o uniforme: veja [armaduras/README.md](armaduras/README.md). As 27 armas e os dez cajados estão em [armas/README.md](armas/README.md).
 
 ## Traje espacial
 
