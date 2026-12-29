@@ -19,6 +19,7 @@ def acha(nome, tipo, r):
     return 'laca'
 def set_(st, liso=False):
     S = importlib.import_module(st)
+    if hasattr(S, 'MATERIAIS'): R.setdefault(st, S.MATERIAIS)       # os sets de pano trazem a tabela no proprio arquivo
     if liso or (st != 'basalto' and st not in R): return S
     if st == 'basalto': return importlib.import_module('basalto_mat')
     class Pinta(Materia, S.Pinta):

@@ -56,7 +56,7 @@ class Materia:
         s.clareia(T, abs((a+34)*k-z)-4.2, .30, l*esc, H); s.clareia(T, abs((a+18)*k-z)-1.1, .30, l*esc, H); s.clareia(T, abs((a+128)*k)-2.4, .16, esc, (150, 146, 220))
     def m_tecido(s, T, g, t):
         """sem brilho: a sombra ondula como dobra e desce em cunha nas abas"""
-        q = onda(T.P*[1, 1, .22], 1.5); d = (T.n@LZ+.24+.17*q)*13
+        q = onda(T.P*[1, 1, .22], 1.5); d = (T.n@LZ+.24+getattr(s, 'ONDA', .17)*q)*13
         if g is not None:
             for u0, w, v0 in ((.27, .085, .10), (.66, .07, .22)): d = np.minimum(d, np.where(g['v'] > v0, (abs(g['u']-u0-.05*np.sin(g['v']*4))-w*(g['v']-v0)/(1-v0))*2*g['h'], 9.))
             e = g['d']; T.tinta(tuple_hex(np.median(T.c, axis=0)*[.80, .70, .62]), abs(e-3.4)-.5, (np.mod(g['topo'], 6.5) < 4)*s.base_(T))
@@ -106,10 +106,10 @@ class Materia:
     def m_cera(s, T, g, t):
         """cera: sombra rosada e macia em dois passos, borda de baixo acesa e gota de brilho"""
         v = T.n@LZ+.07*onda(T.P, 1.4); s.escurece_so(T, (v-.22)*9, .95, 1.); l = s.escurece(T, (v+.10)*9, claro=(.83, .76, .82)); s.clareia(T, (T.n[:, 2]+.60)*9, .35, 1-l, (255, 206, 150)); s.clareia(T, (.92+.05*onda(T.P, 2.2)-T.n@BR)*16, .9, l, (255, 255, 252))
-    def escurece_so(s, T, d, k, onde): a = np.clip(.5-d/T.px, 0, 1)*onde; T.c *= (1-a*(1-k))[:, None]
+    def escurece_so(s, T, d, k, onde): a = np.clip(.5-d/T.px, 0, 1)*onde; T.c *= 1-a[:, None]*(1-np.asarray(k, float))
     def vincos(s, T, A, L, r, onde=1.):
         for pts in L:
-            C = linha(pts, 22); k = r*np.interp(np.linspace(0, 1, 22), [0, .33, .66, 1], (.05, 1., .75, .05)); d = np.full(len(A), 1e9); [np.minimum(d, np.linalg.norm(A-p, axis=1)-q, out=d) for p, q in zip(C, k)]; s.escurece_so(T, d, .72, onde)
+            C = linha(pts, 22); k = r*np.interp(np.linspace(0, 1, 22), [0, .33, .66, 1], (.05, 1., .75, .05)); d = np.full(len(A), 1e9); [np.minimum(d, np.linalg.norm(A-p, axis=1)-q, out=d) for p, q in zip(C, k)]; s.escurece_so(T, d, getattr(s, 'VINCO', .72), onde)
     def m_calca(s, T, g, t):
         """perna da calca: vincos na coxa, no joelho e atras dele"""
         b = s.base_(T); a, y = s.na_perna(T); A = np.stack([a*.62, y], 1); s.vincos(T, A, ([(-52, 640), (-30, 662), (-8, 668)], [(50, 652), (30, 676), (10, 680)], [(-60, 676), (-40, 692), (-22, 694)], [(8, 560), (16, 600), (12, 640)], [(58, 700), (44, 712), (32, 712)], [(-20, 548), (-28, 590), (-24, 622)]), 3.6, b); A = np.stack([(180-abs(a))*.62, y], 1); s.vincos(T, A, ([(-4, 700), (16, 708), (36, 696)], [(-4, 726), (18, 730), (40, 716)], [(-4, 520), (10, 540), (30, 548)]), 3.6, b); s.m_tecido(T, g, t)
@@ -118,6 +118,15 @@ class Materia:
     def m_tronco(s, T, g, t):
         b = s.base_(T); A, fr = s.tronco(T); Q = np.stack([abs(A[:, 0]), A[:, 1]], 1); s.vincos(T, Q, ([(62, 404), (46, 416), (34, 414)], [(60, 424), (46, 436), (32, 436)], [(62, 330), (50, 344), (38, 346)]), 3.2, b*(T.n[:, 1] < -.45)); s.m_tecido(T, g, t)
     def m_liso(s, T, g, t): s.escurece(T, (T.n@LZ+.30)*13, claro=(.86, .72, .52))
+    def m_pele(s, T, g, t):
+        """pele a mostra: a mesma sombra chapada do rosto"""
+        so = np.array(rgb(s.C['pele'][1]), float); a = np.clip(.5-(T.n@LZ+.16)*13/T.px, 0, 1); a = np.maximum(a, np.clip((s.mapa.sombra(T.P, T.n)-.3)*2.5, 0, 1)) if getattr(s, 'mapa', None) else a; T.c += (so-T.c)*a[:, None]
+    def m_capa(s, T, g, t):
+        """tecido de capa que da a volta: pesponto so na barra"""
+        s.m_tecido(T, dict(g, d=g['fim']) if g is not None else None, t)
+    def m_trico(s, T, g, t):
+        """malha de la em canelado: riscos finos ao comprido, sombra macia"""
+        k = max(round(T.ext[0]/8.), 3); z = tri(T.s*k); s.escurece_so(T, (z-.17)*T.ext[0]/k/2, (.90, .80, .62), 1.); s.escurece(T, (T.n@LZ+.12-.10*z)*13, (.70, .66, .74), claro=(.86, .74, .62))
     def m_gema(s, T, g, t): s.escurece(T, T.t*0+9., (.6, .6, .7)); s.clareia(T, abs(tri(T.s*2)-0)*T.ext[0]/4-1.1, .75, 1., (196, 194, 246))
 def tuple_hex(c): return '%02X%02X%02X' % tuple(int(np.clip(x, 0, 255)) for x in c)
 def rebites(p, nu, nv, onde, tipo, r=3., n=7):

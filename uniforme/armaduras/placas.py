@@ -94,12 +94,12 @@ def kite(P, nome, tipo, w, y0, y1, e, W, costas=False, vinco=9, ombro=.42, alto=
 def faixa(M, nome, tipo, pts, r, W, e=2.4, chata=.34, n=15, dens=1.6):
     """tira chata na perna direita: pts = [(linha, angulo)]"""
     C = np.array([M.perna(y, a, e) for y, a in linha([(y, a) for y, a in pts], n)]); c = np.array([M.perna(y, a, e-6) for y, a in linha([(y, a) for y, a in pts], n)]); T = norma(np.gradient(C, axis=0)); return cano(nome, tipo, C, r, r*chata, norma(np.cross(T, C-c)), 8, W, dens)
-def manto(M, P, nome, tipo, a0, a1, y2, W, pinta, tras, abre=1., nu=29, nv=8, larg=lambda a: 1., y1=287, esp=2.6, e0=7.):
+def manto(M, P, nome, tipo, a0, a1, y2, W, pinta, tras, abre=1., nu=29, nv=8, larg=lambda a: 1., y1=287, esp=2.6, e0=7., fora=None):
     """capa curta em volta dos ombros. a = angulo em graus (0 = frente, positivo = esquerda da pessoa); y2(a) = linha da barra"""
     R = P.R; o = M.p('RightUpperArm'); X = abs(o[0]); zt = o[2]; r = R.r; fr, tr = [lambda a, k=k: M.tronco(R.Y(330), k, 0)[1] for k in (0, 180)]; cy = R.cx; F, B = cy-fr(0), tr(0)-cy; X0 = X*(1.24 if M.n == 'robusto' else 1.10)
     def pt(a, rx, f, b, z): s, c = np.sin(G(a)), np.cos(G(a)); q = lambda t: np.sign(t)*abs(t)**.86; return np.array([q(s)*rx, cy-q(c)*(f if c > 0 else b), z])
     def sup(u, v, e):
-        a = a0+(a1-a0)*u; c = abs(np.cos(G(a))); p0 = M.tronco(M.yt+4, a, e0); p1 = pt(a, X0, F+11, B+13, zt+(29-24*c)*r); k = larg(a); p2 = pt(a, X0+(46*k)*r, F+11+9*k, B+13+16*k, M.zy(R.Y(y2(a)))); p15 = p1*.42+p2*.58+norma(pt(a, 1, 1, 1, 0)-[0, cy, 0])*7*r*(1-c*.6); Q = linha([p0, p1, p15, p2], 25); i = v*24; j = min(int(i), 23); p = Q[j]+(Q[j+1]-Q[j])*(i-j); n = norma(np.cross(pt(a+1, 1, 1, 1, 0)-pt(a-1, 1, 1, 1, 0), Q[j+1]-Q[j])); n = n*(1 if n@(p-np.array([0, cy, zt-60])) > 0 else -1); return p+n*e
+        a = a0+(a1-a0)*u; c = abs(np.cos(G(a))); p0 = M.tronco(M.yt+4, a, e0); p1 = pt(a, X0, F+11, B+13, zt+(29-24*c)*r); k = larg(a); p2 = pt(a, X0+(46*k)*r, F+11+9*k, B+13+16*k, M.zy(R.Y(y2(a)))); p15 = p1*.42+p2*.58+norma(pt(a, 1, 1, 1, 0)-[0, cy, 0])*7*r*(1-c*.6); Q = linha([p0, p1, p15, p2], 25); i = v*24; j = min(int(i), 23); p = Q[j]+(Q[j+1]-Q[j])*(i-j); d = np.array([np.sin(G(a)), -np.cos(G(a)), 0]); p = p if fora is None else p+d*max(0, (M.tronco(M.D['sola']-p[2], a, fora)-p)@d); n = norma(np.cross(pt(a+1, 1, 1, 1, 0)-pt(a-1, 1, 1, 1, 0), Q[j+1]-Q[j])); n = n*(1 if n@(p-np.array([0, cy, zt-60])) > 0 else -1); return p+n*e
     q = placa(nome, nome, sup, nu, nv, esp, W, fundo=0., dens=1.5); P.liga(nome, q.V, nv, nu, 1, pinta); return [q, verso(nome+'_v', tras, sup, nu, nv, W, -.6)], sup
 def mascara(M, nome, tipo, W, e=2.4):
     """mascara de tecido justa ao rosto, com o buraco dos olhos"""

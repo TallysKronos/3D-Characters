@@ -53,3 +53,13 @@ Sets inspirados em Soulmonsters, em cinco peças que se usam juntas, sozinhas ou
 - Saia com avesso precisa das mesmas alturas de pontos dos dois lados, senão as camadas se cruzam quando a perna sobe.
 - Os dois lados do corpo usam a mesma textura. Desenho em placa curva precisa de textura plana (`laje(segue=True)`): mapeado em anéis, ele sai quebrado no lado espelhado. Confira os dois braços.
 - Peça centrada no rosto (máscara) se mede a partir de `M.cab.X0`: a cabeça do masculino não está no zero.
+
+## Roupas dos Campos da Alma
+
+Rabbito Retalho, Noveloz, Lanico e Fedim (`rabbito.py`, `noveloz.py`, `lanico.py`, `fedim.py`), nas mesmas cinco peças e nos três corpos. O kit de pano está em `roupa.py`: pele, camisa, calção, tênis, cadarço, laço, tiara e gorro.
+
+- Roupa mostra pele. Braço, canela e dedos entram na própria peça, na cor de cada tamer.
+- `ESCONDE` no arquivo do set troca o que a peça esconde: a luva curta esconde só a mão, e a manga do uniforme continua.
+- `COS` separa o cós com laço numa malha solta (`<set>_cos`). O arquivo da calça diz em `extras.cos.so_com` com quais peitorais ela aparece. Com o casaco do uniforme ou uma armadura, o jogo deve escondê-la, senão ela fura a saia.
+- `MATERIAIS` no arquivo do set é a tabela de materiais dele.
+- Sola clara: use `desvira`. A tampa de baixo do `solado2` nasce virada para dentro e aparece como um buraco preto.
