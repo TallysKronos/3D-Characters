@@ -1,0 +1,31 @@
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Soulmonsters • Quatro híbridos</title>
+<style>body{background:#081326;color:#edf6ff;max-width:1100px;margin:4vh auto;padding:12px;font:16px Segoe UI,sans-serif}h1{margin:.15em 0 .4em}small{font-weight:bold;color:#ffce76;letter-spacing:2px}video{width:100%;border-radius:14px;margin:10px 0}button{cursor:pointer;background:#19375b;color:white;font:inherit;border:0;padding:9px 14px;border-radius:9px;margin:3px}button:hover,.ativo{background:#78e6df;color:#081326}p{color:#bfd1e7}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}</style>
+<small>SOULMONSTERS ONLINE　/　ESTUDO DE ANIMAÇÃO</small>
+<header><h1>Quatro híbridos</h1><div id="ritmo"></div></header>
+<div id="modos"></div><div id="lista" style="margin-top:10px"></div><video src="combate.mp4" playsinline muted controls autoplay loop></video><div id="golpes"></div>
+<p id="nota">Protótipos articulados • Reprodução dos eventos de um combate local em arena de teste. O dano usa valores provisórios. A câmera, a distância e o momento de exibição do dano foram ajustados para a análise de poses.</p>
+<script>
+const video=document.querySelector('video'),dados=[["Véuprumo",["Básico · Garra de proa",[0,12,19,23,34]],["1 · Quebra-gelo",[0,10,23,27,46]],["2 · Aríete polar",[0,9,14,27,42]],["3 · Ruptura boreal",[0,18,34,40,66]]],["Remocanto",["Básico · Tesoura de pulso",[0,6,11,15,26]],["1 · Canto de pressão",[0,10,19,27,42]],["2 · Rasante de quilha",[0,9,14,25,39]],["3 · Coro abissal",[0,17,32,40,63]]],["Bojaforte",["Básico · Tranco de boia",[0,10,18,22,37]],["1 · Leme reverso",[0,12,22,29,46]],["2 · Resgate a jato",[0,12,18,34,53]],["3 · Maré de abrigo",[0,16,31,37,61]]],["Gelofuso",["Básico · Estalo de presa",[0,5,10,13,23]],["1 · Anzol de geada",[0,8,15,21,34]],["2 · Bote de vidro",[0,6,12,21,33]],["3 · Fuso glacial",[0,12,26,31,51]]]];
+let marcha=105;let inicio=0,fim=1116,grupos=[0,293,568,870,1116];
+function botao(pai,nome,fn){let b=document.createElement('button');b.textContent=nome;b.onclick=()=>{for(let x of pai.children)x.classList.toggle('ativo',x===b);fn()};pai.append(b);return b}
+function repetir(a,b){inicio=a;fim=b;video.currentTime=a/30;video.play().catch(()=>{})}
+botao(lista,'Todos',()=>{golpes.replaceChildren();repetir(0,grupos[4])}).className='ativo';
+dados.forEach(([nome,...acoes],i)=>botao(lista,nome,()=>{
+ golpes.replaceChildren();let a=grupos[i];repetir(a,grupos[i+1]);botao(golpes,'Ciclo completo',()=>repetir(a,grupos[i+1])).className='ativo';
+ if(marcha)botao(golpes,'Marcha',()=>repetir(a,a+marcha));let x=a+marcha;
+ for(let [n,q] of acoes){let de=x,ate=x+=q[4];botao(golpes,n,()=>repetir(de,ate))}
+}));
+for(let v of [.25,.5,1]){let b=botao(ritmo,String(v).replace('.',',')+'×',()=>video.playbackRate=v);if(v===.5)b.click()}
+video.onloadedmetadata=()=>{video.playbackRate=.5};
+function confere(){if(!video.paused&&(video.currentTime*30>=fim-.1||video.currentTime*30<inicio-.5))video.currentTime=inicio/30;requestAnimationFrame(confere)}confere()
+const resumo=nota.textContent;
+function abrir(m){
+ const taxa=video.playbackRate;
+ marcha=m?105:0;grupos=m?[0,293,568,870,1116]:[0,188,358,555,696];
+ video.src=m?'combate.mp4':'campo.mp4';
+ video.onloadedmetadata=()=>{video.playbackRate=taxa;lista.children[0].click()};
+ nota.textContent=m?resumo:'Aurélia • Modelos articulados de teste no cliente do jogo, com câmera livre. Cenário pausado para comparar o tempo de cada golpe a 30 quadros por segundo.';
+}
+botao(modos,'Aurélia · 16 golpes',()=>abrir(false))
+botao(modos,'Arena · marcha e combate',()=>abrir(true)).className='ativo'
+</script></html>

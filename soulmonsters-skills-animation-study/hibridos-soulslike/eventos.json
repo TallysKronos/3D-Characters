@@ -1,0 +1,206 @@
+{
+  "fps": 30,
+  "intervalos": "[início, fim)",
+  "adultos": {
+    "veuprumo": [
+      {
+        "id": "ataque",
+        "golpe": "Básico · Garra de proa",
+        "inicio": 0,
+        "compromisso": 12,
+        "contato": 19,
+        "recuperacao": 23,
+        "fimExclusivo": 34,
+        "area": "Leque de 100° · 2,2 m",
+        "modo": "contato",
+        "maxAcertosPorAlvo": 1
+      },
+      {
+        "id": "skill1",
+        "golpe": "1 · Quebra-gelo",
+        "inicio": 0,
+        "compromisso": 10,
+        "contato": 23,
+        "recuperacao": 27,
+        "fimExclusivo": 46,
+        "area": "Disco de raio 1,8 m · centro 1,7 m à frente",
+        "modo": "pulso",
+        "maxAcertosPorAlvo": 1
+      },
+      {
+        "id": "skill2",
+        "golpe": "2 · Aríete polar",
+        "inicio": 0,
+        "compromisso": 9,
+        "contato": 14,
+        "recuperacao": 27,
+        "fimExclusivo": 42,
+        "area": "Corredor de 5 m × 1,6 m",
+        "modo": "varredura",
+        "maxAcertosPorAlvo": 1
+      },
+      {
+        "id": "skill3",
+        "golpe": "3 · Ruptura boreal",
+        "inicio": 0,
+        "compromisso": 18,
+        "contato": 34,
+        "recuperacao": 40,
+        "fimExclusivo": 66,
+        "area": "Área de 360° · raio 4 m",
+        "modo": "pulso",
+        "maxAcertosPorAlvo": 1
+      }
+    ],
+    "remocanto": [
+      {
+        "id": "ataque",
+        "golpe": "Básico · Tesoura de pulso",
+        "inicio": 0,
+        "compromisso": 6,
+        "contato": 11,
+        "recuperacao": 15,
+        "fimExclusivo": 26,
+        "area": "Leque frontal 110° · 2,1 m",
+        "modo": "contato",
+        "maxAcertosPorAlvo": 1
+      },
+      {
+        "id": "skill1",
+        "golpe": "1 · Canto de pressão",
+        "inicio": 0,
+        "compromisso": 10,
+        "contato": 19,
+        "recuperacao": 27,
+        "fimExclusivo": 42,
+        "area": "Leque frontal 54° · 5 m",
+        "modo": "contato",
+        "maxAcertosPorAlvo": 1
+      },
+      {
+        "id": "skill2",
+        "golpe": "2 · Rasante de quilha",
+        "inicio": 0,
+        "compromisso": 9,
+        "contato": 14,
+        "recuperacao": 25,
+        "fimExclusivo": 39,
+        "area": "Corredor de 6 m × 1,4 m",
+        "modo": "varredura",
+        "maxAcertosPorAlvo": 1
+      },
+      {
+        "id": "skill3",
+        "golpe": "3 · Coro abissal",
+        "inicio": 0,
+        "compromisso": 17,
+        "contato": 32,
+        "recuperacao": 40,
+        "fimExclusivo": 63,
+        "area": "Área de 360° · raio 4 m",
+        "modo": "pulso",
+        "maxAcertosPorAlvo": 1
+      }
+    ],
+    "bojaforte": [
+      {
+        "id": "ataque",
+        "golpe": "Básico · Tranco de boia",
+        "inicio": 0,
+        "compromisso": 10,
+        "contato": 18,
+        "recuperacao": 22,
+        "fimExclusivo": 37,
+        "area": "Leque frontal 95° · 2 m",
+        "modo": "contato",
+        "maxAcertosPorAlvo": 1
+      },
+      {
+        "id": "skill1",
+        "golpe": "1 · Leme reverso",
+        "inicio": 0,
+        "compromisso": 12,
+        "contato": 22,
+        "recuperacao": 29,
+        "fimExclusivo": 46,
+        "area": "Arco traseiro 145° · 2,6 m",
+        "modo": "contato",
+        "maxAcertosPorAlvo": 1
+      },
+      {
+        "id": "skill2",
+        "golpe": "2 · Resgate a jato",
+        "inicio": 0,
+        "compromisso": 12,
+        "contato": 18,
+        "recuperacao": 34,
+        "fimExclusivo": 53,
+        "area": "Corredor de 4,5 m × 2,2 m",
+        "modo": "varredura",
+        "maxAcertosPorAlvo": 1
+      },
+      {
+        "id": "skill3",
+        "golpe": "3 · Maré de abrigo",
+        "inicio": 0,
+        "compromisso": 16,
+        "contato": 31,
+        "recuperacao": 37,
+        "fimExclusivo": 61,
+        "area": "Área de 360° · raio 3,6 m",
+        "modo": "pulso",
+        "maxAcertosPorAlvo": 1
+      }
+    ],
+    "gelofuso": [
+      {
+        "id": "ataque",
+        "golpe": "Básico · Estalo de presa",
+        "inicio": 0,
+        "compromisso": 5,
+        "contato": 10,
+        "recuperacao": 13,
+        "fimExclusivo": 23,
+        "area": "Leque frontal 65° · 1,8 m",
+        "modo": "contato",
+        "maxAcertosPorAlvo": 1
+      },
+      {
+        "id": "skill1",
+        "golpe": "1 · Anzol de geada",
+        "inicio": 0,
+        "compromisso": 8,
+        "contato": 15,
+        "recuperacao": 21,
+        "fimExclusivo": 34,
+        "area": "Arco traseiro 132° · 3 m",
+        "modo": "contato",
+        "maxAcertosPorAlvo": 1
+      },
+      {
+        "id": "skill2",
+        "golpe": "2 · Bote de vidro",
+        "inicio": 0,
+        "compromisso": 6,
+        "contato": 12,
+        "recuperacao": 21,
+        "fimExclusivo": 33,
+        "area": "Corredor de 5,5 m × 1,3 m",
+        "modo": "varredura",
+        "maxAcertosPorAlvo": 1
+      },
+      {
+        "id": "skill3",
+        "golpe": "3 · Fuso glacial",
+        "inicio": 0,
+        "compromisso": 12,
+        "contato": 26,
+        "recuperacao": 31,
+        "fimExclusivo": 51,
+        "area": "Área de 360° · raio 3,8 m",
+        "modo": "pulso",
+        "maxAcertosPorAlvo": 1
+      }
+    ]
+  }
+}
