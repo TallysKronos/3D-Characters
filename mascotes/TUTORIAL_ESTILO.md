@@ -325,6 +325,12 @@ Ponto de partida, ainda sem teste no jogo: 3.000 a 4.000 para árvore perto do c
 5. **Quem nada não se assenta pela ponta mais baixa.** O corpo dá um tranco quando outra garra passa a ser a mais baixa. `flutua`, no mesmo arquivo, segura a altura pelo corpo.
 6. **Mãos apoiadas são espelhadas.** O eixo da mão direita é o espelho do da esquerda; com o mesmo eixo nas duas, uma palma vira para cima. Confira de frente.
 
+### Trio por fichas: Azurak, Nivara e Ignidra (aguardando avaliação)
+
+1. **Fichas que se contradizem pedem uma escolha escrita.** Na Nivara, as vistas pequenas mostram um manto simétrico; a 3/4, a de ação e a argila mostram asa de um lado e cauda do outro. Siga o grupo maior e diga qual foi.
+2. **Boca que abre se modela fechada.** Na Ignidra os dentes ficam para dentro e curtos em repouso; `maxila` e `mandibula` giram para abrir. Confira fechada, aberta, de frente e de lado.
+3. **Aro com tampa: confira o lado da face.** `torno` fechado some por trás. Use `aro_t` ou `anel_z(dentro=...)`, em `dex/moldura.py`.
+
 ### Breuivo: lobo em quatro apoios e ciano de fantasma (APROVADO)
 
 1. **A espera é a pose da prancha.** O corpo nasce em pé, mas a espera é de quatro. `quatro.py` prende os pulsos no chão, e `falta` baixa o corpo quando o braço não alcança. `onde`, em `corpos.py`, não conta o quanto a pose abaixa: use `lugar`.
