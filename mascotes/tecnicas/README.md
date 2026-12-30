@@ -44,3 +44,13 @@ Falta: alvo grande, móvel ou ausente, declive e obstáculo; colisão entre part
 `python rapidos.py <pasta 3d do jogo> <saída>` lê os modelos do jogo e grava, para cada um, `basicoA` e `basicoB` (0,7 s, impacto em 0,2) e `golpe2` (1,04 s, impacto em 0,42). O gesto vem do tipo de corpo, em poucas chaves dentro de `gesto()`: corrigir pelo tipo, nunca mon por mon. `elenco_jogo.json` diz o tipo e o estágio de cada modelo. Aprovados em 2026-12-30; ver `provas/golpes_1_e_2_amostra.mp4`.
 
 A técnica em área no jogo está em `provas/no_jogo_amostra.mp4`. Falta ver nos dois casos: chefes, grupo, debaixo d'água e internet lenta.
+
+## Andar, correr, esperas e encontros
+
+`python naturais.py <pasta 3d do jogo> <saída> [processos] [modelos]` gera um arquivo por modelo com `passo`, `corre` e nove gestos (`olha`, `estica`, `coca`, `ola`, `cheira`, `brinca`, `impoe`, `recua`, `aninha`). Os 363 levam cerca de quatro minutos com quatro processos.
+
+- Quatro patas andam em sequência lateral; caçadores galopam e pesados trotam. Insetos usam três apoios alternados. Duas pernas giram a bacia contra o ombro. Serpentes ondulam, caracóis e mantos deslizam, bebês sem perna quicam.
+- `anda` guarda quanto o corpo avança por ciclo, para a cadência acompanhar a velocidade e o pé não patinar. `pes` guarda os ossos de cada perna, usados no jogo para ajustar os pés ao relevo.
+- Para medir deslize, use a velocidade do pé durante o apoio. O ponto mais baixo do tornozelo engana, porque o calcanhar rola.
+
+Amostra em vídeo: `provas/naturais_amostra.mp4`.
