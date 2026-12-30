@@ -38,3 +38,9 @@ O que é de cada mon: o golpe final vem do próprio clipe `ataque`, casado com o
 Mon novo: basta rodar o lote. Visor: `python ferramentas/visor/servidor.py` e abrir `http://127.0.0.1:8792/lote.html`.
 
 Falta: alvo grande, móvel ou ausente, declive e obstáculo; colisão entre partes do corpo; teste no jogo. A distância do centro mede o ponto do corpo, não a ponta das asas.
+
+## Ataque básico e técnica 2
+
+`python rapidos.py <pasta 3d do jogo> <saída>` lê os modelos do jogo e grava, para cada um, `basicoA` e `basicoB` (0,7 s, impacto em 0,2) e `golpe2` (1,04 s, impacto em 0,42). O gesto vem do tipo de corpo, em poucas chaves dentro de `gesto()`: corrigir pelo tipo, nunca mon por mon. `elenco_jogo.json` diz o tipo e o estágio de cada modelo. Aprovados em 2026-12-30; ver `provas/golpes_1_e_2_amostra.mp4`.
+
+A técnica em área no jogo está em `provas/no_jogo_amostra.mp4`. Falta ver nos dois casos: chefes, grupo, debaixo d'água e internet lenta.
