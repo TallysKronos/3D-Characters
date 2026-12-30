@@ -325,6 +325,16 @@ Ponto de partida, ainda sem teste no jogo: 3.000 a 4.000 para árvore perto do c
 5. **Quem nada não se assenta pela ponta mais baixa.** O corpo dá um tranco quando outra garra passa a ser a mais baixa. `flutua`, no mesmo arquivo, segura a altura pelo corpo.
 6. **Mãos apoiadas são espelhadas.** O eixo da mão direita é o espelho do da esquerda; com o mesmo eixo nas duas, uma palma vira para cima. Confira de frente.
 
+### Breuivo: lobo em quatro apoios e ciano de fantasma (APROVADO)
+
+1. **A espera é a pose da prancha.** O corpo nasce em pé, mas a espera é de quatro. `quatro.py` prende os pulsos no chão, e `falta` baixa o corpo quando o braço não alcança. `onde`, em `corpos.py`, não conta o quanto a pose abaixa: use `lugar`.
+2. **Sombra dura no lugar certo.** `luz.py` posa o modelo como na espera e calcula oclusão, luz e sombra projetada; `instala_chapada` corta isso em dois tons. A pessoa pediu primeiro a versão com degradê (`instala`) e, com a forma acertada, voltou ao mangá chapado.
+3. **Pelo é mecha comprida, não telha.** Raiz na cor da sombra e um sulco que some na ponta. Fileira curta e larga vira escama de dragão.
+4. **Ponha a cabeça ampliada ao lado da ficha.** De longe parecia certo; de perto, o crânio era estreito, os olhos ficavam na quina e o creme parecia pétala.
+5. **Olho em fenda numa cabeça baixa:** a inclinação aumenta na vista de frente. Gire menos do que mede no desenho.
+6. **Confira o olho no visor, não só na foto.** O motor redesenha a íris: `pupila` zero divide por zero e o olho some. Para olho sem pupila, use .12.
+7. **Fantasma: translúcido sem contorno preto.** `fantasma.py` põe os triângulos ciano no fim da lista e `fantasma.js` desenha primeiro a profundidade, depois a cor, depois um halo em quatro cascas. Sem a primeira passada a chama mostra o próprio avesso. O halo afina onde a peça afina.
+
 ## Conferir
 
 - [ ] De longe, em tamanho pequeno, dá para reconhecer?
