@@ -76,7 +76,7 @@ Velocidades na ordem masculino, feminino, robusto.
 
 ## Cabelos a mais
 
-Opções que o jogador troca. O cabelo de sempre não muda, nem o rosto. Por enquanto há uma, só no masculino: `repicado` (repicado solto), do desenho `refs/cabelos/repicado.png` e da argila `repicado-argila.png`. São 13.507 triângulos, 4.634 deles do cabelo.
+Opções que o jogador troca. O cabelo de sempre não muda, nem o rosto. Só no masculino, por enquanto: `repicado` e `ondas`. O primeiro é o `repicado` (repicado solto), do desenho `refs/cabelos/repicado.png` e da argila `repicado-argila.png`. São 13.507 triângulos, 4.634 deles do cabelo.
 
 - `animados/cabelos/masculino_repicado.glb`: tamer inteiro com os 34 clipes de sempre. Só o balanço do cabelo aumentou, porque as mechas são mais compridas.
 - `animados/cabelos/masculino_repicado_chapeu.glb`: para as peças com `cabelo: chapeu`.
@@ -96,6 +96,16 @@ Opções que o jogador troca. O cabelo de sempre não muda, nem o rosto. Por enq
 Armadura nova? Rode `armaduras <set>`: a franja é acomodada medindo o próprio elmo. Tiara ou capuz largo entra em `LIVRE`.
 
 Prova: `provas/cabelo_repicado.jpg`, `provas/cabelo_repicado.gif` e `provas/cabelo_repicado_pecas.jpg`.
+
+`ondas` (ondas para o lado, lateral raspada com duas riscas) vem do desenho `refs/cabelos/ondas.png` e da argila `ondas-argila.png`. São 13.982 triângulos, 5.060 do cabelo. Arquivos: `animados/cabelos/masculino_ondas.glb` e `masculino_ondas_chapeu.glb`. As peças que cobrem a cabeça seguem os mesmos nomes do repicado, com `ondas` no lugar: `saida/cabelos/ondas/` (base, 41 capacetes, 6 trajes vestidos) e `animados/fantasias/masculino_<look>_<variação>_ondas.glb` (6).
+
+Sob chapéu e elmo, `camadas` (em `cabelos.py`) aperta o cabelo por igual e guarda a ordem das mechas; sem isso elas se misturam com o couro raspado. Vale para os cabelos de `EM_CAMADAS`: ponha ali todo cabelo novo.
+
+    python cabelos.py ondas [pasta da comparacao]
+    python cabelos.py ondas anima
+    python cabelos_pecas.py ondas base | armaduras | trajes | fantasias
+
+Prova: `provas/cabelo_ondas.jpg`, `provas/cabelo_ondas.gif` e `provas/cabelo_ondas_pecas.jpg`.
 
 ## Acessórios
 
