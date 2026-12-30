@@ -240,3 +240,7 @@ Mergulho, gelo e lava, cada um em peça única: veja [trajes/README.md](trajes/R
 ## Antes de publicar
 
 Os `.blend` de `saida/` guardam o caminho local: rode `python limpar_blend.py --gravar` na raiz antes do commit.
+
+## Forma lupina
+
+Os três tamers unidos ao Breuivo, com 28 clipes próprios: veja [lupina/README.md](lupina/README.md).

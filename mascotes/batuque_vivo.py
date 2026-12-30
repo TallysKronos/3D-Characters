@@ -24,9 +24,16 @@ def caracol(t, x, y, R, g0, voltas=1.62, gordo=.21, lado=1, cor=CJ, onde=True):
     t.cor(cor, d < 0)
 def oval(x, y, c, rx, ry, g=0.): g = np.radians(g); u, v = (x - c[0]) * np.cos(g) - (y - c[1]) * np.sin(g), (x - c[0]) * np.sin(g) + (y - c[1]) * np.cos(g); return np.hypot(u / rx, v / ry) < 1
 AMR_ = ((255, 214, 44), (250, 190, 20), (70, 34, 8))
-def olho_n(m, A, PL, nome, parte, a, Y, L, H, giro=0, foco=(0, 0), pup=(.45, .6), volta='1c2f5a', cor='ffcc1e', iris=AMR_, solta=(.9, .6, 1), sobe=.0016, longe=5., zoom=1.06, osso='cabeca', brilho=(.0, .42, .26, .24)):
-    """Olho amarelo sem branco sobre a pele: L, H em pontos do desenho."""
-    K = A.U; OC, NO = plano_o(A, PL[parte], a, Y, L * .7, H * .7); NO = uni(NO * V(*solta)); print('olho', (OC / K).round(1), NO.round(2)); _, MED = olho_p(m, nome, osso, OC, NO, L * K, H * K, giro, cor=cor, volta=volta, iris=iris, foco=foco, pup=pup, zoom=zoom, sobe=sobe, longe=longe, brilho=False); la, al = eixos(NO, giro); q = m.pecas[-1]; base = q['pinta']
+def plano_l(A, pele, c, n, L, H):
+    """Plano do olho de normal escolhida, encostado na pele por fora: procura a pele ao longo da normal."""
+    K = A.U; n = uni(V(*n)); C = A.p(*c); la, al = eixos(n, 0); r = np.linspace(40, -40, 1200); alto = []
+    for x, y in ((0, 0), (.8, 0), (-.8, 0), (0, .8), (0, -.8)):
+        d = pele.campo(np.array([C + (la * x * L + al * y * H + n * e) * K for e in r])) < 0
+        if d.any(): alto.append(r[np.argmax(d)])
+    return C + n * max(alto) * K, n
+def olho_n(m, A, PL, nome, parte, a, Y, L, H, giro=0, foco=(0, 0), pup=(.45, .6), volta='1c2f5a', cor='ffcc1e', iris=AMR_, solta=(.9, .6, 1), sobe=.0016, longe=5., zoom=1.06, osso='cabeca', brilho=(.0, .42, .26, .24), de=None):
+    """Olho amarelo sem branco sobre a pele: L, H em pontos do desenho. de = (z, normal): olho no lado de um focinho estreito, onde o plano visto de frente falha."""
+    K = A.U; OC, NO = plano_o(A, PL[parte], a, Y, L * .7, H * .7) if de is None else plano_l(A, PL[parte], (a, Y, de[0]), de[1], L * .7, H * .7); NO = uni(NO * V(*solta)) if de is None else NO; print('olho', (OC / K).round(1), NO.round(2)); _, MED = olho_p(m, nome, osso, OC, NO, L * K, H * K, giro, cor=cor, volta=volta, iris=iris, foco=foco, pup=pup, zoom=zoom, sobe=sobe, longe=longe, brilho=False); la, al = eixos(NO, giro); q = m.pecas[-1]; base = q['pinta']
     def pinta(t):
         base(t); d = np.stack([abs(t.x), t.y, t.z], -1) - OC; u, v = d @ la / (L * K), d @ al / (H * K)
         if not rv.LIMPA: t.cor(BCO, np.hypot((u - foco[0] - brilho[0]) / brilho[2], (v - foco[1] - brilho[1]) / brilho[3]) < 1)

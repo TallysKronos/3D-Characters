@@ -1,0 +1,68 @@
+{
+ "126_lobo_em_pele_de_cordeiro": {
+  "tipo": "cacador"
+ },
+ "129_lupisco": {
+  "tipo": "cacador"
+ },
+ "066_adulto_de_b_porto": {
+  "tipo": "cacador"
+ },
+ "146_najarcal_bebe": {
+  "tipo": "serpente"
+ },
+ "147_najarcal_crianca": {
+  "tipo": "serpente"
+ },
+ "032_anaconda_do_retrato_bebe": {
+  "tipo": "serpente"
+ },
+ "425_vortelo": {
+  "tipo": "nadador"
+ },
+ "426_vortentaculo": {
+  "tipo": "nadador"
+ },
+ "427_vortim": {
+  "tipo": "nadador"
+ },
+ "291_espirrodante": {
+  "tipo": "nadador"
+ },
+ "275_coroabissal": {
+  "tipo": "nadador"
+ },
+ "312_hipolanterna": {
+  "tipo": "nadador"
+ },
+ "265_cavalume": {
+  "tipo": "nadador"
+ },
+ "099_cavaleiro_de_gambalhote": {
+  "tipo": "guerreiro"
+ },
+ "164_rabbitknight": {
+  "tipo": "guerreiro"
+ },
+ "1053_lobopastor": {
+  "tipo": "guerreiro"
+ },
+ "1055_tigre": {
+  "tipo": "guerreiro"
+ },
+ "353_ossirrex": {
+  "tipo": "bruto"
+ },
+ "965_quebramar": {
+  "tipo": "bruto"
+ },
+ "318_javali_guerreiro_adulto": {
+  "tipo": "bruto"
+ },
+ "354_paleorix": {
+  "tipo": "acrobata"
+ },
+ "381_rexestrato": {
+  "tipo": "bruto"
+ }
+}
