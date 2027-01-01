@@ -1,0 +1,270 @@
+# Manual das bases neutras, para qualquer IA
+
+Para Claude, GPT ou outro agente com acesso a terminal. Com este arquivo você cria ou customiza roupas, armaduras, armas, objetos, itens, cenário, natureza e comida no estilo do jogo, sem modelar do zero e sem conhecer a conversa que deu origem às bases.
+
+## 1. A ideia
+
+Uma **forma lisa** já pronta, uma **folha de pintura com lugares fixos** e **encaixes** para enfeite. Você escreve uma receita curta; o código faz a malha, a textura, a sombra, o contorno e o `.glb`.
+
+- A pintura não depende da forma: o mesmo desenho serve em espada reta ou curva, e a mesma roupa veste os três corpos.
+- Você **não** calcula vértice, não abre o Blender e não pinta sombra.
+- Uma peça custa de 1 a 10 linhas. Se passou de 20, escolha outra forma ou veja a seção 9.
+
+## 2. Preparar (uma vez)
+
+Python 3.12 ou mais novo, com `numpy` e `Pillow`. Testado no Windows, com o Git Bash. Rode tudo dentro de `uniforme/bases/`.
+
+```bash
+pip install numpy pillow
+cd uniforme/bases
+python lista.py                # as bases que existem
+```
+
+Só para **roupa e armadura**, gere também os dados dos três corpos (não vão para o git). Um comando por corpo, e eles podem rodar ao mesmo tempo:
+
+```bash
+python preparar.py
+```
+
+Armas, objetos, itens, cenário, natureza e coleta não precisam disso.
+
+## 3. O caminho, sempre o mesmo
+
+1. **Escolha a base** na tabela da seção 4.
+2. **Consulte** sem abrir o código: `python lista.py espada camisa`. Sai cada forma, área da folha e encaixe.
+3. **Escreva a receita** num arquivo seu, `receitas_minhas.py` (seção 5). Não edite as receitas dos outros.
+4. **Gere**: `python gera.py minhas`.
+5. **Olhe a foto** em `_prova/minhas.jpg`. Abrir a imagem é obrigatório: o programa não sabe se ficou feio.
+6. **Corrija uma coisa por vez** e gere de novo.
+7. **Entregue** o `.glb`, a foto e o que não foi testado.
+
+Não leia `kit.py`, `vestuario.py` ou as receitas inteiras antes de começar. `lista.py` e este manual bastam para quase tudo.
+
+## 4. Qual base usar
+
+| Quero fazer | Base | Gerar com |
+|---|---|---|
+| Espada, adaga, escudo, arco, cajado | `espada` `escudo` `arco` `cajado` | `gera.py` |
+| Poção, vaso, barril, saco, balde, lampião | `pote` | `gera.py` |
+| Baú, caixote, placa, medalha, ferramenta, móvel | `bau` `caixa` `placa` `medalha` `ferramenta` `movel` | `gera.py` |
+| Item de bolsa, com ícone | `pedra` `chapa` `ponta` `fruto` `concha` `papel` `comida` `joia` `peca` `fibra` `nucleo` | `gera.py` |
+| Casa, cerca, bancada, treino, feira, praça | `parede` `estrutura` `bancada` `treino` `cena` | `gera.py` |
+| Árvore, flor, pedra, coral | `arvore` `planta` `rocha` `mar` | `gera.py` |
+| Minério, peixe, prato, relíquia, apetrecho | `veio` `peixe` `prato` `reliquia` `apetrecho` | `gera.py` |
+| Chapéu, máscara, capa, mochila, camisa, calça, saia, sapato | `roupa` | `vestuario.py` |
+| Conjunto de armadura | `armadura` | `armadura.py` |
+| Chefe, traje de criatura, silhueta única | nenhuma: é trabalho à mão | `../armas`, `../armaduras` |
+
+As fotos das formas lisas estão em `_prova/*_neutras.jpg` e os mapas em `mapas/`.
+
+## 5. Objetos, armas, itens e cenário
+
+Crie `receitas_minhas.py`. Este exemplo roda como está:
+
+```python
+# arquivo: receitas_minhas.py
+from armas import *
+from objetos import *
+from coleta import *          # traz junto itens, cenario e natureza
+
+def todas():
+    return [
+        # so cores e formas
+        lambda: pote('pocao-de-mel', '#f2a93b #ffe2a0 #ffffff #b5651d', 'redondo', 'rolha'),
+
+        # com pintura: o.pinta(area, funcao) desenha naquele lugar da folha
+        lambda: escudo('aurora', '#3f7fd6 #24407f #ffd166 #f4efe4', 'brasao', pinta=lambda o: o.pinta('frente', lambda p: (
+            p.fundo('b'), p.beira(.55, 'a', 'onda', 4, .12), p.simb('sol', .5, .40, .18, 'c')))),
+
+        # com enfeite 3D: o.E tem os pontos de encaixe, em metros
+        lambda: espada('gelo', '#8fd6f2 #3a6ea5 #ffffff #dfe9f2', 'serra', 'asa', 'gema',
+            pinta=lambda o: o.pinta('lamina', lambda p: (p.fundo('a'), p.beira(.60, 'b', 'dente', 3, .15), p.simb('brilho', .5, .30, .16, 'c'))),
+            enfeita=lambda o: [o.chifre(o.E[k], (s, 0, .6), .09, .014, 'c') for k, s in (('lado_d', 1), ('lado_e', -1))]),
+
+        lambda: arvore('pessegueiro', '#f7b2c4 #e88aa6 #ffd9a0 #7a5236', 'nuvem', tam=.9, k=4),
+        lambda: joia('broche-do-vento', '#9fe6cf #3f6a6b #ffffff #e0b23e', 'broche', 'folha'),
+    ]
+```
+
+```bash
+python gera.py minhas            # o grupo inteiro
+python gera.py minhas gelo       # so mostra os que tem "gelo" no nome
+python confere.py minhas         # diz qual receita quebrou e por que
+```
+
+Sai `saida/<base>/<nome>.glb`, `_prova/minhas.jpg` e o mapa de cada base usada. Para o ícone de bolsa com fundo transparente:
+
+```python
+# arquivo: icone.py
+from receitas_minhas import todas
+for f in todas():
+    o = f(); o.icone(256, arq=f'saida/icones/{o.nome}.png')
+```
+
+## 6. Roupa
+
+Toda peça é opcional. Cada uma sai num arquivo próprio, para o jogador misturar. Crie `receitas_minhas_roupas.py`:
+
+```python
+# arquivo: receitas_minhas_roupas.py
+from vestuario import *
+
+def todas():
+    return [
+        roupa('padeiro', '#f4efe4 #7a8fb5 #d8433b #c98b3f', chapeu='boina', costas='laco', camisa='longa', baixo='jardineira', pes='tenis',
+            pinta=lambda o: (
+                o.pinta('tronco', lambda p: (p.fundo('a'), p.repete('coracao', .30, .018, 'c', 12, 3))),
+                o.pinta('manga', lambda p: (p.fundo('a'), p.faixa(.80, .90, 'c'))),
+                o.pinta('pe', lambda p: p.fundo('c'))),
+            enfeita=lambda o: o.em('testa', lambda q: q.gema((0, 0, 0), .022, 'c', (0, -1, 0)))),
+        roupa('so-um-gorro', '#3f8fb5 #f2efe8 #e0524a #28486b', chapeu='gorro'),
+    ]
+```
+
+```bash
+python vestuario.py de=minhas_roupas corpo=feminino rapido    # so a foto, num corpo: use enquanto ajusta
+python vestuario.py de=minhas_roupas                          # os tres corpos e os .glb
+python vestuario.py neutras chapeu                            # as formas lisas
+python veste_prova.py padeiro feminino _prova/padeiro.glb     # personagem vestido, com as 34 animacoes
+```
+
+A foto sai em `_prova/minhas_roupas_<corpo>.jpg`.
+
+- Corpos: `masculino`, `feminino`, `robusto`. Confira sempre os três.
+- Cores de partida: `a` chapéu, camisa, manga, capa e mochila; `b` perna e cachecol; `c` saia; `d` calçado. Troque com `o.pinta(area, lambda p: p.fundo(cor))`.
+- Encaixes: `testa`, `topo`, `lado`, `peito`, `broche`, `cinto`, `quadril`; com peça nas costas, também `dorso` (e `asa`, nas asas). O que tem dois lados já sai espelhado. Em `o.em`, as medidas são em metros a partir do encaixe, com a frente em −y. O encaixe precisa da peça dele: `testa` pede chapéu, `peito` pede camisa.
+- O que não é `calca` na parte de baixo pede `camisa`. O casaco original tem aba e atravessaria.
+- O corpo **não tem pele** nos braços e nas pernas. Manga curta e bermuda mostram uma malha na cor `b`.
+- O chapéu já leva o cabelo recolhido daquele personagem. `extras.esconde`, dentro do `.glb`, diz quais partes do personagem somem.
+
+**Armadura** é igual, em `receitas_<nome>.py`, com `from armadura import *` e `python armadura.py de=<nome>`:
+
+```python
+# arquivo: receitas_minhas_armaduras.py
+from armadura import *
+
+def todas():
+    return [armadura('geada', '#8fc7e8 #2b4a6f #ffffff #dfe9f2', 'pontudo', 'longa', elmo='vinco', peito='curto',
+        pinta=lambda o: (o.pinta('couraca', lambda p: (p.beira(.60, 'b', 'dente', 9, .14), p.simb('brilho', .5, .36, .05, 'c'))), o.pinta('aba', lambda p: p.beira(.65, 'c', 'dente', 3, .2))),
+        enfeita=lambda o: o.em('lado', lambda q: q.chifre((0, 0, 0), (-1, 0, .6), .14, .024, 'c')))]
+```
+
+## 7. Cores, pincéis e enfeites
+
+**Cores.** A receita recebe quatro: `a` principal, `b` segunda, `c` detalhe, `d` metal ou beira. Fixas: `ouro prata creme noite couro madeira vidro osso folhagem`. Cabem até 7 cores avulsas `#rrggbb` por peça.
+
+**Pincéis**, dentro de `o.pinta(area, lambda p: ...)`. `x` e `y` vão de 0 a 1, com `y = 0` em cima. Nas áreas que dão a volta, `x = .5` é a frente, salvo dica diferente no mapa.
+
+| Pincel | Faz |
+|---|---|
+| `p.fundo(cor)` | pinta a área toda |
+| `p.faixa(y0, y1, cor, tinta=5)` | faixa deitada; `tinta=0` tira o contorno |
+| `p.beira(y, cor, forma, n, alt, sobe=False, fase=0)` | de `y` até embaixo, com recorte `reto dente onda chama arco`. `sobe=True` vai para cima |
+| `p.simb(nome, x, y, tamanho, cor, tinta=5, gira=0)` | símbolo: `estrela sol brilho lua losango disco raio gota folha chama olho coracao cruz coroa pata seta` |
+| `p.repete(nome, y, tamanho, cor, n)` | `n` símbolos em fila, dando a volta |
+| `p.traco([(x, y), ...], cor, largura)` | linha |
+| `p.forma([(x, y), ...], cor, tinta=5)` | polígono livre |
+
+Um `lambda` faz várias coisas com parênteses: `lambda p: (p.fundo('a'), p.faixa(.2, .3, 'b'))`. Para repetir, use lista: `[p.traco([(x, 0), (x, 1)], 'b', 5) for x in (.25, .5, .75)]`.
+
+**Enfeites**, dentro de `enfeita`. Metros, z para cima, frente em −y:
+
+| Enfeite | Faz |
+|---|---|
+| `o.gema(ponto, raio, cor, direcao)` | joia lapidada |
+| `o.bola(ponto, raio, cor)` | esfera |
+| `o.anel(ponto, raio, grossura, cor, direcao)` | aro |
+| `o.chifre(ponto, direcao, comprimento, raio, cor)` | chifre ou espinho curvo |
+| `o.lamina_(ponto, direcao, comprimento, largura, cor, lado, forma='folha')` | uma pena, folha, pétala ou espinho |
+| `o.leque(ponto, [angulos], comprimento, largura, 'a b', lado, 'pena')` | asa, juba ou folhagem. Ângulo 0 aponta para cima e 90 para a direita |
+| `o.tubo([pontos], raio, cor=, m=)` | corda, cano ou alça. `volta=True` **só** para anel fechado |
+| `o.laco(ponto, raio, cor)` | laço |
+| `o.placa([(x, z), ...], espessura, cor=, onde=)` | chapa de contorno livre |
+
+## 8. Customizar o que já existe
+
+**Recolorir.** Copie a receita, troque o nome e as quatro cores. Áreas pintadas com `#rrggbb` ficam iguais, então troque essas também.
+
+**Trocar de forma.** Mude só a palavra da forma. A pintura continua no lugar.
+
+**Pintar à mão ou com gerador de imagem:**
+
+```python
+# arquivo: folha.py
+from receitas_minhas import todas
+o = next(o for o in (f() for f in todas()) if o.nome == 'aurora')
+print(o.salva_folha())        # pintadas/escudo_aurora.png
+```
+
+Pinte por cima, mantendo 1024 × 1024 e cada desenho dentro do retângulo do mapa (`mapas/escudo.png`). Não mexa no rodapé, que é a paleta, e **não pinte sombra, luz nem contorno da peça**. Gere de novo: enquanto o arquivo existir em `pintadas/`, ele vale no lugar da receita. Para voltar atrás, mova o arquivo de lá. Roupa e armadura funcionam do mesmo jeito, com `roupa_<nome>.png` e `armadura_<nome>.png`.
+
+Pedido que funciona num gerador de imagem, com a folha e o mapa anexados:
+
+> Pinte esta folha de textura de jogo anime em cor chapada, com contorno escuro fino só nos desenhos internos. Mantenha cada desenho dentro do próprio retângulo e o tamanho 1024 × 1024. Sem sombra, sem luz, sem texto, sem perspectiva. Não altere a faixa do rodapé. Tema: [tema].
+
+Usar gerador pago ou baixar arquivo pede autorização de quem é dono do projeto.
+
+## 9. Forma nova numa base
+
+Só quando nenhuma forma serve **e** ela vai se repetir em várias peças.
+
+1. Abra só a função da base (`grep -n "def pote" objetos.py`) e copie a forma mais parecida.
+2. Formas redondas são um perfil de `(altura, raio)`; chapas são uma lista de `(x, z)`.
+3. Acrescente o nome na lista de formas (`BASES`, `FORMAS` ou `lista.py`).
+4. Mantenha áreas e encaixes com os mesmos nomes, senão as pinturas antigas deixam de servir.
+5. Veja lisa antes de pintar: `python neutras.py itens` ou `python vestuario.py neutras chapeu`.
+6. Gere o grupo de exemplos de novo e confirme que nada antigo mudou.
+
+Na roupa, peça que dobra usa `s.volta_` ou `_folha` com os pesos do corpo (`s.w_cima`, `s.w_perna_`, `s.w_casaco`). Alça usa `_correia`. Peso inventado fura em movimento.
+
+## 10. Crítica visual antes de entregar
+
+Abra a foto e responda com sinceridade:
+
+- [ ] Dá para dizer o que é em um segundo, do tamanho de um ícone?
+- [ ] A silhueta é diferente da peça vizinha, ou só a cor mudou?
+- [ ] Há uma cor que manda, uma que apoia e um detalhe pequeno?
+- [ ] O símbolo está na frente, inteiro e sem esticar?
+- [ ] Algo flutua, atravessa ou aponta para dentro?
+- [ ] Roupa: serve nos três corpos? Cabelo, orelha e queixo estão livres?
+- [ ] Roupa: vista parada, correndo, pulando, rolando, agachando, montando e escalando, sem furar?
+- [ ] Nenhum tema de pipa, rabiola ou carretel. `pipa` no escudo é só o nome do contorno.
+
+Só diga que viu em movimento, ou no jogo, se viu mesmo.
+
+## 11. Problemas comuns
+
+| O que aparece | Causa e conserto |
+|---|---|
+| `KeyError` numa área ou encaixe | nome errado. Veja `python lista.py <base>` |
+| Falta `_dados/masculino.pkl` ou `saida/base` | rode `python preparar.py` |
+| Desenho nas costas | nas áreas que dão a volta, a frente é `x = .5` |
+| Símbolo cortado | passou da área ou do contorno: diminua ou centralize |
+| Símbolo achatado | a folha estica ali. A base já desconta; em área nova, ajuste `ESTICA` |
+| Peça escura de um lado | é a luz fixa do estilo. Não clareie pintando |
+| Cor estranha com muitas cores | passou de 7 avulsas. Reaproveite `a b c d` |
+| Alça virou linha fina | `volta=True` num tubo aberto |
+| Mancha de cor no ombro ou na virilha | a malha de baixo aparece. Pinte a manga ou a perna na cor da roupa |
+| Mudou o nome e o arquivo antigo ficou | o programa não apaga `.glb` velho. Remova só o que você criou |
+| Lento | `corpo=feminino rapido` na roupa e um grupo de cada vez |
+
+## 12. O arquivo que sai
+
+- `.glb` com uma textura de 1024 × 1024, sem luz, no máximo uma malha por peça (o chapéu traz também a do cabelo). No arquivo, y é o alto e a frente é −z.
+- Chão em z = 0. Arma tem a origem na pega; ferramenta, no pé do cabo. Parede, cerca, piso e telhado têm 2 m e se emendam.
+- Roupa e armadura usam o mesmo esqueleto do personagem. Esconda as partes de `extras.esconde` e ligue a malha ao esqueleto dele.
+- O modelo **não** traz colisão, vento nem partícula. Isso é feito no jogo.
+- `saida/roupa` e `saida/armadura` não vão para o git, por causa do tamanho. Saem iguais com `python vestuario.py` e `python armadura.py`.
+
+## 13. Pedido pronto para colar em outra IA
+
+> Leia `uniforme/bases/MANUAL_PARA_IA.md` e siga a seção 3. Crie [peça], com o tema [tema], para [uso]. Use as bases prontas e um arquivo de receitas só seu. Consulte com `lista.py` em vez de ler o código inteiro. Gere, abra a foto, faça a crítica da seção 10 e corrija antes de me mostrar. No fim, diga o que foi visto e o que não foi testado. Não envie nada ao git sem eu pedir.
+
+## 14. Regras do projeto
+
+- Português do Brasil nos nomes e nas respostas.
+- Só criação original, e nenhum conteúdo sexual.
+- O repositório é público: nada de caminho local, e-mail, chave ou log.
+- Não edite arquivo gerado (`saida/`, `mapas/`): mude a receita e gere de novo.
+- Não desfaça mudança que você não fez.
+- Commit e envio só com pedido do dono.

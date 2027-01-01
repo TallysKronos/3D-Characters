@@ -13,6 +13,7 @@ Personagens 3D cel shading para VTuber, geradas por código no Blender e exporta
 - Mudou `pintar_roupa.py`? Rode `python pintar_roupa.py` antes.
 - Olhe as imagens geradas. O validador confere a estrutura, não a aparência.
 - Vai criar peça nova (traje, arma, cajado, animação)? Leia [docs/GUIA_DE_CRIACAO.md](docs/GUIA_DE_CRIACAO.md): método, exemplos que rodam e crítica visual.
+- Vai criar ou customizar roupa, armadura, arma, objeto, item, cenário ou natureza do jogo? Use as bases neutras: [uniforme/bases/MANUAL_PARA_IA.md](uniforme/bases/MANUAL_PARA_IA.md).
 - Vai continuar os Soulmonsters? Comece por [mascotes/CONTINUAR.md](mascotes/CONTINUAR.md).
 - **Foco atual: só o 3D.** Não proponha nem inicie o teste no Warudo; ele só entra quando a pessoa dona do projeto pedir.
 - Diga o que não foi testado. Até agora, nada foi aberto no Warudo.

@@ -1,0 +1,6 @@
+__pycache__/
+# refeitos por vestuario.py e armadura.py
+saida/roupa/
+saida/armadura/
+# personagens vestidos, so para conferir
+_prova/*.glb
