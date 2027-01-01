@@ -1,0 +1,43 @@
+"""1096 Cartacoruja, crianca: coruja que leva um envelope lacrado no peito e nao deixa ninguem amassar. Responsavel. Nome da ficha e numero provisorio.
+O volume mora em cartacoruja_corpo.py; cores em lacre_vivo.py; movimento em correio.py (pes por IK; a cabeca vira de uma vez, com giro e tombo juntos, e espera)."""
+import os, sys
+import numpy as np
+AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(AQUI), AQUI]
+from lacre_vivo import *
+import cartacoruja_corpo as mc
+A = mc.A; A_[0] = A; K = A.U; p = lambda *q: tuple(A.p(*q)); m = Mascote('Cartacoruja', (1024, 1024), 18000, min_tri=300)
+for n_, pai, c, d in (('quadril', None, (0, 330, -6), 0), ('cabeca', 'quadril', (0, 172, 12), 0), ('asa', 'quadril', (120, 160, 8), 1), ('asa2', 'asa', (168, 292, -30), 1), ('rabo', 'quadril', (0, 332, -122), 0), ('coxa', 'quadril', (50, 336, 4), 1), ('canela', 'coxa', (53, 374, -14), 1), ('pe', 'canela', (54, 412, 4), 1)): m.osso(n_, pai, p(*c), *([True] if d else []))
+def corpo_t(t):
+    a, Y, z = P_(A, t); b = abs(a); s = (t.n @ SD > .52) & (z > -10); duo(t, t.v > -9, RX2, s | (Y > 322) | (Y > 296) & (z < -30)); fr = z > 42; duo(t, (Y > 350) & (z < -40), PP2, Y < 0); topo = 163 + (118 - b) * .34
+    duo(t, (((b / 101) ** 2 + ((Y - 126) / 62) ** 2 < 1) & (z > 14)) & (Y < topo + 4), PP2, (Y < 72 + .42 * b)); ba = (Y > 316) & (z > 0) & ((b / 90) ** 2 + ((Y - 346) / 31) ** 2 < 1); t.cor(PPE, ba); t.cor(PP_, ba & ((b / 82) ** 2 + ((Y - 351) / 17) ** 2 < 1))
+    en = fr & (Y > topo) & (Y < 318 + .03 * b); duo(t, en, PP2, (t.n[..., 1] < -.5)); duo(t, en & (Y > 268 + (119 - b) * .96), LC2, Y < 0); L = 1.7; t.cor(CIZ, fr & (abs(Y - topo) < L) & (b > 24)); t.cor(CIZ, en & (abs(Y - 212 - 1.0 * b) < L * 1.35) & (b > 24)); t.cor(CIZ, (z > 30) & (abs(Y - 318 - .03 * b) < L) & (b < 122)); t.cor(CIZ, (Y > topo) & (Y < 319) & (abs(z - 42) < L))
+    v = np.where(z > -6, b < (101 - Y) * 1.12, b < (112 - Y) * .92); duo(t, v, LC2, z < -70); return t.img
+def elmo_t(t): duo(t, t.v > -1, PP2, (t.n[..., 1] < -.30) | (t.n @ SD > .66)); return t.img
+def orelha_t(t): duo(t, t.v > -1, PP2, QU(t) * np.sign(t.x) > 9); t.cor(PPE, (t.n[..., 2] > .1) & (abs(QU(t)) < .55 - .5 * abs(t.v - .45))); return t.img
+def asa_t(t):
+    a, Y, z = P_(A, t); duo(t, t.v > -1, LC2, (t.n @ SD > .55) | (t.n[..., 0] * np.sign(a) < -.55)); w = poli(z, Y, [(0, 252), (-96, 356), (-150, 440), (30, 440), (10, 372)]) | (t.n[..., 2] > .30) & poli(abs(a), Y, [(163, 250), (214, 316), (214, 440), (165, 440), (146, 356)]); duo(t, w, PP2, (t.n @ SD > .60) | (t.n[..., 0] * np.sign(a) < -.55)); t.cor(LCE, w & (abs(Y - 252 - abs(z) * 1.08) < 2.2) & (z < 0)); t.cor(LCB, ((z + 2) / 9 + (Y - 200) / 40) ** 2 + ((z + 2) / 26 - (Y - 200) / 42) ** 2 < .30); return t.img
+FO = {'elmo': u1('cabeca', elmo_t, 1.6), 'orelha': u1('cabeca', orelha_t, 1.4), 'bico': u1('cabeca', ou_, 1.2), 'rosa': u1('quadril', lacre('rosa'), 2.2), 'asa': (('asa', 'asa2'), (.50,), asa_t, 1.6), 'asab': u1('asa2', tom(LC2, .3), 1.), 'asac': u1('asa2', papel_, 1.), 'rabo': u1('rabo', papel(PP2), 1.), 'rabb': u1('rabo', papel(LC2), 1.), 'coxa': u1('coxa', roxo_, .8), 'perna': (('canela', 'pe'), (.55,), ou_, 1.), **{'dedo' + k: u1('pe', ou_, 1.) for k in 'abcd'}}
+PL = A.monta(m, mc.TRI, lambda *q: 'quadril', dict(corpo=(corpo_t, 1.9)), FO); s_ = suave_
+pesap(m, A, PL, 'corpo', ('quadril', 'cabeca'), lambda a, Y, z: [s_((208 - Y) / 46)])
+M = Correio(m, firme=.62, molas={'rabo': (3.0, .34, 9), 'asa2': (3.0, .36, 7)}); no = M.no; L = M.L
+HD = lambda x=0, y=0, z=0: DS('cabeca', x, y, z); AS = lambda x=0, y=0, z=0, c=None: {**lados('asa', (x, y, z)), **lados('asa2', (x * .3, y * .5, z * .25) if c is None else c)}; PE = lambda k, x=0, y=0, z=0, g=0, w=1: {'@' + k: (x, y, z, g, w)}; RB = lambda x=0, y=0, z=0: {'rabo': (x, y, z)}
+def olha_(t): f = lambda a, b: float(s_((t - a) / b)); u = f(.16, .055) - f(.50, .055); v = f(.50, .055) - f(.86, .06); return CB(2 * u, 30 * u - 26 * v, -9 * u + 8 * v)
+esp = lambda t: M.soma({**no, **PO(.004 * S(t, 1, .1), -.010 + .004 * S(t, 2), 0)}, Q(1 + .7 * S(t, 2, -.1), 0, 1.1 * S(t, 1, .1)), AS(0, 0, 1.5 + 1.5 * S(t, 2, -.12)), olha_(t)); Z = esp(0)
+C_, AP = .78, .60
+def andar(t): b = np.sin(2 * np.pi * (t - AP / 2)); return M.soma({**no, **M.passo(t, C_, .30, AP, 4, 22, 20, -.04)}, M.corpo(t, .020, .026, 5.5, 7., AP), PO(0, -.012), Q(5 + 1.2 * S(t, 2, .1)), CB(-2, -5 * b, 0), AS(0, 0, 4 + 2.5 * S(t, 2, .1)), RB(3 * S(t, 2, .2), 5 * S(t), 0))
+arma = M.soma({**no}, PO(0, -.045, -.07), Q(-10), CB(-6), AS(10, 0, 40), RB(-8), PE('E', .04, 0, .10)); vai = M.soma({**no}, PO(0, -.05, .14), Q(24), CB(6), AS(-34, -22, 12), RB(12), PE('E', .04, 0, .95), PE('D', 0, 0, -.14, 30))
+ataque = cena((0, Z), (.28, arma), (.40, M.soma(arma, PO(0, -.006, -.012), AS(4, 0, 8), PE('E', 0, .16, .18, -8))), (.50, vai, 'bate'), (.60, M.soma(vai, PO(0, 0, .006), AS(-6, -5, -4), CB(3))), (.75, M.soma({**no}, PO(0, -.022, .06), Q(4), CB(-3), AS(-4, 0, 10), PE('E', .03, .16, .45, 14), PE('D', 0, 0, -.03, 8))), (.88, M.soma({**no}, PO(0, -.014, .01), Q(1), AS(0, 0, 5))), (1, Z))
+bate = M.soma({**no}, PO(-.014, -.030, -.10), Q(-15, 8, 7), {'@est': (-.6, 0, 0, 0, 1)}, HD(0, .015, 0), CB(-8, 10, 9), AS(-6, 0, 38), RB(-12), PE('E', .10, .18, -.12, -10), PE('D', 0, 0, -.12))
+dano = cena((0, Z), (.17, bate, 'bate'), (.40, M.soma({**no}, PO(.012, -.05, -.085), Q(12, -5, -6), CB(10, -6, -6), AS(4, 0, 18), PE('E', .06, 0, -.45), PE('D', 0, 0, -.12))), (.66, M.soma({**no}, PO(0, -.016, -.03), Q(0, 0, 2), CB(-3), AS(0, 0, 6), PE('E', .02, .14, -.18, 14))), (1, Z))
+def vitoria(t): h = abs(np.sin(2 * np.pi * t)); g = (1 - h) ** 2; e = np.sin(2 * np.pi * t); return M.soma({**no, 'salto': .19 * h}, PO(0, -.050 * g, 0), PE('E', .02 * h, 0, -.10 * h, 30 * h), PE('D', .02 * h, 0, -.10 * h, 30 * h), Q(-6 * h + 7 * g, 8 * e, 5 * e), CB(-10 * h, 0, 9 * e), AS(0, 0, 10 + 62 * h ** .8, (0, 0, 14 * h)), RB(-8 * h + 5 * g))
+mole = lambda g: {**PE('E', 0, 0, 0, g, 0), **PE('D', 0, 0, 0, g, 0), 'coxa_E': (40, 0, 0), 'coxa_D': (26, 0, 0), 'canela_E': (-46, 0, 0), 'canela_D': (-32, 0, 0), 'pe_E': (34, 0, 0), 'pe_D': (30, 0, 0)}
+fim = {**no, '@est': (-.62, 0, 0, 0, 1), **PO(0, -1.2 * L, -.03), **Q(10, 0, 84), **CB(6, 0, 12), 'asa_E': (0, 0, 8), 'asa_D': (0, 0, -34), **RB(4), **mole(0)}
+queda = cena((0, Z), (.12, bate, 'bate'), (.30, M.soma({**no}, PO(.01, -.06, -.07), Q(9, 0, -9), CB(9, 0, -8), AS(0, 0, 24), PE('E', .06, 0, -.30), PE('D', 0, 0, -.10))), (.44, M.soma({**no}, PO(.005, -.10, -.05), Q(14, 0, 14), CB(14, 0, 6), AS(4, 0, 18), PE('E', .06, 0, -.30), PE('D', 0, 0, -.10))), (.55, {**fim, **PO(.004, -.7 * L, -.04), **Q(13, 0, 48)}), (.64, {**fim, **Q(11, 0, 89)}, 'cai'), (.73, {**fim, 'salto': .015, **Q(8, 0, 78), 'asa_D': (0, 0, -52)}, 'bate'), (.82, {**fim, **Q(10, 0, 85)}, 'cai'), (.90, fim), (1, fim))
+M.faz(dict(espera=3.4, andar=.66, ataque=1.1, dano=.95, vitoria=1.2, queda=1.9), espera=esp, andar=andar, ataque=ataque, dano=dano, vitoria=vitoria, queda=queda); rv.fecha_boca(m)
+# natural: alisa as dobras do envelope, confere o lacre com o bico e fecha as asas. reacao (destinatario perto): oferece o peito selado e inclina a cabeca
+al = lambda k, d=0.: M.soma(Q(3), CB(12, 7 * k, 4 * k), HD(0, 0, .015), {'asa_E': (-38 - 8 * d, -34 - 10 * k, 12), 'asa_D': (-38 + 8 * d, 34 - 10 * k, -12), 'asa2_E': (-14, -30, 0), 'asa2_D': (-14, 30, 0)}, PO(0, -.010, -.01)); co = M.soma(Q(-3), CB(13, 0, 0), HD(0, .012, .025), AS(-10, 0, 26), PO(0, -.012, -.01))
+M.gesto('natural', 84, (8, M.soma(Q(-3), CB(8), AS(-6, 0, 22))), (17, al(1, 1)), (24, al(-1, -1)), (31, al(1, 1)), (38, M.soma(co, CB(-9), HD(0, .012, -.012))), (43, M.soma(co, CB(3)), 'bate'), (47, M.soma(co, CB(-4, 0, 13))), (53, M.soma(co, CB(-4, 0, 14))), (58, M.soma(co, CB(3)), 'bate'), (67, M.soma(Q(-4), CB(-6), AS(0, 0, 24), PO(0, .003, 0))), (75, M.soma(CB(3), AS(0, 0, -4), Q(1)), 'cai'), (80, AS(0, 0, 1)))
+of = M.soma(PO(0, -.012, .045), Q(-13), {'@est': (-.6, 0, 0, 0, 1)}, HD(0, .022, .010), CB(8, 14, -15), AS(12, 0, 30), RB(-6), PE('E', .02, 0, .30))
+M.gesto('reacao', 42, (4, M.soma(CB(-7, 0, 0), HD(0, .012, 0), AS(0, 0, 9)), 'bate'), (11, M.soma(PO(0, -.01, .015), Q(-4), CB(0, 8, -5), AS(6, 0, 18), PE('E', .02, .20, .18, 10))), (19, of), (28, M.soma(of, CB(0, 1, -3), Q(-1))), (36, M.soma(PO(0, -.008, .012), Q(-2), CB(1, 3, -4), AS(2, 0, 8), PE('E', .01, .16, .12, 10))))
+rv.separa_forro(m); rv.margem(m); pinta, MED = olho_v(m, A, PL, 'cartacoruja', 57, 121, 26, 28, 6, parte='corpo', iris=CIA, volta='fce8ca', z1=160, w=.64)
+if __name__ == '__main__': sys.exit(grava(m, __file__, pinta, MED, caras_p4(.50, 1.35, 1.05, 0.), folga=2))

@@ -42,6 +42,7 @@ class Pernas:
         s.H = max(float(np.array(q['placa'][0] if 'placa' in q else q['carta'] if 'carta' in q else q['P']).reshape(-1, 3)[:, 1].max()) for q in m.pecas)
         s.c = {'@': ('coxa', 'canela', 'pe', -1. if frente else 1.), **({'@b': ('braco', 'antebraco', 'mao', -1.)} if frente else {}), **({'@m': ('meia', 'meia2', 'meia3', -1.)} if 'meia_E' in s.p else {})}      # insetos: par do meio
         for k, (_, _, o, _) in s.c.items(): s.sola[k] = np.concatenate(pts(o)) - s.p[o + '_E']
+        s.dedos = {k: [(np.concatenate(pts(d)) - s.p[d + '_E'], s.p[d + '_E'] - s.p[s.c[k][2] + '_E']) for d in ds] for k, ds in (('@', ('dedota', 'dedotb')), ('@b', ('dedoa', 'dedob'))) if ds[0] + '_E' in s.p and k in s.c}      # pata com dedos: eles tambem tocam o chao
     def rola(s, ps):
         """Andar: o pe gira em volta do ponto que toca o chao (calcanhar ou dedo), nao do tornozelo; sem isto ele desliza."""
         ps = dict(ps)
@@ -63,7 +64,7 @@ class Pernas:
             lado, tipo = k[-1], k[:-1]
             if tipo not in s.c or peso <= 0: continue
             o1, o2, o3, sinal = s.c[tipo]; o1, o2, o3 = (o + '_' + lado for o in (o1, o2, o3)); e = 1 if lado == 'E' else -1; gp, _ = mundo(s.pai[o1]); _, h = mundo(o1)
-            qp = quat((ponta, 0, 0)); sola = (s.sola[tipo] * V(e, 1, 1)) @ matriz(qp).T; a0, b0 = s.p[o2] - s.p[o1], s.p[o3] - s.p[o2]
+            qp = quat((ponta, 0, 0)); sola = (getattr(s, 'sola_viva', {}).get(k, s.sola[tipo]) * V(e, 1, 1)) @ matriz(qp).T; a0, b0 = s.p[o2] - s.p[o1], s.p[o3] - s.p[o2]
             t = V(s.p[o3][0] + e * dx * s.L, dy * s.L - sola[:, 1].min(), s.p[o3][2] + dz * s.L) - h
             la, lb = np.linalg.norm(a0), np.linalg.norm(b0); d = float(np.clip(np.linalg.norm(t), abs(la - lb) * 1.02 + 1e-4, (la + lb) * .9995)); u = t / np.linalg.norm(t)
             c = (la * la + d * d - lb * lb) / (2 * d); y = np.sqrt(max(0, la * la - c * c)); r = a0 + b0; r = r / np.linalg.norm(r); dob = a0 - r * (a0 @ r); y0 = np.linalg.norm(dob)

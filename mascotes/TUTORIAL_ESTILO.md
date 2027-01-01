@@ -341,6 +341,106 @@ Ponto de partida, ainda sem teste no jogo: 3.000 a 4.000 para árvore perto do c
 6. **Confira o olho no visor, não só na foto.** O motor redesenha a íris: `pupila` zero divide por zero e o olho some. Para olho sem pupila, use .12.
 7. **Fantasma: translúcido sem contorno preto.** `fantasma.py` põe os triângulos ciano no fim da lista e `fantasma.js` desenha primeiro a profundidade, depois a cor, depois um halo em quatro cascas. Sem a primeira passada a chama mostra o próprio avesso. O halo afina onde a peça afina.
 
+### Família Caravelume: nado com onda e remo (aprovado)
+
+![Remim, Viraquilha, Velavolta e Caravelume](tutorial/estilo_132_familia_caravelume.jpg)
+
+1. **Meça o bicho antes de animar.** As metas e as fontes estão em `tecnicas/NADO.md`; `ferramentas/fluidez.py` lê o GLB e diz se a cauda, a remada e a emenda do laço chegaram lá.
+2. **Mastro tem de sair do pano.** Vela com barriga engole o tubo: o mastro segue a mesma curva da barriga, pela frente e por trás.
+3. **Sombra por altura, não pela face.** O corte pela direção do triângulo faz ziguezague em pele lisa.
+4. **Boca grande se pinta pela medida da boca.** Limitar pela direção da face deixa a beira rasgada.
+5. **Carinho em bicho com remo e vela:** `SEM="remo|pa|borla|mastro|leva|leme|rabo"` e `LIMPO=1`, senão a mão pousa no remo ou na vela.
+
+### Família Bordalume: ave de linha e agulha (aprovado)
+
+![Pespim, Cerzibico, Alfineteiro e Bordalume](tutorial/estilo_133_familia_bordalume.jpg)
+
+1. **Ave anda com a cabeça parada.** O pescoço tem IK próprio: a pose diz onde a cabeça fica no espaço, e o corpo passa por baixo. Metas e fontes em `tecnicas/AVE.md`.
+2. **Fio é corrente de ossos.** `fio_` põe a junta no meio de cada pedaço, e a emenda não abre. O fio deita no chão e nunca levanta o corpo.
+3. **Asa aberta sai em diagonal para trás.** Assim ela se lê de frente e de perfil.
+4. **Rede vai no meio da pena.** Com o tubo mais grosso que a pena, o bordado aparece pela frente e pelas costas.
+5. **Olho de cabeça estreita se aponta à mão** (`olho_u`), e a sobrancelha sobe até deixar o olho aparecer de frente.
+
+### Família Loucatlas: quadrúpede de porcelana (aprovado)
+
+![Ervilim, Praterrante, Travessal e Louçatlas](tutorial/estilo_134_familia_loucatlas.jpg)
+
+1. **A louça manda no corpo.** O prato se nivela e o corpo se mexe embaixo dele. Metas e fontes em `tecnicas/CARGA.md`.
+2. **Ervilha rola por conta.** Ela responde à aceleração e à inclinação do prato; a pose só diz para onde levá-la.
+3. **Louça tem frente e verso.** Use `tigela` e `gira_`, de `dex/louca.py`: o `torno` comum pinta o lado de dentro como o de fora.
+4. **Desenho azul se pinta na medida da peça.** `flor`, `onda_` e `disco_louca` dão a volta no eixo, e o motivo não estica.
+5. **Carinho**: 1071 com `SEM="tampa|coxaf|pef"`, 1072 com `SEM="prato|ervilha|fita|orelha"`, 1073 com `SEM="prato|asa|folha|borla|tufo"`, 1074 com `SEM="bacia|ervilha|disco|fita|tufo"`.
+
+### Família Equinóxia: fita de duas cabeças (aprovado)
+
+![Fitim, Fiapoente, Laçanoite e Equinóxia](tutorial/estilo_135_familia_equinoxia.jpg)
+
+1. **Um trecho segura, o outro viaja.** A fita anda como cobra: apoio parado no chão, o resto erguido e levado à frente. Metas e fontes em `tecnicas/FITA.md`.
+2. **Fita tem frente e avesso.** `banda`, de `dex/seda.py`, recebe a direção da face de fora em cada ponto; mudar essa direção torce a fita e mostra o vinho.
+3. **Aro fechado são duas cadeias.** Elas saem do quadril e se encontram no nó do laço.
+4. **As duas cabeças não se copiam.** A acordada mira; a que dorme só respira e é levada.
+5. **Carinho**: 1075 com `SEM="ponta|^no$"`, 1076 com `SEM="fita|aba"`, 1077 com `SEM="juba|crista|sono|fita"`, 1078 com `SEM="ju|so|crista|fita"`.
+
+### Família Baritonte: tromba, orelha e arma nas duas mãos (aprovado)
+
+![Sussurim, Ecofante, Clarimante e Baritonte](tutorial/estilo_136_familia_baritonte.jpg)
+
+1. **Tromba é corrente de ossos.** A dobra corre da base à ponta com atraso. Metas e fontes em `tecnicas/TROMBA.md`.
+2. **Cada orelha tem ordem própria.** Uma vira antes da outra; a metade de fora chega depois.
+3. **Orelha-sino tem dois lados.** `orelha_`, de `dex/concha.py`, afunda as duas faces para o mesmo rumo e pinta dentro e fora em separado.
+4. **A arma manda, as mãos seguem.** Mova a arma; os dois braços são resolvidos até as pegadas em todo quadro.
+5. **Carinho**: 1079 com `LIMPO=1 SEM="rabo|orelhb|^tr[23]$"`, 1080 com `LIMPO=1 SEM="rabo|orelh"`, 1081 com `SEM="rabo|orelh|garfo|tr[2-5]|cabeca"`, 1082 com `LIMPO=1 SEM="arma$|orelh"`.
+
+### Família Duplarcano: dono, sombra e cordão (aprovado)
+
+![Breuzim, Sombrirmão, Laçombra e Duplarcano](tutorial/estilo_137_familia_duplarcano.jpg)
+
+1. **Capuz de quina nasce de `casco`.** Cada fatia é um oval com pontas; barras redondas deixam a beira serrilhada.
+2. **A sombra copia, atrasada e maior.** `eco` liga cada osso dela ao do dono. O que a pose mandar nela soma por cima.
+3. **Corda é corrente com presilhas.** Diga em `prende` quem segura cada nó. Fontes e medidas em `tecnicas/SOMBRA.md`.
+4. **Num pé só, use `'@eq'`.** O corpo se ajeita sobre a ponta do pé em todo quadro.
+5. **Rosto na sombra.** A máscara do adulto não tem olhos; quem muda de expressão é a cabeça da sombra.
+6. **Arco do olho fechado se nivela na cara, não no `giro`.** Dê `bravo=-.7` às caras fechadas. Um `giro` muito negativo endireita o arco, mas o olho aberto fica zangado.
+7. **Carinho**, todos com `LIMPO=1`: 1083 com `SEM="guizo"`, 1084 com `SEM="guiz|aba|sombra|scab|sor|sfre|stra|spe|g[0-9]"`, 1085 com `SEM="crista|lobo|pet|sombra|srab|stro|scab|chi|sbra|sante|smao|l[0-9]|mao"`, 1086 com `SEM="pain|sai|sombra|stro|scab|chi|sbra|sante|smao|cap|borla|sd|sf|l[0-9]|k[0-9]|cabeca"`.
+
+### Família Velarco: fitas que abraçam (aprovado)
+
+![Fitico, Mimifita, Abraçarte e Velarco](tutorial/estilo_138_familia_velarco.jpg)
+
+1. **Fita tem frente e avesso.** `fita_`, de `dex/fitas.py`, guarda qual face olha para fora; `pano_` pinta as duas em separado.
+2. **O abraço não tapa o rosto.** As pontas se encontram no peito. Confira de frente, não só a 45°.
+3. **Amplie a cabeça da arte antes de modelar o elmo.** A primeira versão do adulto tinha gema pequena e um sorriso que a ficha não tem.
+4. **Pálpebra se acerta por medida.** Fotografe a cara `dormindo` e compare a cor dela com a da pele ao lado.
+5. **Bebê enrolado anda em sanfona.** Um apoio fica parado enquanto o outro avança. Fontes e medidas em `tecnicas/ABRACO.md`.
+
+### Família Portaleza: cães que são portais (aprovado)
+
+![Batentim, Portacão, Soleirão e Portaleza](tutorial/estilo_139_familia_portaleza.jpg)
+
+1. **O vão passa de lado.** Fica entre as patas da frente e as de trás. O arco é um tronco no plano do perfil, com dois ossos de pilar.
+2. **Quando as vistas da arte discordam, vale o perfil.** A ficha diz isso para o Soleirão.
+3. **Porta é osso com dobradiça.** `folhas(f, t)` dá os graus e a mola faz a folha chegar depois do corpo. Ao agachar, a folha sobe na dobradiça em vez de entrar no chão.
+4. **Emblema sobre o telhado fica por fora da beira.** Encostado na pedra, a ponta fura as telhas.
+5. **O tempo de `mostra` é em segundos**, não em fração do clipe. Fontes e medidas em `tecnicas/PORTAO.md`.
+
+### Véuprumo: tigre de gelo com carga nas costas (aprovado)
+
+![Véuprumo](tutorial/estilo_141_veuprumo.jpg)
+
+- **Listra que acompanha o volume:** a fase mistura altura e profundidade, com uma onda pequena. Some perto da barriga e das patas.
+- **Favos na esfera:** cada ponto pertence ao centro mais próximo; a linha clara fica onde dois centros empatam.
+- **Movimento:** patas presas no mundo, curva de avanço e golpes por quadro em [FERA.md](tecnicas/FERA.md).
+
+### Família Sinetriz: corujas de papel e lacre (aprovado)
+
+![Selim, Cartacoruja, Postálua e Sinetriz](tutorial/estilo_140_familia_sinetriz.jpg)
+
+1. **Olhar sério vem da testa.** A faixa em V passa por cima do olho e corta o canto de dentro.
+2. **Rosa de lacre é relevo mais pintura.** O disco dá a beira ondulada; as voltas de pétala são linhas em `rosa_p`.
+3. **Pote sem pés anda sobre a beira.** `barril` inclina e gira em cima do ponto que toca o chão, e ele não escorrega.
+4. **Arma se comanda pela mão.** `@g_` diz onde a mão fica e `@h_` para onde a arma aponta; ombro e cotovelo se resolvem.
+5. **Cabeça sem pescoço gira direto**, com `firme`. Fontes e medidas em `tecnicas/CORUJA.md`.
+
 ## Conferir
 
 - [ ] De longe, em tamanho pequeno, dá para reconhecer?

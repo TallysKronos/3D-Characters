@@ -87,7 +87,7 @@ class Argila:
         G = N = np.zeros((2, 2, 3)); v = np.zeros(2)                         # mon feito so de pele, sem lamina nem tubo
         for tag, G, par, faces in s.F:
             O, onde, f, dens = folhas[tag] if tag in folhas else folhas[tag.rstrip('0123456789')]; n, k = G.shape[:2]; v = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G, axis=0), axis=2).max(1))]; L = v[-1]; v = v / L; la = np.linalg.norm(np.diff(G, axis=1), axis=2).sum(1).max()
-            O = [O] if isinstance(O, str) else O; e = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1)); g = np.array([np.ones(n)] + [e((v - j) / .3 + .5) for j in onde] + [np.zeros(n)]); W = (g[:-1] - g[1:]).T; W = np.c_[W, np.zeros((n, 3 - len(O)))].round(3); I = np.array([nomes.index(o + '_E' if o + '_E' in nomes else o) for o in O] + [0] * (3 - len(O)))
+            O = [O] if isinstance(O, str) else O; e = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1)); g = np.array([np.ones(n)] + ([1 - onde(v)] if callable(onde) else [e((v - j) / .3 + .5) for j in onde]) + [np.zeros(n)]); W = (g[:-1] - g[1:]).T; W = np.c_[W, np.zeros((n, 3 - len(O)))].round(3); I = np.array([nomes.index(o + '_E' if o + '_E' in nomes else o) for o in O] + [0] * (3 - len(O)))
             Q = np.stack(np.broadcast_arrays(np.linspace(0, la, k)[None], -(v * L)[:, None]), -1); fecho = np.allclose(G[:, 0], G[:, -1]); c = G[:, :-1].mean(1, keepdims=True) if fecho else None; N = uni(np.cross(np.gradient(G, axis=0), np.gradient(G, axis=1)) + 1e-12)
             if fecho: N = uni(G - c + 1e-9)
             for lado in ((1, -1) if faces == 2 and not fecho else (1,)):
