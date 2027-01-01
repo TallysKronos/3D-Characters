@@ -15,31 +15,30 @@ Levantamento de 01/01/2027. Vale a pena quando a peça se repete muito, muda só
 | Cenário | parede, estrutura, bancada, treino, feira e praça | 55 |
 | Natureza | árvore, planta, rocha, mar | 59 |
 | Coleta e classes | veio em 3 estados, peixe, prato, relíquia, apetrecho | 66 |
+| Acessórios do parceiro | coleira, pingente, laço, peitoral, dorso, orelha, cabeça e cauda | 30 formas, 12 conjuntos |
+| Cavernas e ruínas | gruta, ruína e mecanismo | 44 formas, 106 exemplos em 5 temas |
+| Efeitos de golpe | golpe e aviso no chão, em movimento | 28 formas, 9 elementos |
+| Fazenda e ninhos | ninho, casinha, trato e cercado | 45 formas, 103 exemplos em 5 temas |
 | Corpos e cabelos | criador de corpos, penteados | gerador próprio |
 | Criaturas | 22 anatomias, com juntas e animações | guia próprio |
 
 ## Falta, em ordem de ganho
 
-### 1. Acessórios do parceiro
-- Coleira, laço, peitoral, capa, sela, enfeite de chifre e de cauda.
-- O encaixe sai das 22 anatomias, então uma peça serve em muitas criaturas.
-- A sela é a parte mais delicada: precisa casar com a pose de montar.
+### 1. Acessórios do parceiro (base feita)
+- Falta: enfeite de chifre, conferência no jogo e casar a sela com a pose de montar.
+- Os defeitos conhecidos estão na seção 6 do manual.
 
-### 2. Cavernas e ruínas
-São três cavernas, incursões e vários mapas fechados.
-- **Peças de montar:** chão, parede, canto, teto, escada, ponte e abismo.
-- **Peças de jogo:** porta, grade, alavanca, placa de pressão, tocha, altar, totem, selo, cristal de eco.
-- Mesma medida de 2 m das paredes, para tudo encaixar.
+### 2. Cavernas e ruínas (base feita)
+- Falta: conferência no jogo, colisão e chama com movimento.
+- Os defeitos conhecidos estão na seção 5 do manual.
 
-### 3. Efeitos de golpe
-Hoje são 12 imagens de efeito para nove elementos.
-- **Formas:** projétil, rastro, impacto, escudo, cura, explosão, aviso no chão.
-- **Mapa:** centro, borda, rastro e faísca. Cada elemento troca cor e desenho.
-- No chão, vermelho continua reservado para perigo.
+### 3. Efeitos de golpe (base feita)
+- Falta: ligar aos golpes do jogo, som e conferência na câmera do jogo.
+- Os defeitos conhecidos estão na seção 5 do manual.
 
-### 4. Fazenda e ninhos
-- **Ninhos:** de galho, pedra, folha, concha e nuvem.
-- **Fazenda:** comedouro, bebedouro, casinha, cama, brinquedo, cercado, placa com nome.
+### 4. Fazenda e ninhos (base feita)
+- Falta: conferência no jogo, colisão, água com movimento e o nome escrito na placa.
+- Os defeitos conhecidos estão na seção 5 do manual.
 
 ### 5. Marcos, letreiros e portais
 - Estátua com base trocável, monumento, portal entre mapas, letreiro de loja, totem de viagem, mapa de parede.

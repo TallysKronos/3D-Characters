@@ -1,0 +1,27 @@
+"""Exemplos dos acessorios do parceiro. Cada linha recebe a criatura e veste qualquer uma: copie, troque nome, cores, formas e desenhos."""
+from parceiro import *
+from receitas_itens import P, S, B, Fx, Rp, J
+semeia = lambda nome, c, sz=.03, n=7, m=5, t=4: lambda p: [p.simb(nome, (i+.5+(j % 2)*.5)/n, (j+.5)/m, sz, c, t) for j in range(m) for i in range(-1, n)]      # o mesmo desenho espalhado no pano
+xadrez = lambda c, n=10, m=7: lambda p: [p.forma([(i/n, j/m), ((i+1)/n, j/m), ((i+1)/n, (j+1)/m), (i/n, (j+1)/m)], c, 0) for j in range(m) for i in range(n) if (i+j) % 2]
+costura = lambda c='creme', n=22: lambda p: [p.traco([((i+.2)/n, y), ((i+.7)/n, y)], c, 6) for y in (.16, .84) for i in range(n)]
+flor = lambda c, r=.035, miolo='ouro': lambda o: ([o.lamina_((0, 0, 0), (np.cos(a), -.3, np.sin(a)), r*1.5, r*1.2, c, forma='petala') for a in np.radians(np.arange(5)*72+90)], o.bola((0, -.012, 0), r*.42, miolo))
+def todas():
+    return [
+    lambda b: parceiro('passeio', '#e5484d #b02f3a #ffe08a #fbb22c', b, coleira='fita', pingente='guizo', cauda='laco', pinta=J(P('faixa', Rp('pata', .5, .022, 'creme', 12)))),
+    lambda b: parceiro('explorador', '#3f9a6a #7a4f38 #ffd166 #fbb22c', b, coleira='lenco', dorso='alforje', pinta=J(P('pano', xadrez('#2f7a52', 12, 8), B(.90, 'creme', 'reto')), P('aba', lambda p: p.fundo('#a8703f'), S('seta', .5, .62, .13, 'creme')), P('faixa', lambda p: p.fundo('couro'), costura())),
+        enfeita=lambda o: o.em('flanco', lambda q: (q.tubo([(-.085, .0, .095), (.085, .0, .095)], .026, 8, cor='#e5703a'), [q.anel((x, 0, .095), .030, .008, 'couro', (1, 0, 0)) for x in (-.045, .045)]))),
+    lambda b: parceiro('cavaleiro', '#2f5fb8 #f4efe4 #ff5a5a #fbb22c', b, peitoral='placa', dorso='sela-alta', orelha='argola', pinta=J(P('placa', lambda p: p.fundo('prata'), S('coroa', .5, .42, .16, 'ouro')), P('pano', lambda p: p.fundo('a'), B(.80, 'd', 'dente', 9, .14)), P('assento', lambda p: p.fundo('#7a3040')), P('aba', lambda p: p.fundo('#7a3040'), S('losango', .5, .5, .16, 'd')), P('faixa', costura('d')))),
+    lambda b: parceiro('viagem', '#c9824a #8a5232 #7fd0c0 #e9c27a', b, coleira='corda', dorso='sela', cauda='argola', pinta=J(P('pano', lambda p: p.fundo('#4fa89a'), B(.72, 'creme', 'dente', 8, .12), B(.84, '#e5703a', 'dente', 8, .12)), P('assento', lambda p: p.fundo('b')), P('aba', S('sol', .5, .5, .15, 'd')), P('faixa', lambda p: p.fundo('b'), costura())),
+        enfeita=lambda o: o.em('coleira', lambda q: [q.lamina_((x, -.01, -.02), (x*6, 0, -1), .11, .05, c, forma='pena') for x, c in ((-.035, '#e5703a'), (0, 'creme'), (.035, '#4fa89a'))])),
+    lambda b: parceiro('realeza', '#7a2f8f #4f1d66 #ff5a7a #fbb22c', b, coleira='elos', pingente='gema', dorso='capa-longa', cabeca='coroa', pinta=J(P('pano', semeia('coroa', '#a04fb8', .028, 7, 5, 0), B(.84, 'creme', 'onda', 12, .05), lambda p: p.repete('gota', .93, .014, 'noite', 14, 0)), P('faixa', lambda p: p.fundo('d'), Rp('losango', .55, .016, 'c', 16))),
+        enfeita=lambda o: o.em('testa', lambda q: q.gema((0, -.005, .012), .019, 'c', (0, -1, 0), .7))),
+    lambda b: parceiro('primavera', '#ff9ec0 #fff0f5 #ffd35a #fbb22c', b, laco='flor', cabeca='flores', dorso='manta', cauda='laco', pinta=J(P('pano', lambda p: p.fundo('#9fdc8a'), semeia('coracao', 'creme', .025, 8, 5, 0), B(.84, 'a', 'arco', 9, .10)), P('faixa', lambda p: p.fundo('#5fae4a'))),
+        enfeita=lambda o: o.em('flanco', flor('a', .026))),
+    lambda b: parceiro('noite-de-neve', '#d8404a #f7f4ee #7fd0f0 #fbb22c', b, coleira='gola', pingente='guizo', dorso='capa-curta', cauda='guizos', pinta=J(P('pano', semeia('brilho', 'creme', .030, 7, 5, 0), B(.82, 'creme', 'onda', 10, .07)), P('faixa', lambda p: p.fundo('creme')))),
+    lambda b: parceiro('aniversario', '#ffb02e #ff5a8a #4fc0f0 #8a5fe0', b, laco='duplo', cabeca='chapeu', cauda='guizos', pinta=J(P('pano', lambda p: [p.faixa(y, y+.13, c, 4) for y, c in ((.10, '#ff5a8a'), (.40, '#4fc0f0'), (.70, '#8a5fe0'))]), P('laco', semeia('disco', 'creme', .035, 7, 4, 0)))),
+    lambda b: parceiro('trovao', '#3b2d6b #2a2150 #f7d038 #c3c6d4', b, coleira='espinhos', peitoral='tiras', orelha='argola', cauda='argola', pinta=J(P('faixa', lambda p: p.repete('raio', .5, .020, 'c', 14, 3)))),
+    lambda b: parceiro('luar', '#40356f #2a2150 #ffe08a #c3c6d4', b, dorso='capa-longa', coleira='fita', pingente='estrela', orelha='guizo', pinta=J(P('pano', B(.80, '#6a5aa8', 'onda', 8, .06), S('lua', .5, .50, .13, 'c'), *[S('brilho', x, y, .035, 'creme', 3) for x, y in ((.15, .30), (.28, .62), (.72, .62), (.85, .30), (.33, .22), (.67, .22))]), P('faixa', Rp('brilho', .5, .020, 'c', 12)))),
+    lambda b: parceiro('mare', '#2f86d6 #1c3f86 #ffb9a0 #7fe3e0', b, coleira='lenco', dorso='manta', cauda='argola', pinta=J(P('pano', B(.45, 'd', 'onda', 7, .10), lambda p: p.beira(.62, 'b', 'onda', 7, .10, fase=.5)), P('faixa', lambda p: p.fundo('b'), lambda p: p.repete('gota', .5, .018, 'd', 14, 3))),
+        enfeita=lambda o: o.em('flanco', lambda q: q.leque((0, 0, -.03), [-60, -30, 0, 30, 60], .07, .035, 'c creme', forma='petala'))),
+    lambda b: parceiro('curandeiro', '#f7f4ee #57b8a0 #ff6a7a #57b8a0', b, coleira='fita', pingente='medalha', dorso='alforje', orelha='faixa', pinta=J(P('pano', lambda p: p.fundo('b'), B(.84, 'creme', 'reto')), P('aba', S('cruz', .5, .62, .12, 'c')), P('medalha', lambda p: p.fundo('creme'), S('coracao', .5, .52, .28, 'c')), P('faixa', lambda p: p.fundo('b'), Rp('cruz', .5, .018, 'creme', 12)))),
+    ]

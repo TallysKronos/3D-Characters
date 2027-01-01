@@ -1,4 +1,4 @@
-# Bases neutras: armas, armaduras, roupa, objetos, itens, cenário, natureza e coleta
+# Bases neutras: armas, armaduras, roupa, objetos, itens, cenário, natureza, coleta, cavernas, ruínas, fazenda e ninhos
 
 A mesma ideia dos ovos: uma forma lisa, uma folha de pintura com **lugares fixos** e encaixes para enfeite. A pintura continua valendo quando a forma muda.
 
@@ -13,10 +13,17 @@ A mesma ideia dos ovos: uma forma lisa, uma folha de pintura com **lugares fixos
 | `cenario.py` | Parede, estrutura, bancada, treino e cena |
 | `natureza.py` | Árvore, planta, rocha e mar |
 | `coleta.py` | Veio, peixe, prato, relíquia e apetrecho, com ícone |
+| `masmorra.py` | Cavernas e ruínas: gruta, ruína e mecanismo, em quadras de 2 m |
+| `fazenda.py` | Fazenda e ninhos: ninho, casinha, trato e cercado, 45 formas |
+| `efeito.py` | Efeitos de golpe: 22 formas de golpe e 6 avisos no chão, lisas e paradas |
+| `fluido.py` | Os mesmos efeitos na versão final, em movimento: malha para o jogo, folhas e vídeos |
+| `godot/` | `efeito.gd` e `efeito.gdshader` tocam os efeitos no Godot; `prova.gd` grava os vídeos |
 | `lista.py` | Formas, áreas e encaixes de cada base, sem abrir o código: `python lista.py espada camisa` |
 | `preparar.py` | Uma vez por computador: faz os dados dos três corpos, para roupa e armadura |
 | `neutras.py` | Foto das formas lisas: `python neutras.py natureza` |
 | `confere.py` | Acha receita quebrada sem parar nas outras: `python confere.py natureza` |
+| `parceiro.py` | Acessórios do parceiro: coleira, pingente, laço, peitoral, dorso, orelha, cabeça e cauda, em qualquer criatura |
+| `criatura.py` | Mede o corpo da criatura: pescoço, tronco, orelha, cauda e topo da cabeça |
 | `armadura.py` | As cinco peças, nos três corpos, com uma folha só |
 | `vestuario.py` | Roupa do treinador: chapéu, rosto, costas, camisa, parte de baixo e pés, nos três corpos |
 | `rapido.py` | Deixa a abertura do corpo cerca de 3 vezes mais rápida, com o mesmo resultado |
@@ -28,7 +35,7 @@ A mesma ideia dos ovos: uma forma lisa, uma folha de pintura com **lugares fixos
 ## Criar uma peça
 
 1. Copie a receita mais parecida, troque nome, cores e formas.
-2. `python gera.py armas`, `objetos`, `itens`, `cenario`, `natureza` ou `coleta` (de 10 a 30 segundos para o grupo inteiro; um filtro no fim mostra só algumas). Um grupo de cada vez.
+2. `python gera.py armas`, `objetos`, `itens`, `cenario`, `natureza`, `coleta`, `masmorra` ou `fazenda` (de 10 a 50 segundos para o grupo inteiro; um filtro no fim mostra só algumas). Um grupo de cada vez.
 3. `python armadura.py nome` (cerca de 1 minuto nos três corpos; `corpo=masculino rapido` só mostra a foto).
 4. `python vestuario.py nome` faz o mesmo para a roupa, e `python vestuario.py neutras chapeu` mostra as formas lisas.
 5. `python veste_prova.py nome corpo saida.glb` junta personagem e roupa (ou armadura) num arquivo com as animações.
@@ -80,6 +87,14 @@ Cores da receita: `a` principal, `b` segunda, `c` detalhe, `d` metal. Fixas: our
 | Prato | tigela, prato, assado, peixe, torta, panela, frigideira, caneca, tacinha, marmita |
 | Relíquia | vaso, tabuleta, mascara, disco, estatueta (inteira ou quebrada), fossil, pegada |
 | Apetrecho | vara, boia, isca, rede, balde, cesto, sonda, pincel, escova, mamadeira, cobertor, faca, colher |
+| Gruta | parede, canto, quina, boca, chao, rampa, teto, coluna, ponte, abismo, abismo-canto, abismo-quina |
+| Ruína | parede, nicho, arco, caida, canto, coluna, coluna-caida, chao, chao-quebrado, teto, escada, bloco, ponte, ponte-quebrada, ponte-corda, abismo |
+| Mecanismo | porta, grade, alavanca, placa, tocha, braseiro, altar, totem, selo, pedestal, cristal · estado: -acionada, -apertada, -apagado(a), -partido |
+| Ninho | galho, palha, pedra, folha, flor, concha, nuvem, cristal, toco, suspenso |
+| Casinha | chale, redonda, cogumelo, abobora, toca, tenda, tronco |
+| Trato | comedouro, bebedouro, cocho, manjedoura, fardo, almofada, cesto, cama, bola, corda, arranhador, argola, tunel, gangorra, plaquinha, plaquinha-ovo · estado: -cheio |
+| Cercado | estaca, tora, vime, pedra, sebe, corda, portao, portao-aberto, poste |
+| Parceiro | coleira: fita, corda, elos, gola, lenco, espinhos · pingente: guizo, medalha, gema, estrela · laco: simples, duplo, flor · peitoral: tiras, placa · dorso: capa-curta, capa-longa, manta, sela, sela-alta, alforje · orelha: argola, faixa, guizo · cabeca: flores, chapeu, coroa · cauda: argola, laco, guizos |
 | Armadura | ombro: redondo, pontudo, duplo, quadrado · peito: quilha, liso, curto, musculo · saia: abas, longa, curta · elmo: liso, vinco · capa |
 
 `pipa` é só o nome do contorno clássico de escudo, não um tema.
@@ -124,6 +139,33 @@ Chefe, traje de criatura e peça de silhueta única continuam feitos à mão em 
 - Armas usam o `../armas/saida/encaixe.json` de sempre. Ferramenta nasce com o pé do cabo na origem, como a picareta e o machado do jogo.
 - O símbolo já desconta o quanto a folha estica (`ESTICA`). Área nova precisa desse número.
 - A capa segue só as costas. Presa também aos lados da saia, ela abre como tenda ao escalar.
+
+## Cavernas e ruínas
+
+- `familia(gruta, 'nome', cores, pintura, enfeites, formas)` faz o conjunto inteiro com uma linha.
+- Temas prontos: raízes, safira, eco, catacumba e sol. `python receitas_masmorra.py` monta uma sala de cada, em `_prova/masmorra_<tema>.jpg`.
+- Como encaixar e defeitos conhecidos: seção 5 do [manual](MANUAL_PARA_IA.md).
+
+## Fazenda e ninhos
+
+- Temas prontos: pomar, bosque, lagoa, neve e luar. `python receitas_fazenda.py` monta uma fazendinha de cada, em `_prova/fazenda_<tema>.jpg`.
+- `tratos(...)` e `cercas(...)` fazem a linha inteira de um tema com uma chamada.
+- Como encaixar e defeitos conhecidos: seção 5 do [manual](MANUAL_PARA_IA.md).
+
+## Efeitos de golpe
+
+- `python fluido.py` grava em `saida/efeito` um `.glb` por forma, uma folha por elemento e `efeitos.json`.
+- `python fluido.py video` grava também `_prova/efeitos_elementos.mp4` e `_prova/efeitos_formas.mp4`. Precisa do ffmpeg e do Godot 4, com o caminho dele em `GODOT`.
+- A mesma malha serve aos nove elementos. Elemento novo é uma entrada em `receitas_efeito.py`.
+- Como usar e defeitos conhecidos: seção 5 do [manual](MANUAL_PARA_IA.md).
+
+## Acessórios do parceiro
+
+- A receita recebe a criatura e se ajusta ao corpo dela: `lambda b: parceiro('passeio', cores, b, coleira='fita', pingente='guizo')`.
+- `python parceiro.py de=parceiro` faz os 12 exemplos em 6 criaturas (cerca de 40 segundos). `em=dober,rabbito` escolhe as criaturas e `rapido` só faz a foto.
+- Cada peça sai sozinha em `saida/parceiro/<criatura>/`, presa a um osso só: `extras.osso`. A pasta não vai para o git.
+- Peça que o corpo não aceita fica de fora, sem erro, e o motivo entra em `o.faltou`.
+- Passo a passo e defeitos conhecidos: seção 6 do [manual](MANUAL_PARA_IA.md).
 
 ## Roupa do treinador
 

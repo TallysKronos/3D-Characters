@@ -1,6 +1,6 @@
 # Manual das bases neutras, para qualquer IA
 
-Para Claude, GPT ou outro agente com acesso a terminal. Com este arquivo você cria ou customiza roupas, armaduras, armas, objetos, itens, cenário, natureza e comida no estilo do jogo, sem modelar do zero e sem conhecer a conversa que deu origem às bases.
+Para Claude, GPT ou outro agente com acesso a terminal. Com este arquivo você cria ou customiza roupas, armaduras, armas, objetos, itens, cenário, natureza, comida, acessórios do parceiro, cavernas, ruínas, efeitos de golpe, fazenda e ninhos no estilo do jogo, sem modelar do zero e sem conhecer a conversa que deu origem às bases.
 
 ## 1. A ideia
 
@@ -26,7 +26,7 @@ Só para **roupa e armadura**, gere também os dados dos três corpos (não vão
 python preparar.py
 ```
 
-Armas, objetos, itens, cenário, natureza e coleta não precisam disso.
+Armas, objetos, itens, cenário, natureza, coleta, masmorra e fazenda não precisam disso.
 
 ## 3. O caminho, sempre o mesmo
 
@@ -51,8 +51,17 @@ Não leia `kit.py`, `vestuario.py` ou as receitas inteiras antes de começar. `l
 | Casa, cerca, bancada, treino, feira, praça | `parede` `estrutura` `bancada` `treino` `cena` | `gera.py` |
 | Árvore, flor, pedra, coral | `arvore` `planta` `rocha` `mar` | `gera.py` |
 | Minério, peixe, prato, relíquia, apetrecho | `veio` `peixe` `prato` `reliquia` `apetrecho` | `gera.py` |
+| Caverna: parede, canto, chão, teto, rampa, ponte, abismo | `gruta` | `gera.py` |
+| Ruína: parede, arco, coluna, escada, ponte, abismo | `ruina` | `gera.py` |
+| Porta, grade, alavanca, placa de pressão, tocha, altar, totem, selo, cristal | `mecanismo` | `gera.py` |
+| Ninho de criatura | `ninho` | `gera.py` |
+| Casinha de criatura | `casinha` | `gera.py` |
+| Comedouro, bebedouro, cama, brinquedo, placa com nome | `trato` | `gera.py` |
+| Cerca e portão da fazenda | `cercado` | `gera.py` |
+| Projétil, corte, impacto, explosão, escudo, cura, aviso no chão | `golpe` `aviso` | `fluido.py` |
 | Chapéu, máscara, capa, mochila, camisa, calça, saia, sapato | `roupa` | `vestuario.py` |
 | Conjunto de armadura | `armadura` | `armadura.py` |
+| Coleira, laço, peitoral, capa, sela, alforje ou enfeite de criatura | `parceiro` | `parceiro.py` |
 | Chefe, traje de criatura, silhueta única | nenhuma: é trabalho à mão | `../armas`, `../armaduras` |
 
 As fotos das formas lisas estão em `_prova/*_neutras.jpg` e os mapas em `mapas/`.
@@ -101,6 +110,135 @@ for f in todas():
     o = f(); o.icone(256, arq=f'saida/icones/{o.nome}.png')
 ```
 
+**Cavernas e ruínas.** `familia(base, nome, cores, pinta, enfeita, formas)` faz o conjunto inteiro com uma pintura só. Crie `receitas_minha_masmorra.py`:
+
+```python
+# arquivo: receitas_minha_masmorra.py
+from receitas_masmorra import *
+
+GELO = J(P('parede', *camada((.34, '#9cc4e4'), (.66, '#7fa9d4')), fendas('#5b83b0', 8, 4)),
+         P('chao', manchas('#ffffff', 12, .05)), P('topo', manchas('#ffffff', 10, .06)))
+
+def todas():
+    return [
+        *familia(gruta, 'gelo', '#b9dcf2 #5b83b0 #e8fbff #ffffff', GELO,
+                 {'parede-2': cristais((.5, 0, .7, .12, .3))}, [*GRUTA, 'parede-2', 'chao-2']),
+        *familia(mecanismo, 'mec-gelo', '#b9dcf2 #5b83b0 #ffe08a #8d8a96', MLUA, {}, ['porta', 'selo', 'cristal']),
+    ]
+```
+
+```bash
+python lista.py gruta ruina mecanismo      # formas e áreas
+python confere.py minha_masmorra           # acha receita quebrada
+python gera.py minha_masmorra              # grava os .glb, os mapas e a foto
+python neutras.py masmorra                 # as formas lisas
+python receitas_masmorra.py eco            # a sala montada de um tema pronto
+```
+
+- **Três famílias:** `gruta` é rocha natural, `ruina` é pedra construída e `mecanismo` são as peças de jogo. Porta e grade cabem no `arco` da ruína e na `boca` da gruta.
+- **Medidas:** quadra de 2 m, parede de 2,6 m, piso de 12 cm. A origem é o meio da quadra, no chão. A escada e a rampa sobem meio andar (1,3 m).
+- **Onde pôr:** parede e abismo ficam na beirada da quadra, virados para −y; gire de 90 em 90 graus. `canto` faz a sala virar para dentro e `quina` faz a rocha sair; cada um cobre duas beiradas. O `teto` vai na altura 2,6. Peça de jogo sobre o piso vai na altura 0,12.
+- **Variar a rocha:** número no fim da forma (`parede-2`) muda o amassado. As pontas são sempre iguais, então qualquer uma emenda em qualquer outra.
+- **Desenho que fecha na emenda:** na área `parede`, use um número par de repetições. `camada` já faz isso.
+- **Enfeite na rocha:** `rente(o, x, z)` devolve o ponto na frente da parede. `raizes`, `cristais`, `escora`, `trilho`, `lascas` e `cogumelos` já vêm prontos.
+- **Dois estados:** alavanca, placa, tocha, braseiro e cristal têm a segunda forma (`-acionada`, `-apertada`, `-apagada`, `-partido`). Troque o modelo no jogo.
+- **Nome é arquivo:** use um começo diferente para cada família (`mec-lua`, `ruina-sol`), senão um conjunto grava por cima do outro.
+
+Defeitos conhecidos, ainda sem conserto:
+
+- A beirada do abismo da gruta avança até 30 cm sobre o piso vizinho e parece uma moldura.
+- No encontro de dois abismos retos, as beiradas se cruzam. Use `abismo-canto` ou `abismo-quina`.
+- As peças da gruta são abertas por baixo: só aparece com a câmera abaixo do piso.
+- Nas pedrinhas da alavanca e nos degraus da escada, o desenho de tijolo fica miúdo.
+- A chama é um cone parado. Movimento e luz são do jogo.
+- Não conferido no jogo, e sem colisão.
+
+**Fazenda e ninhos.** `tratos` e `cercas` fazem a linha inteira de um tema; ninho e casinha ganham uma receita cada. Crie `receitas_minha_fazenda.py`:
+
+```python
+# arquivo: receitas_minha_fazenda.py
+from receitas_fazenda import *
+
+def todas():
+    return [
+        um(ninho, 'outono-galho', '#8a5a36 #6b4226 #e08a3c #b98550', 'galho', P('cama', F('#f0b45a'), tufos('#d97a2e', 40, .05))),
+        um(casinha, 'outono-redonda', '#f6e3c0 #c96a2e #ffd35a #7a4a2c', 'redonda',
+           J(P('telhado', B(.8, '#a84f22', 'onda', 12, .08)), P('chao', palha())), emblema('folha')),
+        *tratos('outono', '#fff1dc', '#d97a2e', '#7a4a2c', 'folha', pano='#c9552e', formas=['comedouro-cheio', 'cesto', 'plaquinha']),
+        *cercas('outono', '#c98f55', '#d97a2e', '#ffd35a', '#7a4a2c', ['estaca', 'portao', 'poste'], P('frente', casca('#7a4a2c', 24, 3))),
+    ]
+```
+
+```bash
+python lista.py ninho casinha trato cercado   # formas, áreas e encaixes
+python confere.py minha_fazenda               # acha receita quebrada
+python gera.py minha_fazenda                  # grava os .glb, os mapas e a foto
+python neutras.py fazenda                     # as formas lisas
+python receitas_fazenda.py lagoa              # a fazendinha montada de um tema pronto
+```
+
+- **Quatro famílias:** `ninho`, `casinha`, `trato` (comida, água, descanso, brinquedo e placa) e `cercado`.
+- **Medidas:** ninho de cerca de 2 m; o `suspenso` tem 1,5 m. Porta de cerca de 1,5 m de altura e 1 m de largura. Lance de cerca de 2 m, com 1 m de altura. Arco do portão de 2,3 m.
+- **Ovo:** ponha no encaixe `o.E['ovo']`, que já está na altura da cama.
+- **Cercado:** a origem é o meio do lance, e cada lance traz só o poste da esquerda. Feche o último com a forma `poste`, 1 m à direita do meio dele. Para virar, gire 90 graus.
+- **Nome do parceiro:** `plaquinha` e `plaquinha-ovo` saem sem nome. O texto é do jogo, na frente de `o.E['nome']`.
+- **Dois estados:** comedouro, bebedouro e cocho têm a forma `-cheio`; o portão tem a forma `-aberto`. Troque o modelo no jogo.
+- **Cores de `tratos`:** louça ou tecido claro, segunda cor, madeira e símbolo. `agua`, `racao` e `pano` trocam o resto.
+- **Área dividida:** na `cama`, a cabeceira e a beirada usam a mesma área `frente`. Desenho ali aparece nas duas e estica; figura na cabeceira vai como relevo. No comedouro, a área `corpo` começa por dentro: a borda fica perto de .5 e o pé, perto de .9.
+
+Defeitos conhecidos, ainda sem conserto:
+
+- Os tufos no alto da `toca` são finos e parecem riscos de longe; no tema de neve, quase somem.
+- As raízes do `toco` terminam em ponta.
+- Os gomos da `abobora` são rasos: quem os mostra é a pintura.
+- Na cerca de `pedra`, as pedras parecem bolas em fileira.
+- As peças são abertas por baixo.
+- A água é parada. Movimento e som são do jogo.
+- Não conferido no jogo, e sem colisão.
+
+**Efeitos de golpe.** O efeito final é fluido, nunca um bloco duro. A malha dá o caminho; o sombreador faz o miolo correr, a beira rasgar e a fumaça ferver. Forma e elemento são separados: toda forma aceita todo elemento.
+
+```bash
+python lista.py golpe aviso                # formas e áreas
+python efeito.py                           # as formas lisas e paradas
+python fluido.py                           # grava tudo em saida/efeito
+python fluido.py video                     # e os vídeos (ffmpeg, e GODOT=caminho do Godot 4)
+```
+
+Elemento novo é uma entrada no dicionário de `todas()`, em `receitas_efeito.py`:
+
+```python
+    lava=dict(cores='#fff0b0 #ff5a1f #ffb02e #4a1410', faisca='chama', golpes=['bola', 'explosao', 'racha'],
+        jeito=jeito(.6, .6, .5, .98, 1.5, .4),
+        pinta=junto(fios('borda', ('#d83a10', 6, .12), ('#ff9a2e', 7, .05)), fios('centro', ('#ffe08a', 7, .08)), fios('rastro', ('#5a1a12', 8, .10)))),
+```
+
+- **cores:** claro, cor, detalhe e fundo. **faisca:** um símbolo pronto ou uma lista de pontos. **golpes:** a sequência sugerida, do que voa ao que fica.
+- **jeito:** pressa do miolo, balanço, beira desfiada, opacidade, brilho e largura do miolo claro. Água balança pouco; sombra, muito; gelo quase não se mexe.
+- **Pintura:** `centro`, `borda` e `rastro` correm sem parar. Desenhe riscos compridos (`fios`), sem moldura nem figura grande.
+
+No Godot, ponha o conteúdo de `saida/efeito` com `efeito.gd` e `efeito.gdshader` na pasta `res://efeitos/`:
+
+```gdscript
+const Efeito := preload("res://efeitos/efeito.gd")
+add_child(Efeito.novo("explosao", "fogo"))          # toca uma vez e some
+var bola := Efeito.novo("bola", "agua", -1.0)       # fica no ar até chamar bola.acaba()
+var aviso := Efeito.novo("circulo", "fogo", 1.8)    # enche em 1,8 s
+aviso.scale *= 3.0                                  # 3 m de raio
+```
+
+- **Aviso no chão:** a beira branca é o alcance exato: 1 m de raio, ou 1 × 3 m na `linha`. O enchimento é o relógio. Vermelho é sempre perigo; no `abrigo`, verde-água é sempre proteção. O elemento só tinge o fundo.
+- **Ligar ao relógio do servidor:** ponha `solto = false` e chame `mostra(t)`, com `t` de 0 a 1.
+
+Defeitos conhecidos, ainda sem conserto:
+
+- A `explosao` cobre a criatura no auge. Use a escala menor ou ponha o efeito atrás do alvo.
+- `trio` e `arranque` ficam finos vistos de lado.
+- A `espiral` parece cortada reta onde a fita vira de lado para a câmera.
+- `explosao` é a mais pesada: 4.702 triângulos.
+- Fora do Godot, o `.glb` abre parado e sem a pintura: o movimento é do sombreador.
+- Não conferido no jogo, e sem som.
+
 ## 6. Roupa
 
 Toda peça é opcional. Cada uma sai num arquivo próprio, para o jogador misturar. Crie `receitas_minhas_roupas.py`:
@@ -148,6 +286,47 @@ def todas():
         pinta=lambda o: (o.pinta('couraca', lambda p: (p.beira(.60, 'b', 'dente', 9, .14), p.simb('brilho', .5, .36, .05, 'c'))), o.pinta('aba', lambda p: p.beira(.65, 'c', 'dente', 3, .2))),
         enfeita=lambda o: o.em('lado', lambda q: q.chifre((0, 0, 0), (-1, 0, .6), .14, .024, 'c')))]
 ```
+
+**Acessórios do parceiro.** A receita recebe a criatura (`b`) e se ajusta ao corpo dela. Crie `receitas_meus_parceiros.py`:
+
+```python
+# arquivo: receitas_meus_parceiros.py
+from parceiro import *
+
+def todas():
+    return [
+        lambda b: parceiro('jardim', '#6fbf5a #3f7a3a #ffd35a #fbb22c', b, coleira='lenco', pingente='guizo', dorso='manta', cabeca='flores',
+            pinta=lambda o: o.pinta('pano', lambda p: (p.fundo('a'), p.beira(.82, 'creme', 'arco', 9, .1), p.simb('folha', .5, .45, .10, 'c'))),
+            enfeita=lambda o: o.em('flanco', lambda q: q.gema((0, 0, 0), .025, 'c', (0, -1, 0)))),
+    ]
+```
+
+```bash
+python lista.py parceiro                                             # formas, áreas e encaixes
+python confere.py meus_parceiros                                     # acha receita quebrada
+python parceiro.py de=meus_parceiros em=dober,rabbito rapido         # só a foto, enquanto ajusta
+python parceiro.py de=meus_parceiros em=dober,rabbito                # grava os .glb
+python parceiro.py neutras dober,rabbito                             # as formas lisas
+```
+
+A foto sai em `_prova/<grupo>.jpg` e cada peça em `saida/parceiro/<criatura>/<nome>_<peça>.glb`.
+
+- **Criatura:** o nome do arquivo em `mascotes/` ou `mascotes/dex/`, sem `_vivo.glb`. Precisa do `.glb` com esqueleto na pasta.
+- **Encaixes de `o.em`:** `coleira pescoco peito dorso flanco testa tempora topo cauda`. `pescoco`, `flanco` e `tempora` saem nos dois lados. Meça como se o lugar tivesse 10 cm de raio, com a frente em −y; a base aumenta ou diminui. Se a criatura não tem a peça, o enfeite é pulado.
+- **A área `pano` é uma só** para capa, manta, lenço, gola e chapéu. Usou dois deles? O desenho aparece nos dois. O mesmo vale para `faixa`.
+- **No jogo:** pendure o `.glb` no osso de `extras.osso`, sem deslocar: a origem já é a junta. A sela traz `extras.assento`, o ponto de sentar.
+- **Não leva:** sela, manta e alforje só em quem anda em quatro patas; orelha, só em quem tem osso de orelha; o resto depende de o corpo ter pescoço ou cauda.
+
+Defeitos conhecidos, ainda sem conserto:
+
+- A cauda atravessa a capa em quem anda em pé.
+- O chapéu bate no broto do `graofo` e do `girafulo`.
+- As faixas de orelha do `rabbito` se encostam e parecem uma só.
+- A sela disputa lugar com a vela do `029_lacertubo` e com os enfeites do `129_lupisco`. A coleira do `129_lupisco` quase some no pelo e no lenço dele.
+- Capa, manta e lenço são rígidos: não balançam e descolam um pouco quando o corpo deita.
+- `060_brotim`, `276_corolho` e `309_grifim` só aceitam cabeça e cauda, porque a medida não achou pescoço. No `309_grifim` pode ser falha da medida.
+- Em pescoço achatado, como o do `305_gravurso_crianca`, o desenho da coleira estica dos lados.
+- Não conferido no jogo, nem com o treinador montado.
 
 ## 7. Cores, pincéis e enfeites
 
@@ -254,7 +433,7 @@ Só diga que viu em movimento, ou no jogo, se viu mesmo.
 - Chão em z = 0. Arma tem a origem na pega; ferramenta, no pé do cabo. Parede, cerca, piso e telhado têm 2 m e se emendam.
 - Roupa e armadura usam o mesmo esqueleto do personagem. Esconda as partes de `extras.esconde` e ligue a malha ao esqueleto dele.
 - O modelo **não** traz colisão, vento nem partícula. Isso é feito no jogo.
-- `saida/roupa` e `saida/armadura` não vão para o git, por causa do tamanho. Saem iguais com `python vestuario.py` e `python armadura.py`.
+- `saida/roupa`, `saida/armadura` e `saida/parceiro` não vão para o git, por causa do tamanho. Saem iguais com `python vestuario.py`, `python armadura.py` e `python parceiro.py de=parceiro`.
 
 ## 13. Pedido pronto para colar em outra IA
 
