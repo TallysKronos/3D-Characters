@@ -19,6 +19,8 @@ Levantamento de 01/01/2027. Vale a pena quando a peça se repete muito, muda só
 | Cavernas e ruínas | gruta, ruína e mecanismo | 44 formas, 106 exemplos em 5 temas |
 | Efeitos de golpe | golpe e aviso no chão, em movimento | 28 formas, 9 elementos |
 | Fazenda e ninhos | ninho, casinha, trato e cercado | 45 formas, 103 exemplos em 5 temas |
+| Marcos, letreiros e portais | estátua, monumento, portal, letreiro, totem e quadro | 66 formas, 77 exemplos em 5 temas |
+| Transporte | casco, assento, motor, adorno e proa | 49 formas, 75 exemplos em 5 temas |
 | Corpos e cabelos | criador de corpos, penteados | gerador próprio |
 | Criaturas | 22 anatomias, com juntas e animações | guia próprio |
 
@@ -40,11 +42,13 @@ Levantamento de 01/01/2027. Vale a pena quando a peça se repete muito, muda só
 - Falta: conferência no jogo, colisão, água com movimento e o nome escrito na placa.
 - Os defeitos conhecidos estão na seção 5 do manual.
 
-### 5. Marcos, letreiros e portais
-- Estátua com base trocável, monumento, portal entre mapas, letreiro de loja, totem de viagem, mapa de parede.
+### 5. Marcos, letreiros e portais (base feita)
+- Falta: conferência no jogo, colisão, portal e luz com movimento, o mapa de verdade nos quadros e o texto nas placas.
+- Os defeitos conhecidos estão na seção 5 do manual.
 
-### 6. Transporte
-- Barco, jangada, carroça, balão, bonde e nave, com casco, assento e enfeite separados.
+### 6. Transporte (base feita)
+- Falta: conferência no jogo, colisão, arreio, alguém sentado e o movimento de roda, vela e asa.
+- Os defeitos conhecidos estão na seção 5 do manual.
 
 ### 7. Interface
 - Moldura, botão, fita de título, selo de classe, medalha de conquista, cartão de criatura, ícone de golpe, figurinha de conversa.

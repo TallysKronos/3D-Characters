@@ -1,4 +1,4 @@
-# Bases neutras: armas, armaduras, roupa, objetos, itens, cenário, natureza, coleta, cavernas, ruínas, fazenda e ninhos
+# Bases neutras: armas, armaduras, roupa, objetos, itens, cenário, natureza, coleta, cavernas, ruínas, fazenda, ninhos, marcos, portais e transporte
 
 A mesma ideia dos ovos: uma forma lisa, uma folha de pintura com **lugares fixos** e encaixes para enfeite. A pintura continua valendo quando a forma muda.
 
@@ -15,6 +15,9 @@ A mesma ideia dos ovos: uma forma lisa, uma folha de pintura com **lugares fixos
 | `coleta.py` | Veio, peixe, prato, relíquia e apetrecho, com ícone |
 | `masmorra.py` | Cavernas e ruínas: gruta, ruína e mecanismo, em quadras de 2 m |
 | `fazenda.py` | Fazenda e ninhos: ninho, casinha, trato e cercado, 45 formas |
+| `marco.py` | Marcos, letreiros e portais: estátua, monumento, portal, letreiro, totem e quadro, 66 formas |
+| `transporte.py` | Transporte: casco, assento, motor, adorno e proa, 49 formas que se encaixam |
+| `escultura.py` | Transforma um Soulmonster em estátua de pedra, em qualquer pose, com menos triângulos |
 | `efeito.py` | Efeitos de golpe: 22 formas de golpe e 6 avisos no chão, lisas e paradas |
 | `fluido.py` | Os mesmos efeitos na versão final, em movimento: malha para o jogo, folhas e vídeos |
 | `godot/` | `efeito.gd` e `efeito.gdshader` tocam os efeitos no Godot; `prova.gd` grava os vídeos |
@@ -35,7 +38,7 @@ A mesma ideia dos ovos: uma forma lisa, uma folha de pintura com **lugares fixos
 ## Criar uma peça
 
 1. Copie a receita mais parecida, troque nome, cores e formas.
-2. `python gera.py armas`, `objetos`, `itens`, `cenario`, `natureza`, `coleta`, `masmorra` ou `fazenda` (de 10 a 50 segundos para o grupo inteiro; um filtro no fim mostra só algumas). Um grupo de cada vez.
+2. `python gera.py armas`, `objetos`, `itens`, `cenario`, `natureza`, `coleta`, `masmorra`, `fazenda`, `marco` ou `transporte` (de 10 a 50 segundos para o grupo inteiro; um filtro no fim mostra só algumas). Um grupo de cada vez.
 3. `python armadura.py nome` (cerca de 1 minuto nos três corpos; `corpo=masculino rapido` só mostra a foto).
 4. `python vestuario.py nome` faz o mesmo para a roupa, e `python vestuario.py neutras chapeu` mostra as formas lisas.
 5. `python veste_prova.py nome corpo saida.glb` junta personagem e roupa (ou armadura) num arquivo com as animações.
@@ -150,6 +153,20 @@ Chefe, traje de criatura e peça de silhueta única continuam feitos à mão em 
 
 - Temas prontos: pomar, bosque, lagoa, neve e luar. `python receitas_fazenda.py` monta uma fazendinha de cada, em `_prova/fazenda_<tema>.jpg`.
 - `tratos(...)` e `cercas(...)` fazem a linha inteira de um tema com uma chamada.
+- Como encaixar e defeitos conhecidos: seção 5 do [manual](MANUAL_PARA_IA.md).
+
+## Marcos, letreiros e portais
+
+- Temas prontos: praça, bosque, maré, gelo e astral. `python receitas_marco.py` monta uma pracinha de cada, em `_prova/marco_<tema>.jpg`.
+- A figura da estátua é sempre um Soulmonster de `mascotes/`. `python marco.py estatuas` mostra todos.
+- `placa_(...)`, `passagem(...)` e `totem(...)` fazem uma peça inteira com uma linha.
+- Como encaixar e defeitos conhecidos: seção 5 do [manual](MANUAL_PARA_IA.md).
+
+## Transporte
+
+- Temas prontos: porto, bosque, feira, gelo e astral. `python receitas_transporte.py` monta os de cada tema, em `_prova/transporte_<tema>.jpg`.
+- O casco diz onde cada peça entra, na foto (`o.E`) e no arquivo do jogo (`extras.encaixes`).
+- Roda, hélice, remo, leme e asa são arquivos à parte, com a origem no eixo.
 - Como encaixar e defeitos conhecidos: seção 5 do [manual](MANUAL_PARA_IA.md).
 
 ## Efeitos de golpe

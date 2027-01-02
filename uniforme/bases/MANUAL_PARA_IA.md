@@ -1,6 +1,6 @@
 # Manual das bases neutras, para qualquer IA
 
-Para Claude, GPT ou outro agente com acesso a terminal. Com este arquivo você cria ou customiza roupas, armaduras, armas, objetos, itens, cenário, natureza, comida, acessórios do parceiro, cavernas, ruínas, efeitos de golpe, fazenda e ninhos no estilo do jogo, sem modelar do zero e sem conhecer a conversa que deu origem às bases.
+Para Claude, GPT ou outro agente com acesso a terminal. Com este arquivo você cria ou customiza roupas, armaduras, armas, objetos, itens, cenário, natureza, comida, acessórios do parceiro, cavernas, ruínas, efeitos de golpe, fazenda, ninhos, estátuas, letreiros, portais e transportes no estilo do jogo, sem modelar do zero e sem conhecer a conversa que deu origem às bases.
 
 ## 1. A ideia
 
@@ -26,7 +26,7 @@ Só para **roupa e armadura**, gere também os dados dos três corpos (não vão
 python preparar.py
 ```
 
-Armas, objetos, itens, cenário, natureza, coleta, masmorra e fazenda não precisam disso.
+Armas, objetos, itens, cenário, natureza, coleta, masmorra, fazenda, marcos e transporte não precisam disso.
 
 ## 3. O caminho, sempre o mesmo
 
@@ -58,6 +58,17 @@ Não leia `kit.py`, `vestuario.py` ou as receitas inteiras antes de começar. `l
 | Casinha de criatura | `casinha` | `gera.py` |
 | Comedouro, bebedouro, cama, brinquedo, placa com nome | `trato` | `gera.py` |
 | Cerca e portão da fazenda | `cercado` | `gera.py` |
+| Estátua de Soulmonster, com base trocável | `estatua` | `gera.py` |
+| Obelisco, arco, círculo de pedras, relógio, sino, farol, memorial, globo | `monumento` | `gera.py` |
+| Portal entre mapas | `portal` | `gera.py` |
+| Letreiro de loja, seta, placa de rua | `letreiro` | `gera.py` |
+| Totem de viagem | `viagem` | `gera.py` |
+| Mapa na parede, no cavalete ou na mesa | `quadro` | `gera.py` |
+| Barco, canoa, jangada, carroça, carruagem, bonde, trenó, nave, cesto de balão | `casco` | `gera.py` |
+| Banco, sofá, almofada, poltrona de piloto, cestinho do parceiro | `assento` | `gera.py` |
+| Roda, hélice, remo, leme, timão, asa | `motor` | `gera.py` |
+| Vela, balão, toldo, lanterna, bandeira, boia, âncora, carga | `adorno` | `gera.py` |
+| Figura de proa com Soulmonster | `proa` | `gera.py` |
 | Projétil, corte, impacto, explosão, escudo, cura, aviso no chão | `golpe` `aviso` | `fluido.py` |
 | Chapéu, máscara, capa, mochila, camisa, calça, saia, sapato | `roupa` | `vestuario.py` |
 | Conjunto de armadura | `armadura` | `armadura.py` |
@@ -195,6 +206,103 @@ Defeitos conhecidos, ainda sem conserto:
 - As peças são abertas por baixo.
 - A água é parada. Movimento e som são do jogo.
 - Não conferido no jogo, e sem colisão.
+
+**Marcos, letreiros e portais.** Seis famílias: `estatua`, `monumento`, `portal`, `letreiro`, `viagem` (totem) e `quadro` (mapa). Crie `receitas_meus_marcos.py`:
+
+```python
+# arquivo: receitas_meus_marcos.py
+from receitas_marco import *
+
+def todas():
+    c = '#f6e3c0 #c98f55 #ffd35a #7a4a2c'                  # pedra, segunda cor, detalhe, madeira
+    return [
+        E_('quadrada', 'outono-dober', '#d9a066 #c9a27a #ffd35a #7a4a2c', 'dober', P('letra', dizeres('folha', '#fff1dc', y=(.72, .84))), ('vitoria', .6)),
+        um(monumento, 'outono-relogio', c, 'relogio', J(P('face', mostrador()), P('topo', telhas('#c9552e', '#a84320', 16)))),
+        *passagem('outono', c, 'arco', [gelo('#d2b27c', 16, 4)], redemoinho('#a8431f', '#d97a2e', '#ffc46a', simb='folha'), apagado=True),
+        placa_('outono', 'redondo', 'pao', c, '#fff1dc', '#d9913f', '#8a4f24'),
+        *totem('outono', c, 'coluna', [veia('#d2b27c')], selo('folha', '#f6e3c0', '#d97a2e', '#ffd35a'), ('#fff6d6', '#ffb93c')),
+        um(quadro, 'outono-mapa', c, 'moldura', P('mapa', mapa('#9fd0d6', '#e8b866', '#f8e7bd', '#c9702e', g=11))),
+    ]
+```
+
+```bash
+python lista.py estatua monumento portal letreiro viagem quadro   # formas, áreas e encaixes
+python confere.py meus_marcos                 # acha receita quebrada
+python gera.py meus_marcos                    # grava os .glb, os mapas e a foto
+python neutras.py marco                       # as formas lisas
+python marco.py estatuas                      # todos os Soulmonsters em pedra
+python receitas_marco.py mare                 # a pracinha montada de um tema pronto
+```
+
+- **Estátua é sempre um Soulmonster.** `E_(base, nome, cores, bicho, pintura, pose, tam)`. O bicho é qualquer um com modelo em `mascotes/`, com ou sem o número. Não invente figura: se falta o modelo, faça o Soulmonster primeiro.
+- **Cor da estátua:** a primeira cor vira quatro tons da mesma pedra. Mármore `#e9dfcb`, bronze `#d99a4a`, cobre velho `#8fb5a4`, gelo `#cfe6f5`, ouro `#e8c36a`.
+- **Base:** `redonda`, `quadrada`, `degraus`, `rocha` ou `flor`. Ela cresce quando o bicho é largo. `base-redonda` e as outras saem vazias; o topo está em `o.E['figura']`.
+- **Pose:** `('vitoria', .6)` congela a animação em 60% do tempo. Clipes: `espera andar ataque dano vitoria queda carinho`.
+- **Dois estados:** `-apagado` tira a luz do portal; `-aceso` acende o totem. Troque o modelo no jogo.
+- **Medidas:** vão do portal de cerca de 2 m por 2,8 m. Estátua de 1,6 m mais a base. Farol de 5 m.
+- **Letreiro de parede:** a parede fica em x = 0 e a placa sai para +x. Lê-se dos dois lados. `placa_(tema, forma, desenho, cores, fundo, c, c2)` faz tudo; desenhos: `frasco espada pao peixe caneca ovo martelo camisa pata` e os símbolos do kit.
+- **Texto é do jogo.** As placas saem com símbolo e riscos. Escreva na frente de `o.E['texto']` ou `o.E['nome']`.
+- **Mapa:** `mapa(...)` desenha uma terra inventada, só para mostrar a pintura; `g` muda a terra. O mapa de verdade entra com `P('mapa', cola('meu_mapa.png'))`, na proporção de 980 por 650.
+- **Quadro `redondo` e `folha`:** cortam os cantos do mapa. Use `junto=True`.
+
+Defeitos conhecidos, ainda sem conserto:
+
+- Os portais redondos (`anel`, `lua`, `nuvem`, `espelho`) são estreitos perto do chão.
+- Nas `setas`, o poste cobre parte do texto por trás, e as três placas usam a mesma pintura.
+- Estátua de Véuprumo tem cerca de 25 mil triângulos e a de Tigre, 18 mil. As outras ficam abaixo de 9 mil.
+- Cervarco, Véuprumo e Fuligato têm muita peça fina e ficam confusos de longe.
+- O redemoinho do portal é parado, e a luz do farol e do totem não ilumina. Movimento, luz e som são do jogo.
+- Os ponteiros do relógio são fixos, às quatro horas.
+- Não conferido no jogo, e sem colisão.
+
+**Transporte.** Cinco famílias: `casco`, `assento`, `motor` (o que gira, rema ou bate), `adorno` (vela, balão, toldo, luz, carga) e `proa` (um Soulmonster entalhado). Cada peça sai num arquivo; o jogo junta pelos encaixes do casco. Crie `receitas_meu_transporte.py`:
+
+```python
+# arquivo: receitas_meu_transporte.py
+from receitas_transporte import *
+
+def todas():
+    c = '#f6e3c0 #e8c48a #ffd35a #7a4a2c'                  # principal, por dentro, detalhe, madeira
+    return tema_('outono', c, {
+        'casco bote': J(lados(costado('#c9552e', '#9a3d1f', '#fff1dc', 3, .28, 8)), P('chao', tabuado('#dba86c', '#a8713f'))),
+        'casco cesto': P('cabine', trama('#e0ad62', '#c08a42')),
+        'assento tabua': P('estofo', listras('#fff1dc', 5)),
+        'motor remo': (P('pa', ponta('#fff1dc', '#c9552e')), '#a8713f #fff1dc #ffd35a #7a4a2c'),      # (pintura, cores só desta peça)
+        'adorno vela-ponta': vela_('#fff1dc', 'folha', '#c9552e', '#ffb45a', .70, .075),
+        'adorno balao': gomos(6, '#c9552e', '#ffb45a', renda(.15, '#7a4a2c', 12, .05)),
+        'proa dober': (None, '#c98f55 #7a4a2c #ffd35a #7a4a2c', dict(tam=.5)),                       # o terceiro valor são os parâmetros da base
+    })
+```
+
+```bash
+python lista.py casco assento motor adorno proa   # formas, áreas e encaixes
+python confere.py meu_transporte                  # acha receita quebrada
+python gera.py meu_transporte                     # grava os .glb, os mapas e a foto
+python neutras.py transporte                      # as formas lisas
+python transporte.py montado                      # cada casco com os encaixes ocupados
+python receitas_transporte.py porto               # os transportes montados de um tema pronto
+```
+
+- **Montar na foto:** `monta_(casco, [(peca, 'mastro'), (peca, 'assento1')], x, y, giro)` devolve a lista para `cena`.
+- **Montar no jogo:** o `.glb` do casco traz `extras.encaixes`, com `[x, y, z, giro]` já nos eixos do jogo: y para cima, frente em -z, giro em graus em torno de y. `giro` vale para remo e roda do outro lado.
+- **Encaixes:** `assento1..3 remo1 remo2 roda1..4 leme timao helice asa_direita asa_esquerda mastro balao toldo lanterna flamula ancora carga proa puxa agua`. Cada casco tem só os que usa.
+- **O que se mexe:** a origem do `motor` é o eixo. Gire a roda em x, a hélice e o timão em z e o leme em y. O remo e a asa balançam na origem.
+- **Água:** `agua` é a altura da linha da água. Ela fica logo abaixo do piso, senão a água aparece dentro do casco.
+- **Mastro, toldo e balão não cabem juntos.** Escolha um por casco.
+- **Canoa:** é estreita. Use assento com `tam=.7` e proa com `tam=.5`.
+- **Rodas:** `roda`, `roda-flor` e `roda-cheia` têm 45 cm de raio; `trilho`, para o bonde, tem 32 cm. `tam` muda o tamanho.
+- **Proa é sempre um Soulmonster**, como a estátua: `proa(nome, cores, bicho, tam=.75)`. Não invente figura.
+- **Lados:** `lados(...)` pinta os dois iguais. Para nome ou número, pinte `esquerda` e `direita` separados; nenhum sai espelhado.
+- **Balão:** `gomos(n, a, b)` leva metade dos gomos: 6 no `balao`, 4 no `balao-gota`, 3 no `balao-flor`.
+- **Onda macia:** use `renda(y, cor, n, altura)`. O `beira(..., 'onda')` fica bicudo em área esticada.
+
+Defeitos conhecidos, ainda sem conserto:
+
+- Não há arreio nem corda entre o Soulmonster e o veículo.
+- O para-brisa da nave é opaco.
+- A flâmula, a vela e o pano são parados. Vento, balanço e espuma são do jogo.
+- As tampas da frente e de trás dos cascos usam a cor `b`, sem pintura.
+- Não conferido no jogo, sem colisão e sem ninguém sentado.
 
 **Efeitos de golpe.** O efeito final é fluido, nunca um bloco duro. A malha dá o caminho; o sombreador faz o miolo correr, a beira rasgar e a fumaça ferver. Forma e elemento são separados: toda forma aceita todo elemento.
 
