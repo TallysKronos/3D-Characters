@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soulmonsters · Estudos de montaria</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1280px;background:#0b1320;color:#f8fafc;font:16px system-ui;padding:clamp(12px,3vw,44px)}header,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:9px}header{justify-content:space-between}small,a{color:#83ecd8;letter-spacing:.1em;font-weight:700}h1{font-size:clamp(25px,4vw,42px);margin:.2em 0 .6em}nav{margin:10px 0 18px}button{font:inherit;color:inherit;background:#1a2b40;padding:10px 15px;border:1px solid #364b60;border-radius:8px;cursor:pointer}button:hover{border-color:#83ecd8}button.on{color:#112031;background:#83ecd8;font-weight:700}section{display:grid;grid-template-columns:1fr 2fr;gap:14px}video,img{width:100%;display:block;border-radius:9px;background:#142535;aspect-ratio:16/9}h2{font-size:17px;color:#e4edf7}p{line-height:1.5;color:#c9d4df}footer{margin-top:16px}output{font-variant-numeric:tabular-nums;margin-left:auto;color:#ffe198}aside{margin-top:22px;border-top:1px solid #39495b} @media(max-width:700px){section{grid-template-columns:1fr}img{max-width:260px}button{font-size:14px;padding:8px}}
+.visor{overflow:hidden;border-radius:9px}.zoom video{transform:scale(1.65);cursor:zoom-out}.zoom video:fullscreen{transform:none}</style>
+<header><small>SOULMONSTERS &nbsp; / &nbsp; ESTUDO DE MOVIMENTO</small><a href="Adultos.mp4">Ver sequência completa ↗</a></header>
+<h1>Adultos e voadores</h1>
+<nav></nav>
+<section><div><h2>Pose inicial · modelos do jogo</h2><img alt="Kael ao lado da montaria"><p id="foco"></p></div>
+<div><h2>Referência gerada · MiniMax H3 no ComfyUI</h2><div class="visor"><video controls autoplay muted loop playsinline></video></div></div></section>
+<footer><button id="menos">−1 quadro</button><button id="mais">+1 quadro</button><button id="play">Pausar</button><output></output></footer>
+<aside><small>PRÉVIA DE CONCEITO · SEM ALTERAÇÕES NOS MODELOS DO JOGO</small><h2>O que observar</h2><p id="nota"></p></aside>
+<script>
+const lista=[
+['Elyndra','Antebraço · Oferecer o braço livre como banco, mantendo a espada longe das pernas do Kael.'],
+['Baluartejo','Costas · Usar a coxa como degrau e segurar nas placas dos ombros durante a corrida.'],
+['Lincereo','Dorso · Montar à frente das asas, recolher as pernas e acompanhar a impulsão.'],
+['Orquilume','Selo de vento · Manter o Kael ao lado da guardiã, com os pés apoiados fora do alcance das asas.']]
+const notas={"Elyndra":"1–2,5 s · A pose sentada na dobra do braço funciona. A espada cruza a silhueta do Kael na subida. Manter a lâmina no lado oposto e as botas afastadas dela.","Baluartejo":"0,6–2,7 s · O gigante se abaixa antes de arrancar. As placas escondem os pés. Conferir o degrau na coxa em vista lateral e afastar o Kael dos espinhos.","Lincereo":"0,7–2,4 s · O tronco baixo à frente das asas funciona. Reforçar o impulso das patas traseiras e abrir a câmera para mostrar as duas pontas das asas.","Orquilume":"1–2,5 s · A base de vento surge sob os pés e acompanha o voo. Manter distância da asa no ponto mais baixo da batida e flexionar mais os joelhos nas mudanças de altura."}
+const el=s=>document.querySelector(s),v=el('video')
+let velocidade=1
+function botao(grupo,label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;el(grupo).append(b);return b}
+const menus=lista.map(([id,txt],i)=>botao('nav',id==='Lincereo'?'Lincéreo':id,()=>{
+ menus.forEach((m,j)=>m.classList.toggle('on',j===i))
+ el('img').src=id+'.png';el('#foco').textContent=txt;el('#nota').textContent=notas[id]||txt
+ v.poster=id+'.png';v.src=id+'.mp4';v.playbackRate=velocidade;v.play().catch(()=>{})
+}))
+const taxas=[.25,.5,1].map((n,i)=>botao('footer',String(n).replace('.',',')+'×',()=>{
+ velocidade=v.playbackRate=n;taxas.forEach((b,j)=>b.classList.toggle('on',i===j))
+}))
+const passo=d=>{v.pause();v.currentTime=Math.min(Math.max(0,v.duration-1/24),Math.max(0,(Math.round(v.currentTime*24)+d)/24))}
+el('#menos').onclick=()=>passo(-1);el('#mais').onclick=()=>passo(1)
+el('#play').onclick=()=>v.paused?v.play():v.pause()
+v.onloadedmetadata=()=>v.playbackRate=velocidade
+function tick(){el('output').value='Quadro '+(1+Math.floor(v.currentTime*24))+' · '+v.currentTime.toFixed(2)+' s';el('#play').textContent=v.paused?'Reproduzir':'Pausar';requestAnimationFrame(tick)}
+const zoom=botao('footer','Ampliar',()=>{const on=el('.visor').classList.toggle('zoom');zoom.classList.toggle('on',on);zoom.textContent=on?'Ver inteiro':'Ampliar';v.controls=!on})
+v.addEventListener('click',()=>{if(!v.controls)zoom.click()})
+menus[0].click();taxas[1].click();tick()
+</script></html>
