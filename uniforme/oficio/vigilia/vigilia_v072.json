@@ -1,0 +1,26 @@
+{
+ "id": "V072",
+ "nome": "Pergaminho de retorno",
+ "nivel": 9,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v072.glb",
+ "editavel": "vigilia_v072.blend",
+ "triangulos": 1660,
+ "tamanho_m": [
+  0.228,
+  0.119,
+  0.108
+ ],
+ "base": 0.0,
+ "receita": "2× Pó de Anil · 1× Faísca Listrada · 1× Espinho de Geada",
+ "colisor_proposto": {
+  "caixa": [
+   0.228,
+   0.119,
+   0.108
+  ],
+  "base": 0.0
+ }
+}

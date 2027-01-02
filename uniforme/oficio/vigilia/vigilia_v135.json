@@ -1,0 +1,26 @@
+{
+ "id": "V135",
+ "nome": "Caldo da Serra",
+ "nivel": 17,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v135.glb",
+ "editavel": "vigilia_v135.blend",
+ "triangulos": 3328,
+ "tamanho_m": [
+  0.216,
+  0.122,
+  0.218
+ ],
+ "base": 0.0,
+ "receita": "2× Peixe de rio · 2× Tempero · 3× Erva medicinal",
+ "colisor_proposto": {
+  "caixa": [
+   0.216,
+   0.122,
+   0.218
+  ],
+  "base": 0.0
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "V356",
+ "nome": "Ponte astral",
+ "nivel": 45,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "juntas": "separado, para brilhar",
+  "guarda": "postes e cordões de luz"
+ },
+ "obs": "duas células de comprimento (2 × 4 m), piso a 0,28 m; encaixa uma na outra",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v356.glb",
+ "editavel": "vigilia_v356.blend",
+ "triangulos": 2900,
+ "tamanho_m": [
+  1.96,
+  1.061,
+  3.96
+ ],
+ "base": 0.0394,
+ "marcas": {
+  "entrada": [
+   0.0,
+   0.28,
+   -1.98
+  ],
+  "saida": [
+   0.0,
+   0.28,
+   1.98
+  ]
+ },
+ "receita": "6× Liga de obsidiana · 8× Liga de alma · 8× Fio de alma",
+ "colisor_proposto": "uma caixa de 1,96 × 3,96 m com o topo a 0,28 m e duas caixas finas nas guardas, até 1 m"
+}

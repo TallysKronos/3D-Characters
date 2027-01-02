@@ -1,0 +1,30 @@
+{
+ "id": "V095",
+ "nome": "Concha de Maré",
+ "nivel": 12,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "dobra da concha",
+ "partes": {
+  "perola": "separada, para brilhar",
+  "ilho": "argola e fios"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v095.glb",
+ "editavel": "vigilia_v095.blend",
+ "triangulos": 2566,
+ "tamanho_m": [
+  0.164,
+  0.199,
+  0.063
+ ],
+ "base": -0.1045,
+ "receita": "1× Núcleo de Água · 1× Corda · 3× Gota de Boia",
+ "colisor_proposto": {
+  "caixa": [
+   0.164,
+   0.199,
+   0.063
+  ],
+  "base": -0.1045
+ }
+}

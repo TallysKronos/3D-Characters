@@ -1,0 +1,27 @@
+{
+ "id": "V091",
+ "nome": "Lâmina Voltriz",
+ "nivel": 12,
+ "grupo": "Armas",
+ "origem": "pega",
+ "obs": "mesma malha, pega e textura da arma já aprovada em uniforme/armas; por isso o desenho difere do texto do caderno",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v091.glb",
+ "editavel": "vigilia_v091.blend",
+ "triangulos": 1356,
+ "tamanho_m": [
+  0.303,
+  0.809,
+  0.109
+ ],
+ "base": -0.129,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.68,
+   0.0
+  ]
+ },
+ "receita": "3× Lingote de ferro · 3× Faísca Listrada · 1× Núcleo de Elétrico",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

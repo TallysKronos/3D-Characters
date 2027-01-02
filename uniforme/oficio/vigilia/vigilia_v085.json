@@ -1,0 +1,30 @@
+{
+ "id": "V085",
+ "nome": "Baú reforçado",
+ "nivel": 11,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "tampa": "abre para trás no eixo x",
+  "tranca": "barra da frente, sai antes de abrir"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v085.glb",
+ "editavel": "vigilia_v085.blend",
+ "triangulos": 3372,
+ "tamanho_m": [
+  1.399,
+  0.812,
+  0.881
+ ],
+ "base": 0.0,
+ "receita": "3× Lingote de ferro · 8× Madeira · 2× Resina",
+ "colisor_proposto": {
+  "caixa": [
+   1.399,
+   0.812,
+   0.881
+  ],
+  "base": 0.0
+ }
+}

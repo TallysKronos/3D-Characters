@@ -1,0 +1,41 @@
+{
+ "id": "V268",
+ "nome": "Galeria de retratos",
+ "nivel": 34,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "quadro_1": "moldura com imagem e vidro, pode ser trocada",
+  "quadro_2": "moldura com imagem e vidro, pode ser trocada",
+  "quadro_3": "moldura com imagem e vidro, pode ser trocada",
+  "quadro_4": "moldura com imagem e vidro, pode ser trocada",
+  "quadro_5": "moldura com imagem e vidro, pode ser trocada"
+ },
+ "obs": "uma célula de largura; as imagens são paisagens de exemplo: trocar pelos retratos dos Soulmonsters do jogador",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v268.glb",
+ "editavel": "vigilia_v268.blend",
+ "triangulos": 6742,
+ "tamanho_m": [
+  2.0,
+  2.553,
+  0.46
+ ],
+ "base": 0.0,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -1.0
+  ]
+ },
+ "colisor_proposto": {
+  "caixa": [
+   2.0,
+   2.553,
+   0.46
+  ],
+  "base": 0.0
+ },
+ "receita": "2× Trama lunar · 6× Vidro lapidado · 8× Madeira densa"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "V271",
+ "nome": "Garras de aderência",
+ "nivel": 34,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro da pata",
+ "partes": {
+  "garra_1": "capa de uma unha",
+  "garra_2": "capa de uma unha",
+  "garra_3": "capa de uma unha"
+ },
+ "obs": "jogo de três capas para uma pata; repetir nas outras",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v271.glb",
+ "editavel": "vigilia_v271.blend",
+ "triangulos": 2914,
+ "tamanho_m": [
+  0.129,
+  0.055,
+  0.179
+ ],
+ "base": 0.0036,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.036,
+   0.03
+  ]
+ },
+ "colisor_proposto": {
+  "caixa": [
+   0.129,
+   0.055,
+   0.179
+  ],
+  "base": 0.0036
+ },
+ "receita": "4× Liga de alma · 4× Garra de Vento · 3× Fio de alma"
+}

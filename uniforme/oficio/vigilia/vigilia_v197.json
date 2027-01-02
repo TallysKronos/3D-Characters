@@ -1,0 +1,30 @@
+{
+ "id": "V197",
+ "nome": "Arquivo de mapas",
+ "nivel": 25,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "mapas": "rolos dos escaninhos",
+  "mapa_aberto": "mapa de cima"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v197.glb",
+ "editavel": "vigilia_v197.blend",
+ "triangulos": 9812,
+ "tamanho_m": [
+  1.99,
+  2.411,
+  0.652
+ ],
+ "base": 0.0,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -0.7
+  ]
+ },
+ "receita": "6× Madeira densa · 3× Tecido · 4× Pó de Anil",
+ "colisor_proposto": "caixa de 1,96 × 2,0 × 0,56 m"
+}

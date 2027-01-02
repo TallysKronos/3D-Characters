@@ -1,0 +1,26 @@
+{
+ "id": "V017",
+ "nome": "Corda",
+ "nivel": 3,
+ "grupo": "Produção",
+ "origem": "base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v017.glb",
+ "editavel": "vigilia_v017.blend",
+ "triangulos": 1840,
+ "tamanho_m": [
+  0.314,
+  0.078,
+  0.225
+ ],
+ "base": 0.0,
+ "receita": "4× Fibra vegetal",
+ "colisor_proposto": {
+  "caixa": [
+   0.314,
+   0.078,
+   0.225
+  ],
+  "base": 0.0
+ }
+}

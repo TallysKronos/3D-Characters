@@ -1,0 +1,26 @@
+{
+ "id": "V109",
+ "nome": "Elmo do Vigia",
+ "nivel": 14,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "cabeça",
+ "arquivo": {
+  "masculino": "vigilia_v109.glb",
+  "feminino": "vigilia_v109_feminino.glb",
+  "robusto": "vigilia_v109_robusto.glb"
+ },
+ "editavel": "vigilia_v109.blend",
+ "triangulos": {
+  "masculino": 5862,
+  "feminino": 5862,
+  "robusto": 5862
+ },
+ "esconde_do_corpo": [
+  "Cabelo"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "3× Lingote de ferro · 1× Tecido · 1× Quartzo"
+}

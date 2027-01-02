@@ -1,0 +1,37 @@
+{
+ "id": "V329",
+ "nome": "Disquete de análise de chefes",
+ "nivel": 42,
+ "grupo": "Vigília",
+ "origem": "base do módulo",
+ "partes": {
+  "chifre": "separado, para brilhar",
+  "barras": "separado, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v329.glb",
+ "editavel": "vigilia_v329.blend",
+ "triangulos": 1404,
+ "tamanho_m": [
+  0.063,
+  0.077,
+  0.063
+ ],
+ "base": 0.0,
+ "marcas": {
+  "encaixe": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "3× Liga de obsidiana · 5× Peça antiga · 4× Essência de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.063,
+   0.077,
+   0.063
+  ],
+  "base": 0.0
+ }
+}

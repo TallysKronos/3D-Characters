@@ -1,0 +1,30 @@
+{
+ "id": "V173",
+ "nome": "Pátio de treino",
+ "nivel": 22,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "boneco": "balança ao levar golpe"
+ },
+ "obs": "quatro células (4 × 4 m)",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v173.glb",
+ "editavel": "vigilia_v173.blend",
+ "triangulos": 10760,
+ "tamanho_m": [
+  3.97,
+  1.881,
+  3.97
+ ],
+ "base": 0.0,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.12,
+   0.0
+  ]
+ },
+ "receita": "4× Aço temperado · 12× Madeira densa · 4× Corda",
+ "colisor_proposto": "piso de 4 × 0,11 × 4 m, três cercas finas de 1 m, caixa no suporte de armas e cilindro raio 0,3 m no boneco"
+}

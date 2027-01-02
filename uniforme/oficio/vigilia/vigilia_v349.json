@@ -1,0 +1,28 @@
+{
+ "id": "V349",
+ "nome": "Peitoral do Véu",
+ "nivel": 44,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "tronco",
+ "arquivo": {
+  "masculino": "vigilia_v349.glb",
+  "feminino": "vigilia_v349_feminino.glb",
+  "robusto": "vigilia_v349_robusto.glb"
+ },
+ "editavel": "vigilia_v349.blend",
+ "triangulos": {
+  "masculino": 6936,
+  "feminino": 6936,
+  "robusto": 6992
+ },
+ "esconde_do_corpo": [
+  "Casaco",
+  "Punhos",
+  "Bolsa"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "7× Liga de obsidiana · 3× Trama lunar · 2× Obsidiana ancestral"
+}

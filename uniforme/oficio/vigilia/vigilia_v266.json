@@ -1,0 +1,29 @@
+{
+ "id": "V266",
+ "nome": "Chave do jardim selado",
+ "nivel": 34,
+ "grupo": "Ancestrais",
+ "origem": "centro da haste",
+ "partes": {
+  "botao": "botão de flor, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v266.glb",
+ "editavel": "vigilia_v266.blend",
+ "triangulos": 2672,
+ "tamanho_m": [
+  0.129,
+  0.272,
+  0.032
+ ],
+ "base": -0.1045,
+ "colisor_proposto": {
+  "caixa": [
+   0.129,
+   0.272,
+   0.032
+  ],
+  "base": -0.1045
+ },
+ "receita": "2× Vestígio de chefe · 2× Trama lunar · 2× Núcleo de Natureza"
+}

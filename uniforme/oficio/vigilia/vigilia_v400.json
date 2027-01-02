@@ -1,0 +1,24 @@
+{
+ "id": "V400",
+ "nome": "Laço de Kronasta",
+ "nivel": 50,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro",
+ "partes": {
+  "franja_esquerda": "balança",
+  "franja_direita": "balança",
+  "estrela": "estrela do centro"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v400.glb",
+ "editavel": "vigilia_v400.blend",
+ "triangulos": 1986,
+ "tamanho_m": [
+  0.156,
+  0.149,
+  0.029
+ ],
+ "base": -0.0711,
+ "receita": "5× Liga estelar · 6× Trama lunar · 8× Essência de alma",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

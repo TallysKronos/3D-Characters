@@ -1,0 +1,30 @@
+{
+ "id": "V230",
+ "nome": "Tônico de aterramento",
+ "nivel": 29,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "tampa": "sai para usar",
+  "montanha": "relevo da frente"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v230.glb",
+ "editavel": "vigilia_v230.blend",
+ "triangulos": 1452,
+ "tamanho_m": [
+  0.078,
+  0.143,
+  0.078
+ ],
+ "base": 0.0,
+ "receita": "2× Núcleo de Terra · 2× Essência de alma · 3× Folha de Orvalho",
+ "colisor_proposto": {
+  "caixa": [
+   0.078,
+   0.143,
+   0.078
+  ],
+  "base": 0.0
+ }
+}

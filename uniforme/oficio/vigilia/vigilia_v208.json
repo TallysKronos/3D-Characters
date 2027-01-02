@@ -1,0 +1,38 @@
+{
+ "id": "V208",
+ "nome": "Sela de travessia aquática",
+ "nivel": 26,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro do corpo do parceiro",
+ "partes": {
+  "flutuador_direito": "infla e desinfla por escala",
+  "flutuador_esquerdo": "infla e desinfla por escala",
+  "cilha_frente": "ajusta ao corpo",
+  "cilha_tras": "ajusta ao corpo"
+ },
+ "obs": "corpo de referência: 0,54 m de largura e 0,62 m de altura; ajustar por parceiro",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v208.glb",
+ "editavel": "vigilia_v208.blend",
+ "triangulos": 4628,
+ "tamanho_m": [
+  0.964,
+  0.915,
+  0.63
+ ],
+ "base": -0.3521,
+ "marcas": {
+  "assento": [
+   0.0,
+   0.405,
+   0.02
+  ],
+  "pega": [
+   0.0,
+   0.55,
+   -0.25
+  ]
+ },
+ "receita": "3× Liga de nácar · 4× Couro tratado · 3× Núcleo de Água",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

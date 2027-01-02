@@ -1,0 +1,31 @@
+{
+ "id": "V307",
+ "nome": "Garras de Breuivo",
+ "nivel": 39,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "sulcos": "separado, para brilhar",
+  "no_vermelho": "nó e pontas, balançam"
+ },
+ "obs": "par: mão direita e mão esquerda em arquivos separados; cores e nó tirados do Breuivo",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v307.glb",
+ "editavel": "vigilia_v307.blend",
+ "triangulos": 4762,
+ "tamanho_m": [
+  0.152,
+  0.578,
+  0.142
+ ],
+ "base": -0.2482,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.33,
+   -0.012
+  ]
+ },
+ "receita": "4× Liga imperial · 4× Núcleo de Sombra · 4× Fio de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

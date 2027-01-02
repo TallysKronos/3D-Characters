@@ -1,0 +1,28 @@
+{
+ "id": "V213",
+ "nome": "Peitoral do Recife",
+ "nivel": 27,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "tronco",
+ "arquivo": {
+  "masculino": "vigilia_v213.glb",
+  "feminino": "vigilia_v213_feminino.glb",
+  "robusto": "vigilia_v213_robusto.glb"
+ },
+ "editavel": "vigilia_v213.blend",
+ "triangulos": {
+  "masculino": 7120,
+  "feminino": 7120,
+  "robusto": 7176
+ },
+ "esconde_do_corpo": [
+  "Casaco",
+  "Punhos",
+  "Bolsa"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "6× Liga de nácar · 3× Fio de alma · 2× Nácar aéreo"
+}

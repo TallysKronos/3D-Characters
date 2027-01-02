@@ -1,0 +1,31 @@
+{
+ "id": "V069",
+ "nome": "Tenda de patrulha",
+ "nivel": 9,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v069.glb",
+ "editavel": "vigilia_v069.blend",
+ "triangulos": 4500,
+ "tamanho_m": [
+  2.915,
+  1.957,
+  2.941
+ ],
+ "base": -0.0191,
+ "marcas": {
+  "entrada": [
+   0.0,
+   0.0,
+   -1.6
+  ],
+  "deitar": [
+   -0.34,
+   0.12,
+   0.1
+  ]
+ },
+ "receita": "5× Tecido · 3× Corda · 8× Madeira",
+ "colisor_proposto": "duas placas inclinadas e uma atrás; a entrada (−z) fica livre"
+}

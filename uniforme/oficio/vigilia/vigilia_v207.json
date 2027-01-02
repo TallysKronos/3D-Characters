@@ -1,0 +1,30 @@
+{
+ "id": "V207",
+ "nome": "Óleo de lâmina",
+ "nivel": 26,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "tampa": "sai para usar",
+  "pano": "pano separado"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v207.glb",
+ "editavel": "vigilia_v207.blend",
+ "triangulos": 1786,
+ "tamanho_m": [
+  0.091,
+  0.172,
+  0.096
+ ],
+ "base": 0.0,
+ "receita": "3× Resina · 1× Essência de alma · 2× Núcleo de Fogo",
+ "colisor_proposto": {
+  "caixa": [
+   0.091,
+   0.172,
+   0.096
+  ],
+  "base": 0.0
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "V025",
+ "nome": "Tecido",
+ "nivel": 4,
+ "grupo": "Produção",
+ "origem": "base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v025.glb",
+ "editavel": "vigilia_v025.blend",
+ "triangulos": 2564,
+ "tamanho_m": [
+  0.348,
+  0.142,
+  0.283
+ ],
+ "base": 0.0,
+ "receita": "5× Fibra vegetal · 1× Tufo de Algodão",
+ "colisor_proposto": {
+  "caixa": [
+   0.348,
+   0.142,
+   0.283
+  ],
+  "base": 0.0
+ }
+}

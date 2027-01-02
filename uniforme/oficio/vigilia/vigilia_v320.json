@@ -1,0 +1,24 @@
+{
+ "id": "V320",
+ "nome": "Objetiva de ação",
+ "nivel": 40,
+ "grupo": "Profissões",
+ "origem": "centro do tubo",
+ "partes": {
+  "anel_foco": "gira no eixo do tubo",
+  "vidro": "vidro da frente",
+  "para_sol": "encaixa na frente"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v320.glb",
+ "editavel": "vigilia_v320.blend",
+ "triangulos": 2932,
+ "tamanho_m": [
+  0.095,
+  0.095,
+  0.181
+ ],
+ "base": -0.0473,
+ "receita": "5× Vidro lapidado · 3× Liga imperial · 3× Essência de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

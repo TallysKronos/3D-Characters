@@ -1,0 +1,22 @@
+{
+ "id": "V314",
+ "nome": "Chave da cripta",
+ "nivel": 40,
+ "grupo": "Ancestrais",
+ "origem": "centro da haste",
+ "partes": {
+  "alma": "separado, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v314.glb",
+ "editavel": "vigilia_v314.blend",
+ "triangulos": 1580,
+ "tamanho_m": [
+  0.122,
+  0.285,
+  0.026
+ ],
+ "base": -0.1005,
+ "receita": "3× Vestígio de chefe · 3× Liga imperial · 3× Núcleo de Sombra",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

@@ -1,0 +1,31 @@
+{
+ "id": "V310",
+ "nome": "Granada de pulso",
+ "nivel": 39,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "anel_eletrico": "separado, para brilhar",
+  "lingueta": "salta ao armar",
+  "pino": "sai ao armar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v310.glb",
+ "editavel": "vigilia_v310.blend",
+ "triangulos": 1904,
+ "tamanho_m": [
+  0.106,
+  0.121,
+  0.097
+ ],
+ "base": 0.0,
+ "receita": "1× Liga imperial · 2× Núcleo de Elétrico · 3× Pólvora",
+ "colisor_proposto": {
+  "caixa": [
+   0.106,
+   0.121,
+   0.097
+  ],
+  "base": 0.0
+ }
+}

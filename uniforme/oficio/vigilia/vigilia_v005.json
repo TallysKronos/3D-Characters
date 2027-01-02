@@ -1,0 +1,26 @@
+{
+ "id": "V005",
+ "nome": "Espada de madeira",
+ "nivel": 1,
+ "grupo": "Armas",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v005.glb",
+ "editavel": "vigilia_v005.blend",
+ "triangulos": 3254,
+ "tamanho_m": [
+  0.261,
+  1.025,
+  0.076
+ ],
+ "base": -0.187,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.838,
+   0.0
+  ]
+ },
+ "receita": "4× Madeira · 2× Fibra vegetal",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

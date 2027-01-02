@@ -1,0 +1,31 @@
+{
+ "id": "V179",
+ "nome": "Relicário de retorno",
+ "nivel": 23,
+ "grupo": "Ancestrais",
+ "origem": "centro do medalhão",
+ "partes": {
+  "metade_esquerda": "abre no eixo y, dobradiça na beira",
+  "metade_direita": "abre no eixo y, dobradiça na beira",
+  "luz": "fundo e cristal"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v179.glb",
+ "editavel": "vigilia_v179.blend",
+ "triangulos": 2452,
+ "tamanho_m": [
+  0.114,
+  0.136,
+  0.027
+ ],
+ "base": -0.0539,
+ "receita": "1× Vestígio de chefe · 3× Essência de alma · 3× Peça antiga",
+ "colisor_proposto": {
+  "caixa": [
+   0.114,
+   0.136,
+   0.027
+  ],
+  "base": -0.0539
+ }
+}

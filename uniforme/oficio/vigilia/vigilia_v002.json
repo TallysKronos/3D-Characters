@@ -1,0 +1,26 @@
+{
+ "id": "V002",
+ "nome": "Machado de pedra",
+ "nivel": 1,
+ "grupo": "Ferramentas",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v002.glb",
+ "editavel": "vigilia_v002.blend",
+ "triangulos": 2008,
+ "tamanho_m": [
+  0.235,
+  0.534,
+  0.11
+ ],
+ "base": -0.162,
+ "marcas": {
+  "ponta": [
+   -0.16,
+   0.27,
+   0.0
+  ]
+ },
+ "receita": "2× Madeira · 3× Pedra · 1× Fibra vegetal",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

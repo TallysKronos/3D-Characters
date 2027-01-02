@@ -1,0 +1,24 @@
+{
+ "id": "V131",
+ "nome": "Armadilha de pressão",
+ "nivel": 17,
+ "grupo": "Captura",
+ "origem": "centro do chão",
+ "partes": {
+  "molas": "encolhem no eixo y até 0,35",
+  "placa": "desce 0,07 m no eixo y",
+  "corda": "quatro cabos da placa"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v131.glb",
+ "editavel": "vigilia_v131.blend",
+ "triangulos": 4400,
+ "tamanho_m": [
+  0.699,
+  0.25,
+  0.703
+ ],
+ "base": 0.0,
+ "receita": "3× Lingote de ferro · 2× Corda · 3× Fragmento de Alma",
+ "colisor_proposto": "caixa de 0,68 × 0,1 × 0,68 m, com área de pisar na placa"
+}

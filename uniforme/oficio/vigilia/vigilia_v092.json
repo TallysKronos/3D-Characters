@@ -1,0 +1,31 @@
+{
+ "id": "V092",
+ "nome": "Torre de vigia",
+ "nivel": 12,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v092.glb",
+ "editavel": "vigilia_v092.blend",
+ "triangulos": 9768,
+ "tamanho_m": [
+  2.172,
+  5.812,
+  2.173
+ ],
+ "base": -0.0715,
+ "marcas": {
+  "plataforma": [
+   0.0,
+   3.035,
+   0.0
+  ],
+  "escada": [
+   -0.57,
+   0.0,
+   -1.05
+  ]
+ },
+ "receita": "16× Madeira · 4× Lingote de ferro · 4× Corda",
+ "colisor_proposto": "quatro pés finos, piso a 3,0 m, três lados de 0,9 m na plataforma e área de subir na escada; o telhado não colide"
+}

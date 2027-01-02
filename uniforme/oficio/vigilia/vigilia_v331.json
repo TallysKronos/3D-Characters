@@ -1,0 +1,34 @@
+{
+ "id": "V331",
+ "nome": "Alabarda dos sepulcros",
+ "nivel": 42,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "chama": "pendurada na janela da lâmina, balança"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v331.glb",
+ "editavel": "vigilia_v331.blend",
+ "triangulos": 4558,
+ "tamanho_m": [
+  0.571,
+  1.845,
+  0.06
+ ],
+ "base": -0.585,
+ "marcas": {
+  "ponta": [
+   0.0,
+   1.26,
+   0.0
+  ],
+  "segunda_mao": [
+   0.0,
+   -0.37,
+   0.0
+  ]
+ },
+ "receita": "4× Liga de obsidiana · 6× Madeira densa · 4× Núcleo de Sombra",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

@@ -1,0 +1,35 @@
+{
+ "id": "V296",
+ "nome": "Vara de alto-mar",
+ "nivel": 37,
+ "grupo": "Profissões",
+ "origem": "pega",
+ "partes": {
+  "anzol": "linha, boia e anzol; balança na ponta"
+ },
+ "obs": "1,94 m de ponta a ponta; a linha fica enrolada em dois ganchos",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v296.glb",
+ "editavel": "vigilia_v296.blend",
+ "triangulos": 6206,
+ "tamanho_m": [
+  0.15,
+  1.974,
+  0.054
+ ],
+ "base": -0.47,
+ "marcas": {
+  "segunda_mao": [
+   0.0,
+   -0.3,
+   0.0
+  ],
+  "ponta": [
+   -0.098,
+   1.49,
+   0.0
+  ]
+ },
+ "receita": "3× Liga imperial · 5× Fio de alma · 4× Madeira densa",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

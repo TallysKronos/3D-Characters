@@ -1,0 +1,26 @@
+{
+ "id": "V399",
+ "nome": "Botas de Kronasta",
+ "nivel": 50,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "pés e canelas",
+ "arquivo": {
+  "masculino": "vigilia_v399.glb",
+  "feminino": "vigilia_v399_feminino.glb",
+  "robusto": "vigilia_v399_robusto.glb"
+ },
+ "editavel": "vigilia_v399.blend",
+ "triangulos": {
+  "masculino": 4940,
+  "feminino": 4940,
+  "robusto": 4948
+ },
+ "esconde_do_corpo": [
+  "Botas"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "5× Liga estelar · 2× Trama lunar · 2× Fragmento estelar"
+}

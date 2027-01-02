@@ -1,0 +1,25 @@
+{
+ "id": "V297",
+ "nome": "Ampulheta do cerco",
+ "nivel": 38,
+ "grupo": "Ancestrais",
+ "origem": "base",
+ "partes": {
+  "vidro": "usar material translúcido no jogo",
+  "areia_de_cima": "encolhe no eixo y",
+  "areia_de_baixo": "cresce no eixo y",
+  "fio_de_areia": "some no fim"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v297.glb",
+ "editavel": "vigilia_v297.blend",
+ "triangulos": 2604,
+ "tamanho_m": [
+  0.122,
+  0.249,
+  0.122
+ ],
+ "base": -0.012,
+ "receita": "3× Vestígio de chefe · 3× Liga imperial · 6× Areia",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

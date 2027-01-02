@@ -1,0 +1,23 @@
+{
+ "id": "V141",
+ "nome": "Cisterna de aço",
+ "nivel": 18,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "registro": "gira no eixo y",
+  "nivel": "coluna de água e ponteiro; escala no eixo y"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v141.glb",
+ "editavel": "vigilia_v141.blend",
+ "triangulos": 6642,
+ "tamanho_m": [
+  1.96,
+  2.42,
+  2.059
+ ],
+ "base": 0.0,
+ "receita": "4× Aço temperado · 15× Pedra · 4× Água doce",
+ "colisor_proposto": "cilindro raio 0,8 m e alto 2,3 m, mais o balde"
+}

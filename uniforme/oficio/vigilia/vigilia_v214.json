@@ -1,0 +1,29 @@
+{
+ "id": "V214",
+ "nome": "Pérola de fôlego",
+ "nivel": 27,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "rede": "rede de fibras"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v214.glb",
+ "editavel": "vigilia_v214.blend",
+ "triangulos": 3580,
+ "tamanho_m": [
+  0.115,
+  0.159,
+  0.117
+ ],
+ "base": 0.0,
+ "receita": "3× Nácar aéreo · 2× Núcleo de Água · 2× Água doce",
+ "colisor_proposto": {
+  "caixa": [
+   0.115,
+   0.159,
+   0.117
+  ],
+  "base": 0.0
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "V379",
+ "nome": "Disco de convergência",
+ "nivel": 48,
+ "grupo": "Captura",
+ "origem": "centro do disco",
+ "partes": {
+  "canal_1": "um canal de cor, para brilhar",
+  "canal_2": "um canal de cor, para brilhar",
+  "canal_3": "um canal de cor, para brilhar",
+  "centro": "separado, para brilhar",
+  "luz": "anel de luz separado"
+ },
+ "escala": "raio do disco do jogo: 0,031 m no aparelho; aqui 0,07 m, a medida do caderno. Escala uniforme",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v379.glb",
+ "editavel": "vigilia_v379.blend",
+ "triangulos": 2870,
+ "tamanho_m": [
+  0.138,
+  0.035,
+  0.138
+ ],
+ "base": -0.0095,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "2× Liga estelar · 4× Essência de alma · 5× Cristal de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.138,
+   0.035,
+   0.138
+  ],
+  "base": -0.0095
+ }
+}

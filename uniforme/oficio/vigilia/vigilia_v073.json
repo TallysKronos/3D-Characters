@@ -1,0 +1,42 @@
+{
+ "id": "V073",
+ "nome": "Forja de Aurélia",
+ "nivel": 10,
+ "grupo": "Produção",
+ "origem": "centro do chão",
+ "partes": {
+  "fole": "abre e fecha",
+  "fogo": "fogo separado"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v073.glb",
+ "editavel": "vigilia_v073.blend",
+ "triangulos": 9848,
+ "tamanho_m": [
+  2.063,
+  2.345,
+  1.165
+ ],
+ "base": 0.0,
+ "marcas": {
+  "fumaca": [
+   0.42,
+   2.37,
+   0.3
+  ],
+  "bigorna": [
+   -0.54,
+   0.84,
+   -0.24
+  ]
+ },
+ "receita": "16× Pedra · 6× Lingote de cobre · 4× Carvão mineral",
+ "colisor_proposto": {
+  "caixa": [
+   2.063,
+   2.345,
+   1.165
+  ],
+  "base": 0.0
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "V004",
+ "nome": "Fogueira",
+ "nivel": 1,
+ "grupo": "Produção",
+ "origem": "centro do chão",
+ "partes": {
+  "chama": "fogo separado"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v004.glb",
+ "editavel": "vigilia_v004.blend",
+ "triangulos": 3814,
+ "tamanho_m": [
+  1.182,
+  0.778,
+  1.152
+ ],
+ "base": 0.0,
+ "marcas": {
+  "fumaca": [
+   0.0,
+   0.75,
+   0.0
+  ]
+ },
+ "receita": "3× Madeira · 4× Pedra",
+ "colisor_proposto": "cilindro raio 0,55 m e alto 0,20 m; a chama não colide"
+}

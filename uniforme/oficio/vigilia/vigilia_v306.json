@@ -1,0 +1,37 @@
+{
+ "id": "V306",
+ "nome": "Rastreador de elites",
+ "nivel": 39,
+ "grupo": "Vigília",
+ "origem": "base do módulo",
+ "partes": {
+  "coroa": "gira no eixo y",
+  "luz": "separado, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v306.glb",
+ "editavel": "vigilia_v306.blend",
+ "triangulos": 1830,
+ "tamanho_m": [
+  0.063,
+  0.085,
+  0.063
+ ],
+ "base": 0.0,
+ "marcas": {
+  "encaixe": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "3× Liga imperial · 4× Peça antiga · 3× Essência de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.063,
+   0.085,
+   0.063
+  ],
+  "base": 0.0
+ }
+}

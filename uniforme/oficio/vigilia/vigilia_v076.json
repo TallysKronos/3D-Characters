@@ -1,0 +1,30 @@
+{
+ "id": "V076",
+ "nome": "Viveiro de filhotes",
+ "nivel": 10,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "almofadas": "separadas",
+  "portinha": "gira no eixo y"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v076.glb",
+ "editavel": "vigilia_v076.blend",
+ "triangulos": 9866,
+ "tamanho_m": [
+  2.086,
+  1.951,
+  1.569
+ ],
+ "base": 0.0159,
+ "marcas": {
+  "entrada": [
+   0.0,
+   0.0,
+   -1.0
+  ]
+ },
+ "receita": "4× Tecido · 3× Lingote de cobre · 10× Madeira",
+ "colisor_proposto": "piso baixo, quatro lados de 0,7 m e caixa na portinha; o teto não colide"
+}

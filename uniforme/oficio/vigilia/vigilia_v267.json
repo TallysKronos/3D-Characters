@@ -1,0 +1,37 @@
+{
+ "id": "V267",
+ "nome": "Estoque de Dobrácula",
+ "nivel": 34,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "rubi": "rubi separado",
+  "veio": "linha laranja, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v267.glb",
+ "editavel": "vigilia_v267.blend",
+ "triangulos": 3532,
+ "tamanho_m": [
+  0.397,
+  1.18,
+  0.058
+ ],
+ "base": -0.15,
+ "marcas": {
+  "ponta": [
+   0.0,
+   1.03,
+   0.0
+  ]
+ },
+ "colisor_proposto": {
+  "caixa": [
+   0.397,
+   1.18,
+   0.058
+  ],
+  "base": -0.15
+ },
+ "receita": "4× Liga de alma · 3× Trama lunar · 3× Núcleo de Sombra · 2× Vidro lapidado"
+}

@@ -1,0 +1,27 @@
+{
+ "id": "V293",
+ "nome": "Calças do Corsário Carmesim",
+ "nivel": 37,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "quadril e pernas",
+ "arquivo": {
+  "masculino": "vigilia_v293.glb",
+  "feminino": "vigilia_v293_feminino.glb",
+  "robusto": "vigilia_v293_robusto.glb"
+ },
+ "editavel": "vigilia_v293.blend",
+ "triangulos": {
+  "masculino": 3640,
+  "feminino": 3640,
+  "robusto": 3576
+ },
+ "esconde_do_corpo": [
+  "Calca",
+  "Bolsa"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "5× Liga de alma · 2× Trama lunar · 1× Núcleo de Sombra"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "V299",
+ "nome": "Escudo-lança do bastião",
+ "nivel": 38,
+ "grupo": "Armas",
+ "origem": "pega atrás do escudo",
+ "partes": {
+  "lanca": "desliza 0,20 m para cima pelo centro do escudo"
+ },
+ "obs": "escudo de 0,63 × 1,18 m",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v299.glb",
+ "editavel": "vigilia_v299.blend",
+ "triangulos": 3384,
+ "tamanho_m": [
+  0.63,
+  1.75,
+  0.253
+ ],
+ "base": -0.71,
+ "marcas": {
+  "ponta": [
+   0.0,
+   1.04,
+   -0.166
+  ]
+ },
+ "receita": "5× Liga imperial · 4× Aço temperado · 3× Núcleo de Terra",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

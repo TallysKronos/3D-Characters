@@ -1,0 +1,38 @@
+{
+ "id": "V242",
+ "nome": "Soul Seal A",
+ "nivel": 31,
+ "grupo": "Captura",
+ "origem": "centro do disco",
+ "partes": {
+  "selo": "estrela separada",
+  "luz": "anel de luz separado"
+ },
+ "escala": "raio do disco do jogo: 0,031 m no aparelho; aqui 0,07 m, a medida do caderno. Escala uniforme",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v242.glb",
+ "editavel": "vigilia_v242.blend",
+ "triangulos": 2556,
+ "tamanho_m": [
+  0.138,
+  0.034,
+  0.138
+ ],
+ "base": -0.0095,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "colisor_proposto": {
+  "caixa": [
+   0.138,
+   0.034,
+   0.138
+  ],
+  "base": -0.0095
+ },
+ "receita": "2× Liga de alma · 3× Essência de alma · 1× Fio de alma"
+}

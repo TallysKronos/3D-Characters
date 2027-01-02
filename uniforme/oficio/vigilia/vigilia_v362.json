@@ -1,0 +1,38 @@
+{
+ "id": "V362",
+ "nome": "Soul Seal S",
+ "nivel": 46,
+ "grupo": "Captura",
+ "origem": "centro do disco",
+ "partes": {
+  "nucleo": "separado, para brilhar",
+  "luz": "anel de luz separado"
+ },
+ "escala": "raio do disco do jogo: 0,031 m no aparelho; aqui 0,07 m, a medida do caderno. Escala uniforme",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v362.glb",
+ "editavel": "vigilia_v362.blend",
+ "triangulos": 2702,
+ "tamanho_m": [
+  0.138,
+  0.03,
+  0.138
+ ],
+ "base": -0.0095,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "3× Liga de obsidiana · 3× Fragmento estelar · 4× Essência de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.138,
+   0.03,
+   0.138
+  ],
+  "base": -0.0095
+ }
+}

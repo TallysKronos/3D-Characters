@@ -1,0 +1,30 @@
+{
+ "id": "V367",
+ "nome": "Peitoral de estrela",
+ "nivel": 46,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro do corpo do parceiro",
+ "partes": {
+  "nucleo": "separado, para brilhar"
+ },
+ "obs": "corpo de referência: 0,54 m de largura e 0,62 m de altura; ajustar por parceiro",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v367.glb",
+ "editavel": "vigilia_v367.blend",
+ "triangulos": 2942,
+ "tamanho_m": [
+  0.583,
+  0.663,
+  0.615
+ ],
+ "base": -0.3317,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "4× Liga estelar · 5× Trama lunar · 2× Fragmento estelar",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

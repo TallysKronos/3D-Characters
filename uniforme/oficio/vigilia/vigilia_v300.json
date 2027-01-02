@@ -1,0 +1,36 @@
+{
+ "id": "V300",
+ "nome": "Hangar de planadores",
+ "nivel": 38,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "carrinho_1": "corre no trilho, de −1,2 a 1,2 m",
+  "carrinho_2": "corre no trilho, de −1,2 a 1,2 m"
+ },
+ "obs": "quatro células (4 × 4 m), 3,4 m de altura; cabe um planador em cada trilho",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v300.glb",
+ "editavel": "vigilia_v300.blend",
+ "triangulos": 6372,
+ "tamanho_m": [
+  3.968,
+  3.419,
+  4.137
+ ],
+ "base": 0.0,
+ "marcas": {
+  "entrada": [
+   0.0,
+   0.0,
+   -1.92
+  ],
+  "frente": [
+   0.0,
+   0.0,
+   -2.4
+  ]
+ },
+ "receita": "5× Liga imperial · 16× Madeira densa · 6× Fio de alma",
+ "colisor_proposto": "uma caixa fina em cada um dos oito postes e uma caixa para a cobertura, a partir de 1,55 m; o vão da frente e o de trás ficam livres"
+}

@@ -1,0 +1,20 @@
+{
+ "id": "V132",
+ "nome": "Punhais da aurora",
+ "nivel": 17,
+ "grupo": "Armas",
+ "origem": "pega",
+ "obs": "dois arquivos espelhados: vigilia_v132.glb na direita e vigilia_v132_esquerda.glb",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v132.glb",
+ "editavel": "vigilia_v132.blend",
+ "triangulos": 4740,
+ "tamanho_m": [
+  0.322,
+  0.338,
+  0.058
+ ],
+ "base": -0.0823,
+ "receita": "4× Lingote de ferro · 2× Núcleo de Luz · 2× Vidro lapidado",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

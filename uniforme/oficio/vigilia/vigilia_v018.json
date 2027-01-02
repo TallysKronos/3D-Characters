@@ -1,0 +1,33 @@
+{
+ "id": "V018",
+ "nome": "Cantil",
+ "nivel": 3,
+ "grupo": "Ferramentas",
+ "origem": "centro",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v018.glb",
+ "editavel": "vigilia_v018.blend",
+ "triangulos": 1776,
+ "tamanho_m": [
+  0.213,
+  0.333,
+  0.076
+ ],
+ "base": -0.1025,
+ "marcas": {
+  "cintura": [
+   0.0,
+   0.03,
+   0.034
+  ]
+ },
+ "receita": "3× Fibra vegetal · 2× Resina · 1× Madeira",
+ "colisor_proposto": {
+  "caixa": [
+   0.213,
+   0.333,
+   0.076
+  ],
+  "base": -0.1025
+ }
+}

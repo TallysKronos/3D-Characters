@@ -1,0 +1,27 @@
+{
+ "id": "V031",
+ "nome": "Calças do Cadete",
+ "nivel": 4,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "quadril e pernas",
+ "arquivo": {
+  "masculino": "vigilia_v031.glb",
+  "feminino": "vigilia_v031_feminino.glb",
+  "robusto": "vigilia_v031_robusto.glb"
+ },
+ "editavel": "vigilia_v031.blend",
+ "triangulos": {
+  "masculino": 3188,
+  "feminino": 3188,
+  "robusto": 3124
+ },
+ "esconde_do_corpo": [
+  "Calca",
+  "Bolsa"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "4× Fibra vegetal · 2× Madeira · 1× Resina"
+}

@@ -1,0 +1,25 @@
+{
+ "id": "V185",
+ "nome": "Planador de seda",
+ "nivel": 24,
+ "grupo": "Ferramentas",
+ "origem": "barra de mãos",
+ "partes": {
+  "asa_esquerda": "dobra na espinha",
+  "asa_direita": "dobra na espinha",
+  "cauda": "inclina no eixo x"
+ },
+ "obs": "a seda está opaca no arquivo; no jogo, usar material translúcido nas asas",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v185.glb",
+ "editavel": "vigilia_v185.blend",
+ "triangulos": 6200,
+ "tamanho_m": [
+  2.565,
+  1.199,
+  1.733
+ ],
+ "base": -0.0247,
+ "receita": "5× Seda · 4× Madeira densa · 2× Fio de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

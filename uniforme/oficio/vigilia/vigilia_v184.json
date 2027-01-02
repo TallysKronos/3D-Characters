@@ -1,0 +1,36 @@
+{
+ "id": "V184",
+ "nome": "Arreio de voo",
+ "nivel": 23,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro do corpo do parceiro",
+ "partes": {
+  "nucleo": "núcleo de vento separado",
+  "alca": "pega do cavaleiro"
+ },
+ "obs": "corpo de referência: 0,54 m de largura e 0,62 m de altura; ajustar por parceiro",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v184.glb",
+ "editavel": "vigilia_v184.blend",
+ "triangulos": 5464,
+ "tamanho_m": [
+  0.609,
+  0.789,
+  0.556
+ ],
+ "base": -0.368,
+ "marcas": {
+  "vao_da_asa_esquerda": [
+   0.2517,
+   0.1123,
+   0.0
+  ],
+  "vao_da_asa_direita": [
+   -0.2517,
+   0.1123,
+   0.0
+  ]
+ },
+ "receita": "4× Fio de alma · 4× Couro tratado · 2× Núcleo de Vento",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

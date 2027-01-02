@@ -1,0 +1,29 @@
+{
+ "id": "V192",
+ "nome": "Couraça do remanso",
+ "nivel": 24,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro do peito",
+ "partes": {
+  "gota": "gota separada, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v192.glb",
+ "editavel": "vigilia_v192.blend",
+ "triangulos": 4208,
+ "tamanho_m": [
+  0.452,
+  0.466,
+  0.345
+ ],
+ "base": -0.2692,
+ "marcas": {
+  "peito": [
+   0.0,
+   0.02,
+   0.0
+  ]
+ },
+ "receita": "4× Aço temperado · 3× Fio de alma · 2× Núcleo de Água",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

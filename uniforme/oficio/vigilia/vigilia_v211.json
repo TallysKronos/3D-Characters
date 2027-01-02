@@ -1,0 +1,29 @@
+{
+ "id": "V211",
+ "nome": "Espada das duas margens",
+ "nivel": 27,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "linha_dalma": "fio separado, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v211.glb",
+ "editavel": "vigilia_v211.blend",
+ "triangulos": 3252,
+ "tamanho_m": [
+  0.275,
+  1.111,
+  0.049
+ ],
+ "base": -0.126,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.985,
+   0.0
+  ]
+ },
+ "receita": "3× Liga de nácar · 4× Couro Fluvial · 3× Essência de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

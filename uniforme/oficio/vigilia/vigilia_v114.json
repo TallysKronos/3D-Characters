@@ -1,0 +1,26 @@
+{
+ "id": "V114",
+ "nome": "Picareta de ferro",
+ "nivel": 15,
+ "grupo": "Ferramentas",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v114.glb",
+ "editavel": "vigilia_v114.blend",
+ "triangulos": 2804,
+ "tamanho_m": [
+  0.401,
+  0.558,
+  0.057
+ ],
+ "base": -0.186,
+ "marcas": {
+  "ponta": [
+   0.247,
+   0.202,
+   0.0
+  ]
+ },
+ "receita": "3× Lingote de ferro · 2× Madeira densa · 1× Corda",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

@@ -1,0 +1,31 @@
+{
+ "id": "V330",
+ "nome": "Picareta de obsidiana",
+ "nivel": 42,
+ "grupo": "Ferramentas",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v330.glb",
+ "editavel": "vigilia_v330.blend",
+ "triangulos": 3720,
+ "tamanho_m": [
+  0.561,
+  0.903,
+  0.072
+ ],
+ "base": -0.39,
+ "marcas": {
+  "ponta": [
+   -0.315,
+   0.33,
+   0.0
+  ],
+  "segunda_mao": [
+   0.0,
+   -0.25,
+   0.0
+  ]
+ },
+ "receita": "4× Liga de obsidiana · 5× Madeira densa · 3× Fio de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

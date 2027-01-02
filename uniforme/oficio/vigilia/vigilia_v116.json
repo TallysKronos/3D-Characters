@@ -1,0 +1,31 @@
+{
+ "id": "V116",
+ "nome": "Alabarda de vigia",
+ "nivel": 15,
+ "grupo": "Armas",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v116.glb",
+ "editavel": "vigilia_v116.blend",
+ "triangulos": 4072,
+ "tamanho_m": [
+  0.452,
+  2.21,
+  0.076
+ ],
+ "base": -0.94,
+ "marcas": {
+  "ponta": [
+   0.0,
+   1.27,
+   0.0
+  ],
+  "segunda_mao": [
+   0.0,
+   -0.44,
+   0.0
+  ]
+ },
+ "receita": "4× Lingote de ferro · 3× Madeira densa · 2× Couro tratado",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

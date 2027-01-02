@@ -1,0 +1,36 @@
+{
+ "id": "V347",
+ "nome": "Malho do soberano",
+ "nivel": 44,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "pedra": "pedra solta dentro da jaula",
+  "veios": "brilho da pedra, move junto"
+ },
+ "obs": "1,39 m de ponta a ponta",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v347.glb",
+ "editavel": "vigilia_v347.blend",
+ "triangulos": 5296,
+ "tamanho_m": [
+  0.458,
+  1.39,
+  0.379
+ ],
+ "base": -0.39,
+ "marcas": {
+  "impacto": [
+   -0.23,
+   0.74,
+   0.0
+  ],
+  "segunda_mao": [
+   0.0,
+   0.27,
+   0.0
+  ]
+ },
+ "receita": "6× Liga de obsidiana · 4× Núcleo de Terra · 1× Vestígio de chefe",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

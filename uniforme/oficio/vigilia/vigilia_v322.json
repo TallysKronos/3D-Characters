@@ -1,0 +1,37 @@
+{
+ "id": "V322",
+ "nome": "Armadilha prismática",
+ "nivel": 41,
+ "grupo": "Captura",
+ "origem": "centro do chão",
+ "partes": {
+  "prisma_1": "prisma separado, para brilhar",
+  "prisma_2": "prisma separado, para brilhar",
+  "prisma_3": "prisma separado, para brilhar",
+  "projetor_1": "virado para o centro",
+  "projetor_2": "virado para o centro",
+  "projetor_3": "virado para o centro",
+  "feixes": "só quando armada",
+  "nucleo": "separado, para brilhar"
+ },
+ "obs": "base de 0,64 m",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v322.glb",
+ "editavel": "vigilia_v322.blend",
+ "triangulos": 1062,
+ "tamanho_m": [
+  0.581,
+  0.407,
+  0.64
+ ],
+ "base": 0.0,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.12,
+   0.0
+  ]
+ },
+ "receita": "4× Obsidiana ancestral · 4× Fio de alma · 3× Essência de alma",
+ "colisor_proposto": "um cilindro baixo de 0,32 m de raio e 0,05 m de altura e uma caixa fina em cada prisma; o centro fica livre para a criatura"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "V155",
+ "nome": "Disquete de atalhos",
+ "nivel": 20,
+ "grupo": "Vigília",
+ "origem": "centro",
+ "partes": {
+  "tecla_1": "afunda 0,001 m",
+  "tecla_2": "afunda 0,001 m",
+  "tecla_3": "afunda 0,001 m",
+  "luz": "pontos e filete ciano"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v155.glb",
+ "editavel": "vigilia_v155.blend",
+ "triangulos": 1932,
+ "tamanho_m": [
+  0.034,
+  0.036,
+  0.007
+ ],
+ "base": -0.018,
+ "marcas": {
+  "encaixe": [
+   0.0,
+   0.018,
+   0.0
+  ]
+ },
+ "receita": "2× Lingote de cobre · 2× Peça antiga · 3× Fragmento de Alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.034,
+   0.036,
+   0.007
+  ],
+  "base": -0.018
+ }
+}

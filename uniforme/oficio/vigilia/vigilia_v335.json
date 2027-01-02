@@ -1,0 +1,31 @@
+{
+ "id": "V335",
+ "nome": "Guizo de alerta",
+ "nivel": 42,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro",
+ "partes": {
+  "pena": "balança",
+  "sino_1": "balança no cordão",
+  "sino_2": "balança no cordão"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v335.glb",
+ "editavel": "vigilia_v335.blend",
+ "triangulos": 2186,
+ "tamanho_m": [
+  0.076,
+  0.142,
+  0.035
+ ],
+ "base": -0.0663,
+ "marcas": {
+  "presilha": [
+   0.0,
+   0.062,
+   0.0
+  ]
+ },
+ "receita": "2× Liga de obsidiana · 5× Pena de Eco · 4× Cristal de alma",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

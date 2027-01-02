@@ -1,0 +1,37 @@
+{
+ "id": "V217",
+ "nome": "Visor de profundidade",
+ "nivel": 28,
+ "grupo": "Vigília",
+ "origem": "base do módulo",
+ "partes": {
+  "monoculo": "inclina no eixo x",
+  "lente": "filha do monóculo"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v217.glb",
+ "editavel": "vigilia_v217.blend",
+ "triangulos": 2200,
+ "tamanho_m": [
+  0.077,
+  0.077,
+  0.063
+ ],
+ "base": 0.0,
+ "marcas": {
+  "encaixe": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "2× Liga de nácar · 4× Vidro lapidado · 2× Essência de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.077,
+   0.077,
+   0.063
+  ],
+  "base": 0.0
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "id": "V075",
+ "nome": "Martelo da pedreira",
+ "nivel": 10,
+ "grupo": "Armas",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v075.glb",
+ "editavel": "vigilia_v075.blend",
+ "triangulos": 4034,
+ "tamanho_m": [
+  0.446,
+  1.245,
+  0.246
+ ],
+ "base": -0.355,
+ "marcas": {
+  "ponta": [
+   -0.223,
+   0.74,
+   0.0
+  ],
+  "segunda_mao": [
+   0.0,
+   0.36,
+   0.0
+  ]
+ },
+ "receita": "5× Lingote de cobre · 8× Pedra · 2× Osso de Marfim",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

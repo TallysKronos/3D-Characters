@@ -1,0 +1,39 @@
+{
+ "id": "V252",
+ "nome": "Observatório lunar",
+ "nivel": 32,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "porta": "abre no eixo y, dobradiça à esquerda",
+  "cupula_esquerda": "desliza 0,5 m para o lado",
+  "cupula_direita": "desliza 0,5 m para o lado",
+  "pedestal": "apoio da luneta",
+  "luneta": "gira no eixo y e inclina no eixo x"
+ },
+ "obs": "quatro células (4 × 4 m), 4,2 m de altura com a cúpula; a luneta fica dentro da cúpula e aponta pela fresta",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v252.glb",
+ "editavel": "vigilia_v252.blend",
+ "triangulos": 8688,
+ "tamanho_m": [
+  3.94,
+  4.126,
+  4.16
+ ],
+ "base": 0.0,
+ "marcas": {
+  "porta": [
+   0.0,
+   0.25,
+   -1.74
+  ],
+  "frente": [
+   0.0,
+   0.0,
+   -2.5
+  ]
+ },
+ "receita": "3× Trama lunar · 8× Vidro lapidado · 4× Liga de alma",
+ "colisor_proposto": "piso cilíndrico raio 1,97 m, seis trechos de parede em volta deixando a porta livre, caixa na porta e cilindro raio 0,2 m no pedestal; a cúpula colide só para câmera e planador"
+}

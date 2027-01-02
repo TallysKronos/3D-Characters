@@ -1,0 +1,31 @@
+{
+ "id": "V028",
+ "nome": "Lança de sílex",
+ "nivel": 4,
+ "grupo": "Armas",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v028.glb",
+ "editavel": "vigilia_v028.blend",
+ "triangulos": 3448,
+ "tamanho_m": [
+  0.135,
+  1.885,
+  0.069
+ ],
+ "base": -0.755,
+ "marcas": {
+  "ponta": [
+   0.0,
+   1.13,
+   0.0
+  ],
+  "segunda_mao": [
+   0.0,
+   -0.41,
+   0.0
+  ]
+ },
+ "receita": "3× Pedra · 5× Madeira · 2× Corda",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

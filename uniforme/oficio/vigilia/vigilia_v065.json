@@ -1,0 +1,36 @@
+{
+ "id": "V065",
+ "nome": "Bancada de alquimia",
+ "nivel": 9,
+ "grupo": "Produção",
+ "origem": "centro do chão",
+ "partes": {
+  "chama": "fogo separado"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v065.glb",
+ "editavel": "vigilia_v065.blend",
+ "triangulos": 9314,
+ "tamanho_m": [
+  1.5,
+  1.567,
+  0.785
+ ],
+ "base": -0.0205,
+ "marcas": {
+  "vapor": [
+   0.22,
+   1.56,
+   0.05
+  ]
+ },
+ "receita": "6× Madeira · 3× Lingote de cobre · 8× Pedra",
+ "colisor_proposto": {
+  "caixa": [
+   1.5,
+   1.567,
+   0.785
+  ],
+  "base": -0.0205
+ }
+}

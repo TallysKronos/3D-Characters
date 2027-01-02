@@ -1,0 +1,34 @@
+{
+ "id": "V227",
+ "nome": "Machado de tempestade",
+ "nivel": 29,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "sulco": "sulco elétrico separado, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v227.glb",
+ "editavel": "vigilia_v227.blend",
+ "triangulos": 4250,
+ "tamanho_m": [
+  0.496,
+  0.94,
+  0.09
+ ],
+ "base": -0.262,
+ "marcas": {
+  "ponta": [
+   -0.3,
+   0.51,
+   0.0
+  ],
+  "segunda_mao": [
+   0.006,
+   0.235,
+   0.0
+  ]
+ },
+ "receita": "4× Liga de nácar · 3× Núcleo de Elétrico · 2× Fio de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

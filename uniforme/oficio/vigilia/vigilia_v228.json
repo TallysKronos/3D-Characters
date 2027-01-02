@@ -1,0 +1,38 @@
+{
+ "id": "V228",
+ "nome": "Armazém de expedição",
+ "nivel": 29,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "talha": "roldana e gancho",
+  "porta_esquerda": "abre para fora no eixo y",
+  "porta_direita": "abre para fora no eixo y",
+  "losango": "cristal separado, para brilhar"
+ },
+ "obs": "quatro células (4 × 4 m); o beiral passa 0,2 m e a talha 0,7 m da base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v228.glb",
+ "editavel": "vigilia_v228.blend",
+ "triangulos": 5468,
+ "tamanho_m": [
+  4.349,
+  3.865,
+  5.11
+ ],
+ "base": 0.0,
+ "marcas": {
+  "porta": [
+   0.0,
+   0.14,
+   -1.84
+  ],
+  "frente": [
+   0.0,
+   0.0,
+   -2.6
+  ]
+ },
+ "receita": "5× Liga de nácar · 16× Madeira densa · 6× Aço temperado",
+ "colisor_proposto": "três paredes de 2,4 m, dois trechos ao lado da porta e uma caixa em cada folha; o telhado colide só para câmera e planador"
+}

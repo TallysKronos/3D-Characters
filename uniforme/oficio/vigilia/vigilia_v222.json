@@ -1,0 +1,29 @@
+{
+ "id": "V222",
+ "nome": "Ração de travessia",
+ "nivel": 28,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "cordao": "sai ao abrir"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v222.glb",
+ "editavel": "vigilia_v222.blend",
+ "triangulos": 2376,
+ "tamanho_m": [
+  0.216,
+  0.105,
+  0.113
+ ],
+ "base": 0.0,
+ "receita": "4× Peixe de rio · 4× Grão silvestre · 2× Sal",
+ "colisor_proposto": {
+  "caixa": [
+   0.216,
+   0.105,
+   0.113
+  ],
+  "base": 0.0
+ }
+}

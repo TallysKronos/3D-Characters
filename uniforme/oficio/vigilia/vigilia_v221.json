@@ -1,0 +1,27 @@
+{
+ "id": "V221",
+ "nome": "Manoplas do Recife",
+ "nivel": 28,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "mãos e antebraços",
+ "arquivo": {
+  "masculino": "vigilia_v221.glb",
+  "feminino": "vigilia_v221_feminino.glb",
+  "robusto": "vigilia_v221_robusto.glb"
+ },
+ "editavel": "vigilia_v221.blend",
+ "triangulos": {
+  "masculino": 4664,
+  "feminino": 4664,
+  "robusto": 4664
+ },
+ "esconde_do_corpo": [
+  "Maos",
+  "Punhos"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "3× Liga de nácar · 1× Fio de alma · 1× Nácar aéreo"
+}

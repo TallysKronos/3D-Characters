@@ -1,0 +1,28 @@
+{
+ "id": "V150",
+ "nome": "Peitoral da Serra",
+ "nivel": 19,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "tronco",
+ "arquivo": {
+  "masculino": "vigilia_v150.glb",
+  "feminino": "vigilia_v150_feminino.glb",
+  "robusto": "vigilia_v150_robusto.glb"
+ },
+ "editavel": "vigilia_v150.blend",
+ "triangulos": {
+  "masculino": 6998,
+  "feminino": 6998,
+  "robusto": 7054
+ },
+ "esconde_do_corpo": [
+  "Casaco",
+  "Punhos",
+  "Bolsa"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "5× Aço temperado · 3× Couro tratado · 2× Osso de Marfim"
+}

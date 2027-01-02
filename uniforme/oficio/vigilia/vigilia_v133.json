@@ -1,0 +1,31 @@
+{
+ "id": "V133",
+ "nome": "Refeitório de campo",
+ "nivel": 17,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "panela": "balança na corrente",
+  "fogo": "fogo separado"
+ },
+ "obs": "duas células de largura",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v133.glb",
+ "editavel": "vigilia_v133.blend",
+ "triangulos": 7740,
+ "tamanho_m": [
+  3.98,
+  2.845,
+  2.002
+ ],
+ "base": 0.0,
+ "marcas": {
+  "fumaca": [
+   1.36,
+   0.805,
+   0.0
+  ]
+ },
+ "receita": "14× Madeira · 10× Pedra · 4× Lingote de ferro",
+ "colisor_proposto": "quatro colunas finas, mesa 2,5 × 0,7 × 0,75 m, dois bancos de 0,46 m e cilindro raio 0,42 m na fogueira; o telhado não colide"
+}

@@ -1,0 +1,31 @@
+{
+ "id": "V249",
+ "nome": "Catalisador de Horlac",
+ "nivel": 32,
+ "grupo": "Ancestrais",
+ "origem": "base",
+ "partes": {
+  "aro_romano": "gira no eixo y",
+  "badalo": "balança até 8°, pivô no alto",
+  "luz": "pedras separadas, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v249.glb",
+ "editavel": "vigilia_v249.blend",
+ "triangulos": 3340,
+ "tamanho_m": [
+  0.145,
+  0.201,
+  0.145
+ ],
+ "base": 0.0,
+ "receita": "1× Ovo de Retalho · 1× Badalo de Horlac · 5× Essência de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.145,
+   0.201,
+   0.145
+  ],
+  "base": 0.0
+ }
+}

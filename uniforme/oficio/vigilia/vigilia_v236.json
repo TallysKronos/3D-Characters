@@ -1,0 +1,32 @@
+{
+ "id": "V236",
+ "nome": "Portão de alma",
+ "nivel": 30,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "luz": "linhas separadas, para brilhar",
+  "nucleo": "flutua",
+  "anel": "gira em volta do núcleo"
+ },
+ "obs": "duas células de largura; vão livre de 2,3 m",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v236.glb",
+ "editavel": "vigilia_v236.blend",
+ "triangulos": 4704,
+ "tamanho_m": [
+  3.969,
+  3.48,
+  1.04
+ ],
+ "base": 0.0,
+ "marcas": {
+  "vao": [
+   0.0,
+   1.3,
+   0.0
+  ]
+ },
+ "receita": "4× Liga de alma · 4× Essência de alma · 5× Aço temperado",
+ "colisor_proposto": "dois cilindros raio 0,5 m e alto 2,6 m nos arcos; o núcleo não colide"
+}

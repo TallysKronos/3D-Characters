@@ -1,0 +1,33 @@
+{
+ "id": "V021",
+ "nome": "Cama de palha",
+ "nivel": 3,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v021.glb",
+ "editavel": "vigilia_v021.blend",
+ "triangulos": 5380,
+ "tamanho_m": [
+  1.173,
+  0.883,
+  2.065
+ ],
+ "base": -0.0017,
+ "marcas": {
+  "deitar": [
+   0.0,
+   0.42,
+   -0.1
+  ]
+ },
+ "receita": "5× Madeira · 8× Fibra vegetal · 2× Grão silvestre",
+ "colisor_proposto": {
+  "caixa": [
+   1.173,
+   0.883,
+   2.065
+  ],
+  "base": -0.0017
+ }
+}

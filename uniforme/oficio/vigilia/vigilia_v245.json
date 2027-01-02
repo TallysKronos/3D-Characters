@@ -1,0 +1,28 @@
+{
+ "id": "V245",
+ "nome": "Peitoral da Lua",
+ "nivel": 31,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "tronco",
+ "arquivo": {
+  "masculino": "vigilia_v245.glb",
+  "feminino": "vigilia_v245_feminino.glb",
+  "robusto": "vigilia_v245_robusto.glb"
+ },
+ "editavel": "vigilia_v245.blend",
+ "triangulos": {
+  "masculino": 7290,
+  "feminino": 7290,
+  "robusto": 7346
+ },
+ "esconde_do_corpo": [
+  "Casaco",
+  "Punhos",
+  "Bolsa"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "6× Liga de alma · 3× Fio de alma · 2× Cristal de alma"
+}

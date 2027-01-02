@@ -1,0 +1,27 @@
+{
+ "id": "V107",
+ "nome": "Arco Aracanto",
+ "nivel": 14,
+ "grupo": "Armas",
+ "origem": "pega",
+ "obs": "mesma malha, pega e textura da arma já aprovada em uniforme/armas; por isso o desenho difere do texto do caderno",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v107.glb",
+ "editavel": "vigilia_v107.blend",
+ "triangulos": 4296,
+ "tamanho_m": [
+  0.66,
+  1.284,
+  0.115
+ ],
+ "base": -0.427,
+ "marcas": {
+  "saida_flecha": [
+   0.0,
+   0.04,
+   0.0
+  ]
+ },
+ "receita": "2× Lingote de ferro · 3× Corda · 4× Nó Selvagem",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

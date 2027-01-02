@@ -1,0 +1,37 @@
+{
+ "id": "V354",
+ "nome": "Forja astral",
+ "nivel": 45,
+ "grupo": "Produção",
+ "origem": "centro do chão",
+ "partes": {
+  "cadinho": "flutua no meio",
+  "metal_liquido": "separado, para brilhar",
+  "anel_1": "gira no eixo y",
+  "anel_2": "gira no eixo y, ao contrário"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v354.glb",
+ "editavel": "vigilia_v354.blend",
+ "triangulos": 3596,
+ "tamanho_m": [
+  1.4,
+  1.44,
+  1.4
+ ],
+ "base": 0.0,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "tampo": [
+   0.0,
+   1.08,
+   0.0
+  ]
+ },
+ "receita": "8× Liga de obsidiana · 8× Liga imperial · 12× Cristal de alma",
+ "colisor_proposto": "um cilindro de 0,30 m de raio no pedestal e três colunas finas; os anéis não têm colisor"
+}

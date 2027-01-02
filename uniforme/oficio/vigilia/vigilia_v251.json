@@ -1,0 +1,35 @@
+{
+ "id": "V251",
+ "nome": "Gadanha de Horlac",
+ "nivel": 32,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "badalo": "balança até 18° para cada lado, pivô na argola"
+ },
+ "obs": "o relógio usa riscos no lugar dos números; as orelhas vêm das armas de Horlac já aprovadas",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v251.glb",
+ "editavel": "vigilia_v251.blend",
+ "triangulos": 6496,
+ "tamanho_m": [
+  1.052,
+  1.945,
+  0.17
+ ],
+ "base": -0.935,
+ "marcas": {
+  "ponta": [
+   -0.865,
+   0.33,
+   0.0
+  ],
+  "segunda_mao": [
+   0.0,
+   0.36,
+   0.0
+  ]
+ },
+ "receita": "4× Liga de alma · 1× Badalo de Horlac · 2× Trama lunar",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

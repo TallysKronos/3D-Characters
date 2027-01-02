@@ -1,0 +1,26 @@
+{
+ "id": "V081",
+ "nome": "Lingote de ferro",
+ "nivel": 11,
+ "grupo": "Produção",
+ "origem": "base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v081.glb",
+ "editavel": "vigilia_v081.blend",
+ "triangulos": 496,
+ "tamanho_m": [
+  0.238,
+  0.065,
+  0.109
+ ],
+ "base": 0.0,
+ "receita": "3× Minério de ferro · 2× Carvão mineral",
+ "colisor_proposto": {
+  "caixa": [
+   0.238,
+   0.065,
+   0.109
+  ],
+  "base": 0.0
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "V121",
+ "nome": "Disco de Sombra",
+ "nivel": 16,
+ "grupo": "Captura",
+ "origem": "centro do disco",
+ "partes": {
+  "luz": "anel de luz separado"
+ },
+ "escala": "raio do disco do jogo: 0,031 m no aparelho; aqui 0,07 m, a medida do caderno. Escala uniforme",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v121.glb",
+ "editavel": "vigilia_v121.blend",
+ "triangulos": 2034,
+ "tamanho_m": [
+  0.138,
+  0.027,
+  0.138
+ ],
+ "base": -0.0095,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "1× Lingote de ferro · 2× Fragmento de Alma · 1× Núcleo de Sombra",
+ "colisor_proposto": {
+  "caixa": [
+   0.138,
+   0.027,
+   0.138
+  ],
+  "base": -0.0095
+ }
+}

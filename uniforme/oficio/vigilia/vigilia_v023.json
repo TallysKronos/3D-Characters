@@ -1,0 +1,27 @@
+{
+ "id": "V023",
+ "nome": "Luvas do Cadete",
+ "nivel": 3,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "mãos e antebraços",
+ "arquivo": {
+  "masculino": "vigilia_v023.glb",
+  "feminino": "vigilia_v023_feminino.glb",
+  "robusto": "vigilia_v023_robusto.glb"
+ },
+ "editavel": "vigilia_v023.blend",
+ "triangulos": {
+  "masculino": 3404,
+  "feminino": 3388,
+  "robusto": 3412
+ },
+ "esconde_do_corpo": [
+  "Maos",
+  "Punhos"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "2× Fibra vegetal · 1× Madeira · 1× Resina"
+}

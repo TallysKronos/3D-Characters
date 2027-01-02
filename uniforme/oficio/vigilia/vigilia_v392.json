@@ -1,0 +1,22 @@
+{
+ "id": "V392",
+ "nome": "Insígnia de resgate",
+ "nivel": 49,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro",
+ "partes": {
+  "luz": "luz do vão da cruz"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v392.glb",
+ "editavel": "vigilia_v392.blend",
+ "triangulos": 836,
+ "tamanho_m": [
+  0.151,
+  0.079,
+  0.032
+ ],
+ "base": -0.0335,
+ "receita": "4× Liga estelar · 2× Vestígio de chefe · 4× Núcleo de Luz",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

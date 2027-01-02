@@ -1,0 +1,30 @@
+{
+ "id": "V077",
+ "nome": "Curral de resgate",
+ "nivel": 10,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "portinhola": "gira no eixo y",
+  "fecho": "corre para o lado"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v077.glb",
+ "editavel": "vigilia_v077.blend",
+ "triangulos": 7888,
+ "tamanho_m": [
+  4.25,
+  1.375,
+  3.054
+ ],
+ "base": -0.0046,
+ "marcas": {
+  "entrada": [
+   0.0,
+   0.0,
+   -2.1372
+  ]
+ },
+ "receita": "10× Madeira · 4× Corda · 2× Lingote de cobre",
+ "colisor_proposto": "placas finas seguindo a oval e uma caixa na portinhola"
+}

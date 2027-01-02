@@ -1,0 +1,26 @@
+{
+ "id": "V142",
+ "nome": "Elmo da Serra",
+ "nivel": 18,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "cabeça",
+ "arquivo": {
+  "masculino": "vigilia_v142.glb",
+  "feminino": "vigilia_v142_feminino.glb",
+  "robusto": "vigilia_v142_robusto.glb"
+ },
+ "editavel": "vigilia_v142.blend",
+ "triangulos": {
+  "masculino": 5996,
+  "feminino": 5996,
+  "robusto": 5996
+ },
+ "esconde_do_corpo": [
+  "Cabelo"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "3× Aço temperado · 1× Couro tratado · 1× Osso de Marfim"
+}

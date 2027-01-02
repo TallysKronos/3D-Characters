@@ -1,0 +1,27 @@
+{
+ "id": "V358",
+ "nome": "Calças do Véu",
+ "nivel": 45,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "quadril e pernas",
+ "arquivo": {
+  "masculino": "vigilia_v358.glb",
+  "feminino": "vigilia_v358_feminino.glb",
+  "robusto": "vigilia_v358_robusto.glb"
+ },
+ "editavel": "vigilia_v358.blend",
+ "triangulos": {
+  "masculino": 6236,
+  "feminino": 6236,
+  "robusto": 6172
+ },
+ "esconde_do_corpo": [
+  "Calca",
+  "Bolsa"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "6× Liga de obsidiana · 2× Trama lunar · 1× Obsidiana ancestral"
+}

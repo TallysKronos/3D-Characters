@@ -1,0 +1,38 @@
+{
+ "id": "V345",
+ "nome": "Gravador de memórias",
+ "nivel": 44,
+ "grupo": "Vigília",
+ "origem": "base do módulo",
+ "partes": {
+  "cilindro": "gira no eixo x",
+  "sulcos": "giram com o cilindro",
+  "agulha": "levanta"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v345.glb",
+ "editavel": "vigilia_v345.blend",
+ "triangulos": 1772,
+ "tamanho_m": [
+  0.067,
+  0.059,
+  0.063
+ ],
+ "base": 0.0,
+ "marcas": {
+  "encaixe": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "3× Liga de obsidiana · 5× Essência de alma · 2× Trama lunar",
+ "colisor_proposto": {
+  "caixa": [
+   0.067,
+   0.059,
+   0.063
+  ],
+  "base": 0.0
+ }
+}

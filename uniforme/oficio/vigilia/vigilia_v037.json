@@ -1,0 +1,30 @@
+{
+ "id": "V037",
+ "nome": "Portão do acampamento",
+ "nivel": 5,
+ "grupo": "Construções",
+ "origem": "meio da beira, no chão",
+ "partes": {
+  "folha": "gira no eixo y, pivô no batente"
+ },
+ "escala": "medida do kit: célula de 2 m por 3 m de altura; o jogo dobra nas casas novas",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v037.glb",
+ "editavel": "vigilia_v037.blend",
+ "triangulos": 3012,
+ "tamanho_m": [
+  1.889,
+  1.46,
+  0.21
+ ],
+ "base": -0.0,
+ "marcas": {
+  "trinco": [
+   -0.68,
+   0.65,
+   0.0
+  ]
+ },
+ "receita": "8× Madeira · 2× Lingote de cobre",
+ "colisor_proposto": "dois postes fixos e uma caixa na folha, que gira junto"
+}

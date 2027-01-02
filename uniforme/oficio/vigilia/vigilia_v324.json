@@ -1,0 +1,27 @@
+{
+ "id": "V324",
+ "nome": "Muralha de obsidiana",
+ "nivel": 41,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "obs": "uma célula de largura, 3,3 m de altura; as duas seteiras são furos de verdade",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v324.glb",
+ "editavel": "vigilia_v324.blend",
+ "triangulos": 1632,
+ "tamanho_m": [
+  2.0,
+  3.3,
+  0.66
+ ],
+ "base": -0.0,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -1.0
+  ]
+ },
+ "receita": "6× Liga de obsidiana · 24× Pedra",
+ "colisor_proposto": "três caixas de 0,52 × 0,50 m, uma por placa, e duas caixas finas com o vão da seteira aberto"
+}

@@ -1,0 +1,35 @@
+{
+ "id": "V067",
+ "nome": "Planador de lona",
+ "nivel": 9,
+ "grupo": "Ferramentas",
+ "origem": "meio da barra de mãos",
+ "partes": {
+  "asa_esquerda": "dobra na quilha",
+  "asa_direita": "dobra na quilha"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v067.glb",
+ "editavel": "vigilia_v067.blend",
+ "triangulos": 5206,
+ "tamanho_m": [
+  2.613,
+  1.249,
+  1.499
+ ],
+ "base": -0.025,
+ "marcas": {
+  "mao_esquerda": [
+   0.22,
+   0.0,
+   0.0
+  ],
+  "mao_direita": [
+   -0.22,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "4× Tecido · 3× Corda · 5× Madeira",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

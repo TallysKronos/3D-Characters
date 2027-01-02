@@ -1,0 +1,31 @@
+{
+ "id": "V287",
+ "nome": "Barda imperial",
+ "nivel": 36,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro do corpo do parceiro",
+ "partes": {
+  "peitoral": "placa do peito",
+  "sela": "placa das costas"
+ },
+ "obs": "corpo de referência: 0,54 m de largura e 0,62 m de altura; ajustar por parceiro",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v287.glb",
+ "editavel": "vigilia_v287.blend",
+ "triangulos": 5648,
+ "tamanho_m": [
+  0.683,
+  0.725,
+  0.648
+ ],
+ "base": -0.3732,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "4× Liga imperial · 3× Trama lunar · 2× Placa imperial",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

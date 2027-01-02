@@ -1,0 +1,20 @@
+{
+ "id": "V029",
+ "nome": "Cerca de tábuas",
+ "nivel": 4,
+ "grupo": "Construções",
+ "origem": "meio da beira, no chão",
+ "escala": "medida do kit: célula de 2 m por 3 m de altura; o jogo dobra nas casas novas",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v029.glb",
+ "editavel": "vigilia_v029.blend",
+ "triangulos": 2904,
+ "tamanho_m": [
+  1.995,
+  1.049,
+  0.26
+ ],
+ "base": -0.0042,
+ "receita": "6× Madeira · 1× Corda",
+ "colisor_proposto": "caixa de 2,0 × 0,96 × 0,16 m"
+}

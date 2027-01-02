@@ -1,0 +1,26 @@
+{
+ "id": "V137",
+ "nome": "Aço temperado",
+ "nivel": 18,
+ "grupo": "Produção",
+ "origem": "base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v137.glb",
+ "editavel": "vigilia_v137.blend",
+ "triangulos": 1224,
+ "tamanho_m": [
+  0.266,
+  0.071,
+  0.083
+ ],
+ "base": 0.0,
+ "receita": "2× Lingote de ferro · 3× Carvão mineral",
+ "colisor_proposto": {
+  "caixa": [
+   0.266,
+   0.071,
+   0.083
+  ],
+  "base": 0.0
+ }
+}

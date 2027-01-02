@@ -1,0 +1,34 @@
+{
+ "id": "V204",
+ "nome": "Tridente de nácar",
+ "nivel": 26,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "nucleo": "núcleo de água separado"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v204.glb",
+ "editavel": "vigilia_v204.blend",
+ "triangulos": 5254,
+ "tamanho_m": [
+  0.278,
+  2.055,
+  0.084
+ ],
+ "base": -0.9,
+ "marcas": {
+  "ponta": [
+   0.0,
+   1.155,
+   0.0
+  ],
+  "segunda_mao": [
+   0.0,
+   0.32,
+   0.0
+  ]
+ },
+ "receita": "4× Liga de nácar · 3× Núcleo de Água · 3× Madeira densa",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

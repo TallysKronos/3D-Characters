@@ -1,0 +1,43 @@
+{
+ "id": "V279",
+ "nome": "Correia de carga",
+ "nivel": 35,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro do corpo do parceiro",
+ "partes": {
+  "alforje_direito": "balança",
+  "alforje_esquerdo": "balança"
+ },
+ "obs": "corpo de referência: 0,54 m de largura e 0,62 m de altura; ajustar por parceiro",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v279.glb",
+ "editavel": "vigilia_v279.blend",
+ "triangulos": 4844,
+ "tamanho_m": [
+  0.87,
+  0.745,
+  0.57
+ ],
+ "base": -0.344,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "pega": [
+   0.0,
+   0.39,
+   0.0
+  ]
+ },
+ "colisor_proposto": {
+  "caixa": [
+   0.87,
+   0.745,
+   0.57
+  ],
+  "base": -0.344
+ },
+ "receita": "5× Couro tratado · 2× Trama lunar · 3× Aço temperado"
+}

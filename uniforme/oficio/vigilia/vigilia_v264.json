@@ -1,0 +1,38 @@
+{
+ "id": "V264",
+ "nome": "Caldeirão de expedição",
+ "nivel": 33,
+ "grupo": "Profissões",
+ "origem": "centro do chão",
+ "partes": {
+  "tampa": "sai para cozinhar",
+  "lenha": "lenha separada",
+  "brasa": "fogo separado, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v264.glb",
+ "editavel": "vigilia_v264.blend",
+ "triangulos": 3736,
+ "tamanho_m": [
+  0.872,
+  0.882,
+  0.888
+ ],
+ "base": 0.0,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -0.7
+  ]
+ },
+ "colisor_proposto": {
+  "caixa": [
+   0.872,
+   0.882,
+   0.888
+  ],
+  "base": 0.0
+ },
+ "receita": "4× Liga de alma · 2× Tempero · 3× Madeira densa"
+}

@@ -1,0 +1,29 @@
+{
+ "id": "V110",
+ "nome": "Antídoto de orvalho",
+ "nivel": 14,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "tampa": "sai para beber"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v110.glb",
+ "editavel": "vigilia_v110.blend",
+ "triangulos": 1270,
+ "tamanho_m": [
+  0.164,
+  0.194,
+  0.171
+ ],
+ "base": -0.001,
+ "receita": "3× Folha de Orvalho · 2× Erva medicinal · 1× Água doce",
+ "colisor_proposto": {
+  "caixa": [
+   0.164,
+   0.194,
+   0.171
+  ],
+  "base": -0.001
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "V334",
+ "nome": "Elixir de pele pétrea",
+ "nivel": 42,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "rolha": "sai",
+  "elixir": "janela do líquido"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v334.glb",
+ "editavel": "vigilia_v334.blend",
+ "triangulos": 926,
+ "tamanho_m": [
+  0.111,
+  0.179,
+  0.121
+ ],
+ "base": 0.0,
+ "receita": "2× Obsidiana ancestral · 3× Núcleo de Terra · 3× Essência de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.111,
+   0.179,
+   0.121
+  ],
+  "base": 0.0
+ }
+}

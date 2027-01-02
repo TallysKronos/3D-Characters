@@ -1,0 +1,26 @@
+{
+ "id": "V080",
+ "nome": "Vara de junco",
+ "nivel": 10,
+ "grupo": "Profissões",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v080.glb",
+ "editavel": "vigilia_v080.blend",
+ "triangulos": 4956,
+ "tamanho_m": [
+  0.205,
+  1.141,
+  0.092
+ ],
+ "base": -0.24,
+ "marcas": {
+  "ponta": [
+   -0.1,
+   0.9,
+   0.0
+  ]
+ },
+ "receita": "4× Madeira · 2× Corda · 1× Lingote de cobre",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

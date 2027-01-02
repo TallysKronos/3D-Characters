@@ -1,0 +1,30 @@
+{
+ "id": "V295",
+ "nome": "Lente da patrulha",
+ "nivel": 37,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro da cabeça do parceiro",
+ "partes": {
+  "visor": "sobe girando na dobradiça do lado, até 90°"
+ },
+ "obs": "diâmetro interno de 0,19 m; ajustar por parceiro",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v295.glb",
+ "editavel": "vigilia_v295.blend",
+ "triangulos": 2288,
+ "tamanho_m": [
+  0.218,
+  0.062,
+  0.24
+ ],
+ "base": -0.0329,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "4× Vidro lapidado · 2× Liga imperial · 4× Essência de alma",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

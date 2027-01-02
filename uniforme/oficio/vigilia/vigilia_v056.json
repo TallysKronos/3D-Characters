@@ -1,0 +1,33 @@
+{
+ "id": "V056",
+ "nome": "Peixe assado",
+ "nivel": 7,
+ "grupo": "Consumíveis",
+ "origem": "meio do peixe",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v056.glb",
+ "editavel": "vigilia_v056.blend",
+ "triangulos": 2462,
+ "tamanho_m": [
+  0.097,
+  0.335,
+  0.08
+ ],
+ "base": -0.17,
+ "marcas": {
+  "pega": [
+   0.0,
+   -0.14,
+   0.0
+  ]
+ },
+ "receita": "2× Peixe de rio · 1× Sal",
+ "colisor_proposto": {
+  "caixa": [
+   0.097,
+   0.335,
+   0.08
+  ],
+  "base": -0.17
+ }
+}

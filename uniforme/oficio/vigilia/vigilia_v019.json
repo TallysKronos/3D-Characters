@@ -1,0 +1,33 @@
+{
+ "id": "V019",
+ "nome": "Rede de resgate",
+ "nivel": 3,
+ "grupo": "Captura",
+ "origem": "punho",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v019.glb",
+ "editavel": "vigilia_v019.blend",
+ "triangulos": 5060,
+ "tamanho_m": [
+  1.106,
+  0.737,
+  0.095
+ ],
+ "base": -0.0926,
+ "marcas": {
+  "mao": [
+   0.0,
+   -0.068,
+   0.0
+  ]
+ },
+ "receita": "2× Nó Selvagem · 2× Tufo de Algodão · 1× Garra de Vento",
+ "colisor_proposto": {
+  "caixa": [
+   1.106,
+   0.737,
+   0.095
+  ],
+  "base": -0.0926
+ }
+}

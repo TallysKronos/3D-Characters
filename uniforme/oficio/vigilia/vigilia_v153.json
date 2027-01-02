@@ -1,0 +1,31 @@
+{
+ "id": "V153",
+ "nome": "Oficina do Vigília",
+ "nivel": 20,
+ "grupo": "Produção",
+ "origem": "centro do chão",
+ "partes": {
+  "disquete": "entra e sai do leitor",
+  "luz": "tela e anel ciano",
+  "braco_da_lampada": "gira no eixo y"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v153.glb",
+ "editavel": "vigilia_v153.blend",
+ "triangulos": 6434,
+ "tamanho_m": [
+  1.68,
+  1.441,
+  0.8
+ ],
+ "base": 0.0,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -0.8
+  ]
+ },
+ "receita": "5× Aço temperado · 4× Vidro lapidado · 3× Peça antiga",
+ "colisor_proposto": "caixa de 1,7 × 0,9 × 0,8 m"
+}

@@ -1,0 +1,37 @@
+{
+ "id": "V195",
+ "nome": "Disco de neblina",
+ "nivel": 25,
+ "grupo": "Captura",
+ "origem": "centro do disco",
+ "partes": {
+  "luz": "anel de luz separado"
+ },
+ "escala": "raio do disco do jogo: 0,031 m no aparelho; aqui 0,07 m, a medida do caderno. Escala uniforme",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v195.glb",
+ "editavel": "vigilia_v195.blend",
+ "triangulos": 2748,
+ "tamanho_m": [
+  0.138,
+  0.025,
+  0.138
+ ],
+ "base": -0.0095,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "2× Núcleo de Gelo · 1× Aço temperado · 1× Essência de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.138,
+   0.025,
+   0.138
+  ],
+  "base": -0.0095
+ }
+}

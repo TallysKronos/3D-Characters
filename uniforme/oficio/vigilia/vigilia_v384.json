@@ -1,0 +1,33 @@
+{
+ "id": "V384",
+ "nome": "Orbe de proteção",
+ "nivel": 48,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro do corpo do parceiro",
+ "partes": {
+  "orbita_1": "gira em torno da esfera",
+  "orbita_2": "gira em torno da esfera",
+  "orbita_3": "gira em torno da esfera",
+  "esfera": "separado, para brilhar"
+ },
+ "obs": "corpo de referência: 0,54 m de largura e 0,62 m de altura; ajustar por parceiro",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v384.glb",
+ "editavel": "vigilia_v384.blend",
+ "triangulos": 3664,
+ "tamanho_m": [
+  0.583,
+  0.663,
+  0.682
+ ],
+ "base": -0.3317,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "3× Liga estelar · 4× Núcleo de Terra · 6× Essência de alma",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "V235",
+ "nome": "Canhão de pulso",
+ "nivel": 30,
+ "grupo": "Armas",
+ "origem": "pega, dentro do tubo",
+ "partes": {
+  "anel_1": "gira no eixo do tubo",
+  "anel_2": "gira no eixo do tubo",
+  "anel_3": "gira no eixo do tubo",
+  "luz": "saída azul separada, para brilhar",
+  "correia": "correia do antebraço"
+ },
+ "obs": "o tubo veste o antebraço: diâmetro interno de 0,10 m",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v235.glb",
+ "editavel": "vigilia_v235.blend",
+ "triangulos": 4022,
+ "tamanho_m": [
+  0.182,
+  0.182,
+  0.408
+ ],
+ "base": -0.0911,
+ "marcas": {
+  "saida": [
+   0.0,
+   0.0,
+   -0.17
+  ],
+  "antebraco": [
+   0.0,
+   0.0,
+   0.14
+  ]
+ },
+ "receita": "4× Liga de alma · 6× Pólvora · 3× Cristal de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "V223",
+ "nome": "Colar de nácar",
+ "nivel": 28,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro do colar",
+ "partes": {
+  "concha": "balança"
+ },
+ "obs": "diâmetro interno de 0,17 m; ajustar por parceiro",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v223.glb",
+ "editavel": "vigilia_v223.blend",
+ "triangulos": 3454,
+ "tamanho_m": [
+  0.213,
+  0.078,
+  0.205
+ ],
+ "base": -0.066,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "5× Nácar aéreo · 2× Fio de alma · 1× Liga de nácar",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

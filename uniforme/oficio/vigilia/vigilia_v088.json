@@ -1,0 +1,29 @@
+{
+ "id": "V088",
+ "nome": "Pingente de Vínculo",
+ "nivel": 11,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "ponta do losango",
+ "partes": {
+  "losango": "balança no nó"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v088.glb",
+ "editavel": "vigilia_v088.blend",
+ "triangulos": 1144,
+ "tamanho_m": [
+  0.116,
+  0.21,
+  0.058
+ ],
+ "base": -0.004,
+ "receita": "3× Fragmento de Alma · 1× Corda · 2× Pluma de Broto",
+ "colisor_proposto": {
+  "caixa": [
+   0.116,
+   0.21,
+   0.058
+  ],
+  "base": -0.004
+ }
+}

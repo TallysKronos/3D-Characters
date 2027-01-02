@@ -1,0 +1,23 @@
+{
+ "id": "V319",
+ "nome": "Insígnia de comando",
+ "nivel": 40,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro",
+ "partes": {
+  "estrela": "estrela separada",
+  "luz": "separado, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v319.glb",
+ "editavel": "vigilia_v319.blend",
+ "triangulos": 584,
+ "tamanho_m": [
+  0.068,
+  0.082,
+  0.026
+ ],
+ "base": -0.036,
+ "receita": "4× Liga imperial · 4× Peça antiga · 4× Essência de alma",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

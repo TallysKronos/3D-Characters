@@ -1,0 +1,26 @@
+{
+ "id": "V034",
+ "nome": "Lingote de cobre",
+ "nivel": 5,
+ "grupo": "Produção",
+ "origem": "base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v034.glb",
+ "editavel": "vigilia_v034.blend",
+ "triangulos": 802,
+ "tamanho_m": [
+  0.231,
+  0.062,
+  0.1
+ ],
+ "base": 0.0,
+ "receita": "3× Minério de cobre · 1× Carvão mineral",
+ "colisor_proposto": {
+  "caixa": [
+   0.231,
+   0.062,
+   0.1
+  ],
+  "base": 0.0
+ }
+}

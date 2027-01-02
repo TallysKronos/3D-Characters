@@ -1,0 +1,26 @@
+{
+ "id": "V007",
+ "nome": "Capuz do Cadete",
+ "nivel": 1,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "cabeça",
+ "arquivo": {
+  "masculino": "vigilia_v007.glb",
+  "feminino": "vigilia_v007_feminino.glb",
+  "robusto": "vigilia_v007_robusto.glb"
+ },
+ "editavel": "vigilia_v007.blend",
+ "triangulos": {
+  "masculino": 2260,
+  "feminino": 2260,
+  "robusto": 2260
+ },
+ "esconde_do_corpo": [
+  "Cabelo"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "3× Fibra vegetal · 1× Madeira · 1× Resina"
+}

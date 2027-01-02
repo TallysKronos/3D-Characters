@@ -1,0 +1,39 @@
+{
+ "id": "V290",
+ "nome": "Disco de eclipse",
+ "nivel": 37,
+ "grupo": "Captura",
+ "origem": "centro do disco",
+ "partes": {
+  "halo": "separado, para brilhar",
+  "eclipse": "tampa escura separada",
+  "luz": "anel de luz separado"
+ },
+ "escala": "raio do disco do jogo: 0,031 m no aparelho; aqui 0,07 m, a medida do caderno. Escala uniforme",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v290.glb",
+ "editavel": "vigilia_v290.blend",
+ "triangulos": 2292,
+ "tamanho_m": [
+  0.138,
+  0.032,
+  0.138
+ ],
+ "base": -0.0095,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "2× Núcleo de Sombra · 1× Liga imperial · 2× Essência de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.138,
+   0.032,
+   0.138
+  ],
+  "base": -0.0095
+ }
+}

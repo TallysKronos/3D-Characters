@@ -1,0 +1,22 @@
+{
+ "id": "V288",
+ "nome": "Isca de perseguição",
+ "nivel": 36,
+ "grupo": "Profissões",
+ "origem": "base",
+ "partes": {
+  "trilha": "trilha de aroma separada, para efeito"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v288.glb",
+ "editavel": "vigilia_v288.blend",
+ "triangulos": 3588,
+ "tamanho_m": [
+  0.157,
+  0.136,
+  0.155
+ ],
+ "base": 0.0,
+ "receita": "4× Bolsa de Aroma · 3× Essência de alma · 2× Liga de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

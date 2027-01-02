@@ -1,0 +1,31 @@
+{
+ "id": "V343",
+ "nome": "Presas do véu",
+ "nivel": 43,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "meio das duas presas",
+ "partes": {
+  "presa_esquerda": "encaixa no dente",
+  "presa_direita": "encaixa no dente"
+ },
+ "obs": "largura de 7 cm entre os dentes; ajustar por parceiro",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v343.glb",
+ "editavel": "vigilia_v343.blend",
+ "triangulos": 1566,
+ "tamanho_m": [
+  0.112,
+  0.139,
+  0.065
+ ],
+ "base": -0.1212,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "4× Liga de obsidiana · 6× Osso de Marfim · 4× Núcleo de Sombra",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

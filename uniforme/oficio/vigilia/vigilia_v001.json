@@ -1,0 +1,36 @@
+{
+ "id": "V001",
+ "nome": "Bancada primitiva",
+ "nivel": 1,
+ "grupo": "Produção",
+ "receita": "6× Madeira · 4× Pedra",
+ "origem": "centro do chão, frente livre",
+ "tampo_m": 0.9,
+ "colisor_proposto": {
+  "caixa": [
+   1.6,
+   0.9,
+   0.74
+  ],
+  "centro": [
+   0,
+   0.45,
+   0
+  ]
+ },
+ "espaco_livre_na_frente_m": 0.8,
+ "partes": {
+  "morsa_movel": "desliza até 0,06 m para a frente (−z)",
+  "morsa_cabo": "gira no eixo z; filho da morsa_movel"
+ },
+ "falta": "testar no jogo: escala ao lado do tamer, colisor e uso da estação",
+ "arquivo": "vigilia_v001.glb",
+ "editavel": "vigilia.py e vigilia_v001.blend",
+ "triangulos": 9842,
+ "tamanho_m": [
+  1.602,
+  1.222,
+  0.856
+ ],
+ "chao": 0.0035
+}

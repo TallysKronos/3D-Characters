@@ -1,0 +1,26 @@
+{
+ "id": "V321",
+ "nome": "Liga de obsidiana",
+ "nivel": 41,
+ "grupo": "Produção",
+ "origem": "base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v321.glb",
+ "editavel": "vigilia_v321.blend",
+ "triangulos": 360,
+ "tamanho_m": [
+  0.17,
+  0.048,
+  0.102
+ ],
+ "base": 0.0,
+ "receita": "3× Obsidiana ancestral · 1× Liga imperial · 2× Essência de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.17,
+   0.048,
+   0.102
+  ],
+  "base": 0.0
+ }
+}

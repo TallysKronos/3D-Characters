@@ -1,0 +1,41 @@
+{
+ "id": "V291",
+ "nome": "Fuzil da sentinela",
+ "nivel": 37,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "luneta": "luneta separada, ao lado do cano",
+  "coronha": "dobra para o lado, 170° no eixo y"
+ },
+ "obs": "cano para a frente; comprimento de 1,44 m aberto e 1,15 m com a coronha dobrada",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v291.glb",
+ "editavel": "vigilia_v291.blend",
+ "triangulos": 3146,
+ "tamanho_m": [
+  0.09,
+  0.252,
+  1.443
+ ],
+ "base": -0.0977,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.06,
+   -1.045
+  ],
+  "segunda_mao": [
+   0.0,
+   0.015,
+   -0.315
+  ],
+  "mira": [
+   -0.03,
+   0.125,
+   0.095
+  ]
+ },
+ "receita": "4× Liga imperial · 8× Pólvora · 3× Vidro lapidado",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

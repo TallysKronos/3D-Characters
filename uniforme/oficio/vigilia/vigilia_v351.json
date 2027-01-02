@@ -1,0 +1,35 @@
+{
+ "id": "V351",
+ "nome": "Sela de investida",
+ "nivel": 44,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro do corpo do parceiro",
+ "partes": {
+  "apoio_v": "apoio da frente separado"
+ },
+ "obs": "corpo de referência: 0,54 m de largura e 0,62 m de altura; ajustar por parceiro",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v351.glb",
+ "editavel": "vigilia_v351.blend",
+ "triangulos": 5312,
+ "tamanho_m": [
+  0.643,
+  0.904,
+  0.575
+ ],
+ "base": -0.321,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "assento": [
+   0.0,
+   0.386,
+   0.02
+  ]
+ },
+ "receita": "4× Liga de obsidiana · 6× Couro tratado · 5× Fio de alma",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

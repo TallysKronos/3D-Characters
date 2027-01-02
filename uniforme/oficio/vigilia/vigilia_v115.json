@@ -1,0 +1,36 @@
+{
+ "id": "V115",
+ "nome": "Sino do Vigia",
+ "nivel": 15,
+ "grupo": "Ancestrais",
+ "origem": "boca do sino",
+ "partes": {
+  "badalo": "balança"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v115.glb",
+ "editavel": "vigilia_v115.blend",
+ "triangulos": 3788,
+ "tamanho_m": [
+  0.281,
+  0.257,
+  0.185
+ ],
+ "base": -0.034,
+ "marcas": {
+  "pega": [
+   0.0,
+   0.19,
+   0.0
+  ]
+ },
+ "receita": "4× Brasa de Capuz · 4× Pena de Eco · 1× Vestígio de chefe · 1× Lingote de ferro",
+ "colisor_proposto": {
+  "caixa": [
+   0.281,
+   0.257,
+   0.185
+  ],
+  "base": -0.034
+ }
+}

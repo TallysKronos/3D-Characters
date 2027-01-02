@@ -1,0 +1,37 @@
+{
+ "id": "V304",
+ "nome": "Forno de precisão",
+ "nivel": 38,
+ "grupo": "Profissões",
+ "origem": "centro do chão, frente livre",
+ "partes": {
+  "fogo": "separado, para brilhar",
+  "porta": "grade, abre no eixo y",
+  "ponteiro": "gira no eixo frente-trás e percorre a meia-lua da escala",
+  "chamine": "chaminé separada"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v304.glb",
+ "editavel": "vigilia_v304.blend",
+ "triangulos": 3316,
+ "tamanho_m": [
+  0.964,
+  1.49,
+  0.967
+ ],
+ "base": 0.0,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -0.9
+  ],
+  "tampo": [
+   0.15,
+   0.9,
+   0.15
+  ]
+ },
+ "receita": "4× Liga imperial · 5× Aço temperado · 3× Brasa de Capuz",
+ "colisor_proposto": "uma caixa de 0,96 × 0,90 × 0,86 m; a chaminé não conta"
+}

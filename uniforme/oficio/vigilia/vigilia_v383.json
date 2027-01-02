@@ -1,0 +1,29 @@
+{
+ "id": "V383",
+ "nome": "Cartuchos de constelação",
+ "nivel": 48,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "ponta": "separado, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v383.glb",
+ "editavel": "vigilia_v383.blend",
+ "triangulos": 1100,
+ "tamanho_m": [
+  0.04,
+  0.117,
+  0.043
+ ],
+ "base": 0.0,
+ "receita": "1× Liga estelar · 6× Pólvora · 2× Cristal de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.04,
+   0.117,
+   0.043
+  ],
+  "base": 0.0
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "id": "V359",
+ "nome": "Coroa de sintonia",
+ "nivel": 45,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro da cabeça do parceiro",
+ "partes": {
+  "cristal_1": "separado, para brilhar",
+  "cristal_2": "separado, para brilhar",
+  "cristal_3": "separado, para brilhar",
+  "onda": "ligação de luz entre as pontas"
+ },
+ "obs": "diâmetro interno de 0,19 m, aberta atrás; ajustar por parceiro",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v359.glb",
+ "editavel": "vigilia_v359.blend",
+ "triangulos": 1768,
+ "tamanho_m": [
+  0.204,
+  0.122,
+  0.208
+ ],
+ "base": -0.0102,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "5× Liga de obsidiana · 6× Essência de alma · 4× Núcleo de Luz",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

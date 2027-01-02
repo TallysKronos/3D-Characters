@@ -1,0 +1,26 @@
+{
+ "id": "V277",
+ "nome": "Elmo do Corsário Carmesim",
+ "nivel": 35,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "cabeça",
+ "arquivo": {
+  "masculino": "vigilia_v277.glb",
+  "feminino": "vigilia_v277_feminino.glb",
+  "robusto": "vigilia_v277_robusto.glb"
+ },
+ "editavel": "vigilia_v277.blend",
+ "triangulos": {
+  "masculino": 7236,
+  "feminino": 7236,
+  "robusto": 7236
+ },
+ "esconde_do_corpo": [
+  "Cabelo"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "4× Liga de alma · 1× Trama lunar · 1× Núcleo de Sombra"
+}

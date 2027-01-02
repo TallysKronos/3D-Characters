@@ -1,0 +1,33 @@
+{
+ "id": "V308",
+ "nome": "Cofre de relíquias",
+ "nivel": 39,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "reliquia": "prateleira e cristal de exemplo",
+  "porta": "abre no eixo y, até 90°",
+  "disco": "filho da porta, gira no eixo frente-trás",
+  "manivela": "filha do disco, gira no eixo frente-trás"
+ },
+ "obs": "uma célula; cofre oco, a porta abre de verdade; o mostrador usa riscos no lugar de números",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v308.glb",
+ "editavel": "vigilia_v308.blend",
+ "triangulos": 4876,
+ "tamanho_m": [
+  1.724,
+  1.735,
+  1.887
+ ],
+ "base": 0.0,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -1.3
+  ]
+ },
+ "receita": "6× Liga imperial · 6× Peça antiga · 4× Liga de alma",
+ "colisor_proposto": "uma caixa de 1,6 × 1,7 × 1,6 m; com a porta aberta, cinco caixas finas"
+}

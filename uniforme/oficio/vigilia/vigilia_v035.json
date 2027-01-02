@@ -1,0 +1,37 @@
+{
+ "id": "V035",
+ "nome": "Bancada de captura",
+ "nivel": 5,
+ "grupo": "Produção",
+ "origem": "centro do chão",
+ "partes": {
+  "fragmentos": "os três cristais",
+  "luz": "anel ciano separado"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v035.glb",
+ "editavel": "vigilia_v035.blend",
+ "triangulos": 6138,
+ "tamanho_m": [
+  1.5,
+  1.276,
+  0.785
+ ],
+ "base": -0.0205,
+ "marcas": {
+  "disco": [
+   0.0,
+   0.926,
+   -0.1
+  ]
+ },
+ "receita": "8× Madeira · 6× Pedra · 3× Fragmento de Alma",
+ "colisor_proposto": {
+  "caixa": [
+   1.5,
+   1.276,
+   0.785
+  ],
+  "base": -0.0205
+ }
+}

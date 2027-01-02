@@ -1,0 +1,30 @@
+{
+ "id": "V149",
+ "nome": "Farol de neblina",
+ "nivel": 19,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "lanterna": "gira no eixo y",
+  "luz": "filha da lanterna"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v149.glb",
+ "editavel": "vigilia_v149.blend",
+ "triangulos": 4510,
+ "tamanho_m": [
+  1.88,
+  4.43,
+  1.88
+ ],
+ "base": 0.0,
+ "marcas": {
+  "luz_centro": [
+   0.0,
+   3.55,
+   0.0
+  ]
+ },
+ "receita": "3× Aço temperado · 5× Vidro lapidado · 4× Brasa de Capuz",
+ "colisor_proposto": "tronco de pirâmide de 1,9 m na base; não se sobe"
+}

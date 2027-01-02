@@ -1,0 +1,22 @@
+{
+ "id": "V168",
+ "nome": "Lente de precisão",
+ "nivel": 21,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro da tira",
+ "partes": {
+  "lente": "levanta no eixo x"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v168.glb",
+ "editavel": "vigilia_v168.blend",
+ "triangulos": 2002,
+ "tamanho_m": [
+  0.222,
+  0.128,
+  0.247
+ ],
+ "base": -0.0596,
+ "receita": "2× Vidro lapidado · 2× Cristal de alma · 2× Pena de Eco",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

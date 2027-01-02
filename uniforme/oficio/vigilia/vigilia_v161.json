@@ -1,0 +1,31 @@
+{
+ "id": "V161",
+ "nome": "Essência de alma",
+ "nivel": 21,
+ "grupo": "Produção",
+ "origem": "base",
+ "partes": {
+  "anel_de_vedacao": "gira para abrir",
+  "gota": "gota separada, para brilhar",
+  "tampa": "sai para usar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v161.glb",
+ "editavel": "vigilia_v161.blend",
+ "triangulos": 2140,
+ "tamanho_m": [
+  0.09,
+  0.209,
+  0.09
+ ],
+ "base": 0.0,
+ "receita": "1× Cristal de alma · 4× Fragmento de Alma · 1× Água doce",
+ "colisor_proposto": {
+  "caixa": [
+   0.09,
+   0.209,
+   0.09
+  ],
+  "base": 0.0
+ }
+}

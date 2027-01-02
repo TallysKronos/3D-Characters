@@ -1,0 +1,37 @@
+{
+ "id": "V082",
+ "nome": "Disco de Terra",
+ "nivel": 11,
+ "grupo": "Captura",
+ "origem": "centro do disco",
+ "partes": {
+  "luz": "anel de luz separado"
+ },
+ "escala": "raio do disco do jogo: 0,031 m no aparelho; aqui 0,07 m, a medida do caderno. Escala uniforme",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v082.glb",
+ "editavel": "vigilia_v082.blend",
+ "triangulos": 2282,
+ "tamanho_m": [
+  0.138,
+  0.041,
+  0.138
+ ],
+ "base": -0.0095,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "2× Lingote de cobre · 2× Fragmento de Alma · 1× Núcleo de Terra",
+ "colisor_proposto": {
+  "caixa": [
+   0.138,
+   0.041,
+   0.138
+  ],
+  "base": -0.0095
+ }
+}

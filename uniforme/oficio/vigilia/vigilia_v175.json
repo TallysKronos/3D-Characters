@@ -1,0 +1,29 @@
+{
+ "id": "V175",
+ "nome": "Elixir de vínculo",
+ "nivel": 22,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "no": "nó ciano separado, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v175.glb",
+ "editavel": "vigilia_v175.blend",
+ "triangulos": 3016,
+ "tamanho_m": [
+  0.165,
+  0.147,
+  0.078
+ ],
+ "base": 0.0,
+ "receita": "1× Essência de alma · 4× Folha de Orvalho · 3× Gota de Boia",
+ "colisor_proposto": {
+  "caixa": [
+   0.165,
+   0.147,
+   0.078
+  ],
+  "base": 0.0
+ }
+}

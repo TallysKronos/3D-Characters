@@ -1,0 +1,27 @@
+{
+ "id": "V390",
+ "nome": "Manoplas de Kronasta",
+ "nivel": 49,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "mãos e antebraços",
+ "arquivo": {
+  "masculino": "vigilia_v390.glb",
+  "feminino": "vigilia_v390_feminino.glb",
+  "robusto": "vigilia_v390_robusto.glb"
+ },
+ "editavel": "vigilia_v390.blend",
+ "triangulos": {
+  "masculino": 4536,
+  "feminino": 4536,
+  "robusto": 4536
+ },
+ "esconde_do_corpo": [
+  "Maos",
+  "Punhos"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "4× Liga estelar · 1× Trama lunar · 1× Fragmento estelar"
+}

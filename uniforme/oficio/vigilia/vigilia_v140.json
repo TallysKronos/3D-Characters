@@ -1,0 +1,36 @@
+{
+ "id": "V140",
+ "nome": "Besta de aço",
+ "nivel": 18,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "gatilho": "gira no eixo x",
+  "virote": "some quando atira"
+ },
+ "obs": "aponta para a frente (−z), com a pega na origem",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v140.glb",
+ "editavel": "vigilia_v140.blend",
+ "triangulos": 3228,
+ "tamanho_m": [
+  0.684,
+  0.197,
+  0.787
+ ],
+ "base": -0.1192,
+ "marcas": {
+  "saida": [
+   0.0,
+   0.0555,
+   -0.47
+  ],
+  "segunda_mao": [
+   0.0,
+   -0.02,
+   -0.2
+  ]
+ },
+ "receita": "3× Aço temperado · 4× Madeira densa · 3× Corda",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

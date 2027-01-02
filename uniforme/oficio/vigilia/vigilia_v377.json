@@ -1,0 +1,29 @@
+{
+ "id": "V377",
+ "nome": "Foice de colheita astral",
+ "nivel": 48,
+ "grupo": "Ferramentas",
+ "origem": "pega",
+ "partes": {
+  "cristal": "separado, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v377.glb",
+ "editavel": "vigilia_v377.blend",
+ "triangulos": 3124,
+ "tamanho_m": [
+  0.349,
+  0.663,
+  0.054
+ ],
+ "base": -0.23,
+ "marcas": {
+  "ponta": [
+   -0.3103,
+   0.2222,
+   0.0
+  ]
+ },
+ "receita": "4× Liga estelar · 6× Madeira densa · 3× Núcleo de Natureza",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

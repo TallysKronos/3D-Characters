@@ -1,0 +1,37 @@
+{
+ "id": "V302",
+ "nome": "Soro de resistência",
+ "nivel": 38,
+ "grupo": "Consumíveis",
+ "origem": "apoio dos dedos",
+ "partes": {
+  "soro": "líquido separado",
+  "embolo": "entra 0,03 m"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v302.glb",
+ "editavel": "vigilia_v302.blend",
+ "triangulos": 1188,
+ "tamanho_m": [
+  0.085,
+  0.224,
+  0.04
+ ],
+ "base": -0.052,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.172,
+   0.0
+  ]
+ },
+ "receita": "3× Essência de alma · 4× Osso de Marfim · 5× Erva medicinal",
+ "colisor_proposto": {
+  "caixa": [
+   0.085,
+   0.224,
+   0.04
+  ],
+  "base": -0.052
+ }
+}

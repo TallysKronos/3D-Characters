@@ -1,0 +1,31 @@
+{
+ "id": "V108",
+ "nome": "Estufa de brotos",
+ "nivel": 14,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "brotos": "somem quando a estufa está vazia",
+  "porta": "gira no eixo y"
+ },
+ "obs": "a frente fica sem vidro na malha; vidro transparente entra no motor",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v108.glb",
+ "editavel": "vigilia_v108.blend",
+ "triangulos": 8622,
+ "tamanho_m": [
+  2.01,
+  2.21,
+  1.645
+ ],
+ "base": 0.0,
+ "marcas": {
+  "entrada": [
+   0.0,
+   0.0,
+   -1.1
+  ]
+ },
+ "receita": "5× Vidro lapidado · 10× Madeira · 4× Folha de Orvalho",
+ "colisor_proposto": "piso baixo, paredes finas dos lados e de trás, e caixa na porta; duas caixas nas bandejas"
+}

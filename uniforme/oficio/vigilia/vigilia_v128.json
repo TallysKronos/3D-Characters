@@ -1,0 +1,29 @@
+{
+ "id": "V128",
+ "nome": "Chamariz de caça",
+ "nivel": 16,
+ "grupo": "Profissões",
+ "origem": "nó da bolsa",
+ "partes": {
+  "bolsa": "balança no cordão"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v128.glb",
+ "editavel": "vigilia_v128.blend",
+ "triangulos": 2474,
+ "tamanho_m": [
+  0.143,
+  0.268,
+  0.072
+ ],
+ "base": -0.07,
+ "marcas": {
+  "boca": [
+   0.0662,
+   0.0348,
+   0.0
+  ]
+ },
+ "receita": "2× Bolsa de Aroma · 1× Corda · 2× Osso de Marfim",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

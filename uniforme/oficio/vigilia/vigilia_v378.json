@@ -1,0 +1,25 @@
+{
+ "id": "V378",
+ "nome": "Astrolábio de Valen",
+ "nivel": 48,
+ "grupo": "Ancestrais",
+ "origem": "base",
+ "partes": {
+  "aro_de_fora": "gira no eixo x do arco",
+  "aro_do_meio": "filho do de fora, pivô próprio",
+  "aro_de_dentro": "filho do meio, pivô próprio",
+  "astro": "separado, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v378.glb",
+ "editavel": "vigilia_v378.blend",
+ "triangulos": 4318,
+ "tamanho_m": [
+  0.243,
+  0.26,
+  0.151
+ ],
+ "base": 0.0,
+ "receita": "4× Vestígio de chefe · 3× Liga estelar · 6× Peça antiga",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

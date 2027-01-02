@@ -1,0 +1,32 @@
+{
+ "id": "V315",
+ "nome": "Cetro de Ignidra",
+ "nivel": 40,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "brasa": "separado, para brilhar",
+  "aro": "aro de ouro da brasa",
+  "chama": "chama separada, para efeito"
+ },
+ "obs": "a boca aberta vem do corpo do Ignidra",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v315.glb",
+ "editavel": "vigilia_v315.blend",
+ "triangulos": 6640,
+ "tamanho_m": [
+  0.461,
+  1.623,
+  0.176
+ ],
+ "base": -0.695,
+ "marcas": {
+  "saida": [
+   0.0,
+   0.92,
+   0.0
+  ]
+ },
+ "receita": "5× Liga imperial · 4× Núcleo de Fogo · 4× Cristal de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

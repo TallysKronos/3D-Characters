@@ -1,0 +1,28 @@
+{
+ "id": "V118",
+ "nome": "Peitoral do Vigia",
+ "nivel": 15,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "tronco",
+ "arquivo": {
+  "masculino": "vigilia_v118.glb",
+  "feminino": "vigilia_v118_feminino.glb",
+  "robusto": "vigilia_v118_robusto.glb"
+ },
+ "editavel": "vigilia_v118.blend",
+ "triangulos": {
+  "masculino": 7024,
+  "feminino": 7024,
+  "robusto": 7080
+ },
+ "esconde_do_corpo": [
+  "Casaco",
+  "Punhos",
+  "Bolsa"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "5× Lingote de ferro · 3× Tecido · 2× Quartzo"
+}

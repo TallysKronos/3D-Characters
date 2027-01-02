@@ -1,0 +1,31 @@
+{
+ "id": "V391",
+ "nome": "Banquete de Kronasta",
+ "nivel": 49,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "porcoes": "conteúdo separado",
+  "molho": "conteúdo separado",
+  "talheres": "saem"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v391.glb",
+ "editavel": "vigilia_v391.blend",
+ "triangulos": 3536,
+ "tamanho_m": [
+  0.257,
+  0.042,
+  0.212
+ ],
+ "base": 0.0,
+ "receita": "2× Fragmento estelar · 6× Peixe de rio · 6× Grão silvestre · 4× Tempero",
+ "colisor_proposto": {
+  "caixa": [
+   0.257,
+   0.042,
+   0.212
+  ],
+  "base": 0.0
+ }
+}

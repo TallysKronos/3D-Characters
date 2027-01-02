@@ -1,0 +1,37 @@
+{
+ "id": "V332",
+ "nome": "Santuário dos ecos",
+ "nivel": 42,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "ecos": "anéis de luz do piso",
+  "cristal": "flutua e gira no eixo y",
+  "lascas": "giram em volta do cristal"
+ },
+ "obs": "quatro células (4 × 4 m), 3 m de altura",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v332.glb",
+ "editavel": "vigilia_v332.blend",
+ "triangulos": 5358,
+ "tamanho_m": [
+  3.8,
+  3.034,
+  3.8
+ ],
+ "base": 0.0,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -2.2
+  ],
+  "entrada": [
+   0.0,
+   0.25,
+   -1.7
+  ]
+ },
+ "receita": "5× Liga de obsidiana · 10× Cristal de alma · 4× Trama lunar",
+ "colisor_proposto": "seis colunas finas até 2,7 m e um cilindro de 0,4 m de raio no pedestal; o piso é degrau de 0,13 m e o cristal não tem colisor"
+}

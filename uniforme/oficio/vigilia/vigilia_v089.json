@@ -1,0 +1,29 @@
+{
+ "id": "V089",
+ "nome": "Gancho de subida",
+ "nivel": 12,
+ "grupo": "Ferramentas",
+ "origem": "pega",
+ "partes": {
+  "corda": "rolo que some quando o gancho é lançado"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v089.glb",
+ "editavel": "vigilia_v089.blend",
+ "triangulos": 3992,
+ "tamanho_m": [
+  0.262,
+  0.688,
+  0.26
+ ],
+ "base": -0.354,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.33,
+   0.0
+  ]
+ },
+ "receita": "2× Lingote de ferro · 3× Corda · 1× Lingote de cobre",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

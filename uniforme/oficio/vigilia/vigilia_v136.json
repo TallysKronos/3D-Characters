@@ -1,0 +1,30 @@
+{
+ "id": "V136",
+ "nome": "Peitoral de escolta",
+ "nivel": 17,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro do peito",
+ "partes": {
+  "aba_esquerda": "acompanha o ombro",
+  "aba_direita": "acompanha o ombro"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v136.glb",
+ "editavel": "vigilia_v136.blend",
+ "triangulos": 3190,
+ "tamanho_m": [
+  0.581,
+  0.376,
+  0.339
+ ],
+ "base": -0.1957,
+ "marcas": {
+  "peito": [
+   0.0,
+   0.02,
+   0.0
+  ]
+ },
+ "receita": "3× Lingote de ferro · 2× Couro tratado · 3× Folha de Orvalho",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

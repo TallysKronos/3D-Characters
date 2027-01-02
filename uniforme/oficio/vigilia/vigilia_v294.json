@@ -1,0 +1,29 @@
+{
+ "id": "V294",
+ "nome": "Munição imperial",
+ "nivel": 37,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "ponta": "sai ao atirar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v294.glb",
+ "editavel": "vigilia_v294.blend",
+ "triangulos": 864,
+ "tamanho_m": [
+  0.039,
+  0.18,
+  0.04
+ ],
+ "base": 0.0,
+ "receita": "1× Liga imperial · 4× Pólvora",
+ "colisor_proposto": {
+  "caixa": [
+   0.039,
+   0.18,
+   0.04
+  ],
+  "base": 0.0
+ }
+}

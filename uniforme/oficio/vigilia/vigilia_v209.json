@@ -1,0 +1,38 @@
+{
+ "id": "V209",
+ "nome": "Disco de vendaval",
+ "nivel": 27,
+ "grupo": "Captura",
+ "origem": "centro do disco",
+ "partes": {
+  "anel_vazado": "gira no eixo do disco",
+  "luz": "anel de luz separado"
+ },
+ "escala": "raio do disco do jogo: 0,031 m no aparelho; aqui 0,07 m, a medida do caderno. Escala uniforme",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v209.glb",
+ "editavel": "vigilia_v209.blend",
+ "triangulos": 2972,
+ "tamanho_m": [
+  0.138,
+  0.026,
+  0.138
+ ],
+ "base": -0.0095,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "2× Núcleo de Vento · 1× Liga de nácar · 1× Essência de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.138,
+   0.026,
+   0.138
+  ],
+  "base": -0.0095
+ }
+}

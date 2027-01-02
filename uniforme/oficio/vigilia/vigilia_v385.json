@@ -1,0 +1,38 @@
+{
+ "id": "V385",
+ "nome": "Mira de trajetória múltipla",
+ "nivel": 49,
+ "grupo": "Vigília",
+ "origem": "base do módulo",
+ "partes": {
+  "lamina_1": "lâmina separada; usar material translúcido no jogo",
+  "lamina_2": "lâmina separada; usar material translúcido no jogo",
+  "lamina_3": "lâmina separada; usar material translúcido no jogo"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v385.glb",
+ "editavel": "vigilia_v385.blend",
+ "triangulos": 1514,
+ "tamanho_m": [
+  0.063,
+  0.072,
+  0.063
+ ],
+ "base": 0.0,
+ "marcas": {
+  "encaixe": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "3× Liga estelar · 6× Vidro lapidado · 5× Faísca Listrada",
+ "colisor_proposto": {
+  "caixa": [
+   0.063,
+   0.072,
+   0.063
+  ],
+  "base": 0.0
+ }
+}

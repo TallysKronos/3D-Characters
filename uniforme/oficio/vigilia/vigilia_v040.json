@@ -1,0 +1,26 @@
+{
+ "id": "V040",
+ "nome": "Elmo da Margem",
+ "nivel": 5,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "cabeça",
+ "arquivo": {
+  "masculino": "vigilia_v040.glb",
+  "feminino": "vigilia_v040_feminino.glb",
+  "robusto": "vigilia_v040_robusto.glb"
+ },
+ "editavel": "vigilia_v040.blend",
+ "triangulos": {
+  "masculino": 5562,
+  "feminino": 5562,
+  "robusto": 5562
+ },
+ "esconde_do_corpo": [
+  "Cabelo"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "3× Couro cru · 1× Tecido · 1× Lingote de cobre"
+}

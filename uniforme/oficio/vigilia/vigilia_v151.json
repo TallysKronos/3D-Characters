@@ -1,0 +1,33 @@
+{
+ "id": "V151",
+ "nome": "Virotes de aço",
+ "nivel": 19,
+ "grupo": "Consumíveis",
+ "origem": "meio do virote, ponta para a frente",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v151.glb",
+ "editavel": "vigilia_v151.blend",
+ "triangulos": 272,
+ "tamanho_m": [
+  0.039,
+  0.034,
+  0.214
+ ],
+ "base": -0.0117,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.0,
+   -0.116
+  ]
+ },
+ "receita": "1× Aço temperado · 2× Madeira densa · 2× Pena",
+ "colisor_proposto": {
+  "caixa": [
+   0.039,
+   0.034,
+   0.214
+  ],
+  "base": -0.0117
+ }
+}

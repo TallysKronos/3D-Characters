@@ -1,0 +1,28 @@
+{
+ "id": "V047",
+ "nome": "Peitoral da Margem",
+ "nivel": 6,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "tronco",
+ "arquivo": {
+  "masculino": "vigilia_v047.glb",
+  "feminino": "vigilia_v047_feminino.glb",
+  "robusto": "vigilia_v047_robusto.glb"
+ },
+ "editavel": "vigilia_v047.blend",
+ "triangulos": {
+  "masculino": 7120,
+  "feminino": 7120,
+  "robusto": 7176
+ },
+ "esconde_do_corpo": [
+  "Casaco",
+  "Punhos",
+  "Bolsa"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "5× Couro tratado · 3× Tecido · 2× Lingote de cobre"
+}

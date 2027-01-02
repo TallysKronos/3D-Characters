@@ -1,0 +1,30 @@
+{
+ "id": "V219",
+ "nome": "Pórtico das marés",
+ "nivel": 28,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "nucleo": "cristais separados, para brilhar"
+ },
+ "obs": "duas células de largura; vão livre de 2 × 3 m",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v219.glb",
+ "editavel": "vigilia_v219.blend",
+ "triangulos": 6730,
+ "tamanho_m": [
+  3.9,
+  3.8,
+  0.84
+ ],
+ "base": 0.0,
+ "marcas": {
+  "vao": [
+   0.0,
+   1.2,
+   0.0
+  ]
+ },
+ "receita": "4× Liga de nácar · 3× Núcleo de Água · 16× Pedra",
+ "colisor_proposto": "dois cilindros raio 0,4 m e alto 2 m nos pilares; o arco não colide"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "V352",
+ "nome": "Estojo de restauração",
+ "nivel": 44,
+ "grupo": "Profissões",
+ "origem": "base",
+ "partes": {
+  "pinca": "sai",
+  "pincel": "sai",
+  "cera": "sai",
+  "tampa": "aberta; fecha 106° no eixo x"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v352.glb",
+ "editavel": "vigilia_v352.blend",
+ "triangulos": 1736,
+ "tamanho_m": [
+  0.257,
+  0.185,
+  0.214
+ ],
+ "base": 0.0,
+ "receita": "3× Liga de obsidiana · 6× Peça antiga · 4× Trama lunar",
+ "colisor_proposto": {
+  "caixa": [
+   0.257,
+   0.185,
+   0.214
+  ],
+  "base": 0.0
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "V234",
+ "nome": "Picareta de nácar",
+ "nivel": 30,
+ "grupo": "Ferramentas",
+ "origem": "pega",
+ "partes": {
+  "cristal": "cristal separado, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v234.glb",
+ "editavel": "vigilia_v234.blend",
+ "triangulos": 2630,
+ "tamanho_m": [
+  0.471,
+  0.694,
+  0.085
+ ],
+ "base": -0.24,
+ "marcas": {
+  "ponta": [
+   -0.235,
+   0.285,
+   0.0
+  ]
+ },
+ "receita": "4× Liga de nácar · 3× Madeira densa · 2× Cristal de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

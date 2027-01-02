@@ -1,0 +1,29 @@
+{
+ "id": "V280",
+ "nome": "Filtro de luar",
+ "nivel": 35,
+ "grupo": "Profissões",
+ "origem": "base da presilha",
+ "partes": {
+  "disco": "disco separado da presilha"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v280.glb",
+ "editavel": "vigilia_v280.blend",
+ "triangulos": 1716,
+ "tamanho_m": [
+  0.094,
+  0.121,
+  0.022
+ ],
+ "base": 0.0,
+ "colisor_proposto": {
+  "caixa": [
+   0.094,
+   0.121,
+   0.022
+  ],
+  "base": 0.0
+ },
+ "receita": "2× Trama lunar · 3× Vidro lapidado · 3× Seda de luar"
+}

@@ -1,0 +1,26 @@
+{
+ "id": "V166",
+ "nome": "Botas da Serra",
+ "nivel": 21,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "pés e canelas",
+ "arquivo": {
+  "masculino": "vigilia_v166.glb",
+  "feminino": "vigilia_v166_feminino.glb",
+  "robusto": "vigilia_v166_robusto.glb"
+ },
+ "editavel": "vigilia_v166.blend",
+ "triangulos": {
+  "masculino": 4716,
+  "feminino": 4716,
+  "robusto": 4724
+ },
+ "esconde_do_corpo": [
+  "Botas"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "3× Aço temperado · 2× Couro tratado · 2× Osso de Marfim"
+}

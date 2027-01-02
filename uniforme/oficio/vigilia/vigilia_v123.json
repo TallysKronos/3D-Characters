@@ -1,0 +1,34 @@
+{
+ "id": "V123",
+ "nome": "Cetro do poente",
+ "nivel": 16,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "quartzo": "cristal separado, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v123.glb",
+ "editavel": "vigilia_v123.blend",
+ "triangulos": 2716,
+ "tamanho_m": [
+  0.327,
+  1.207,
+  0.076
+ ],
+ "base": -0.355,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.91,
+   0.0
+  ],
+  "saida": [
+   0.0,
+   0.745,
+   0.0
+  ]
+ },
+ "receita": "3× Madeira densa · 2× Núcleo de Sombra · 3× Quartzo",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

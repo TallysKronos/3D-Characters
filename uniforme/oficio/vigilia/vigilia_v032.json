@@ -1,0 +1,26 @@
+{
+ "id": "V032",
+ "nome": "Bandagem de algodão",
+ "nivel": 4,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v032.glb",
+ "editavel": "vigilia_v032.blend",
+ "triangulos": 1270,
+ "tamanho_m": [
+  0.097,
+  0.109,
+  0.177
+ ],
+ "base": 0.0,
+ "receita": "2× Tufo de Algodão · 1× Tecido",
+ "colisor_proposto": {
+  "caixa": [
+   0.097,
+   0.109,
+   0.177
+  ],
+  "base": 0.0
+ }
+}

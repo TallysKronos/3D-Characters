@@ -1,0 +1,26 @@
+{
+ "id": "V006",
+ "nome": "Abrigo de galhos",
+ "nivel": 1,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v006.glb",
+ "editavel": "vigilia_v006.blend",
+ "triangulos": 4592,
+ "tamanho_m": [
+  2.149,
+  1.754,
+  2.484
+ ],
+ "base": -0.05,
+ "marcas": {
+  "entrada": [
+   0.0,
+   0.0,
+   -1.1
+  ]
+ },
+ "receita": "8× Madeira · 6× Fibra vegetal",
+ "colisor_proposto": "duas placas inclinadas, uma de cada lado; a entrada (−z) fica livre"
+}

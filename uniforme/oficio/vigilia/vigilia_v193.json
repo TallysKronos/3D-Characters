@@ -1,0 +1,40 @@
+{
+ "id": "V193",
+ "nome": "Radar de habitats",
+ "nivel": 25,
+ "grupo": "Vigília",
+ "origem": "base do módulo",
+ "partes": {
+  "setor_1": "dobra para cima, dobradiça no centro",
+  "setor_2": "dobra para cima, dobradiça no centro",
+  "setor_3": "dobra para cima, dobradiça no centro",
+  "setor_4": "dobra para cima, dobradiça no centro",
+  "luz": "hastes e cristal do centro"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v193.glb",
+ "editavel": "vigilia_v193.blend",
+ "triangulos": 1732,
+ "tamanho_m": [
+  0.096,
+  0.077,
+  0.096
+ ],
+ "base": 0.0,
+ "marcas": {
+  "encaixe": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "2× Cristal de alma · 3× Peça antiga · 5× Fragmento de Alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.096,
+   0.077,
+   0.096
+  ],
+  "base": 0.0
+ }
+}

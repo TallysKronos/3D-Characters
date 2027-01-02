@@ -1,0 +1,26 @@
+{
+ "id": "V134",
+ "nome": "Botas do Vigia",
+ "nivel": 17,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "pés e canelas",
+ "arquivo": {
+  "masculino": "vigilia_v134.glb",
+  "feminino": "vigilia_v134_feminino.glb",
+  "robusto": "vigilia_v134_robusto.glb"
+ },
+ "editavel": "vigilia_v134.blend",
+ "triangulos": {
+  "masculino": 4668,
+  "feminino": 4668,
+  "robusto": 4676
+ },
+ "esconde_do_corpo": [
+  "Botas"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "3× Lingote de ferro · 2× Tecido · 2× Quartzo"
+}

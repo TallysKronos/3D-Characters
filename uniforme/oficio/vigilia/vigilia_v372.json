@@ -1,0 +1,36 @@
+{
+ "id": "V372",
+ "nome": "Lança de Azurak",
+ "nivel": 47,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "juba": "aletas azuis",
+  "pingentes": "balançam"
+ },
+ "obs": "duas presas, juba em chama, cordão e pingentes tirados do Azurak; 1,85 m",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v372.glb",
+ "editavel": "vigilia_v372.blend",
+ "triangulos": 5250,
+ "tamanho_m": [
+  0.339,
+  1.845,
+  0.221
+ ],
+ "base": -0.585,
+ "marcas": {
+  "ponta": [
+   0.0,
+   1.26,
+   0.0
+  ],
+  "segunda_mao": [
+   0.0,
+   -0.375,
+   0.0
+  ]
+ },
+ "receita": "4× Liga estelar · 4× Núcleo de Vento · 5× Fio de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

@@ -1,0 +1,34 @@
+{
+ "id": "V060",
+ "nome": "Bastão de orvalho",
+ "nivel": 8,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "gota": "gota de orvalho, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v060.glb",
+ "editavel": "vigilia_v060.blend",
+ "triangulos": 4484,
+ "tamanho_m": [
+  0.296,
+  1.895,
+  0.313
+ ],
+ "base": -0.81,
+ "marcas": {
+  "saida": [
+   0.0,
+   1.055,
+   0.0
+  ],
+  "segunda_mao": [
+   0.0,
+   0.38,
+   0.0
+  ]
+ },
+ "receita": "5× Madeira · 3× Folha de Orvalho · 3× Fragmento de Alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

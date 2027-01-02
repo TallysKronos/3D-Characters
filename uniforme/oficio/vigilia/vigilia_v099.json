@@ -1,0 +1,20 @@
+{
+ "id": "V099",
+ "nome": "Espada e escudo Hiporiba",
+ "nivel": 13,
+ "grupo": "Armas",
+ "origem": "pega",
+ "obs": "mesma malha, pega e textura da arma já aprovada em uniforme/armas; por isso o desenho difere do texto do caderno. Escudo em vigilia_v099_escudo.glb, com a própria pega na origem",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v099.glb",
+ "editavel": "vigilia_v099.blend",
+ "triangulos": 4170,
+ "tamanho_m": [
+  0.865,
+  0.851,
+  0.257
+ ],
+ "base": -0.1588,
+ "receita": "4× Lingote de ferro · 6× Madeira · 3× Couro Fluvial",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

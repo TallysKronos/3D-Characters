@@ -1,0 +1,28 @@
+{
+ "id": "V015",
+ "nome": "Gibão do Cadete",
+ "nivel": 2,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "tronco",
+ "arquivo": {
+  "masculino": "vigilia_v015.glb",
+  "feminino": "vigilia_v015_feminino.glb",
+  "robusto": "vigilia_v015_robusto.glb"
+ },
+ "editavel": "vigilia_v015.blend",
+ "triangulos": {
+  "masculino": 5718,
+  "feminino": 5718,
+  "robusto": 5774
+ },
+ "esconde_do_corpo": [
+  "Casaco",
+  "Punhos",
+  "Bolsa"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "5× Fibra vegetal · 3× Madeira · 2× Resina"
+}

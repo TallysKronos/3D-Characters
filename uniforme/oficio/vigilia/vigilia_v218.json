@@ -1,0 +1,41 @@
+{
+ "id": "V218",
+ "nome": "Besta de recife",
+ "nivel": 28,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "luneta": "sai do trilho",
+  "gatilho": "puxa no eixo x",
+  "virote": "some ao disparar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v218.glb",
+ "editavel": "vigilia_v218.blend",
+ "triangulos": 6302,
+ "tamanho_m": [
+  0.688,
+  0.247,
+  0.75
+ ],
+ "base": -0.1192,
+ "marcas": {
+  "saida": [
+   0.0,
+   0.0555,
+   -0.47
+  ],
+  "segunda_mao": [
+   0.0,
+   -0.02,
+   -0.2
+  ],
+  "olho": [
+   0.0,
+   0.098,
+   0.16
+  ]
+ },
+ "receita": "4× Liga de nácar · 4× Corda · 3× Vidro lapidado",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

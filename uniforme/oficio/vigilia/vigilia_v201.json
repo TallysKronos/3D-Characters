@@ -1,0 +1,26 @@
+{
+ "id": "V201",
+ "nome": "Liga de nácar",
+ "nivel": 26,
+ "grupo": "Produção",
+ "origem": "base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v201.glb",
+ "editavel": "vigilia_v201.blend",
+ "triangulos": 1700,
+ "tamanho_m": [
+  0.175,
+  0.083,
+  0.118
+ ],
+ "base": 0.0,
+ "receita": "3× Nácar aéreo · 2× Aço temperado · 1× Carvão mineral",
+ "colisor_proposto": {
+  "caixa": [
+   0.175,
+   0.083,
+   0.118
+  ],
+  "base": 0.0
+ }
+}

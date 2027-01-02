@@ -1,0 +1,36 @@
+{
+ "id": "V103",
+ "nome": "Broche de sentinela",
+ "nivel": 13,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro",
+ "partes": {
+  "luz": "fenda ciano separada"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v103.glb",
+ "editavel": "vigilia_v103.blend",
+ "triangulos": 1204,
+ "tamanho_m": [
+  0.131,
+  0.11,
+  0.033
+ ],
+ "base": -0.0558,
+ "marcas": {
+  "presilha": [
+   0.0,
+   0.018,
+   0.01
+  ]
+ },
+ "receita": "2× Lingote de ferro · 2× Nó Selvagem · 3× Fragmento de Alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.131,
+   0.11,
+   0.033
+  ],
+  "base": -0.0558
+ }
+}

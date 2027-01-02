@@ -1,0 +1,22 @@
+{
+ "id": "V176",
+ "nome": "Amuleto de troca",
+ "nivel": 22,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro da moeda",
+ "partes": {
+  "cordao": "balança"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v176.glb",
+ "editavel": "vigilia_v176.blend",
+ "triangulos": 1612,
+ "tamanho_m": [
+  0.075,
+  0.16,
+  0.021
+ ],
+ "base": -0.03,
+ "receita": "2× Essência de alma · 4× Fragmento de Alma · 2× Corda",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

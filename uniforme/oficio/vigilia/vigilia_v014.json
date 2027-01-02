@@ -1,0 +1,27 @@
+{
+ "id": "V014",
+ "nome": "Piso de ripas",
+ "nivel": 2,
+ "grupo": "Construções",
+ "origem": "centro da célula, no nível do piso",
+ "escala": "medida do kit: célula de 2 m por 3 m de altura; o jogo dobra nas casas novas",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v014.glb",
+ "editavel": "vigilia_v014.blend",
+ "triangulos": 2768,
+ "tamanho_m": [
+  2.0,
+  0.235,
+  1.988
+ ],
+ "base": -0.2036,
+ "receita": "4× Madeira · 3× Fibra vegetal",
+ "colisor_proposto": {
+  "caixa": [
+   2.0,
+   0.235,
+   1.988
+  ],
+  "base": -0.2036
+ }
+}

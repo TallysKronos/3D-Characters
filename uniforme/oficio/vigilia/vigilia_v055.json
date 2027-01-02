@@ -1,0 +1,27 @@
+{
+ "id": "V055",
+ "nome": "Manoplas da Margem",
+ "nivel": 7,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "mãos e antebraços",
+ "arquivo": {
+  "masculino": "vigilia_v055.glb",
+  "feminino": "vigilia_v055_feminino.glb",
+  "robusto": "vigilia_v055_robusto.glb"
+ },
+ "editavel": "vigilia_v055.blend",
+ "triangulos": {
+  "masculino": 4424,
+  "feminino": 4424,
+  "robusto": 4424
+ },
+ "esconde_do_corpo": [
+  "Maos",
+  "Punhos"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "2× Couro tratado · 1× Tecido · 1× Lingote de cobre"
+}

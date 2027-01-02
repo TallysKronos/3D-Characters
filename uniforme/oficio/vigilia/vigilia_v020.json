@@ -1,0 +1,31 @@
+{
+ "id": "V020",
+ "nome": "Arco curto",
+ "nivel": 3,
+ "grupo": "Armas",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v020.glb",
+ "editavel": "vigilia_v020.blend",
+ "triangulos": 2722,
+ "tamanho_m": [
+  0.142,
+  1.102,
+  0.092
+ ],
+ "base": -0.551,
+ "marcas": {
+  "saida_flecha": [
+   0.045,
+   0.03,
+   -0.0
+  ],
+  "corda": [
+   -0.0767,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "4× Madeira · 2× Corda · 2× Pena",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

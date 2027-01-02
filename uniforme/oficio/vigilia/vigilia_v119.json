@@ -1,0 +1,27 @@
+{
+ "id": "V119",
+ "nome": "Manoplas do Vigia",
+ "nivel": 15,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "mãos e antebraços",
+ "arquivo": {
+  "masculino": "vigilia_v119.glb",
+  "feminino": "vigilia_v119_feminino.glb",
+  "robusto": "vigilia_v119_robusto.glb"
+ },
+ "editavel": "vigilia_v119.blend",
+ "triangulos": {
+  "masculino": 4568,
+  "feminino": 4568,
+  "robusto": 4568
+ },
+ "esconde_do_corpo": [
+  "Maos",
+  "Punhos"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "2× Lingote de ferro · 1× Tecido · 1× Quartzo"
+}

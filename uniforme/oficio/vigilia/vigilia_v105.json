@@ -1,0 +1,26 @@
+{
+ "id": "V105",
+ "nome": "Vidro lapidado",
+ "nivel": 14,
+ "grupo": "Produção",
+ "origem": "base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v105.glb",
+ "editavel": "vigilia_v105.blend",
+ "triangulos": 476,
+ "tamanho_m": [
+  0.197,
+  0.037,
+  0.198
+ ],
+ "base": 0.0,
+ "receita": "4× Areia · 1× Quartzo · 1× Carvão mineral",
+ "colisor_proposto": {
+  "caixa": [
+   0.197,
+   0.037,
+   0.198
+  ],
+  "base": 0.0
+ }
+}

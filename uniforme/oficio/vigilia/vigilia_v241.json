@@ -1,0 +1,36 @@
+{
+ "id": "V241",
+ "nome": "Disquete de visão noturna",
+ "nivel": 31,
+ "grupo": "Vigília",
+ "origem": "base do módulo",
+ "partes": {
+  "crescente": "crescente separado, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v241.glb",
+ "editavel": "vigilia_v241.blend",
+ "triangulos": 1176,
+ "tamanho_m": [
+  0.063,
+  0.077,
+  0.063
+ ],
+ "base": 0.0,
+ "marcas": {
+  "encaixe": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "colisor_proposto": {
+  "caixa": [
+   0.063,
+   0.077,
+   0.063
+  ],
+  "base": 0.0
+ },
+ "receita": "2× Núcleo de Sombra · 2× Liga de alma · 3× Vidro lapidado"
+}

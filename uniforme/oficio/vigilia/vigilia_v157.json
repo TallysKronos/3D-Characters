@@ -1,0 +1,19 @@
+{
+ "id": "V157",
+ "nome": "Muralha de vigília",
+ "nivel": 20,
+ "grupo": "Construções",
+ "origem": "meio da base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v157.glb",
+ "editavel": "vigilia_v157.blend",
+ "triangulos": 3944,
+ "tamanho_m": [
+  2.0,
+  3.385,
+  0.694
+ ],
+ "base": 0.0,
+ "receita": "5× Aço temperado · 18× Pedra",
+ "colisor_proposto": "caixa de 2,0 × 2,6 × 0,5 m e duas caixas de 0,65 × 0,8 × 0,5 m nas ameias"
+}

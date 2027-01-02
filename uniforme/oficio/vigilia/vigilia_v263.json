@@ -1,0 +1,37 @@
+{
+ "id": "V263",
+ "nome": "Tiara de concentração",
+ "nivel": 33,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro da cabeça do parceiro",
+ "partes": {
+  "prisma": "separado, para brilhar"
+ },
+ "obs": "diâmetro interno de 0,19 m; ajustar por parceiro",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v263.glb",
+ "editavel": "vigilia_v263.blend",
+ "triangulos": 1536,
+ "tamanho_m": [
+  0.204,
+  0.066,
+  0.201
+ ],
+ "base": -0.0062,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "colisor_proposto": {
+  "caixa": [
+   0.204,
+   0.066,
+   0.201
+  ],
+  "base": -0.0062
+ },
+ "receita": "3× Liga de alma · 4× Cristal de alma · 3× Essência de alma"
+}

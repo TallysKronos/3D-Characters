@@ -1,0 +1,41 @@
+{
+ "id": "V270",
+ "nome": "Flechas da aurora",
+ "nivel": 34,
+ "grupo": "Consumíveis",
+ "origem": "centro da haste",
+ "partes": {
+  "ponta": "ponta separada, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v270.glb",
+ "editavel": "vigilia_v270.blend",
+ "triangulos": 2066,
+ "tamanho_m": [
+  0.088,
+  0.027,
+  0.778
+ ],
+ "base": -0.0135,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.0,
+   -0.405
+  ],
+  "encaixe_corda": [
+   0.0,
+   0.0,
+   0.37
+  ]
+ },
+ "colisor_proposto": {
+  "caixa": [
+   0.088,
+   0.027,
+   0.778
+  ],
+  "base": -0.0135
+ },
+ "receita": "2× Núcleo de Luz · 1× Liga de alma · 4× Pena"
+}

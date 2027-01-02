@@ -1,0 +1,30 @@
+{
+ "id": "V139",
+ "nome": "Chave do aqueduto",
+ "nivel": 18,
+ "grupo": "Ancestrais",
+ "origem": "meio da haste",
+ "partes": {
+  "gota": "gota separada, para brilhar",
+  "penas": "balançam"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v139.glb",
+ "editavel": "vigilia_v139.blend",
+ "triangulos": 2236,
+ "tamanho_m": [
+  0.134,
+  0.286,
+  0.036
+ ],
+ "base": -0.1165,
+ "marcas": {
+  "ponta": [
+   0.0,
+   -0.117,
+   0.0
+  ]
+ },
+ "receita": "2× Aço temperado · 3× Pena de Eco · 1× Vestígio de chefe",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

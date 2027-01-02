@@ -1,0 +1,29 @@
+{
+ "id": "V126",
+ "nome": "Infusão de memória",
+ "nivel": 16,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "tampa": "sai para beber"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v126.glb",
+ "editavel": "vigilia_v126.blend",
+ "triangulos": 1592,
+ "tamanho_m": [
+  0.085,
+  0.201,
+  0.085
+ ],
+ "base": -0.001,
+ "receita": "4× Pluma de Broto · 3× Pó de Anil",
+ "colisor_proposto": {
+  "caixa": [
+   0.085,
+   0.201,
+   0.085
+  ],
+  "base": -0.001
+ }
+}

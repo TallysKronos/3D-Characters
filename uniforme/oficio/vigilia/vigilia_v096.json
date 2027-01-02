@@ -1,0 +1,26 @@
+{
+ "id": "V096",
+ "nome": "Panela de ferro",
+ "nivel": 12,
+ "grupo": "Profissões",
+ "origem": "base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v096.glb",
+ "editavel": "vigilia_v096.blend",
+ "triangulos": 1992,
+ "tamanho_m": [
+  0.474,
+  0.16,
+  0.348
+ ],
+ "base": 0.0,
+ "receita": "3× Lingote de ferro · 2× Madeira",
+ "colisor_proposto": {
+  "caixa": [
+   0.474,
+   0.16,
+   0.348
+  ],
+  "base": 0.0
+ }
+}

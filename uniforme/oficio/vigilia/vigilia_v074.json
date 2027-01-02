@@ -1,0 +1,32 @@
+{
+ "id": "V074",
+ "nome": "Incubadora de ecos",
+ "nivel": 10,
+ "grupo": "Ancestrais",
+ "origem": "centro do chão",
+ "partes": {
+  "cupula": "abre para trás no eixo x",
+  "nucleo": "cristal, filho da cúpula",
+  "luz": "anel ciano separado"
+ },
+ "obs": "o vidro da frente fica aberto na malha; vidro transparente entra no motor",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v074.glb",
+ "editavel": "vigilia_v074.blend",
+ "triangulos": 6094,
+ "tamanho_m": [
+  1.189,
+  1.252,
+  1.109
+ ],
+ "base": -0.002,
+ "marcas": {
+  "ovo": [
+   0.0,
+   0.58,
+   0.0
+  ]
+ },
+ "receita": "4× Lingote de cobre · 6× Fragmento de Alma · 2× Peça antiga · 1× Vestígio de chefe",
+ "colisor_proposto": "cilindro raio 0,55 m e alto 1,1 m"
+}

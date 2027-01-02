@@ -1,0 +1,26 @@
+{
+ "id": "V046",
+ "nome": "Escada de serviço",
+ "nivel": 6,
+ "grupo": "Construções",
+ "origem": "meio da base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v046.glb",
+ "editavel": "vigilia_v046.blend",
+ "triangulos": 5004,
+ "tamanho_m": [
+  0.733,
+  3.031,
+  0.133
+ ],
+ "base": -0.0006,
+ "marcas": {
+  "topo": [
+   0.0,
+   3.0,
+   0.0
+  ]
+ },
+ "receita": "5× Madeira · 2× Corda",
+ "colisor_proposto": "caixa fina de 0,6 × 3,0 × 0,1 m, com área de subir na frente"
+}

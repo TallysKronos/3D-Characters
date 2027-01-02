@@ -1,0 +1,33 @@
+{
+ "id": "V360",
+ "nome": "Câmera de exposição astral",
+ "nivel": 45,
+ "grupo": "Profissões",
+ "origem": "base",
+ "partes": {
+  "visor": "capuz do visor de cima",
+  "objetiva": "lente com estrela",
+  "visor_de_cima": "segunda lente",
+  "manivela": "gira no eixo x",
+  "alca": "alça solta"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v360.glb",
+ "editavel": "vigilia_v360.blend",
+ "triangulos": 1852,
+ "tamanho_m": [
+  0.19,
+  0.16,
+  0.144
+ ],
+ "base": 0.0,
+ "receita": "3× Liga de obsidiana · 6× Vidro lapidado · 5× Essência de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.19,
+   0.16,
+   0.144
+  ],
+  "base": 0.0
+ }
+}

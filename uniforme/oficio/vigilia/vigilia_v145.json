@@ -1,0 +1,36 @@
+{
+ "id": "V145",
+ "nome": "Bússola de ruínas",
+ "nivel": 19,
+ "grupo": "Vigília",
+ "origem": "base do módulo",
+ "partes": {
+  "agulha": "gira no eixo y"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v145.glb",
+ "editavel": "vigilia_v145.blend",
+ "triangulos": 3388,
+ "tamanho_m": [
+  0.064,
+  0.023,
+  0.073
+ ],
+ "base": 0.0,
+ "marcas": {
+  "encaixe": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "2× Lingote de ferro · 2× Peça antiga · 3× Quartzo",
+ "colisor_proposto": {
+  "caixa": [
+   0.064,
+   0.023,
+   0.073
+  ],
+  "base": 0.0
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "V048",
+ "nome": "Tônico da margem",
+ "nivel": 6,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v048.glb",
+ "editavel": "vigilia_v048.blend",
+ "triangulos": 2020,
+ "tamanho_m": [
+  0.132,
+  0.179,
+  0.129
+ ],
+ "base": 0.0,
+ "receita": "3× Gota de Boia · 1× Água doce",
+ "colisor_proposto": {
+  "caixa": [
+   0.132,
+   0.179,
+   0.129
+  ],
+  "base": 0.0
+ }
+}

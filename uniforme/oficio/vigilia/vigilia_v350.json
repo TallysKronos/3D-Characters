@@ -1,0 +1,30 @@
+{
+ "id": "V350",
+ "nome": "Sal de purificação",
+ "nivel": 44,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "sal": "conteúdo separado",
+  "solto": "cristais do lado de fora"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v350.glb",
+ "editavel": "vigilia_v350.blend",
+ "triangulos": 2068,
+ "tamanho_m": [
+  0.163,
+  0.116,
+  0.132
+ ],
+ "base": 0.0,
+ "receita": "5× Sal · 3× Núcleo de Luz · 3× Essência de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.163,
+   0.116,
+   0.132
+  ],
+  "base": 0.0
+ }
+}

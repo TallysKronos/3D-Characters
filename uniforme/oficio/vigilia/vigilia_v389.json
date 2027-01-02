@@ -1,0 +1,37 @@
+{
+ "id": "V389",
+ "nome": "Salão do conselho",
+ "nivel": 49,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "mapa": "estrela da mesa, para brilhar",
+  "teto": "sai, para ver por dentro",
+  "estrela": "separado, para brilhar"
+ },
+ "obs": "quatro células (4 × 4 m), 3,5 m de altura; quatro bancos com passagens entre eles",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v389.glb",
+ "editavel": "vigilia_v389.blend",
+ "triangulos": 4448,
+ "tamanho_m": [
+  3.96,
+  3.46,
+  3.96
+ ],
+ "base": 0.0,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -2.2
+  ],
+  "entrada": [
+   0.0,
+   0.24,
+   -1.9
+  ]
+ },
+ "receita": "6× Liga estelar · 8× Trama lunar · 20× Madeira densa",
+ "colisor_proposto": "oito colunas finas, um cilindro na mesa e caixas em arco nos bancos; o teto não precisa de colisor"
+}

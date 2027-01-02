@@ -1,0 +1,29 @@
+{
+ "id": "V094",
+ "nome": "Tônico da garra",
+ "nivel": 12,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "tampa": "sai para beber"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v094.glb",
+ "editavel": "vigilia_v094.blend",
+ "triangulos": 1840,
+ "tamanho_m": [
+  0.185,
+  0.204,
+  0.165
+ ],
+ "base": 0.0026,
+ "receita": "3× Brasa de Capuz · 2× Espinho de Geada",
+ "colisor_proposto": {
+  "caixa": [
+   0.185,
+   0.204,
+   0.165
+  ],
+  "base": 0.0026
+ }
+}

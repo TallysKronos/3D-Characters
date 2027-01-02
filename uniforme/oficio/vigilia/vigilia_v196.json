@@ -1,0 +1,35 @@
+{
+ "id": "V196",
+ "nome": "Foice da seiva",
+ "nivel": 25,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "seiva": "canal separado, para brilhar",
+  "folhas": "balançam"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v196.glb",
+ "editavel": "vigilia_v196.blend",
+ "triangulos": 3742,
+ "tamanho_m": [
+  0.73,
+  1.773,
+  0.097
+ ],
+ "base": -0.72,
+ "marcas": {
+  "ponta": [
+   -0.615,
+   0.718,
+   0.0
+  ],
+  "segunda_mao": [
+   0.008,
+   0.41,
+   0.0
+  ]
+ },
+ "receita": "4× Aço temperado · 3× Núcleo de Natureza · 2× Fio de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

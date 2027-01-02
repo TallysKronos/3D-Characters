@@ -1,0 +1,23 @@
+{
+ "id": "V061",
+ "nome": "Poço de pedra",
+ "nivel": 8,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "manivela": "gira no eixo x",
+  "balde": "sobe e desce no eixo y"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v061.glb",
+ "editavel": "vigilia_v061.blend",
+ "triangulos": 9778,
+ "tamanho_m": [
+  2.079,
+  1.977,
+  1.751
+ ],
+ "base": -0.0284,
+ "receita": "14× Pedra · 3× Corda · 6× Madeira",
+ "colisor_proposto": "cilindro raio 0,85 m e alto 0,8 m, mais dois postes"
+}

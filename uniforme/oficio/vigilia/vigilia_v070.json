@@ -1,0 +1,22 @@
+{
+ "id": "V070",
+ "nome": "Bandeira de grupo",
+ "nivel": 9,
+ "grupo": "Construções",
+ "origem": "base do mastro",
+ "partes": {
+  "flamula": "balança na travessa"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v070.glb",
+ "editavel": "vigilia_v070.blend",
+ "triangulos": 3600,
+ "tamanho_m": [
+  1.21,
+  2.887,
+  0.458
+ ],
+ "base": -0.0273,
+ "receita": "2× Tecido · 2× Pó de Anil · 2× Madeira",
+ "colisor_proposto": "cilindro do mastro, raio 0,06 m; a flâmula não colide"
+}

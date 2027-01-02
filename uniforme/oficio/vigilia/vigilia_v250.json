@@ -1,0 +1,29 @@
+{
+ "id": "V250",
+ "nome": "Trama lunar",
+ "nivel": 32,
+ "grupo": "Produção",
+ "origem": "base",
+ "partes": {
+  "agulha": "agulha e fio"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v250.glb",
+ "editavel": "vigilia_v250.blend",
+ "triangulos": 4180,
+ "tamanho_m": [
+  0.229,
+  0.041,
+  0.169
+ ],
+ "base": 0.0,
+ "colisor_proposto": {
+  "caixa": [
+   0.229,
+   0.041,
+   0.169
+  ],
+  "base": 0.0
+ },
+ "receita": "3× Seda de luar · 2× Fio de alma"
+}

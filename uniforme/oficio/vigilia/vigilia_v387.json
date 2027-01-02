@@ -1,0 +1,38 @@
+{
+ "id": "V387",
+ "nome": "Coroa de memória",
+ "nivel": 49,
+ "grupo": "Ancestrais",
+ "origem": "centro da cabeça",
+ "partes": {
+  "cristais": "separado, para brilhar",
+  "memoria": "ligação de luz entre os cristais"
+ },
+ "obs": "tamanho de cabeça humana, aberta atrás",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v387.glb",
+ "editavel": "vigilia_v387.blend",
+ "triangulos": 2824,
+ "tamanho_m": [
+  0.201,
+  0.061,
+  0.196
+ ],
+ "base": -0.011,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "4× Vestígio de chefe · 4× Liga estelar · 4× Trama lunar",
+ "colisor_proposto": {
+  "caixa": [
+   0.201,
+   0.061,
+   0.196
+  ],
+  "base": -0.011
+ }
+}

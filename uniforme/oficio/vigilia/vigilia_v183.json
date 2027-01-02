@@ -1,0 +1,29 @@
+{
+ "id": "V183",
+ "nome": "Bálsamo de geada",
+ "nivel": 23,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "tampa": "sai para usar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v183.glb",
+ "editavel": "vigilia_v183.blend",
+ "triangulos": 1254,
+ "tamanho_m": [
+  0.115,
+  0.13,
+  0.122
+ ],
+ "base": 0.0,
+ "receita": "1× Essência de alma · 1× Núcleo de Gelo · 4× Erva medicinal",
+ "colisor_proposto": {
+  "caixa": [
+   0.115,
+   0.13,
+   0.122
+  ],
+  "base": 0.0
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "id": "V259",
+ "nome": "Arco do eclipse",
+ "nivel": 33,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "sol": "separado, para brilhar",
+  "lua": "separada, para brilhar"
+ },
+ "obs": "pala de cima clara e pala de baixo escura; a flecha passa no vão do aro",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v259.glb",
+ "editavel": "vigilia_v259.blend",
+ "triangulos": 4758,
+ "tamanho_m": [
+  0.369,
+  1.201,
+  0.054
+ ],
+ "base": -0.6003,
+ "marcas": {
+  "saida_flecha": [
+   0.1,
+   0.03,
+   0.0
+  ],
+  "corda": [
+   -0.1027,
+   0.0,
+   0.0
+  ]
+ },
+ "colisor_proposto": {
+  "caixa": [
+   0.369,
+   1.201,
+   0.054
+  ],
+  "base": -0.6003
+ },
+ "receita": "3× Liga de alma · 3× Trama lunar · 3× Núcleo de Luz · 2× Núcleo de Sombra"
+}

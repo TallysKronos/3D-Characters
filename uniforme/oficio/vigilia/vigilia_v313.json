@@ -1,0 +1,37 @@
+{
+ "id": "V313",
+ "nome": "Altar ancestral",
+ "nivel": 40,
+ "grupo": "Produção",
+ "origem": "centro do chão",
+ "partes": {
+  "agua": "separado, para brilhar",
+  "cristal_1": "flutua e gira no eixo y",
+  "cristal_2": "flutua e gira no eixo y",
+  "cristal_3": "flutua e gira no eixo y"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v313.glb",
+ "editavel": "vigilia_v313.blend",
+ "triangulos": 4608,
+ "tamanho_m": [
+  1.96,
+  1.25,
+  1.96
+ ],
+ "base": 0.0,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -1.2
+  ],
+  "tampo": [
+   0.0,
+   0.92,
+   0.0
+  ]
+ },
+ "receita": "8× Liga imperial · 10× Cristal de alma · 8× Peça antiga",
+ "colisor_proposto": "um cilindro de 0,46 m de raio e 0,9 m na bacia e três caixas de 0,3 m nos pilares; a base é degrau"
+}

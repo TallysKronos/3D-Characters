@@ -1,0 +1,37 @@
+{
+ "id": "V255",
+ "nome": "Manto de luar",
+ "nivel": 32,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro do corpo do parceiro",
+ "partes": {
+  "broche": "faixa e broche embaixo do peito"
+ },
+ "obs": "corpo de referência: 0,54 m de largura e 0,62 m de altura; ajustar por parceiro. O recorte de lua é a barra de trás, aberta em crescente",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v255.glb",
+ "editavel": "vigilia_v255.blend",
+ "triangulos": 4216,
+ "tamanho_m": [
+  0.747,
+  0.804,
+  0.659
+ ],
+ "base": -0.366,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "colisor_proposto": {
+  "caixa": [
+   0.747,
+   0.804,
+   0.659
+  ],
+  "base": -0.366
+ },
+ "receita": "3× Trama lunar · 3× Núcleo de Sombra · 2× Fio de alma"
+}

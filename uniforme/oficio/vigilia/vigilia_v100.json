@@ -1,0 +1,32 @@
+{
+ "id": "V100",
+ "nome": "Ponte suspensa",
+ "nivel": 13,
+ "grupo": "Construções",
+ "origem": "centro do piso, no nível de andar",
+ "obs": "repete a cada 2 m no eixo z, com as cordas emendando",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v100.glb",
+ "editavel": "vigilia_v100.blend",
+ "triangulos": 4736,
+ "tamanho_m": [
+  1.731,
+  1.309,
+  2.005
+ ],
+ "base": -0.1995,
+ "marcas": {
+  "emenda_frente": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "emenda_tras": [
+   0.0,
+   0.0,
+   1.0
+  ]
+ },
+ "receita": "14× Madeira · 6× Corda · 3× Lingote de ferro",
+ "colisor_proposto": "piso plano de 1,5 × 2,0 m e duas paredes finas de 0,9 m nos corrimãos"
+}

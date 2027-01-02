@@ -1,0 +1,26 @@
+{
+ "id": "V041",
+ "nome": "Couro tratado",
+ "nivel": 6,
+ "grupo": "Produção",
+ "origem": "base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v041.glb",
+ "editavel": "vigilia_v041.blend",
+ "triangulos": 1272,
+ "tamanho_m": [
+  0.245,
+  0.083,
+  0.204
+ ],
+ "base": 0.0,
+ "receita": "3× Couro cru · 1× Resina",
+ "colisor_proposto": {
+  "caixa": [
+   0.245,
+   0.083,
+   0.204
+  ],
+  "base": 0.0
+ }
+}

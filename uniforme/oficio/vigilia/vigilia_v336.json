@@ -1,0 +1,23 @@
+{
+ "id": "V336",
+ "nome": "Molinete espectral",
+ "nivel": 42,
+ "grupo": "Profissões",
+ "origem": "eixo do tambor",
+ "partes": {
+  "tambor": "gira no eixo frente-trás; usar material translúcido no jogo",
+  "alavanca": "filha do tambor, gira junto"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v336.glb",
+ "editavel": "vigilia_v336.blend",
+ "triangulos": 2926,
+ "tamanho_m": [
+  0.164,
+  0.103,
+  0.102
+ ],
+ "base": -0.0606,
+ "receita": "3× Liga de obsidiana · 6× Fio de alma · 3× Núcleo de Sombra",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

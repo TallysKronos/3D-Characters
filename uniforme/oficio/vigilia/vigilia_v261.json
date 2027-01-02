@@ -1,0 +1,27 @@
+{
+ "id": "V261",
+ "nome": "Calças da Lua",
+ "nivel": 33,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "quadril e pernas",
+ "arquivo": {
+  "masculino": "vigilia_v261.glb",
+  "feminino": "vigilia_v261_feminino.glb",
+  "robusto": "vigilia_v261_robusto.glb"
+ },
+ "editavel": "vigilia_v261.blend",
+ "triangulos": {
+  "masculino": 6328,
+  "feminino": 6328,
+  "robusto": 6264
+ },
+ "esconde_do_corpo": [
+  "Calca",
+  "Bolsa"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "5× Liga de alma · 2× Fio de alma · 1× Cristal de alma"
+}

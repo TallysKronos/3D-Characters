@@ -1,0 +1,40 @@
+{
+ "id": "V203",
+ "nome": "Mapa de correntes",
+ "nivel": 26,
+ "grupo": "Vigília",
+ "origem": "base do módulo",
+ "partes": {
+  "corrente_1": "canal separado, para brilhar e correr",
+  "corrente_2": "canal separado, para brilhar e correr",
+  "corrente_3": "canal separado, para brilhar e correr",
+  "corrente_4": "canal separado, para brilhar e correr",
+  "ponto": "marca de posição"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v203.glb",
+ "editavel": "vigilia_v203.blend",
+ "triangulos": 1796,
+ "tamanho_m": [
+  0.072,
+  0.064,
+  0.063
+ ],
+ "base": 0.0,
+ "marcas": {
+  "encaixe": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "3× Nácar aéreo · 2× Essência de alma · 1× Vidro lapidado",
+ "colisor_proposto": {
+  "caixa": [
+   0.072,
+   0.064,
+   0.063
+  ],
+  "base": 0.0
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "V152",
+ "nome": "Brinco de centelha",
+ "nivel": 19,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro da argola",
+ "partes": {
+  "raio": "balança na argola"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v152.glb",
+ "editavel": "vigilia_v152.blend",
+ "triangulos": 844,
+ "tamanho_m": [
+  0.04,
+  0.091,
+  0.012
+ ],
+ "base": -0.0722,
+ "receita": "2× Núcleo de Elétrico · 1× Aço temperado · 3× Faísca Listrada",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "V181",
+ "nome": "Rede de descanso",
+ "nivel": 23,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "lona": "balança no eixo x, pivô no alto"
+ },
+ "obs": "duas células de largura",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v181.glb",
+ "editavel": "vigilia_v181.blend",
+ "triangulos": 4324,
+ "tamanho_m": [
+  3.3,
+  1.62,
+  1.138
+ ],
+ "base": -0.0201,
+ "marcas": {
+  "deitar": [
+   0.0,
+   0.53,
+   0.0
+  ]
+ },
+ "receita": "4× Fio de alma · 4× Tecido · 3× Madeira densa",
+ "colisor_proposto": "duas caixas finas nos apoios e área de deitar na lona"
+}

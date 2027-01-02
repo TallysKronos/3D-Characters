@@ -1,0 +1,39 @@
+{
+ "id": "V369",
+ "nome": "Medidor de vínculo astral",
+ "nivel": 47,
+ "grupo": "Vigília",
+ "origem": "base do módulo",
+ "partes": {
+  "estrela_pessoa": "azul, para brilhar",
+  "estrela_parceiro": "dourada, para brilhar",
+  "ponte": "ponte de luz",
+  "medida": "barras do nível"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v369.glb",
+ "editavel": "vigilia_v369.blend",
+ "triangulos": 1128,
+ "tamanho_m": [
+  0.079,
+  0.072,
+  0.063
+ ],
+ "base": 0.0,
+ "marcas": {
+  "encaixe": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "3× Liga estelar · 8× Fragmento de Alma · 6× Peça antiga",
+ "colisor_proposto": {
+  "caixa": [
+   0.079,
+   0.072,
+   0.063
+  ],
+  "base": 0.0
+ }
+}

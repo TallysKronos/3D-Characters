@@ -1,0 +1,26 @@
+{
+ "id": "V043",
+ "nome": "Picareta de cobre",
+ "nivel": 6,
+ "grupo": "Ferramentas",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v043.glb",
+ "editavel": "vigilia_v043.blend",
+ "triangulos": 2540,
+ "tamanho_m": [
+  0.457,
+  0.548,
+  0.053
+ ],
+ "base": -0.176,
+ "marcas": {
+  "ponta": [
+   0.228,
+   0.222,
+   0.0
+  ]
+ },
+ "receita": "3× Lingote de cobre · 2× Madeira · 1× Corda",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

@@ -1,0 +1,26 @@
+{
+ "id": "V269",
+ "nome": "Botas da Lua",
+ "nivel": 34,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "pés e canelas",
+ "arquivo": {
+  "masculino": "vigilia_v269.glb",
+  "feminino": "vigilia_v269_feminino.glb",
+  "robusto": "vigilia_v269_robusto.glb"
+ },
+ "editavel": "vigilia_v269.blend",
+ "triangulos": {
+  "masculino": 4784,
+  "feminino": 4784,
+  "robusto": 4792
+ },
+ "esconde_do_corpo": [
+  "Botas"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "4× Liga de alma · 2× Fio de alma · 2× Cristal de alma"
+}

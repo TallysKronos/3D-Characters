@@ -1,0 +1,37 @@
+{
+ "id": "V380",
+ "nome": "Mosquete de constelação",
+ "nivel": 48,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "tambor": "gira no eixo frente-trás, 45° por tiro",
+  "estrelas": "luzes do tambor, giram junto",
+  "gatilho": "gatilho"
+ },
+ "obs": "cano para a frente, 1,2 m",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v380.glb",
+ "editavel": "vigilia_v380.blend",
+ "triangulos": 4128,
+ "tamanho_m": [
+  0.1,
+  0.239,
+  1.188
+ ],
+ "base": -0.132,
+ "marcas": {
+  "saida": [
+   0.0,
+   0.03,
+   -0.805
+  ],
+  "segunda_mao": [
+   0.0,
+   -0.01,
+   -0.36
+  ]
+ },
+ "receita": "5× Liga estelar · 10× Pólvora · 6× Vidro lapidado",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

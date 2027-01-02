@@ -1,0 +1,33 @@
+{
+ "id": "V212",
+ "nome": "Aquário de pesquisa",
+ "nivel": 27,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "vidro_e_agua": "painéis e água",
+  "fundo": "areia, pedras e plantas",
+  "tubo": "tubo lateral com filtro",
+  "valvula": "gira no eixo z"
+ },
+ "obs": "a frente fica aberta no arquivo; no jogo, pôr vidro e água translúcidos",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v212.glb",
+ "editavel": "vigilia_v212.blend",
+ "triangulos": 6116,
+ "tamanho_m": [
+  1.987,
+  1.829,
+  0.88
+ ],
+ "base": 0.0,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -0.8
+  ]
+ },
+ "receita": "8× Vidro lapidado · 3× Liga de nácar · 6× Água doce",
+ "colisor_proposto": "caixa de 1,72 × 1,7 × 0,88 m e cilindro raio 0,08 m no tubo"
+}

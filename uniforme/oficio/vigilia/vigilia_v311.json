@@ -1,0 +1,30 @@
+{
+ "id": "V311",
+ "nome": "Coleira de interceptação",
+ "nivel": 39,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro do pescoço do parceiro",
+ "partes": {
+  "selo": "brasão da frente"
+ },
+ "obs": "diâmetro interno de 0,16 m; ajustar por parceiro",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v311.glb",
+ "editavel": "vigilia_v311.blend",
+ "triangulos": 4312,
+ "tamanho_m": [
+  0.251,
+  0.104,
+  0.253
+ ],
+ "base": -0.0261,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "3× Liga imperial · 4× Fio de alma · 3× Núcleo de Terra",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

@@ -1,0 +1,36 @@
+{
+ "id": "V364",
+ "nome": "Domo das estrelas",
+ "nivel": 46,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "casca": "painéis separados; usar material translúcido no jogo",
+  "estrelas": "separado, para brilhar"
+ },
+ "obs": "quatro células (4 × 4 m), 2 m de altura livre no centro",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v364.glb",
+ "editavel": "vigilia_v364.blend",
+ "triangulos": 3542,
+ "tamanho_m": [
+  3.859,
+  2.115,
+  3.88
+ ],
+ "base": 0.0,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -2.2
+  ],
+  "entrada": [
+   0.0,
+   0.2,
+   -1.7
+  ]
+ },
+ "receita": "5× Liga estelar · 12× Vidro lapidado · 8× Cristal de alma",
+ "colisor_proposto": "uma roda de caixas finas acompanhando a casca, com o vão da entrada aberto; o piso é degrau baixo"
+}

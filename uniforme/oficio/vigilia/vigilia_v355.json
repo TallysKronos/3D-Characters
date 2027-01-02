@@ -1,0 +1,31 @@
+{
+ "id": "V355",
+ "nome": "Florete de Nivara",
+ "nivel": 45,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "fio_de_luar": "separado, para brilhar",
+  "pingente": "balança"
+ },
+ "obs": "guarda, roseta com pluma e pingente tirados da Nivara",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v355.glb",
+ "editavel": "vigilia_v355.blend",
+ "triangulos": 4350,
+ "tamanho_m": [
+  0.22,
+  1.267,
+  0.046
+ ],
+ "base": -0.2474,
+ "marcas": {
+  "ponta": [
+   0.0,
+   1.02,
+   0.0
+  ]
+ },
+ "receita": "4× Liga de obsidiana · 5× Trama lunar · 4× Núcleo de Luz",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

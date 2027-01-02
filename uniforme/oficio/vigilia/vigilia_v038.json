@@ -1,0 +1,23 @@
+{
+ "id": "V038",
+ "nome": "Poste de iluminação",
+ "nivel": 5,
+ "grupo": "Construções",
+ "origem": "base do poste",
+ "partes": {
+  "cesto": "balança no gancho",
+  "luz": "filha do cesto"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v038.glb",
+ "editavel": "vigilia_v038.blend",
+ "triangulos": 4204,
+ "tamanho_m": [
+  1.001,
+  2.566,
+  0.503
+ ],
+ "base": -0.0284,
+ "receita": "3× Madeira · 1× Lingote de cobre · 1× Resina",
+ "colisor_proposto": "cilindro do poste, raio 0,12 m; o cesto não colide"
+}

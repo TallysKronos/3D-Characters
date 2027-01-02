@@ -1,0 +1,26 @@
+{
+ "id": "V084",
+ "nome": "Espada de ferro",
+ "nivel": 11,
+ "grupo": "Armas",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v084.glb",
+ "editavel": "vigilia_v084.blend",
+ "triangulos": 2834,
+ "tamanho_m": [
+  0.286,
+  1.075,
+  0.056
+ ],
+ "base": -0.15,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.925,
+   0.0
+  ]
+ },
+ "receita": "3× Lingote de ferro · 2× Couro tratado",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

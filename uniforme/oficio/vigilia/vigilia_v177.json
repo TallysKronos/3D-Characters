@@ -1,0 +1,29 @@
+{
+ "id": "V177",
+ "nome": "Fio de alma",
+ "nivel": 23,
+ "grupo": "Produção",
+ "origem": "base",
+ "partes": {
+  "fio": "meada separada, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v177.glb",
+ "editavel": "vigilia_v177.blend",
+ "triangulos": 3204,
+ "tamanho_m": [
+  0.152,
+  0.17,
+  0.059
+ ],
+ "base": 0.0,
+ "receita": "3× Seda · 1× Essência de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.152,
+   0.17,
+   0.059
+  ],
+  "base": 0.0
+ }
+}

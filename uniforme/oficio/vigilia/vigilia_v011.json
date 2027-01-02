@@ -1,0 +1,37 @@
+{
+ "id": "V011",
+ "nome": "Disquete de cartografia",
+ "nivel": 2,
+ "grupo": "Vigília",
+ "origem": "centro",
+ "partes": {
+  "luz": "filete ciano separado"
+ },
+ "escala": "medida do disquete do jogo: 34 × 36 × 4,5 mm",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v011.glb",
+ "editavel": "vigilia_v011.blend",
+ "triangulos": 1736,
+ "tamanho_m": [
+  0.034,
+  0.036,
+  0.005
+ ],
+ "base": -0.018,
+ "marcas": {
+  "encaixe": [
+   0.0,
+   0.018,
+   0.0
+  ]
+ },
+ "receita": "1× Fragmento de Alma · 1× Resina · 2× Fibra vegetal",
+ "colisor_proposto": {
+  "caixa": [
+   0.034,
+   0.036,
+   0.005
+  ],
+  "base": -0.018
+ }
+}

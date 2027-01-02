@@ -1,0 +1,22 @@
+{
+ "id": "V165",
+ "nome": "Jardim de cristais",
+ "nivel": 21,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "cristais": "cristais separados, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v165.glb",
+ "editavel": "vigilia_v165.blend",
+ "triangulos": 5032,
+ "tamanho_m": [
+  1.966,
+  1.239,
+  1.967
+ ],
+ "base": -0.0688,
+ "receita": "5× Cristal de alma · 12× Pedra · 4× Folha de Orvalho",
+ "colisor_proposto": "cilindro raio 0,55 m e alto 0,9 m no grupo maior, raio 0,4 e 0,35 m nos outros dois; as folhas não colidem"
+}

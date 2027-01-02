@@ -1,0 +1,26 @@
+{
+ "id": "V206",
+ "nome": "Elmo do Recife",
+ "nivel": 26,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "cabeça",
+ "arquivo": {
+  "masculino": "vigilia_v206.glb",
+  "feminino": "vigilia_v206_feminino.glb",
+  "robusto": "vigilia_v206_robusto.glb"
+ },
+ "editavel": "vigilia_v206.blend",
+ "triangulos": {
+  "masculino": 7116,
+  "feminino": 7116,
+  "robusto": 7116
+ },
+ "esconde_do_corpo": [
+  "Cabelo"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "4× Liga de nácar · 1× Fio de alma · 1× Nácar aéreo"
+}

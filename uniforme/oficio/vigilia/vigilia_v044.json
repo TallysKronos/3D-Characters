@@ -1,0 +1,26 @@
+{
+ "id": "V044",
+ "nome": "Machadinha de caçador",
+ "nivel": 6,
+ "grupo": "Armas",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v044.glb",
+ "editavel": "vigilia_v044.blend",
+ "triangulos": 2292,
+ "tamanho_m": [
+  0.172,
+  0.554,
+  0.05
+ ],
+ "base": -0.2357,
+ "marcas": {
+  "ponta": [
+   -0.132,
+   0.215,
+   0.0
+  ]
+ },
+ "receita": "3× Lingote de cobre · 3× Madeira · 1× Couro tratado",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

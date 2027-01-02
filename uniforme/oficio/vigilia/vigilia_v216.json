@@ -1,0 +1,31 @@
+{
+ "id": "V216",
+ "nome": "Carretilha de nácar",
+ "nivel": 27,
+ "grupo": "Profissões",
+ "origem": "eixo do tambor",
+ "partes": {
+  "armacao": "parte fixa; o tambor é o corpo e gira no eixo x",
+  "manivela": "gira no eixo x junto com o tambor",
+  "linha": "ponta da linha"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v216.glb",
+ "editavel": "vigilia_v216.blend",
+ "triangulos": 3368,
+ "tamanho_m": [
+  0.134,
+  0.121,
+  0.138
+ ],
+ "base": -0.0501,
+ "marcas": {
+  "encaixe": [
+   0.0,
+   0.071,
+   0.0
+  ]
+ },
+ "receita": "2× Liga de nácar · 3× Corda · 2× Lingote de cobre",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

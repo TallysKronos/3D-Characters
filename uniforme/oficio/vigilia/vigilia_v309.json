@@ -1,0 +1,26 @@
+{
+ "id": "V309",
+ "nome": "Elmo da Guarda Imperial",
+ "nivel": 39,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "cabeça",
+ "arquivo": {
+  "masculino": "vigilia_v309.glb",
+  "feminino": "vigilia_v309_feminino.glb",
+  "robusto": "vigilia_v309_robusto.glb"
+ },
+ "editavel": "vigilia_v309.blend",
+ "triangulos": {
+  "masculino": 6218,
+  "feminino": 6218,
+  "robusto": 6218
+ },
+ "esconde_do_corpo": [
+  "Cabelo"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "4× Liga imperial · 1× Trama lunar · 1× Placa imperial"
+}

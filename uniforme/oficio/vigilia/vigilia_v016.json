@@ -1,0 +1,26 @@
+{
+ "id": "V016",
+ "nome": "Curativos de viagem",
+ "nivel": 2,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v016.glb",
+ "editavel": "vigilia_v016.blend",
+ "triangulos": 2056,
+ "tamanho_m": [
+  0.183,
+  0.084,
+  0.123
+ ],
+ "base": -0.001,
+ "receita": "3× Pluma de Broto",
+ "colisor_proposto": {
+  "caixa": [
+   0.183,
+   0.084,
+   0.123
+  ],
+  "base": -0.001
+ }
+}

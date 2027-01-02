@@ -1,0 +1,26 @@
+{
+ "id": "V301",
+ "nome": "Grevas do Corsário Carmesim",
+ "nivel": 38,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "pés e canelas",
+ "arquivo": {
+  "masculino": "vigilia_v301.glb",
+  "feminino": "vigilia_v301_feminino.glb",
+  "robusto": "vigilia_v301_robusto.glb"
+ },
+ "editavel": "vigilia_v301.blend",
+ "triangulos": {
+  "masculino": 6200,
+  "feminino": 6200,
+  "robusto": 6200
+ },
+ "esconde_do_corpo": [
+  "Botas"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "4× Liga de alma · 2× Trama lunar · 2× Núcleo de Sombra"
+}

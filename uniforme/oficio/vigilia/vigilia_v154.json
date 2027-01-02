@@ -1,0 +1,24 @@
+{
+ "id": "V154",
+ "nome": "Armadilha de mola",
+ "nivel": 20,
+ "grupo": "Captura",
+ "origem": "centro do chão",
+ "partes": {
+  "haste_esquerda": "eixo frente-trás: 0° aberta, 85° fechada",
+  "haste_direita": "eixo frente-trás: 0° aberta, -85° fechada",
+  "gatilho": "raio do centro"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v154.glb",
+ "editavel": "vigilia_v154.blend",
+ "triangulos": 4480,
+ "tamanho_m": [
+  0.729,
+  0.119,
+  0.756
+ ],
+ "base": 0.0,
+ "receita": "3× Aço temperado · 2× Corda · 3× Faísca Listrada",
+ "colisor_proposto": "caixa de 0,65 × 0,1 × 0,7 m, com área de pisar no centro"
+}

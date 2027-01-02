@@ -1,0 +1,26 @@
+{
+ "id": "V039",
+ "nome": "Botas do Cadete",
+ "nivel": 5,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "pés e canelas",
+ "arquivo": {
+  "masculino": "vigilia_v039.glb",
+  "feminino": "vigilia_v039_feminino.glb",
+  "robusto": "vigilia_v039_robusto.glb"
+ },
+ "editavel": "vigilia_v039.blend",
+ "triangulos": {
+  "masculino": 4764,
+  "feminino": 4764,
+  "robusto": 4764
+ },
+ "esconde_do_corpo": [
+  "Botas"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "3× Fibra vegetal · 2× Madeira · 2× Resina"
+}

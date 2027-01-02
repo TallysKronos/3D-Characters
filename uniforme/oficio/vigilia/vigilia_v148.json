@@ -1,0 +1,36 @@
+{
+ "id": "V148",
+ "nome": "Mosquete de patrulha",
+ "nivel": 19,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "cao": "gira no eixo x",
+  "gatilho": "gira no eixo x"
+ },
+ "obs": "aponta para a frente (−z), com a pega na origem",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v148.glb",
+ "editavel": "vigilia_v148.blend",
+ "triangulos": 2908,
+ "tamanho_m": [
+  0.075,
+  0.209,
+  1.183
+ ],
+ "base": -0.116,
+ "marcas": {
+  "saida": [
+   0.0,
+   0.046,
+   -0.81
+  ],
+  "segunda_mao": [
+   0.0,
+   -0.006,
+   -0.36
+  ]
+ },
+ "receita": "4× Aço temperado · 3× Madeira densa · 4× Pólvora",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

@@ -1,0 +1,37 @@
+{
+ "id": "V113",
+ "nome": "Oficina do parceiro",
+ "nivel": 15,
+ "grupo": "Produção",
+ "origem": "centro do chão",
+ "partes": {
+  "peca_do_torno": "gira no eixo x",
+  "arreios": "balançam na trave"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v113.glb",
+ "editavel": "vigilia_v113.blend",
+ "triangulos": 8326,
+ "tamanho_m": [
+  1.811,
+  1.983,
+  0.784
+ ],
+ "base": -0.0022,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -0.8
+  ]
+ },
+ "receita": "5× Madeira densa · 4× Lingote de ferro · 3× Couro tratado",
+ "colisor_proposto": {
+  "caixa": [
+   1.811,
+   1.983,
+   0.784
+  ],
+  "base": -0.0022
+ }
+}

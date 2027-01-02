@@ -1,0 +1,5916 @@
+[
+ {
+  "id": "machado",
+  "nome": "Machado",
+  "grupo": "ferramentas",
+  "modelo": "saida/ferramentas/machado.glb",
+  "icone": "icones/machado.png",
+  "triangulos": 2008,
+  "tamanho": [
+   0.235,
+   0.11,
+   0.534
+  ],
+  "origem": "mao"
+ },
+ {
+  "id": "picareta",
+  "nome": "Picareta",
+  "grupo": "ferramentas",
+  "modelo": "saida/ferramentas/picareta.glb",
+  "icone": "icones/picareta.png",
+  "triangulos": 1930,
+  "tamanho": [
+   0.415,
+   0.121,
+   0.521
+  ],
+  "origem": "mao"
+ },
+ {
+  "id": "foice",
+  "nome": "Foice",
+  "grupo": "ferramentas",
+  "modelo": "saida/ferramentas/foice.glb",
+  "icone": "icones/foice.png",
+  "triangulos": 2212,
+  "tamanho": [
+   0.297,
+   0.077,
+   0.538
+  ],
+  "origem": "mao"
+ },
+ {
+  "id": "vara",
+  "nome": "Vara de pesca",
+  "grupo": "ferramentas",
+  "modelo": "saida/ferramentas/vara.glb",
+  "icone": "icones/vara.png",
+  "triangulos": 4008,
+  "tamanho": [
+   0.205,
+   0.092,
+   1.141
+  ],
+  "origem": "mao"
+ },
+ {
+  "id": "martelo",
+  "nome": "Martelo",
+  "grupo": "ferramentas",
+  "modelo": "saida/ferramentas/martelo.glb",
+  "icone": "icones/martelo.png",
+  "triangulos": 1920,
+  "tamanho": [
+   0.173,
+   0.152,
+   0.471
+  ],
+  "origem": "mao"
+ },
+ {
+  "id": "lanterna",
+  "nome": "Lanterna",
+  "grupo": "ferramentas",
+  "modelo": "saida/ferramentas/lanterna.glb",
+  "icone": "icones/lanterna.png",
+  "triangulos": 1788,
+  "tamanho": [
+   0.14,
+   0.139,
+   0.254
+  ],
+  "origem": "mao"
+ },
+ {
+  "id": "machado-cobre",
+  "nome": "Machado de cobre",
+  "grupo": "ferramentas",
+  "modelo": "saida/ferramentas/machado-cobre.glb",
+  "icone": "icones/machado-cobre.png",
+  "triangulos": 2844,
+  "tamanho": [
+   0.222,
+   0.062,
+   0.572
+  ],
+  "origem": "mao"
+ },
+ {
+  "id": "picareta-cobre",
+  "nome": "Picareta de cobre",
+  "grupo": "ferramentas",
+  "modelo": "saida/ferramentas/picareta-cobre.glb",
+  "icone": "icones/picareta-cobre.png",
+  "triangulos": 2472,
+  "tamanho": [
+   0.415,
+   0.08,
+   0.568
+  ],
+  "origem": "mao"
+ },
+ {
+  "id": "foice-cobre",
+  "nome": "Foice de cobre",
+  "grupo": "ferramentas",
+  "modelo": "saida/ferramentas/foice-cobre.glb",
+  "icone": "icones/foice-cobre.png",
+  "triangulos": 2592,
+  "tamanho": [
+   0.293,
+   0.065,
+   0.551
+  ],
+  "origem": "mao"
+ },
+ {
+  "id": "martelo-ferro",
+  "nome": "Martelo de ferro",
+  "grupo": "ferramentas",
+  "modelo": "saida/ferramentas/martelo-ferro.glb",
+  "icone": "icones/martelo-ferro.png",
+  "triangulos": 2452,
+  "tamanho": [
+   0.215,
+   0.087,
+   0.494
+  ],
+  "origem": "mao"
+ },
+ {
+  "id": "vara-ferro",
+  "nome": "Vara com anzol de ferro",
+  "grupo": "ferramentas",
+  "modelo": "saida/ferramentas/vara-ferro.glb",
+  "icone": "icones/vara-ferro.png",
+  "triangulos": 4636,
+  "tamanho": [
+   0.205,
+   0.092,
+   1.141
+  ],
+  "origem": "mao"
+ },
+ {
+  "id": "lanterna-alma",
+  "nome": "Lanterna de alma",
+  "grupo": "ferramentas",
+  "modelo": "saida/ferramentas/lanterna-alma.glb",
+  "icone": "icones/lanterna-alma.png",
+  "triangulos": 1744,
+  "tamanho": [
+   0.14,
+   0.139,
+   0.254
+  ],
+  "origem": "mao"
+ },
+ {
+  "id": "selaViagem",
+  "nome": "Sela de viagem",
+  "grupo": "ferramentas",
+  "modelo": "saida/ferramentas/selaViagem.glb",
+  "icone": "icones/selaViagem.png",
+  "triangulos": 4856,
+  "tamanho": [
+   0.672,
+   0.61,
+   0.573
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "madeira",
+  "nome": "Madeira",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/madeira.glb",
+  "icone": "icones/madeira.png",
+  "triangulos": 3080,
+  "tamanho": [
+   0.363,
+   0.492,
+   0.376
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "pedra",
+  "nome": "Pedra",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/pedra.glb",
+  "icone": "icones/pedra.png",
+  "triangulos": 1084,
+  "tamanho": [
+   0.437,
+   0.375,
+   0.255
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "erva",
+  "nome": "Ervas",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/erva.glb",
+  "icone": "icones/erva.png",
+  "triangulos": 4866,
+  "tamanho": [
+   0.357,
+   0.141,
+   0.416
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "fruto",
+  "nome": "Fruto",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/fruto.glb",
+  "icone": "icones/fruto.png",
+  "triangulos": 1948,
+  "tamanho": [
+   0.366,
+   0.334,
+   0.239
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "fibra",
+  "nome": "Fibra",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/fibra.glb",
+  "icone": "icones/fibra.png",
+  "triangulos": 2900,
+  "tamanho": [
+   0.349,
+   0.301,
+   0.371
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "semente",
+  "nome": "Semente",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/semente.glb",
+  "icone": "icones/semente.png",
+  "triangulos": 2968,
+  "tamanho": [
+   0.207,
+   0.283,
+   0.237
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "trigo",
+  "nome": "Trigo",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/trigo.glb",
+  "icone": "icones/trigo.png",
+  "triangulos": 6984,
+  "tamanho": [
+   0.336,
+   0.112,
+   0.424
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "raiz",
+  "nome": "Raiz-doce",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/raiz.glb",
+  "icone": "icones/raiz.png",
+  "triangulos": 1374,
+  "tamanho": [
+   0.303,
+   0.115,
+   0.431
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "abobora",
+  "nome": "Abóbora",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/abobora.glb",
+  "icone": "icones/abobora.png",
+  "triangulos": 1624,
+  "tamanho": [
+   0.278,
+   0.278,
+   0.284
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "milho",
+  "nome": "Milho",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/milho.glb",
+  "icone": "icones/milho.png",
+  "triangulos": 5600,
+  "tamanho": [
+   0.382,
+   0.313,
+   0.237
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "algodao",
+  "nome": "Algodão",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/algodao.glb",
+  "icone": "icones/algodao.png",
+  "triangulos": 3104,
+  "tamanho": [
+   0.331,
+   0.176,
+   0.3
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "cacau",
+  "nome": "Cacau",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/cacau.glb",
+  "icone": "icones/cacau.png",
+  "triangulos": 2532,
+  "tamanho": [
+   0.324,
+   0.254,
+   0.285
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "peixe",
+  "nome": "Peixe",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/peixe.glb",
+  "icone": "icones/peixe.png",
+  "triangulos": 1976,
+  "tamanho": [
+   0.324,
+   0.131,
+   0.182
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "carvao",
+  "nome": "Carvão",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/carvao.glb",
+  "icone": "icones/carvao.png",
+  "triangulos": 360,
+  "tamanho": [
+   0.335,
+   0.244,
+   0.212
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "cobre",
+  "nome": "Cobre",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/cobre.glb",
+  "icone": "icones/cobre.png",
+  "triangulos": 784,
+  "tamanho": [
+   0.363,
+   0.352,
+   0.256
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "ferro",
+  "nome": "Ferro",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/ferro.glb",
+  "icone": "icones/ferro.png",
+  "triangulos": 784,
+  "tamanho": [
+   0.363,
+   0.354,
+   0.259
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "cristal",
+  "nome": "Cristal de alma",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/cristal.glb",
+  "icone": "icones/cristal.png",
+  "triangulos": 484,
+  "tamanho": [
+   0.299,
+   0.23,
+   0.327
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "obsidiana",
+  "nome": "Obsidiana",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/obsidiana.glb",
+  "icone": "icones/obsidiana.png",
+  "triangulos": 508,
+  "tamanho": [
+   0.299,
+   0.241,
+   0.286
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "gelo",
+  "nome": "Gelo eterno",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/gelo.glb",
+  "icone": "icones/gelo.png",
+  "triangulos": 540,
+  "tamanho": [
+   0.361,
+   0.282,
+   0.296
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "lingote",
+  "nome": "Lingote de cobre",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/lingote.glb",
+  "icone": "icones/lingote.png",
+  "triangulos": 1152,
+  "tamanho": [
+   0.243,
+   0.233,
+   0.128
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "liga",
+  "nome": "Liga do Elo",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/liga.glb",
+  "icone": "icones/liga.png",
+  "triangulos": 980,
+  "tamanho": [
+   0.257,
+   0.132,
+   0.127
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "tabua",
+  "nome": "Tábua",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/tabua.glb",
+  "icone": "icones/tabua.png",
+  "triangulos": 364,
+  "tamanho": [
+   0.477,
+   0.228,
+   0.099
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "tecido",
+  "nome": "Tecido",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/tecido.glb",
+  "icone": "icones/tecido.png",
+  "triangulos": 2476,
+  "tamanho": [
+   0.306,
+   0.216,
+   0.211
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "lingote-ferro",
+  "nome": "Lingote de ferro",
+  "grupo": "insumos",
+  "modelo": "saida/insumos/lingote-ferro.glb",
+  "icone": "icones/lingote-ferro.png",
+  "triangulos": 1152,
+  "tamanho": [
+   0.243,
+   0.233,
+   0.128
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "pocao",
+  "nome": "Poção",
+  "grupo": "pocoes",
+  "modelo": "saida/pocoes/pocao.glb",
+  "icone": "icones/pocao.png",
+  "triangulos": 3220,
+  "tamanho": [
+   0.169,
+   0.179,
+   0.251
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "energetico",
+  "nome": "Energético",
+  "grupo": "pocoes",
+  "modelo": "saida/pocoes/energetico.glb",
+  "icone": "icones/energetico.png",
+  "triangulos": 1496,
+  "tamanho": [
+   0.125,
+   0.138,
+   0.242
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "tonicorio",
+  "nome": "Tônico do Riacho",
+  "grupo": "pocoes",
+  "modelo": "saida/pocoes/tonicorio.glb",
+  "icone": "icones/tonicorio.png",
+  "triangulos": 3252,
+  "tamanho": [
+   0.187,
+   0.184,
+   0.252
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "treinoAlma",
+  "nome": "Infusão de Memória",
+  "grupo": "pocoes",
+  "modelo": "saida/pocoes/treinoAlma.glb",
+  "icone": "icones/treinoAlma.png",
+  "triangulos": 740,
+  "tamanho": [
+   0.125,
+   0.144,
+   0.239
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "garraAlma",
+  "nome": "Tônico da Garra",
+  "grupo": "pocoes",
+  "modelo": "saida/pocoes/garraAlma.glb",
+  "icone": "icones/garraAlma.png",
+  "triangulos": 1844,
+  "tamanho": [
+   0.189,
+   0.18,
+   0.226
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "guardaAlma",
+  "nome": "Tônico da Couraça",
+  "grupo": "pocoes",
+  "modelo": "saida/pocoes/guardaAlma.glb",
+  "icone": "icones/guardaAlma.png",
+  "triangulos": 1664,
+  "tamanho": [
+   0.159,
+   0.106,
+   0.226
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "paobrasa",
+  "nome": "Pão de Brasa",
+  "grupo": "pocoes",
+  "modelo": "saida/pocoes/paobrasa.glb",
+  "icone": "icones/paobrasa.png",
+  "triangulos": 1112,
+  "tamanho": [
+   0.284,
+   0.226,
+   0.145
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "sino",
+  "nome": "Sino do Vigia",
+  "grupo": "pocoes",
+  "modelo": "saida/pocoes/sino.glb",
+  "icone": "icones/sino.png",
+  "triangulos": 2708,
+  "tamanho": [
+   0.2,
+   0.2,
+   0.251
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "boleadeira",
+  "nome": "Boleadeira",
+  "grupo": "pocoes",
+  "modelo": "saida/pocoes/boleadeira.glb",
+  "icone": "icones/boleadeira.png",
+  "triangulos": 2914,
+  "tamanho": [
+   0.422,
+   0.384,
+   0.112
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "isca",
+  "nome": "Isca de Caça",
+  "grupo": "pocoes",
+  "modelo": "saida/pocoes/isca.glb",
+  "icone": "icones/isca.png",
+  "triangulos": 1696,
+  "tamanho": [
+   0.326,
+   0.341,
+   0.2
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "pergaminho",
+  "nome": "Pergaminho de Retorno",
+  "grupo": "pocoes",
+  "modelo": "saida/pocoes/pergaminho.glb",
+  "icone": "icones/pergaminho.png",
+  "triangulos": 1416,
+  "tamanho": [
+   0.252,
+   0.055,
+   0.255
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "guizo",
+  "nome": "Guizo Calmo",
+  "grupo": "pocoes",
+  "modelo": "saida/pocoes/guizo.glb",
+  "icone": "icones/guizo.png",
+  "triangulos": 2682,
+  "tamanho": [
+   0.272,
+   0.073,
+   0.185
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato-frutos",
+  "nome": "Frutos assados",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato-frutos.glb",
+  "icone": "icones/prato-frutos.png",
+  "triangulos": 1976,
+  "tamanho": [
+   0.368,
+   0.166,
+   0.093
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato-peixe",
+  "nome": "Peixe assado",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato-peixe.glb",
+  "icone": "icones/prato-peixe.png",
+  "triangulos": 4732,
+  "tamanho": [
+   0.428,
+   0.188,
+   0.115
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato-pao",
+  "nome": "Pão de brasa",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato-pao.glb",
+  "icone": "icones/prato-pao.png",
+  "triangulos": 1168,
+  "tamanho": [
+   0.368,
+   0.184,
+   0.126
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato-sopa",
+  "nome": "Sopa de raiz",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato-sopa.glb",
+  "icone": "icones/prato-sopa.png",
+  "triangulos": 1722,
+  "tamanho": [
+   0.242,
+   0.22,
+   0.195
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato-milho",
+  "nome": "Milho na brasa",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato-milho.glb",
+  "icone": "icones/prato-milho.png",
+  "triangulos": 6256,
+  "tamanho": [
+   0.301,
+   0.301,
+   0.095
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato-refogado",
+  "nome": "Refogado de ervas",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato-refogado.glb",
+  "icone": "icones/prato-refogado.png",
+  "triangulos": 1992,
+  "tamanho": [
+   0.396,
+   0.25,
+   0.064
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato-broa",
+  "nome": "Broa de milho",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato-broa.glb",
+  "icone": "icones/prato-broa.png",
+  "triangulos": 1984,
+  "tamanho": [
+   0.275,
+   0.23,
+   0.071
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato-caldo",
+  "nome": "Caldo de peixe",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato-caldo.glb",
+  "icone": "icones/prato-caldo.png",
+  "triangulos": 4524,
+  "tamanho": [
+   0.22,
+   0.22,
+   0.132
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato-torta",
+  "nome": "Torta de abóbora",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato-torta.glb",
+  "icone": "icones/prato-torta.png",
+  "triangulos": 5225,
+  "tamanho": [
+   0.301,
+   0.301,
+   0.099
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato-peixada",
+  "nome": "Peixada com raiz",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato-peixada.glb",
+  "icone": "icones/prato-peixada.png",
+  "triangulos": 5464,
+  "tamanho": [
+   0.369,
+   0.275,
+   0.119
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato-cozido",
+  "nome": "Cozido da colheita",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato-cozido.glb",
+  "icone": "icones/prato-cozido.png",
+  "triangulos": 6570,
+  "tamanho": [
+   0.369,
+   0.275,
+   0.24
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato-bolo",
+  "nome": "Bolo de cacau",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato-bolo.glb",
+  "icone": "icones/prato-bolo.png",
+  "triangulos": 4332,
+  "tamanho": [
+   0.301,
+   0.301,
+   0.155
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "banquete",
+  "nome": "Banquete do rio",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/banquete.glb",
+  "icone": "icones/banquete.png",
+  "triangulos": 16752,
+  "tamanho": [
+   0.622,
+   0.386,
+   0.197
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "bolo-festa",
+  "nome": "Bolo de festa",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/bolo-festa.glb",
+  "icone": "icones/bolo-festa.png",
+  "triangulos": 11100,
+  "tamanho": [
+   0.43,
+   0.43,
+   0.355
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato0",
+  "nome": "Frutos na brasa",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato0.glb",
+  "icone": "icones/prato0.png",
+  "triangulos": 4696,
+  "tamanho": [
+   0.275,
+   0.22,
+   0.063
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato1",
+  "nome": "Infusão de folhas",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato1.glb",
+  "icone": "icones/prato1.png",
+  "triangulos": 2614,
+  "tamanho": [
+   0.257,
+   0.241,
+   0.196
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato2",
+  "nome": "Pasta de ervas",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato2.glb",
+  "icone": "icones/prato2.png",
+  "triangulos": 1040,
+  "tamanho": [
+   0.201,
+   0.2,
+   0.178
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato3",
+  "nome": "Compota do viajante",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato3.glb",
+  "icone": "icones/prato3.png",
+  "triangulos": 2712,
+  "tamanho": [
+   0.223,
+   0.154,
+   0.14
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato4",
+  "nome": "Salada dos Campos",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato4.glb",
+  "icone": "icones/prato4.png",
+  "triangulos": 5196,
+  "tamanho": [
+   0.25,
+   0.25,
+   0.1
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato5",
+  "nome": "Espeto silvestre",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato5.glb",
+  "icone": "icones/prato5.png",
+  "triangulos": 1888,
+  "tamanho": [
+   0.388,
+   0.16,
+   0.082
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato6",
+  "nome": "Caldo de folhas",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato6.glb",
+  "icone": "icones/prato6.png",
+  "triangulos": 1392,
+  "tamanho": [
+   0.22,
+   0.22,
+   0.083
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato7",
+  "nome": "Chutney de pomar",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato7.glb",
+  "icone": "icones/prato7.png",
+  "triangulos": 3340,
+  "tamanho": [
+   0.262,
+   0.262,
+   0.071
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato8",
+  "nome": "Fruta defumada",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato8.glb",
+  "icone": "icones/prato8.png",
+  "triangulos": 2374,
+  "tamanho": [
+   0.26,
+   0.064,
+   0.196
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato9",
+  "nome": "Creme de brotos",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato9.glb",
+  "icone": "icones/prato9.png",
+  "triangulos": 1746,
+  "tamanho": [
+   0.2,
+   0.2,
+   0.112
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato10",
+  "nome": "Doce de panela",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato10.glb",
+  "icone": "icones/prato10.png",
+  "triangulos": 3642,
+  "tamanho": [
+   0.303,
+   0.225,
+   0.224
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato11",
+  "nome": "Chá da mata",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato11.glb",
+  "icone": "icones/prato11.png",
+  "triangulos": 1504,
+  "tamanho": [
+   0.228,
+   0.223,
+   0.117
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato12",
+  "nome": "Enrolado verde",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato12.glb",
+  "icone": "icones/prato12.png",
+  "triangulos": 3120,
+  "tamanho": [
+   0.282,
+   0.282,
+   0.097
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato13",
+  "nome": "Conserva do vale",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato13.glb",
+  "icone": "icones/prato13.png",
+  "triangulos": 1904,
+  "tamanho": [
+   0.219,
+   0.168,
+   0.14
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato14",
+  "nome": "Sopa da clareira",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato14.glb",
+  "icone": "icones/prato14.png",
+  "triangulos": 1736,
+  "tamanho": [
+   0.23,
+   0.23,
+   0.093
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato15",
+  "nome": "Geleia rústica",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato15.glb",
+  "icone": "icones/prato15.png",
+  "triangulos": 1288,
+  "tamanho": [
+   0.262,
+   0.262,
+   0.062
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato16",
+  "nome": "Refresco de seiva",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato16.glb",
+  "icone": "icones/prato16.png",
+  "triangulos": 916,
+  "tamanho": [
+   0.113,
+   0.094,
+   0.207
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato17",
+  "nome": "Purê de raízes",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato17.glb",
+  "icone": "icones/prato17.png",
+  "triangulos": 1582,
+  "tamanho": [
+   0.2,
+   0.2,
+   0.1
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato18",
+  "nome": "Polpa assada",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato18.glb",
+  "icone": "icones/prato18.png",
+  "triangulos": 1148,
+  "tamanho": [
+   0.256,
+   0.204,
+   0.139
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato19",
+  "nome": "Bolinhos da colina",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato19.glb",
+  "icone": "icones/prato19.png",
+  "triangulos": 2016,
+  "tamanho": [
+   0.282,
+   0.282,
+   0.117
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato20",
+  "nome": "Banquete de frutas",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato20.glb",
+  "icone": "icones/prato20.png",
+  "triangulos": 6924,
+  "tamanho": [
+   0.341,
+   0.341,
+   0.158
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato21",
+  "nome": "Tisana de Valen",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato21.glb",
+  "icone": "icones/prato21.png",
+  "triangulos": 1296,
+  "tamanho": [
+   0.234,
+   0.123,
+   0.099
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato22",
+  "nome": "Pesto da nascente",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato22.glb",
+  "icone": "icones/prato22.png",
+  "triangulos": 1780,
+  "tamanho": [
+   0.193,
+   0.135,
+   0.112
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato23",
+  "nome": "Frutos secos",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato23.glb",
+  "icone": "icones/prato23.png",
+  "triangulos": 5774,
+  "tamanho": [
+   0.209,
+   0.208,
+   0.085
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato24",
+  "nome": "Ensopado de folhas",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato24.glb",
+  "icone": "icones/prato24.png",
+  "triangulos": 1504,
+  "tamanho": [
+   0.33,
+   0.245,
+   0.111
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato25",
+  "nome": "Espetada da serra",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato25.glb",
+  "icone": "icones/prato25.png",
+  "triangulos": 2784,
+  "tamanho": [
+   0.228,
+   0.16,
+   0.289
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato26",
+  "nome": "Néctar do lago",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato26.glb",
+  "icone": "icones/prato26.png",
+  "triangulos": 1952,
+  "tamanho": [
+   0.115,
+   0.1,
+   0.169
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato27",
+  "nome": "Bolo de ervas",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato27.glb",
+  "icone": "icones/prato27.png",
+  "triangulos": 2544,
+  "tamanho": [
+   0.282,
+   0.282,
+   0.098
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato28",
+  "nome": "Trouxa de frutas",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato28.glb",
+  "icone": "icones/prato28.png",
+  "triangulos": 2208,
+  "tamanho": [
+   0.236,
+   0.206,
+   0.089
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato29",
+  "nome": "Caldo do eremita",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato29.glb",
+  "icone": "icones/prato29.png",
+  "triangulos": 1892,
+  "tamanho": [
+   0.232,
+   0.23,
+   0.175
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato30",
+  "nome": "Compota da cratera",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato30.glb",
+  "icone": "icones/prato30.png",
+  "triangulos": 1896,
+  "tamanho": [
+   0.209,
+   0.173,
+   0.14
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato31",
+  "nome": "Elixir da manhã",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato31.glb",
+  "icone": "icones/prato31.png",
+  "triangulos": 1216,
+  "tamanho": [
+   0.114,
+   0.126,
+   0.187
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato32",
+  "nome": "Patê campestre",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato32.glb",
+  "icone": "icones/prato32.png",
+  "triangulos": 1144,
+  "tamanho": [
+   0.328,
+   0.17,
+   0.085
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato33",
+  "nome": "Fruta caramelada",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato33.glb",
+  "icone": "icones/prato33.png",
+  "triangulos": 2424,
+  "tamanho": [
+   0.242,
+   0.242,
+   0.18
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato34",
+  "nome": "Papinha da toca",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato34.glb",
+  "icone": "icones/prato34.png",
+  "triangulos": 2070,
+  "tamanho": [
+   0.198,
+   0.182,
+   0.154
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato35",
+  "nome": "Fruta ao vapor",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato35.glb",
+  "icone": "icones/prato35.png",
+  "triangulos": 3292,
+  "tamanho": [
+   0.212,
+   0.212,
+   0.186
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato36",
+  "nome": "Chá de vigília",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato36.glb",
+  "icone": "icones/prato36.png",
+  "triangulos": 1328,
+  "tamanho": [
+   0.219,
+   0.119,
+   0.102
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato37",
+  "nome": "Torta de raízes",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato37.glb",
+  "icone": "icones/prato37.png",
+  "triangulos": 3701,
+  "tamanho": [
+   0.301,
+   0.301,
+   0.076
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato38",
+  "nome": "Geleia da várzea",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato38.glb",
+  "icone": "icones/prato38.png",
+  "triangulos": 2120,
+  "tamanho": [
+   0.187,
+   0.153,
+   0.14
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato39",
+  "nome": "Sopa de viagem",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato39.glb",
+  "icone": "icones/prato39.png",
+  "triangulos": 1216,
+  "tamanho": [
+   0.16,
+   0.221,
+   0.183
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato40",
+  "nome": "Espeto da aurora",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato40.glb",
+  "icone": "icones/prato40.png",
+  "triangulos": 3372,
+  "tamanho": [
+   0.301,
+   0.301,
+   0.084
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato41",
+  "nome": "Suco da reserva",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato41.glb",
+  "icone": "icones/prato41.png",
+  "triangulos": 1936,
+  "tamanho": [
+   0.164,
+   0.102,
+   0.185
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato42",
+  "nome": "Pão de sementes",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato42.glb",
+  "icone": "icones/prato42.png",
+  "triangulos": 1576,
+  "tamanho": [
+   0.348,
+   0.17,
+   0.104
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato43",
+  "nome": "Doce de fogueira",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato43.glb",
+  "icone": "icones/prato43.png",
+  "triangulos": 1380,
+  "tamanho": [
+   0.288,
+   0.17,
+   0.08
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato44",
+  "nome": "Bolinhos da lua",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato44.glb",
+  "icone": "icones/prato44.png",
+  "triangulos": 1596,
+  "tamanho": [
+   0.282,
+   0.282,
+   0.058
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato45",
+  "nome": "Frutos do sol poente",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato45.glb",
+  "icone": "icones/prato45.png",
+  "triangulos": 4956,
+  "tamanho": [
+   0.291,
+   0.292,
+   0.066
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato46",
+  "nome": "Néctar de Aurélia",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato46.glb",
+  "icone": "icones/prato46.png",
+  "triangulos": 988,
+  "tamanho": [
+   0.121,
+   0.115,
+   0.152
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato47",
+  "nome": "Torta do guardião",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato47.glb",
+  "icone": "icones/prato47.png",
+  "triangulos": 3789,
+  "tamanho": [
+   0.321,
+   0.321,
+   0.069
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato48",
+  "nome": "Conserva real",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato48.glb",
+  "icone": "icones/prato48.png",
+  "triangulos": 2316,
+  "tamanho": [
+   0.209,
+   0.172,
+   0.19
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prato49",
+  "nome": "Banquete do Elo",
+  "grupo": "comidas",
+  "modelo": "saida/comidas/prato49.glb",
+  "icone": "icones/prato49.png",
+  "triangulos": 8472,
+  "tamanho": [
+   0.42,
+   0.42,
+   0.155
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "oficina",
+  "nome": "Bancada",
+  "grupo": "estacoes",
+  "modelo": "saida/estacoes/oficina.glb",
+  "icone": "icones/oficina.png",
+  "triangulos": 13614,
+  "tamanho": [
+   1.5,
+   0.767,
+   1.36
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "forja",
+  "nome": "Forja",
+  "grupo": "estacoes",
+  "modelo": "saida/estacoes/forja.glb",
+  "icone": "icones/forja.png",
+  "triangulos": 10446,
+  "tamanho": [
+   1.84,
+   1.221,
+   2.37
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "fornalha",
+  "nome": "Fornalha",
+  "grupo": "estacoes",
+  "modelo": "saida/estacoes/fornalha.glb",
+  "icone": "icones/fornalha.png",
+  "triangulos": 15616,
+  "tamanho": [
+   2.088,
+   2.245,
+   2.82
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "serraria",
+  "nome": "Serraria",
+  "grupo": "estacoes",
+  "modelo": "saida/estacoes/serraria.glb",
+  "icone": "icones/serraria.png",
+  "triangulos": 7476,
+  "tamanho": [
+   2.352,
+   1.538,
+   1.727
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "fogo",
+  "nome": "Fogueira",
+  "grupo": "estacoes",
+  "modelo": "saida/estacoes/fogo.glb",
+  "icone": "icones/fogo.png",
+  "triangulos": 7396,
+  "tamanho": [
+   1.48,
+   1.174,
+   0.872
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "canteiro",
+  "nome": "Canteiro",
+  "grupo": "estacoes",
+  "modelo": "saida/estacoes/canteiro.glb",
+  "icone": "icones/canteiro.png",
+  "triangulos": 5196,
+  "tamanho": [
+   2.17,
+   1.538,
+   0.47
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "central",
+  "nome": "Central do Elo",
+  "grupo": "estacoes",
+  "modelo": "saida/estacoes/central.glb",
+  "icone": "icones/central.png",
+  "triangulos": 5792,
+  "tamanho": [
+   2.12,
+   2.12,
+   2.338
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "poco",
+  "nome": "Poço",
+  "grupo": "estacoes",
+  "modelo": "saida/estacoes/poco.glb",
+  "icone": "icones/poco.png",
+  "triangulos": 13976,
+  "tamanho": [
+   2.18,
+   1.641,
+   2.53
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "barraca",
+  "nome": "Barraca individual",
+  "grupo": "estacoes",
+  "modelo": "saida/estacoes/barraca.glb",
+  "icone": "icones/barraca.png",
+  "triangulos": 5820,
+  "tamanho": [
+   2.86,
+   2.744,
+   2.04
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "leito",
+  "nome": "Cama de morador",
+  "grupo": "estacoes",
+  "modelo": "saida/estacoes/leito.glb",
+  "icone": "icones/leito.png",
+  "triangulos": 3308,
+  "tamanho": [
+   0.985,
+   1.974,
+   0.88
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "bau",
+  "nome": "Baú",
+  "grupo": "estacoes",
+  "modelo": "saida/estacoes/bau.glb",
+  "icone": "icones/bau.png",
+  "triangulos": 1728,
+  "tamanho": [
+   0.994,
+   0.638,
+   0.647
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "camaSoul",
+  "nome": "Cama de Soulmonster",
+  "grupo": "estacoes",
+  "modelo": "saida/estacoes/camaSoul.glb",
+  "icone": "icones/camaSoul.png",
+  "triangulos": 6160,
+  "tamanho": [
+   1.833,
+   1.841,
+   0.47
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "comedouro",
+  "nome": "Comedouro",
+  "grupo": "estacoes",
+  "modelo": "saida/estacoes/comedouro.glb",
+  "icone": "icones/comedouro.png",
+  "triangulos": 3644,
+  "tamanho": [
+   1.1,
+   0.55,
+   0.54
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "horta",
+  "nome": "Horta",
+  "grupo": "estacoes",
+  "modelo": "saida/estacoes/horta.glb",
+  "icone": "icones/horta.png",
+  "triangulos": 15750,
+  "tamanho": [
+   2.17,
+   1.538,
+   1.15
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "deposito",
+  "nome": "Depósito",
+  "grupo": "estacoes",
+  "modelo": "saida/estacoes/deposito.glb",
+  "icone": "icones/deposito.png",
+  "triangulos": 16272,
+  "tamanho": [
+   3.078,
+   1.879,
+   2.128
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "cama",
+  "nome": "Cama",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/cama.glb",
+  "icone": "icones/cama.png",
+  "triangulos": 3468,
+  "tamanho": [
+   2.035,
+   2.974,
+   1.01
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "bau-grande",
+  "nome": "Baú grande",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/bau-grande.glb",
+  "icone": "icones/bau-grande.png",
+  "triangulos": 2304,
+  "tamanho": [
+   1.934,
+   1.118,
+   1.147
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "suporte",
+  "nome": "Suporte de equipamento",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/suporte.glb",
+  "icone": "icones/suporte.png",
+  "triangulos": 4228,
+  "tamanho": [
+   1.724,
+   1.1,
+   1.945
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "mesa",
+  "nome": "Mesa",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/mesa.glb",
+  "icone": "icones/mesa.png",
+  "triangulos": 2700,
+  "tamanho": [
+   2.8,
+   1.09,
+   1.208
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "cadeira",
+  "nome": "Cadeira",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/cadeira.glb",
+  "icone": "icones/cadeira.png",
+  "triangulos": 1986,
+  "tamanho": [
+   0.6,
+   0.627,
+   1.117
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "banqueta",
+  "nome": "Banqueta",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/banqueta.glb",
+  "icone": "icones/banqueta.png",
+  "triangulos": 1026,
+  "tamanho": [
+   0.5,
+   0.5,
+   0.572
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "banco",
+  "nome": "Banco",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/banco.glb",
+  "icone": "icones/banco.png",
+  "triangulos": 2224,
+  "tamanho": [
+   2.78,
+   0.53,
+   0.49
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "escrivaninha",
+  "nome": "Escrivaninha",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/escrivaninha.glb",
+  "icone": "icones/escrivaninha.png",
+  "triangulos": 4192,
+  "tamanho": [
+   2.02,
+   1.02,
+   1.162
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "estante",
+  "nome": "Estante",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/estante.glb",
+  "icone": "icones/estante.png",
+  "triangulos": 17580,
+  "tamanho": [
+   1.68,
+   0.49,
+   2.21
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "armario",
+  "nome": "Armário",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/armario.glb",
+  "icone": "icones/armario.png",
+  "triangulos": 2592,
+  "tamanho": [
+   1.58,
+   0.492,
+   2.23
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "criado-mudo",
+  "nome": "Criado-mudo",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/criado-mudo.glb",
+  "icone": "icones/criado-mudo.png",
+  "triangulos": 1512,
+  "tamanho": [
+   0.56,
+   0.367,
+   0.786
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "candelabro",
+  "nome": "Candelabro",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/candelabro.glb",
+  "icone": "icones/candelabro.png",
+  "triangulos": 5448,
+  "tamanho": [
+   0.561,
+   0.564,
+   1.591
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "adega",
+  "nome": "Adega",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/adega.glb",
+  "icone": "icones/adega.png",
+  "triangulos": 10908,
+  "tamanho": [
+   1.49,
+   0.855,
+   1.76
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "barril",
+  "nome": "Barril",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/barril.glb",
+  "icone": "icones/barril.png",
+  "triangulos": 2188,
+  "tamanho": [
+   0.778,
+   0.804,
+   0.982
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "caixote",
+  "nome": "Caixote",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/caixote.glb",
+  "icone": "icones/caixote.png",
+  "triangulos": 1656,
+  "tamanho": [
+   0.69,
+   0.71,
+   0.68
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "vaso",
+  "nome": "Vaso",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/vaso.glb",
+  "icone": "icones/vaso.png",
+  "triangulos": 6012,
+  "tamanho": [
+   0.852,
+   0.798,
+   1.49
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "jarro",
+  "nome": "Jarro",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/jarro.glb",
+  "icone": "icones/jarro.png",
+  "triangulos": 3396,
+  "tamanho": [
+   0.544,
+   0.529,
+   0.682
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "atril",
+  "nome": "Atril",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/atril.glb",
+  "icone": "icones/atril.png",
+  "triangulos": 1996,
+  "tamanho": [
+   0.5,
+   0.471,
+   1.166
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "boneco",
+  "nome": "Boneco de treino",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/boneco.glb",
+  "icone": "icones/boneco.png",
+  "triangulos": 3358,
+  "tamanho": [
+   0.8,
+   0.56,
+   1.64
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "cozinha",
+  "nome": "Cozinha",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/cozinha.glb",
+  "icone": "icones/cozinha.png",
+  "triangulos": 12776,
+  "tamanho": [
+   2.51,
+   1.109,
+   2.04
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "atelier",
+  "nome": "Oficina de equipamento",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/atelier.glb",
+  "icone": "icones/atelier.png",
+  "triangulos": 9884,
+  "tamanho": [
+   3.0,
+   1.103,
+   2.1
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "mesa-refeicao",
+  "nome": "Mesa de refeição",
+  "grupo": "moveis",
+  "modelo": "saida/moveis/mesa-refeicao.glb",
+  "icone": "icones/mesa-refeicao.png",
+  "triangulos": 11244,
+  "tamanho": [
+   3.0,
+   1.304,
+   1.086
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-trigo-0",
+  "nome": "Trigo, broto",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-trigo-0.glb",
+  "icone": "icones/planta-trigo-0.png",
+  "triangulos": 324,
+  "tamanho": [
+   0.219,
+   0.219,
+   0.177
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-trigo-1",
+  "nome": "Trigo, crescendo",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-trigo-1.glb",
+  "icone": "icones/planta-trigo-1.png",
+  "triangulos": 992,
+  "tamanho": [
+   0.368,
+   0.378,
+   0.358
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-trigo-2",
+  "nome": "Trigo, quase pronta",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-trigo-2.glb",
+  "icone": "icones/planta-trigo-2.png",
+  "triangulos": 7856,
+  "tamanho": [
+   0.399,
+   0.401,
+   0.679
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-trigo-3",
+  "nome": "Trigo, pronta",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-trigo-3.glb",
+  "icone": "icones/planta-trigo-3.png",
+  "triangulos": 7856,
+  "tamanho": [
+   0.412,
+   0.408,
+   0.794
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-erva-0",
+  "nome": "Ervas, broto",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-erva-0.glb",
+  "icone": "icones/planta-erva-0.png",
+  "triangulos": 324,
+  "tamanho": [
+   0.219,
+   0.219,
+   0.177
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-erva-1",
+  "nome": "Ervas, crescendo",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-erva-1.glb",
+  "icone": "icones/planta-erva-1.png",
+  "triangulos": 768,
+  "tamanho": [
+   0.245,
+   0.233,
+   0.138
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-erva-2",
+  "nome": "Ervas, quase pronta",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-erva-2.glb",
+  "icone": "icones/planta-erva-2.png",
+  "triangulos": 1168,
+  "tamanho": [
+   0.326,
+   0.316,
+   0.157
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-erva-3",
+  "nome": "Ervas, pronta",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-erva-3.glb",
+  "icone": "icones/planta-erva-3.png",
+  "triangulos": 3176,
+  "tamanho": [
+   0.418,
+   0.421,
+   0.422
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-raiz-0",
+  "nome": "Raiz-doce, broto",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-raiz-0.glb",
+  "icone": "icones/planta-raiz-0.png",
+  "triangulos": 324,
+  "tamanho": [
+   0.219,
+   0.219,
+   0.177
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-raiz-1",
+  "nome": "Raiz-doce, crescendo",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-raiz-1.glb",
+  "icone": "icones/planta-raiz-1.png",
+  "triangulos": 788,
+  "tamanho": [
+   0.269,
+   0.255,
+   0.172
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-raiz-2",
+  "nome": "Raiz-doce, quase pronta",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-raiz-2.glb",
+  "icone": "icones/planta-raiz-2.png",
+  "triangulos": 1316,
+  "tamanho": [
+   0.388,
+   0.37,
+   0.255
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-raiz-3",
+  "nome": "Raiz-doce, pronta",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-raiz-3.glb",
+  "icone": "icones/planta-raiz-3.png",
+  "triangulos": 1764,
+  "tamanho": [
+   0.477,
+   0.455,
+   0.287
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-milho-0",
+  "nome": "Milho, broto",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-milho-0.glb",
+  "icone": "icones/planta-milho-0.png",
+  "triangulos": 324,
+  "tamanho": [
+   0.219,
+   0.219,
+   0.177
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-milho-1",
+  "nome": "Milho, crescendo",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-milho-1.glb",
+  "icone": "icones/planta-milho-1.png",
+  "triangulos": 774,
+  "tamanho": [
+   0.598,
+   0.577,
+   0.446
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-milho-2",
+  "nome": "Milho, quase pronta",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-milho-2.glb",
+  "icone": "icones/planta-milho-2.png",
+  "triangulos": 1706,
+  "tamanho": [
+   0.864,
+   0.824,
+   0.926
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-milho-3",
+  "nome": "Milho, pronta",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-milho-3.glb",
+  "icone": "icones/planta-milho-3.png",
+  "triangulos": 7210,
+  "tamanho": [
+   0.864,
+   0.824,
+   1.126
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-abobora-0",
+  "nome": "Abóbora, broto",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-abobora-0.glb",
+  "icone": "icones/planta-abobora-0.png",
+  "triangulos": 324,
+  "tamanho": [
+   0.219,
+   0.219,
+   0.177
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-abobora-1",
+  "nome": "Abóbora, crescendo",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-abobora-1.glb",
+  "icone": "icones/planta-abobora-1.png",
+  "triangulos": 1880,
+  "tamanho": [
+   0.466,
+   0.401,
+   0.281
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-abobora-2",
+  "nome": "Abóbora, quase pronta",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-abobora-2.glb",
+  "icone": "icones/planta-abobora-2.png",
+  "triangulos": 4316,
+  "tamanho": [
+   0.605,
+   0.5,
+   0.291
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-abobora-3",
+  "nome": "Abóbora, pronta",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-abobora-3.glb",
+  "icone": "icones/planta-abobora-3.png",
+  "triangulos": 6442,
+  "tamanho": [
+   0.706,
+   0.59,
+   0.291
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-fruto-0",
+  "nome": "Fruto, broto",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-fruto-0.glb",
+  "icone": "icones/planta-fruto-0.png",
+  "triangulos": 324,
+  "tamanho": [
+   0.219,
+   0.219,
+   0.177
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-fruto-1",
+  "nome": "Fruto, crescendo",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-fruto-1.glb",
+  "icone": "icones/planta-fruto-1.png",
+  "triangulos": 2022,
+  "tamanho": [
+   0.32,
+   0.321,
+   0.448
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-fruto-2",
+  "nome": "Fruto, quase pronta",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-fruto-2.glb",
+  "icone": "icones/planta-fruto-2.png",
+  "triangulos": 2790,
+  "tamanho": [
+   0.533,
+   0.545,
+   0.743
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-fruto-3",
+  "nome": "Fruto, pronta",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-fruto-3.glb",
+  "icone": "icones/planta-fruto-3.png",
+  "triangulos": 6086,
+  "tamanho": [
+   0.675,
+   0.705,
+   0.895
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-algodao-0",
+  "nome": "Algodão, broto",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-algodao-0.glb",
+  "icone": "icones/planta-algodao-0.png",
+  "triangulos": 324,
+  "tamanho": [
+   0.219,
+   0.219,
+   0.177
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-algodao-1",
+  "nome": "Algodão, crescendo",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-algodao-1.glb",
+  "icone": "icones/planta-algodao-1.png",
+  "triangulos": 962,
+  "tamanho": [
+   0.369,
+   0.25,
+   0.326
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-algodao-2",
+  "nome": "Algodão, quase pronta",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-algodao-2.glb",
+  "icone": "icones/planta-algodao-2.png",
+  "triangulos": 2144,
+  "tamanho": [
+   0.369,
+   0.281,
+   0.588
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-algodao-3",
+  "nome": "Algodão, pronta",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-algodao-3.glb",
+  "icone": "icones/planta-algodao-3.png",
+  "triangulos": 6244,
+  "tamanho": [
+   0.445,
+   0.327,
+   0.706
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-cacau-0",
+  "nome": "Cacau, broto",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-cacau-0.glb",
+  "icone": "icones/planta-cacau-0.png",
+  "triangulos": 324,
+  "tamanho": [
+   0.219,
+   0.219,
+   0.177
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-cacau-1",
+  "nome": "Cacau, crescendo",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-cacau-1.glb",
+  "icone": "icones/planta-cacau-1.png",
+  "triangulos": 806,
+  "tamanho": [
+   0.434,
+   0.378,
+   0.417
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-cacau-2",
+  "nome": "Cacau, quase pronta",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-cacau-2.glb",
+  "icone": "icones/planta-cacau-2.png",
+  "triangulos": 2646,
+  "tamanho": [
+   0.65,
+   0.623,
+   0.689
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "planta-cacau-3",
+  "nome": "Cacau, pronta",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/planta-cacau-3.glb",
+  "icone": "icones/planta-cacau-3.png",
+  "triangulos": 4394,
+  "tamanho": [
+   0.78,
+   0.747,
+   0.895
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "veio-pedra",
+  "nome": "Rocha",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/veio-pedra.glb",
+  "icone": "icones/veio-pedra.png",
+  "triangulos": 1932,
+  "tamanho": [
+   1.778,
+   1.524,
+   1.009
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "veio-cobre",
+  "nome": "Veio de cobre",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/veio-cobre.glb",
+  "icone": "icones/veio-cobre.png",
+  "triangulos": 1900,
+  "tamanho": [
+   1.812,
+   1.674,
+   1.07
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "veio-carvao",
+  "nome": "Veio de carvão",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/veio-carvao.glb",
+  "icone": "icones/veio-carvao.png",
+  "triangulos": 1900,
+  "tamanho": [
+   1.787,
+   1.505,
+   0.979
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "veio-ferro",
+  "nome": "Veio de ferro",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/veio-ferro.glb",
+  "icone": "icones/veio-ferro.png",
+  "triangulos": 1900,
+  "tamanho": [
+   1.903,
+   1.709,
+   0.979
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "veio-cristal",
+  "nome": "Cristal de alma",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/veio-cristal.glb",
+  "icone": "icones/veio-cristal.png",
+  "triangulos": 1852,
+  "tamanho": [
+   1.902,
+   1.685,
+   1.289
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "veio-obsidiana",
+  "nome": "Veio de obsidiana",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/veio-obsidiana.glb",
+  "icone": "icones/veio-obsidiana.png",
+  "triangulos": 2068,
+  "tamanho": [
+   1.854,
+   1.499,
+   1.289
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "veio-gelo",
+  "nome": "Gelo eterno",
+  "grupo": "plantas",
+  "modelo": "saida/plantas/veio-gelo.glb",
+  "icone": "icones/veio-gelo.png",
+  "triangulos": 2332,
+  "tamanho": [
+   1.948,
+   1.377,
+   1.289
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "achado-graofo",
+  "nome": "Pluma de Broto",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/achado-graofo.glb",
+  "icone": "icones/achado-graofo.png",
+  "triangulos": 980,
+  "tamanho": [
+   0.188,
+   0.049,
+   0.292
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "achado-boiote",
+  "nome": "Gota de Boia",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/achado-boiote.glb",
+  "icone": "icones/achado-boiote.png",
+  "triangulos": 2084,
+  "tamanho": [
+   0.225,
+   0.203,
+   0.228
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "achado-torrim",
+  "nome": "Brasa de Capuz",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/achado-torrim.glb",
+  "icone": "icones/achado-torrim.png",
+  "triangulos": 2048,
+  "tamanho": [
+   0.209,
+   0.17,
+   0.232
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "achado-araruna",
+  "nome": "Pena de Eco",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/achado-araruna.glb",
+  "icone": "icones/achado-araruna.png",
+  "triangulos": 1648,
+  "tamanho": [
+   0.249,
+   0.031,
+   0.304
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "achado-nozinho",
+  "nome": "Nó Selvagem",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/achado-nozinho.glb",
+  "icone": "icones/achado-nozinho.png",
+  "triangulos": 5640,
+  "tamanho": [
+   0.261,
+   0.075,
+   0.261
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "achado-rabbito",
+  "nome": "Tufo de Algodão",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/achado-rabbito.glb",
+  "icone": "icones/achado-rabbito.png",
+  "triangulos": 3400,
+  "tamanho": [
+   0.22,
+   0.18,
+   0.255
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "achado-carcara",
+  "nome": "Garra de Vento",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/achado-carcara.glb",
+  "icone": "icones/achado-carcara.png",
+  "triangulos": 1400,
+  "tamanho": [
+   0.229,
+   0.122,
+   0.236
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "achado-caramund",
+  "nome": "Casco Açucarado",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/achado-caramund.glb",
+  "icone": "icones/achado-caramund.png",
+  "triangulos": 1612,
+  "tamanho": [
+   0.214,
+   0.216,
+   0.199
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "achado-gambalhote",
+  "nome": "Bolsa de Aroma",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/achado-gambalhote.glb",
+  "icone": "icones/achado-gambalhote.png",
+  "triangulos": 2216,
+  "tamanho": [
+   0.182,
+   0.189,
+   0.199
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "achado-mataverde",
+  "nome": "Folha de Orvalho",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/achado-mataverde.glb",
+  "icone": "icones/achado-mataverde.png",
+  "triangulos": 790,
+  "tamanho": [
+   0.212,
+   0.067,
+   0.26
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "achado-azulim",
+  "nome": "Pó de Anil",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/achado-azulim.glb",
+  "icone": "icones/achado-azulim.png",
+  "triangulos": 2408,
+  "tamanho": [
+   0.178,
+   0.183,
+   0.222
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "achado-riscotim",
+  "nome": "Faísca Listrada",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/achado-riscotim.glb",
+  "icone": "icones/achado-riscotim.png",
+  "triangulos": 198,
+  "tamanho": [
+   0.145,
+   0.071,
+   0.25
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "achado-farpim",
+  "nome": "Espinho de Geada",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/achado-farpim.glb",
+  "icone": "icones/achado-farpim.png",
+  "triangulos": 456,
+  "tamanho": [
+   0.224,
+   0.132,
+   0.252
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "achado-hiponilo",
+  "nome": "Couro Fluvial",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/achado-hiponilo.glb",
+  "icone": "icones/achado-hiponilo.png",
+  "triangulos": 1402,
+  "tamanho": [
+   0.245,
+   0.044,
+   0.24
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "achado-lazinho",
+  "nome": "Laço de Névoa",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/achado-lazinho.glb",
+  "icone": "icones/achado-lazinho.png",
+  "triangulos": 1376,
+  "tamanho": [
+   0.246,
+   0.061,
+   0.183
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "achado-ossito",
+  "nome": "Osso de Marfim",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/achado-ossito.glb",
+  "icone": "icones/achado-ossito.png",
+  "triangulos": 1768,
+  "tamanho": [
+   0.212,
+   0.053,
+   0.214
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "achado-rai",
+  "nome": "Carga Estática",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/achado-rai.glb",
+  "icone": "icones/achado-rai.png",
+  "triangulos": 1156,
+  "tamanho": [
+   0.256,
+   0.106,
+   0.256
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "achado-raibroto",
+  "nome": "Bulbo Voltaico",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/achado-raibroto.glb",
+  "icone": "icones/achado-raibroto.png",
+  "triangulos": 1518,
+  "tamanho": [
+   0.241,
+   0.148,
+   0.243
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "achado-raiodesol",
+  "nome": "Núcleo Solar",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/achado-raiodesol.glb",
+  "icone": "icones/achado-raiodesol.png",
+  "triangulos": 1584,
+  "tamanho": [
+   0.25,
+   0.057,
+   0.25
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "achado-runalce",
+  "nome": "Lasca Rúnica",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/achado-runalce.glb",
+  "icone": "icones/achado-runalce.png",
+  "triangulos": 252,
+  "tamanho": [
+   0.132,
+   0.096,
+   0.248
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "achado-brasim",
+  "nome": "Carvão Vivo",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/achado-brasim.glb",
+  "icone": "icones/achado-brasim.png",
+  "triangulos": 916,
+  "tamanho": [
+   0.179,
+   0.202,
+   0.165
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "nacar",
+  "nome": "Nácar da Nascente",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/nacar.glb",
+  "icone": "icones/nacar.png",
+  "triangulos": 1988,
+  "tamanho": [
+   0.357,
+   0.1,
+   0.222
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "seivaMae",
+  "nome": "Seiva Ancestral",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/seivaMae.glb",
+  "icone": "icones/seivaMae.png",
+  "triangulos": 1876,
+  "tamanho": [
+   0.175,
+   0.168,
+   0.241
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "gume",
+  "nome": "Gume Jurado",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/gume.glb",
+  "icone": "icones/gume.png",
+  "triangulos": 552,
+  "tamanho": [
+   0.219,
+   0.047,
+   0.227
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "geodo",
+  "nome": "Geodo Sonoro",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/geodo.glb",
+  "icone": "icones/geodo.png",
+  "triangulos": 1494,
+  "tamanho": [
+   0.228,
+   0.128,
+   0.203
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "rubro",
+  "nome": "Vidro Carmesim",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/rubro.glb",
+  "icone": "icones/rubro.png",
+  "triangulos": 120,
+  "tamanho": [
+   0.175,
+   0.09,
+   0.228
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "prumo",
+  "nome": "Prumo Solar",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/prumo.glb",
+  "icone": "icones/prumo.png",
+  "triangulos": 1576,
+  "tamanho": [
+   0.154,
+   0.136,
+   0.271
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "fragmento",
+  "nome": "Fragmento de Alma",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/fragmento.glb",
+  "icone": "icones/fragmento.png",
+  "triangulos": 432,
+  "tamanho": [
+   0.127,
+   0.12,
+   0.29
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "brotoElo",
+  "nome": "Elo de Broto",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/brotoElo.glb",
+  "icone": "icones/brotoElo.png",
+  "triangulos": 1040,
+  "tamanho": [
+   0.216,
+   0.063,
+   0.228
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "raizElo",
+  "nome": "Coração da Mata",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/raizElo.glb",
+  "icone": "icones/raizElo.png",
+  "triangulos": 1460,
+  "tamanho": [
+   0.229,
+   0.096,
+   0.256
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "escamaElo",
+  "nome": "Escama de Barro",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/escamaElo.glb",
+  "icone": "icones/escamaElo.png",
+  "triangulos": 2476,
+  "tamanho": [
+   0.194,
+   0.066,
+   0.242
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "rochaElo",
+  "nome": "Bastião do Eco",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/rochaElo.glb",
+  "icone": "icones/rochaElo.png",
+  "triangulos": 844,
+  "tamanho": [
+   0.227,
+   0.166,
+   0.247
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "ondaElo",
+  "nome": "Pulso de Maré",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/ondaElo.glb",
+  "icone": "icones/ondaElo.png",
+  "triangulos": 1204,
+  "tamanho": [
+   0.205,
+   0.063,
+   0.215
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "luaElo",
+  "nome": "Lua Submersa",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/luaElo.glb",
+  "icone": "icones/luaElo.png",
+  "triangulos": 1390,
+  "tamanho": [
+   0.223,
+   0.073,
+   0.254
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "presaElo",
+  "nome": "Presa de Brasa",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/presaElo.glb",
+  "icone": "icones/presaElo.png",
+  "triangulos": 1440,
+  "tamanho": [
+   0.194,
+   0.113,
+   0.246
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "solElo",
+  "nome": "Presa do Eclipse",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/solElo.glb",
+  "icone": "icones/solElo.png",
+  "triangulos": 2044,
+  "tamanho": [
+   0.26,
+   0.087,
+   0.26
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "seloEco",
+  "nome": "Brasão da Falésia",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/seloEco.glb",
+  "icone": "icones/seloEco.png",
+  "triangulos": 1816,
+  "tamanho": [
+   0.238,
+   0.1,
+   0.287
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "nucleoAlva",
+  "nome": "Núcleo da Alvorada",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/nucleoAlva.glb",
+  "icone": "icones/nucleoAlva.png",
+  "triangulos": 1360,
+  "tamanho": [
+   0.268,
+   0.084,
+   0.268
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "cristaRio",
+  "nome": "Crista da Espuma",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/cristaRio.glb",
+  "icone": "icones/cristaRio.png",
+  "triangulos": 2052,
+  "tamanho": [
+   0.238,
+   0.098,
+   0.287
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "olhoRio",
+  "nome": "Olho da Nascente",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/olhoRio.glb",
+  "icone": "icones/olhoRio.png",
+  "triangulos": 2712,
+  "tamanho": [
+   0.236,
+   0.08,
+   0.236
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "lacoRio",
+  "nome": "Laço da Sentinela",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/lacoRio.glb",
+  "icone": "icones/lacoRio.png",
+  "triangulos": 2044,
+  "tamanho": [
+   0.219,
+   0.063,
+   0.294
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "escudoPedra",
+  "nome": "Escudo do Vigia",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/escudoPedra.glb",
+  "icone": "icones/escudoPedra.png",
+  "triangulos": 1984,
+  "tamanho": [
+   0.238,
+   0.101,
+   0.287
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "pulsoPedra",
+  "nome": "Pulso da Mina",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/pulsoPedra.glb",
+  "icone": "icones/pulsoPedra.png",
+  "triangulos": 2176,
+  "tamanho": [
+   0.236,
+   0.127,
+   0.236
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "raizPedra",
+  "nome": "Raiz Petrificada",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/raizPedra.glb",
+  "icone": "icones/raizPedra.png",
+  "triangulos": 1676,
+  "tamanho": [
+   0.129,
+   0.106,
+   0.295
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "presaLua",
+  "nome": "Presa do Conde",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/presaLua.glb",
+  "icone": "icones/presaLua.png",
+  "triangulos": 2640,
+  "tamanho": [
+   0.238,
+   0.11,
+   0.287
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "astroLua",
+  "nome": "Sol da Cratera",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/astroLua.glb",
+  "icone": "icones/astroLua.png",
+  "triangulos": 2328,
+  "tamanho": [
+   0.236,
+   0.066,
+   0.236
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "veuLua",
+  "nome": "Véu Rubro",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/veuLua.glb",
+  "icone": "icones/veuLua.png",
+  "triangulos": 2564,
+  "tamanho": [
+   0.192,
+   0.055,
+   0.301
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "voucherEssencia",
+  "nome": "Voucher de Essência",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/voucherEssencia.glb",
+  "icone": "icones/voucherEssencia.png",
+  "triangulos": 1868,
+  "tamanho": [
+   0.271,
+   0.034,
+   0.185
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "chaveVertedouro",
+  "nome": "Chave do Vertedouro",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/chaveVertedouro.glb",
+  "icone": "icones/chaveVertedouro.png",
+  "triangulos": 2468,
+  "tamanho": [
+   0.201,
+   0.039,
+   0.265
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "mareAlta",
+  "nome": "Passe · Maré Alta",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/mareAlta.glb",
+  "icone": "icones/mareAlta.png",
+  "triangulos": 1380,
+  "tamanho": [
+   0.282,
+   0.036,
+   0.214
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "acoVivo",
+  "nome": "Passe · Aço Vivo",
+  "grupo": "feirinha",
+  "modelo": "saida/feirinha/acoVivo.glb",
+  "icone": "icones/acoVivo.png",
+  "triangulos": 1544,
+  "tamanho": [
+   0.282,
+   0.04,
+   0.214
+  ],
+  "origem": "chao"
+ },
+ {
+  "id": "alvorraia_botas",
+  "nome": "Botas · alvorraia",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/alvorraia/masculino/botas.glb",
+   "uniforme/armaduras/saida/alvorraia/feminino/botas.glb",
+   "uniforme/armaduras/saida/alvorraia/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "alvorraia_calca",
+  "nome": "Calca · alvorraia",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/alvorraia/masculino/calca.glb",
+   "uniforme/armaduras/saida/alvorraia/feminino/calca.glb",
+   "uniforme/armaduras/saida/alvorraia/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "alvorraia_capacete",
+  "nome": "Capacete · alvorraia",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/alvorraia/masculino/capacete.glb",
+   "uniforme/armaduras/saida/alvorraia/feminino/capacete.glb",
+   "uniforme/armaduras/saida/alvorraia/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "alvorraia_luvas",
+  "nome": "Luvas · alvorraia",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/alvorraia/masculino/luvas.glb",
+   "uniforme/armaduras/saida/alvorraia/feminino/luvas.glb",
+   "uniforme/armaduras/saida/alvorraia/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "alvorraia_peitoral",
+  "nome": "Peitoral · alvorraia",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/alvorraia/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/alvorraia/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/alvorraia/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "anubitie_botas",
+  "nome": "Botas · anubitie",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/anubitie/masculino/botas.glb",
+   "uniforme/armaduras/saida/anubitie/feminino/botas.glb",
+   "uniforme/armaduras/saida/anubitie/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "anubitie_calca",
+  "nome": "Calca · anubitie",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/anubitie/masculino/calca.glb",
+   "uniforme/armaduras/saida/anubitie/feminino/calca.glb",
+   "uniforme/armaduras/saida/anubitie/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "anubitie_capacete",
+  "nome": "Capacete · anubitie",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/anubitie/masculino/capacete.glb",
+   "uniforme/armaduras/saida/anubitie/feminino/capacete.glb",
+   "uniforme/armaduras/saida/anubitie/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "anubitie_luvas",
+  "nome": "Luvas · anubitie",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/anubitie/masculino/luvas.glb",
+   "uniforme/armaduras/saida/anubitie/feminino/luvas.glb",
+   "uniforme/armaduras/saida/anubitie/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "anubitie_peitoral",
+  "nome": "Peitoral · anubitie",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/anubitie/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/anubitie/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/anubitie/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "aurorastro_botas",
+  "nome": "Botas · aurorastro",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/aurorastro/masculino/botas.glb",
+   "uniforme/armaduras/saida/aurorastro/feminino/botas.glb",
+   "uniforme/armaduras/saida/aurorastro/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "aurorastro_calca",
+  "nome": "Calca · aurorastro",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/aurorastro/masculino/calca.glb",
+   "uniforme/armaduras/saida/aurorastro/feminino/calca.glb",
+   "uniforme/armaduras/saida/aurorastro/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "aurorastro_capacete",
+  "nome": "Capacete · aurorastro",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/aurorastro/masculino/capacete.glb",
+   "uniforme/armaduras/saida/aurorastro/feminino/capacete.glb",
+   "uniforme/armaduras/saida/aurorastro/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "aurorastro_luvas",
+  "nome": "Luvas · aurorastro",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/aurorastro/masculino/luvas.glb",
+   "uniforme/armaduras/saida/aurorastro/feminino/luvas.glb",
+   "uniforme/armaduras/saida/aurorastro/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "aurorastro_peitoral",
+  "nome": "Peitoral · aurorastro",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/aurorastro/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/aurorastro/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/aurorastro/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "basalto_botas",
+  "nome": "Botas · basalto",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/basalto/masculino/botas.glb",
+   "uniforme/armaduras/saida/basalto/feminino/botas.glb",
+   "uniforme/armaduras/saida/basalto/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "basalto_calca",
+  "nome": "Calca · basalto",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/basalto/masculino/calca.glb",
+   "uniforme/armaduras/saida/basalto/feminino/calca.glb",
+   "uniforme/armaduras/saida/basalto/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "basalto_capacete",
+  "nome": "Capacete · basalto",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/basalto/masculino/capacete.glb",
+   "uniforme/armaduras/saida/basalto/feminino/capacete.glb",
+   "uniforme/armaduras/saida/basalto/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "basalto_luvas",
+  "nome": "Luvas · basalto",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/basalto/masculino/luvas.glb",
+   "uniforme/armaduras/saida/basalto/feminino/luvas.glb",
+   "uniforme/armaduras/saida/basalto/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "basalto_peitoral",
+  "nome": "Peitoral · basalto",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/basalto/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/basalto/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/basalto/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "bicavela_botas",
+  "nome": "Botas · bicavela",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/bicavela/masculino/botas.glb",
+   "uniforme/armaduras/saida/bicavela/feminino/botas.glb",
+   "uniforme/armaduras/saida/bicavela/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "bicavela_calca",
+  "nome": "Calca · bicavela",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/bicavela/masculino/calca.glb",
+   "uniforme/armaduras/saida/bicavela/feminino/calca.glb",
+   "uniforme/armaduras/saida/bicavela/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "bicavela_capacete",
+  "nome": "Capacete · bicavela",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/bicavela/masculino/capacete.glb",
+   "uniforme/armaduras/saida/bicavela/feminino/capacete.glb",
+   "uniforme/armaduras/saida/bicavela/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "bicavela_luvas",
+  "nome": "Luvas · bicavela",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/bicavela/masculino/luvas.glb",
+   "uniforme/armaduras/saida/bicavela/feminino/luvas.glb",
+   "uniforme/armaduras/saida/bicavela/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "bicavela_peitoral",
+  "nome": "Peitoral · bicavela",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/bicavela/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/bicavela/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/bicavela/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "bradamara_botas",
+  "nome": "Botas · bradamara",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/bradamara/masculino/botas.glb",
+   "uniforme/armaduras/saida/bradamara/feminino/botas.glb",
+   "uniforme/armaduras/saida/bradamara/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "bradamara_calca",
+  "nome": "Calca · bradamara",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/bradamara/masculino/calca.glb",
+   "uniforme/armaduras/saida/bradamara/feminino/calca.glb",
+   "uniforme/armaduras/saida/bradamara/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "bradamara_capacete",
+  "nome": "Capacete · bradamara",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/bradamara/masculino/capacete.glb",
+   "uniforme/armaduras/saida/bradamara/feminino/capacete.glb",
+   "uniforme/armaduras/saida/bradamara/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "bradamara_luvas",
+  "nome": "Luvas · bradamara",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/bradamara/masculino/luvas.glb",
+   "uniforme/armaduras/saida/bradamara/feminino/luvas.glb",
+   "uniforme/armaduras/saida/bradamara/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "bradamara_peitoral",
+  "nome": "Peitoral · bradamara",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/bradamara/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/bradamara/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/bradamara/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "brasalvor_botas",
+  "nome": "Botas · brasalvor",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/brasalvor/masculino/botas.glb",
+   "uniforme/armaduras/saida/brasalvor/feminino/botas.glb",
+   "uniforme/armaduras/saida/brasalvor/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "brasalvor_calca",
+  "nome": "Calca · brasalvor",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/brasalvor/masculino/calca.glb",
+   "uniforme/armaduras/saida/brasalvor/feminino/calca.glb",
+   "uniforme/armaduras/saida/brasalvor/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "brasalvor_capacete",
+  "nome": "Capacete · brasalvor",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/brasalvor/masculino/capacete.glb",
+   "uniforme/armaduras/saida/brasalvor/feminino/capacete.glb",
+   "uniforme/armaduras/saida/brasalvor/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "brasalvor_luvas",
+  "nome": "Luvas · brasalvor",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/brasalvor/masculino/luvas.glb",
+   "uniforme/armaduras/saida/brasalvor/feminino/luvas.glb",
+   "uniforme/armaduras/saida/brasalvor/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "brasalvor_peitoral",
+  "nome": "Peitoral · brasalvor",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/brasalvor/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/brasalvor/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/brasalvor/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "canticripta_botas",
+  "nome": "Botas · canticripta",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/canticripta/masculino/botas.glb",
+   "uniforme/armaduras/saida/canticripta/feminino/botas.glb",
+   "uniforme/armaduras/saida/canticripta/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "canticripta_calca",
+  "nome": "Calca · canticripta",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/canticripta/masculino/calca.glb",
+   "uniforme/armaduras/saida/canticripta/feminino/calca.glb",
+   "uniforme/armaduras/saida/canticripta/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "canticripta_capacete",
+  "nome": "Capacete · canticripta",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/canticripta/masculino/capacete.glb",
+   "uniforme/armaduras/saida/canticripta/feminino/capacete.glb",
+   "uniforme/armaduras/saida/canticripta/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "canticripta_luvas",
+  "nome": "Luvas · canticripta",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/canticripta/masculino/luvas.glb",
+   "uniforme/armaduras/saida/canticripta/feminino/luvas.glb",
+   "uniforme/armaduras/saida/canticripta/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "canticripta_peitoral",
+  "nome": "Peitoral · canticripta",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/canticripta/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/canticripta/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/canticripta/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "ceralume_botas",
+  "nome": "Botas · ceralume",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/ceralume/masculino/botas.glb",
+   "uniforme/armaduras/saida/ceralume/feminino/botas.glb",
+   "uniforme/armaduras/saida/ceralume/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "ceralume_calca",
+  "nome": "Calca · ceralume",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/ceralume/masculino/calca.glb",
+   "uniforme/armaduras/saida/ceralume/feminino/calca.glb",
+   "uniforme/armaduras/saida/ceralume/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "ceralume_capacete",
+  "nome": "Capacete · ceralume",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/ceralume/masculino/capacete.glb",
+   "uniforme/armaduras/saida/ceralume/feminino/capacete.glb",
+   "uniforme/armaduras/saida/ceralume/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "ceralume_luvas",
+  "nome": "Luvas · ceralume",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/ceralume/masculino/luvas.glb",
+   "uniforme/armaduras/saida/ceralume/feminino/luvas.glb",
+   "uniforme/armaduras/saida/ceralume/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "ceralume_peitoral",
+  "nome": "Peitoral · ceralume",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/ceralume/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/ceralume/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/ceralume/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "chaspiral_botas",
+  "nome": "Botas · chaspiral",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/chaspiral/masculino/botas.glb",
+   "uniforme/armaduras/saida/chaspiral/feminino/botas.glb",
+   "uniforme/armaduras/saida/chaspiral/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "chaspiral_calca",
+  "nome": "Calca · chaspiral",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/chaspiral/masculino/calca.glb",
+   "uniforme/armaduras/saida/chaspiral/feminino/calca.glb",
+   "uniforme/armaduras/saida/chaspiral/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "chaspiral_capacete",
+  "nome": "Capacete · chaspiral",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/chaspiral/masculino/capacete.glb",
+   "uniforme/armaduras/saida/chaspiral/feminino/capacete.glb",
+   "uniforme/armaduras/saida/chaspiral/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "chaspiral_luvas",
+  "nome": "Luvas · chaspiral",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/chaspiral/masculino/luvas.glb",
+   "uniforme/armaduras/saida/chaspiral/feminino/luvas.glb",
+   "uniforme/armaduras/saida/chaspiral/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "chaspiral_peitoral",
+  "nome": "Peitoral · chaspiral",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/chaspiral/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/chaspiral/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/chaspiral/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "cidraco_botas",
+  "nome": "Botas · cidraco",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/cidraco/masculino/botas.glb",
+   "uniforme/armaduras/saida/cidraco/feminino/botas.glb",
+   "uniforme/armaduras/saida/cidraco/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "cidraco_calca",
+  "nome": "Calca · cidraco",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/cidraco/masculino/calca.glb",
+   "uniforme/armaduras/saida/cidraco/feminino/calca.glb",
+   "uniforme/armaduras/saida/cidraco/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "cidraco_capacete",
+  "nome": "Capacete · cidraco",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/cidraco/masculino/capacete.glb",
+   "uniforme/armaduras/saida/cidraco/feminino/capacete.glb",
+   "uniforme/armaduras/saida/cidraco/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "cidraco_luvas",
+  "nome": "Luvas · cidraco",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/cidraco/masculino/luvas.glb",
+   "uniforme/armaduras/saida/cidraco/feminino/luvas.glb",
+   "uniforme/armaduras/saida/cidraco/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "cidraco_peitoral",
+  "nome": "Peitoral · cidraco",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/cidraco/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/cidraco/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/cidraco/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "conde_botas",
+  "nome": "Botas · conde",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/conde/masculino/botas.glb",
+   "uniforme/armaduras/saida/conde/feminino/botas.glb",
+   "uniforme/armaduras/saida/conde/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "conde_calca",
+  "nome": "Calca · conde",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/conde/masculino/calca.glb",
+   "uniforme/armaduras/saida/conde/feminino/calca.glb",
+   "uniforme/armaduras/saida/conde/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "conde_capacete",
+  "nome": "Capacete · conde",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/conde/masculino/capacete.glb",
+   "uniforme/armaduras/saida/conde/feminino/capacete.glb",
+   "uniforme/armaduras/saida/conde/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "conde_luvas",
+  "nome": "Luvas · conde",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/conde/masculino/luvas.glb",
+   "uniforme/armaduras/saida/conde/feminino/luvas.glb",
+   "uniforme/armaduras/saida/conde/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "conde_peitoral",
+  "nome": "Peitoral · conde",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/conde/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/conde/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/conde/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "coroabissal_botas",
+  "nome": "Botas · coroabissal",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/coroabissal/masculino/botas.glb",
+   "uniforme/armaduras/saida/coroabissal/feminino/botas.glb",
+   "uniforme/armaduras/saida/coroabissal/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "coroabissal_calca",
+  "nome": "Calca · coroabissal",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/coroabissal/masculino/calca.glb",
+   "uniforme/armaduras/saida/coroabissal/feminino/calca.glb",
+   "uniforme/armaduras/saida/coroabissal/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "coroabissal_capacete",
+  "nome": "Capacete · coroabissal",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/coroabissal/masculino/capacete.glb",
+   "uniforme/armaduras/saida/coroabissal/feminino/capacete.glb",
+   "uniforme/armaduras/saida/coroabissal/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "coroabissal_luvas",
+  "nome": "Luvas · coroabissal",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/coroabissal/masculino/luvas.glb",
+   "uniforme/armaduras/saida/coroabissal/feminino/luvas.glb",
+   "uniforme/armaduras/saida/coroabissal/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "coroabissal_peitoral",
+  "nome": "Peitoral · coroabissal",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/coroabissal/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/coroabissal/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/coroabissal/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "dobracula_botas",
+  "nome": "Botas · dobracula",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/dobracula/masculino/botas.glb",
+   "uniforme/armaduras/saida/dobracula/feminino/botas.glb",
+   "uniforme/armaduras/saida/dobracula/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "dobracula_calca",
+  "nome": "Calca · dobracula",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/dobracula/masculino/calca.glb",
+   "uniforme/armaduras/saida/dobracula/feminino/calca.glb",
+   "uniforme/armaduras/saida/dobracula/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "dobracula_capacete",
+  "nome": "Capacete · dobracula",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/dobracula/masculino/capacete.glb",
+   "uniforme/armaduras/saida/dobracula/feminino/capacete.glb",
+   "uniforme/armaduras/saida/dobracula/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "dobracula_luvas",
+  "nome": "Luvas · dobracula",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/dobracula/masculino/luvas.glb",
+   "uniforme/armaduras/saida/dobracula/feminino/luvas.glb",
+   "uniforme/armaduras/saida/dobracula/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "dobracula_peitoral",
+  "nome": "Peitoral · dobracula",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/dobracula/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/dobracula/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/dobracula/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "dragao_espacial_botas",
+  "nome": "Botas · dragao_espacial",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/dragao_espacial/masculino/botas.glb",
+   "uniforme/armaduras/saida/dragao_espacial/feminino/botas.glb",
+   "uniforme/armaduras/saida/dragao_espacial/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "dragao_espacial_calca",
+  "nome": "Calca · dragao_espacial",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/dragao_espacial/masculino/calca.glb",
+   "uniforme/armaduras/saida/dragao_espacial/feminino/calca.glb",
+   "uniforme/armaduras/saida/dragao_espacial/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "dragao_espacial_capacete",
+  "nome": "Capacete · dragao_espacial",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/dragao_espacial/masculino/capacete.glb",
+   "uniforme/armaduras/saida/dragao_espacial/feminino/capacete.glb",
+   "uniforme/armaduras/saida/dragao_espacial/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "dragao_espacial_luvas",
+  "nome": "Luvas · dragao_espacial",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/dragao_espacial/masculino/luvas.glb",
+   "uniforme/armaduras/saida/dragao_espacial/feminino/luvas.glb",
+   "uniforme/armaduras/saida/dragao_espacial/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "dragao_espacial_peitoral",
+  "nome": "Peitoral · dragao_espacial",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/dragao_espacial/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/dragao_espacial/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/dragao_espacial/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "eclipsarro_botas",
+  "nome": "Botas · eclipsarro",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/eclipsarro/masculino/botas.glb",
+   "uniforme/armaduras/saida/eclipsarro/feminino/botas.glb",
+   "uniforme/armaduras/saida/eclipsarro/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "eclipsarro_calca",
+  "nome": "Calca · eclipsarro",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/eclipsarro/masculino/calca.glb",
+   "uniforme/armaduras/saida/eclipsarro/feminino/calca.glb",
+   "uniforme/armaduras/saida/eclipsarro/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "eclipsarro_capacete",
+  "nome": "Capacete · eclipsarro",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/eclipsarro/masculino/capacete.glb",
+   "uniforme/armaduras/saida/eclipsarro/feminino/capacete.glb",
+   "uniforme/armaduras/saida/eclipsarro/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "eclipsarro_luvas",
+  "nome": "Luvas · eclipsarro",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/eclipsarro/masculino/luvas.glb",
+   "uniforme/armaduras/saida/eclipsarro/feminino/luvas.glb",
+   "uniforme/armaduras/saida/eclipsarro/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "eclipsarro_peitoral",
+  "nome": "Peitoral · eclipsarro",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/eclipsarro/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/eclipsarro/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/eclipsarro/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "eonaxis_botas",
+  "nome": "Botas · eonaxis",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/eonaxis/masculino/botas.glb",
+   "uniforme/armaduras/saida/eonaxis/feminino/botas.glb",
+   "uniforme/armaduras/saida/eonaxis/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "eonaxis_calca",
+  "nome": "Calca · eonaxis",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/eonaxis/masculino/calca.glb",
+   "uniforme/armaduras/saida/eonaxis/feminino/calca.glb",
+   "uniforme/armaduras/saida/eonaxis/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "eonaxis_capacete",
+  "nome": "Capacete · eonaxis",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/eonaxis/masculino/capacete.glb",
+   "uniforme/armaduras/saida/eonaxis/feminino/capacete.glb",
+   "uniforme/armaduras/saida/eonaxis/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "eonaxis_luvas",
+  "nome": "Luvas · eonaxis",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/eonaxis/masculino/luvas.glb",
+   "uniforme/armaduras/saida/eonaxis/feminino/luvas.glb",
+   "uniforme/armaduras/saida/eonaxis/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "eonaxis_peitoral",
+  "nome": "Peitoral · eonaxis",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/eonaxis/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/eonaxis/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/eonaxis/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "etrusvara_botas",
+  "nome": "Botas · etrusvara",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/etrusvara/masculino/botas.glb",
+   "uniforme/armaduras/saida/etrusvara/feminino/botas.glb",
+   "uniforme/armaduras/saida/etrusvara/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "etrusvara_calca",
+  "nome": "Calca · etrusvara",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/etrusvara/masculino/calca.glb",
+   "uniforme/armaduras/saida/etrusvara/feminino/calca.glb",
+   "uniforme/armaduras/saida/etrusvara/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "etrusvara_capacete",
+  "nome": "Capacete · etrusvara",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/etrusvara/masculino/capacete.glb",
+   "uniforme/armaduras/saida/etrusvara/feminino/capacete.glb",
+   "uniforme/armaduras/saida/etrusvara/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "etrusvara_luvas",
+  "nome": "Luvas · etrusvara",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/etrusvara/masculino/luvas.glb",
+   "uniforme/armaduras/saida/etrusvara/feminino/luvas.glb",
+   "uniforme/armaduras/saida/etrusvara/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "etrusvara_peitoral",
+  "nome": "Peitoral · etrusvara",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/etrusvara/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/etrusvara/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/etrusvara/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "fedim_botas",
+  "nome": "Botas · fedim",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/fedim/masculino/botas.glb",
+   "uniforme/armaduras/saida/fedim/feminino/botas.glb",
+   "uniforme/armaduras/saida/fedim/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "fedim_calca",
+  "nome": "Calca · fedim",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/fedim/masculino/calca.glb",
+   "uniforme/armaduras/saida/fedim/feminino/calca.glb",
+   "uniforme/armaduras/saida/fedim/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "fedim_capacete",
+  "nome": "Capacete · fedim",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/fedim/masculino/capacete.glb",
+   "uniforme/armaduras/saida/fedim/feminino/capacete.glb",
+   "uniforme/armaduras/saida/fedim/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "fedim_luvas",
+  "nome": "Luvas · fedim",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/fedim/masculino/luvas.glb",
+   "uniforme/armaduras/saida/fedim/feminino/luvas.glb",
+   "uniforme/armaduras/saida/fedim/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "fedim_peitoral",
+  "nome": "Peitoral · fedim",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/fedim/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/fedim/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/fedim/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "ferruguelra_botas",
+  "nome": "Botas · ferruguelra",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/ferruguelra/masculino/botas.glb",
+   "uniforme/armaduras/saida/ferruguelra/feminino/botas.glb",
+   "uniforme/armaduras/saida/ferruguelra/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "ferruguelra_calca",
+  "nome": "Calca · ferruguelra",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/ferruguelra/masculino/calca.glb",
+   "uniforme/armaduras/saida/ferruguelra/feminino/calca.glb",
+   "uniforme/armaduras/saida/ferruguelra/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "ferruguelra_capacete",
+  "nome": "Capacete · ferruguelra",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/ferruguelra/masculino/capacete.glb",
+   "uniforme/armaduras/saida/ferruguelra/feminino/capacete.glb",
+   "uniforme/armaduras/saida/ferruguelra/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "ferruguelra_luvas",
+  "nome": "Luvas · ferruguelra",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/ferruguelra/masculino/luvas.glb",
+   "uniforme/armaduras/saida/ferruguelra/feminino/luvas.glb",
+   "uniforme/armaduras/saida/ferruguelra/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "ferruguelra_peitoral",
+  "nome": "Peitoral · ferruguelra",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/ferruguelra/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/ferruguelra/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/ferruguelra/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "hipolanterna_botas",
+  "nome": "Botas · hipolanterna",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/hipolanterna/masculino/botas.glb",
+   "uniforme/armaduras/saida/hipolanterna/feminino/botas.glb",
+   "uniforme/armaduras/saida/hipolanterna/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "hipolanterna_calca",
+  "nome": "Calca · hipolanterna",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/hipolanterna/masculino/calca.glb",
+   "uniforme/armaduras/saida/hipolanterna/feminino/calca.glb",
+   "uniforme/armaduras/saida/hipolanterna/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "hipolanterna_capacete",
+  "nome": "Capacete · hipolanterna",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/hipolanterna/masculino/capacete.glb",
+   "uniforme/armaduras/saida/hipolanterna/feminino/capacete.glb",
+   "uniforme/armaduras/saida/hipolanterna/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "hipolanterna_luvas",
+  "nome": "Luvas · hipolanterna",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/hipolanterna/masculino/luvas.glb",
+   "uniforme/armaduras/saida/hipolanterna/feminino/luvas.glb",
+   "uniforme/armaduras/saida/hipolanterna/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "hipolanterna_peitoral",
+  "nome": "Peitoral · hipolanterna",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/hipolanterna/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/hipolanterna/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/hipolanterna/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "lanico_botas",
+  "nome": "Botas · lanico",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/lanico/masculino/botas.glb",
+   "uniforme/armaduras/saida/lanico/feminino/botas.glb",
+   "uniforme/armaduras/saida/lanico/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "lanico_calca",
+  "nome": "Calca · lanico",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/lanico/masculino/calca.glb",
+   "uniforme/armaduras/saida/lanico/feminino/calca.glb",
+   "uniforme/armaduras/saida/lanico/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "lanico_capacete",
+  "nome": "Capacete · lanico",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/lanico/masculino/capacete.glb",
+   "uniforme/armaduras/saida/lanico/feminino/capacete.glb",
+   "uniforme/armaduras/saida/lanico/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "lanico_luvas",
+  "nome": "Luvas · lanico",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/lanico/masculino/luvas.glb",
+   "uniforme/armaduras/saida/lanico/feminino/luvas.glb",
+   "uniforme/armaduras/saida/lanico/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "lanico_peitoral",
+  "nome": "Peitoral · lanico",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/lanico/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/lanico/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/lanico/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "lupregente_botas",
+  "nome": "Botas · lupregente",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/lupregente/masculino/botas.glb",
+   "uniforme/armaduras/saida/lupregente/feminino/botas.glb",
+   "uniforme/armaduras/saida/lupregente/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "lupregente_calca",
+  "nome": "Calca · lupregente",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/lupregente/masculino/calca.glb",
+   "uniforme/armaduras/saida/lupregente/feminino/calca.glb",
+   "uniforme/armaduras/saida/lupregente/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "lupregente_capacete",
+  "nome": "Capacete · lupregente",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/lupregente/masculino/capacete.glb",
+   "uniforme/armaduras/saida/lupregente/feminino/capacete.glb",
+   "uniforme/armaduras/saida/lupregente/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "lupregente_luvas",
+  "nome": "Luvas · lupregente",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/lupregente/masculino/luvas.glb",
+   "uniforme/armaduras/saida/lupregente/feminino/luvas.glb",
+   "uniforme/armaduras/saida/lupregente/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "lupregente_peitoral",
+  "nome": "Peitoral · lupregente",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/lupregente/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/lupregente/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/lupregente/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "najarcal_botas",
+  "nome": "Botas · najarcal",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/najarcal/masculino/botas.glb",
+   "uniforme/armaduras/saida/najarcal/feminino/botas.glb",
+   "uniforme/armaduras/saida/najarcal/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "najarcal_calca",
+  "nome": "Calca · najarcal",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/najarcal/masculino/calca.glb",
+   "uniforme/armaduras/saida/najarcal/feminino/calca.glb",
+   "uniforme/armaduras/saida/najarcal/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "najarcal_capacete",
+  "nome": "Capacete · najarcal",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/najarcal/masculino/capacete.glb",
+   "uniforme/armaduras/saida/najarcal/feminino/capacete.glb",
+   "uniforme/armaduras/saida/najarcal/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "najarcal_luvas",
+  "nome": "Luvas · najarcal",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/najarcal/masculino/luvas.glb",
+   "uniforme/armaduras/saida/najarcal/feminino/luvas.glb",
+   "uniforme/armaduras/saida/najarcal/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "najarcal_peitoral",
+  "nome": "Peitoral · najarcal",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/najarcal/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/najarcal/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/najarcal/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "nevagume_botas",
+  "nome": "Botas · nevagume",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/nevagume/masculino/botas.glb",
+   "uniforme/armaduras/saida/nevagume/feminino/botas.glb",
+   "uniforme/armaduras/saida/nevagume/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "nevagume_calca",
+  "nome": "Calca · nevagume",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/nevagume/masculino/calca.glb",
+   "uniforme/armaduras/saida/nevagume/feminino/calca.glb",
+   "uniforme/armaduras/saida/nevagume/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "nevagume_capacete",
+  "nome": "Capacete · nevagume",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/nevagume/masculino/capacete.glb",
+   "uniforme/armaduras/saida/nevagume/feminino/capacete.glb",
+   "uniforme/armaduras/saida/nevagume/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "nevagume_luvas",
+  "nome": "Luvas · nevagume",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/nevagume/masculino/luvas.glb",
+   "uniforme/armaduras/saida/nevagume/feminino/luvas.glb",
+   "uniforme/armaduras/saida/nevagume/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "nevagume_peitoral",
+  "nome": "Peitoral · nevagume",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/nevagume/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/nevagume/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/nevagume/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "noctiluna_botas",
+  "nome": "Botas · noctiluna",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/noctiluna/masculino/botas.glb",
+   "uniforme/armaduras/saida/noctiluna/feminino/botas.glb",
+   "uniforme/armaduras/saida/noctiluna/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "noctiluna_calca",
+  "nome": "Calca · noctiluna",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/noctiluna/masculino/calca.glb",
+   "uniforme/armaduras/saida/noctiluna/feminino/calca.glb",
+   "uniforme/armaduras/saida/noctiluna/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "noctiluna_capacete",
+  "nome": "Capacete · noctiluna",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/noctiluna/masculino/capacete.glb",
+   "uniforme/armaduras/saida/noctiluna/feminino/capacete.glb",
+   "uniforme/armaduras/saida/noctiluna/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "noctiluna_luvas",
+  "nome": "Luvas · noctiluna",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/noctiluna/masculino/luvas.glb",
+   "uniforme/armaduras/saida/noctiluna/feminino/luvas.glb",
+   "uniforme/armaduras/saida/noctiluna/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "noctiluna_peitoral",
+  "nome": "Peitoral · noctiluna",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/noctiluna/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/noctiluna/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/noctiluna/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "noveloz_botas",
+  "nome": "Botas · noveloz",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/noveloz/masculino/botas.glb",
+   "uniforme/armaduras/saida/noveloz/feminino/botas.glb",
+   "uniforme/armaduras/saida/noveloz/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "noveloz_calca",
+  "nome": "Calca · noveloz",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/noveloz/masculino/calca.glb",
+   "uniforme/armaduras/saida/noveloz/feminino/calca.glb",
+   "uniforme/armaduras/saida/noveloz/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "noveloz_capacete",
+  "nome": "Capacete · noveloz",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/noveloz/masculino/capacete.glb",
+   "uniforme/armaduras/saida/noveloz/feminino/capacete.glb",
+   "uniforme/armaduras/saida/noveloz/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "noveloz_luvas",
+  "nome": "Luvas · noveloz",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/noveloz/masculino/luvas.glb",
+   "uniforme/armaduras/saida/noveloz/feminino/luvas.glb",
+   "uniforme/armaduras/saida/noveloz/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "noveloz_peitoral",
+  "nome": "Peitoral · noveloz",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/noveloz/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/noveloz/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/noveloz/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "pastor_botas",
+  "nome": "Botas · pastor",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/pastor/masculino/botas.glb",
+   "uniforme/armaduras/saida/pastor/feminino/botas.glb",
+   "uniforme/armaduras/saida/pastor/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "pastor_calca",
+  "nome": "Calca · pastor",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/pastor/masculino/calca.glb",
+   "uniforme/armaduras/saida/pastor/feminino/calca.glb",
+   "uniforme/armaduras/saida/pastor/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "pastor_capacete",
+  "nome": "Capacete · pastor",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/pastor/masculino/capacete.glb",
+   "uniforme/armaduras/saida/pastor/feminino/capacete.glb",
+   "uniforme/armaduras/saida/pastor/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "pastor_luvas",
+  "nome": "Luvas · pastor",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/pastor/masculino/luvas.glb",
+   "uniforme/armaduras/saida/pastor/feminino/luvas.glb",
+   "uniforme/armaduras/saida/pastor/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "pastor_peitoral",
+  "nome": "Peitoral · pastor",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/pastor/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/pastor/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/pastor/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "rabbito_botas",
+  "nome": "Botas · rabbito",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/rabbito/masculino/botas.glb",
+   "uniforme/armaduras/saida/rabbito/feminino/botas.glb",
+   "uniforme/armaduras/saida/rabbito/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "rabbito_calca",
+  "nome": "Calca · rabbito",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/rabbito/masculino/calca.glb",
+   "uniforme/armaduras/saida/rabbito/feminino/calca.glb",
+   "uniforme/armaduras/saida/rabbito/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "rabbito_capacete",
+  "nome": "Capacete · rabbito",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/rabbito/masculino/capacete.glb",
+   "uniforme/armaduras/saida/rabbito/feminino/capacete.glb",
+   "uniforme/armaduras/saida/rabbito/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "rabbito_luvas",
+  "nome": "Luvas · rabbito",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/rabbito/masculino/luvas.glb",
+   "uniforme/armaduras/saida/rabbito/feminino/luvas.glb",
+   "uniforme/armaduras/saida/rabbito/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "rabbito_peitoral",
+  "nome": "Peitoral · rabbito",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/rabbito/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/rabbito/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/rabbito/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "rabiolava_botas",
+  "nome": "Botas · rabiolava",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/rabiolava/masculino/botas.glb",
+   "uniforme/armaduras/saida/rabiolava/feminino/botas.glb",
+   "uniforme/armaduras/saida/rabiolava/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "rabiolava_calca",
+  "nome": "Calca · rabiolava",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/rabiolava/masculino/calca.glb",
+   "uniforme/armaduras/saida/rabiolava/feminino/calca.glb",
+   "uniforme/armaduras/saida/rabiolava/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "rabiolava_capacete",
+  "nome": "Capacete · rabiolava",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/rabiolava/masculino/capacete.glb",
+   "uniforme/armaduras/saida/rabiolava/feminino/capacete.glb",
+   "uniforme/armaduras/saida/rabiolava/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "rabiolava_luvas",
+  "nome": "Luvas · rabiolava",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/rabiolava/masculino/luvas.glb",
+   "uniforme/armaduras/saida/rabiolava/feminino/luvas.glb",
+   "uniforme/armaduras/saida/rabiolava/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "rabiolava_peitoral",
+  "nome": "Peitoral · rabiolava",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/rabiolava/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/rabiolava/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/rabiolava/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "raiatar_botas",
+  "nome": "Botas · raiatar",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/raiatar/masculino/botas.glb",
+   "uniforme/armaduras/saida/raiatar/feminino/botas.glb",
+   "uniforme/armaduras/saida/raiatar/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "raiatar_calca",
+  "nome": "Calca · raiatar",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/raiatar/masculino/calca.glb",
+   "uniforme/armaduras/saida/raiatar/feminino/calca.glb",
+   "uniforme/armaduras/saida/raiatar/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "raiatar_capacete",
+  "nome": "Capacete · raiatar",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/raiatar/masculino/capacete.glb",
+   "uniforme/armaduras/saida/raiatar/feminino/capacete.glb",
+   "uniforme/armaduras/saida/raiatar/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "raiatar_luvas",
+  "nome": "Luvas · raiatar",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/raiatar/masculino/luvas.glb",
+   "uniforme/armaduras/saida/raiatar/feminino/luvas.glb",
+   "uniforme/armaduras/saida/raiatar/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "raiatar_peitoral",
+  "nome": "Peitoral · raiatar",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/raiatar/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/raiatar/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/raiatar/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "runalce_botas",
+  "nome": "Botas · runalce",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/runalce/masculino/botas.glb",
+   "uniforme/armaduras/saida/runalce/feminino/botas.glb",
+   "uniforme/armaduras/saida/runalce/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "runalce_calca",
+  "nome": "Calca · runalce",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/runalce/masculino/calca.glb",
+   "uniforme/armaduras/saida/runalce/feminino/calca.glb",
+   "uniforme/armaduras/saida/runalce/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "runalce_capacete",
+  "nome": "Capacete · runalce",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/runalce/masculino/capacete.glb",
+   "uniforme/armaduras/saida/runalce/feminino/capacete.glb",
+   "uniforme/armaduras/saida/runalce/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "runalce_luvas",
+  "nome": "Luvas · runalce",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/runalce/masculino/luvas.glb",
+   "uniforme/armaduras/saida/runalce/feminino/luvas.glb",
+   "uniforme/armaduras/saida/runalce/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "runalce_peitoral",
+  "nome": "Peitoral · runalce",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/runalce/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/runalce/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/runalce/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "tomoeryu_botas",
+  "nome": "Botas · tomoeryu",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/tomoeryu/masculino/botas.glb",
+   "uniforme/armaduras/saida/tomoeryu/feminino/botas.glb",
+   "uniforme/armaduras/saida/tomoeryu/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "tomoeryu_calca",
+  "nome": "Calca · tomoeryu",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/tomoeryu/masculino/calca.glb",
+   "uniforme/armaduras/saida/tomoeryu/feminino/calca.glb",
+   "uniforme/armaduras/saida/tomoeryu/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "tomoeryu_capacete",
+  "nome": "Capacete · tomoeryu",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/tomoeryu/masculino/capacete.glb",
+   "uniforme/armaduras/saida/tomoeryu/feminino/capacete.glb",
+   "uniforme/armaduras/saida/tomoeryu/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "tomoeryu_luvas",
+  "nome": "Luvas · tomoeryu",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/tomoeryu/masculino/luvas.glb",
+   "uniforme/armaduras/saida/tomoeryu/feminino/luvas.glb",
+   "uniforme/armaduras/saida/tomoeryu/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "tomoeryu_peitoral",
+  "nome": "Peitoral · tomoeryu",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/tomoeryu/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/tomoeryu/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/tomoeryu/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "tufanocorte_botas",
+  "nome": "Botas · tufanocorte",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/tufanocorte/masculino/botas.glb",
+   "uniforme/armaduras/saida/tufanocorte/feminino/botas.glb",
+   "uniforme/armaduras/saida/tufanocorte/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "tufanocorte_calca",
+  "nome": "Calca · tufanocorte",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/tufanocorte/masculino/calca.glb",
+   "uniforme/armaduras/saida/tufanocorte/feminino/calca.glb",
+   "uniforme/armaduras/saida/tufanocorte/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "tufanocorte_capacete",
+  "nome": "Capacete · tufanocorte",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/tufanocorte/masculino/capacete.glb",
+   "uniforme/armaduras/saida/tufanocorte/feminino/capacete.glb",
+   "uniforme/armaduras/saida/tufanocorte/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "tufanocorte_luvas",
+  "nome": "Luvas · tufanocorte",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/tufanocorte/masculino/luvas.glb",
+   "uniforme/armaduras/saida/tufanocorte/feminino/luvas.glb",
+   "uniforme/armaduras/saida/tufanocorte/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "tufanocorte_peitoral",
+  "nome": "Peitoral · tufanocorte",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/tufanocorte/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/tufanocorte/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/tufanocorte/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "umbrasol_botas",
+  "nome": "Botas · umbrasol",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/umbrasol/masculino/botas.glb",
+   "uniforme/armaduras/saida/umbrasol/feminino/botas.glb",
+   "uniforme/armaduras/saida/umbrasol/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "umbrasol_calca",
+  "nome": "Calca · umbrasol",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/umbrasol/masculino/calca.glb",
+   "uniforme/armaduras/saida/umbrasol/feminino/calca.glb",
+   "uniforme/armaduras/saida/umbrasol/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "umbrasol_capacete",
+  "nome": "Capacete · umbrasol",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/umbrasol/masculino/capacete.glb",
+   "uniforme/armaduras/saida/umbrasol/feminino/capacete.glb",
+   "uniforme/armaduras/saida/umbrasol/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "umbrasol_luvas",
+  "nome": "Luvas · umbrasol",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/umbrasol/masculino/luvas.glb",
+   "uniforme/armaduras/saida/umbrasol/feminino/luvas.glb",
+   "uniforme/armaduras/saida/umbrasol/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "umbrasol_peitoral",
+  "nome": "Peitoral · umbrasol",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/umbrasol/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/umbrasol/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/umbrasol/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "velocista_botas",
+  "nome": "Botas · velocista",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/velocista/masculino/botas.glb",
+   "uniforme/armaduras/saida/velocista/feminino/botas.glb",
+   "uniforme/armaduras/saida/velocista/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "velocista_calca",
+  "nome": "Calca · velocista",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/velocista/masculino/calca.glb",
+   "uniforme/armaduras/saida/velocista/feminino/calca.glb",
+   "uniforme/armaduras/saida/velocista/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "velocista_capacete",
+  "nome": "Capacete · velocista",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/velocista/masculino/capacete.glb",
+   "uniforme/armaduras/saida/velocista/feminino/capacete.glb",
+   "uniforme/armaduras/saida/velocista/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "velocista_luvas",
+  "nome": "Luvas · velocista",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/velocista/masculino/luvas.glb",
+   "uniforme/armaduras/saida/velocista/feminino/luvas.glb",
+   "uniforme/armaduras/saida/velocista/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "velocista_peitoral",
+  "nome": "Peitoral · velocista",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/velocista/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/velocista/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/velocista/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "verdestrama_botas",
+  "nome": "Botas · verdestrama",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/verdestrama/masculino/botas.glb",
+   "uniforme/armaduras/saida/verdestrama/feminino/botas.glb",
+   "uniforme/armaduras/saida/verdestrama/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "verdestrama_calca",
+  "nome": "Calca · verdestrama",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/verdestrama/masculino/calca.glb",
+   "uniforme/armaduras/saida/verdestrama/feminino/calca.glb",
+   "uniforme/armaduras/saida/verdestrama/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "verdestrama_capacete",
+  "nome": "Capacete · verdestrama",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/verdestrama/masculino/capacete.glb",
+   "uniforme/armaduras/saida/verdestrama/feminino/capacete.glb",
+   "uniforme/armaduras/saida/verdestrama/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "verdestrama_luvas",
+  "nome": "Luvas · verdestrama",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/verdestrama/masculino/luvas.glb",
+   "uniforme/armaduras/saida/verdestrama/feminino/luvas.glb",
+   "uniforme/armaduras/saida/verdestrama/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "verdestrama_peitoral",
+  "nome": "Peitoral · verdestrama",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/verdestrama/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/verdestrama/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/verdestrama/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "vespardo_botas",
+  "nome": "Botas · vespardo",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/vespardo/masculino/botas.glb",
+   "uniforme/armaduras/saida/vespardo/feminino/botas.glb",
+   "uniforme/armaduras/saida/vespardo/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "vespardo_calca",
+  "nome": "Calca · vespardo",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/vespardo/masculino/calca.glb",
+   "uniforme/armaduras/saida/vespardo/feminino/calca.glb",
+   "uniforme/armaduras/saida/vespardo/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "vespardo_capacete",
+  "nome": "Capacete · vespardo",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/vespardo/masculino/capacete.glb",
+   "uniforme/armaduras/saida/vespardo/feminino/capacete.glb",
+   "uniforme/armaduras/saida/vespardo/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "vespardo_luvas",
+  "nome": "Luvas · vespardo",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/vespardo/masculino/luvas.glb",
+   "uniforme/armaduras/saida/vespardo/feminino/luvas.glb",
+   "uniforme/armaduras/saida/vespardo/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "vespardo_peitoral",
+  "nome": "Peitoral · vespardo",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/vespardo/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/vespardo/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/vespardo/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "vespergume_botas",
+  "nome": "Botas · vespergume",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/vespergume/masculino/botas.glb",
+   "uniforme/armaduras/saida/vespergume/feminino/botas.glb",
+   "uniforme/armaduras/saida/vespergume/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "vespergume_calca",
+  "nome": "Calca · vespergume",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/vespergume/masculino/calca.glb",
+   "uniforme/armaduras/saida/vespergume/feminino/calca.glb",
+   "uniforme/armaduras/saida/vespergume/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "vespergume_capacete",
+  "nome": "Capacete · vespergume",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/vespergume/masculino/capacete.glb",
+   "uniforme/armaduras/saida/vespergume/feminino/capacete.glb",
+   "uniforme/armaduras/saida/vespergume/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "vespergume_luvas",
+  "nome": "Luvas · vespergume",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/vespergume/masculino/luvas.glb",
+   "uniforme/armaduras/saida/vespergume/feminino/luvas.glb",
+   "uniforme/armaduras/saida/vespergume/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "vespergume_peitoral",
+  "nome": "Peitoral · vespergume",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/vespergume/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/vespergume/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/vespergume/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "vitarraia_botas",
+  "nome": "Botas · vitarraia",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/vitarraia/masculino/botas.glb",
+   "uniforme/armaduras/saida/vitarraia/feminino/botas.glb",
+   "uniforme/armaduras/saida/vitarraia/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "vitarraia_calca",
+  "nome": "Calca · vitarraia",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/vitarraia/masculino/calca.glb",
+   "uniforme/armaduras/saida/vitarraia/feminino/calca.glb",
+   "uniforme/armaduras/saida/vitarraia/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "vitarraia_capacete",
+  "nome": "Capacete · vitarraia",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/vitarraia/masculino/capacete.glb",
+   "uniforme/armaduras/saida/vitarraia/feminino/capacete.glb",
+   "uniforme/armaduras/saida/vitarraia/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "vitarraia_luvas",
+  "nome": "Luvas · vitarraia",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/vitarraia/masculino/luvas.glb",
+   "uniforme/armaduras/saida/vitarraia/feminino/luvas.glb",
+   "uniforme/armaduras/saida/vitarraia/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "vitarraia_peitoral",
+  "nome": "Peitoral · vitarraia",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/vitarraia/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/vitarraia/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/vitarraia/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "vortentaculo_botas",
+  "nome": "Botas · vortentaculo",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/vortentaculo/masculino/botas.glb",
+   "uniforme/armaduras/saida/vortentaculo/feminino/botas.glb",
+   "uniforme/armaduras/saida/vortentaculo/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "vortentaculo_calca",
+  "nome": "Calca · vortentaculo",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/vortentaculo/masculino/calca.glb",
+   "uniforme/armaduras/saida/vortentaculo/feminino/calca.glb",
+   "uniforme/armaduras/saida/vortentaculo/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "vortentaculo_capacete",
+  "nome": "Capacete · vortentaculo",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/vortentaculo/masculino/capacete.glb",
+   "uniforme/armaduras/saida/vortentaculo/feminino/capacete.glb",
+   "uniforme/armaduras/saida/vortentaculo/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "vortentaculo_luvas",
+  "nome": "Luvas · vortentaculo",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/vortentaculo/masculino/luvas.glb",
+   "uniforme/armaduras/saida/vortentaculo/feminino/luvas.glb",
+   "uniforme/armaduras/saida/vortentaculo/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "vortentaculo_peitoral",
+  "nome": "Peitoral · vortentaculo",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/vortentaculo/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/vortentaculo/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/vortentaculo/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "alvorraia-cajado",
+  "nome": "Cajado · alvorraia",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/alvorraia/cajado.glb"
+  ]
+ },
+ {
+  "id": "aracanto-arco",
+  "nome": "Arco · aracanto",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/aracanto/arco.glb"
+  ]
+ },
+ {
+  "id": "aracanto-escudo",
+  "nome": "Escudo · aracanto",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/aracanto/escudo.glb"
+  ]
+ },
+ {
+  "id": "aracanto-espada",
+  "nome": "Espada · aracanto",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/aracanto/espada.glb"
+  ]
+ },
+ {
+  "id": "canticripta-cajado",
+  "nome": "Cajado · canticripta",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/canticripta/cajado.glb"
+  ]
+ },
+ {
+  "id": "cenubis-arco",
+  "nome": "Arco · cenubis",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/cenubis/arco.glb"
+  ]
+ },
+ {
+  "id": "cenubis-escudo",
+  "nome": "Escudo · cenubis",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/cenubis/escudo.glb"
+  ]
+ },
+ {
+  "id": "cenubis-espada",
+  "nome": "Espada · cenubis",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/cenubis/espada.glb"
+  ]
+ },
+ {
+  "id": "cidragon-arco",
+  "nome": "Arco · cidragon",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/cidragon/arco.glb"
+  ]
+ },
+ {
+  "id": "cidragon-escudo",
+  "nome": "Escudo · cidragon",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/cidragon/escudo.glb"
+  ]
+ },
+ {
+  "id": "cidragon-espada",
+  "nome": "Espada · cidragon",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/cidragon/espada.glb"
+  ]
+ },
+ {
+  "id": "conde-cajado",
+  "nome": "Cajado · conde",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/conde/cajado.glb"
+  ]
+ },
+ {
+  "id": "coroabissal-cajado",
+  "nome": "Cajado · coroabissal",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/coroabissal/cajado.glb"
+  ]
+ },
+ {
+  "id": "eclipsarro-cajado",
+  "nome": "Cajado · eclipsarro",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/eclipsarro/cajado.glb"
+  ]
+ },
+ {
+  "id": "faisquim-arco",
+  "nome": "Arco · faisquim",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/faisquim/arco.glb"
+  ]
+ },
+ {
+  "id": "faisquim-escudo",
+  "nome": "Escudo · faisquim",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/faisquim/escudo.glb"
+  ]
+ },
+ {
+  "id": "faisquim-espada",
+  "nome": "Espada · faisquim",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/faisquim/espada.glb"
+  ]
+ },
+ {
+  "id": "gravulto-arco",
+  "nome": "Arco · gravulto",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/gravulto/arco.glb"
+  ]
+ },
+ {
+  "id": "gravulto-escudo",
+  "nome": "Escudo · gravulto",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/gravulto/escudo.glb"
+  ]
+ },
+ {
+  "id": "gravulto-espada",
+  "nome": "Espada · gravulto",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/gravulto/espada.glb"
+  ]
+ },
+ {
+  "id": "hipolanterna-cajado",
+  "nome": "Cajado · hipolanterna",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/hipolanterna/cajado.glb"
+  ]
+ },
+ {
+  "id": "hiporiba-arco",
+  "nome": "Arco · hiporiba",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/hiporiba/arco.glb"
+  ]
+ },
+ {
+  "id": "hiporiba-escudo",
+  "nome": "Escudo · hiporiba",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/hiporiba/escudo.glb"
+  ]
+ },
+ {
+  "id": "hiporiba-espada",
+  "nome": "Espada · hiporiba",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/hiporiba/espada.glb"
+  ]
+ },
+ {
+  "id": "horlac-arco",
+  "nome": "Arco · horlac",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/horlac/arco.glb"
+  ]
+ },
+ {
+  "id": "horlac-escudo",
+  "nome": "Escudo · horlac",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/horlac/escudo.glb"
+  ]
+ },
+ {
+  "id": "horlac-espada",
+  "nome": "Espada · horlac",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/horlac/espada.glb"
+  ]
+ },
+ {
+  "id": "noctiluna-cajado",
+  "nome": "Cajado · noctiluna",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/noctiluna/cajado.glb"
+  ]
+ },
+ {
+  "id": "pavisco-arco",
+  "nome": "Arco · pavisco",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/pavisco/arco.glb"
+  ]
+ },
+ {
+  "id": "pavisco-escudo",
+  "nome": "Escudo · pavisco",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/pavisco/escudo.glb"
+  ]
+ },
+ {
+  "id": "pavisco-espada",
+  "nome": "Espada · pavisco",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/pavisco/espada.glb"
+  ]
+ },
+ {
+  "id": "runalce-cajado",
+  "nome": "Cajado · runalce",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/runalce/cajado.glb"
+  ]
+ },
+ {
+  "id": "verdestrama-cajado",
+  "nome": "Cajado · verdestrama",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/verdestrama/cajado.glb"
+  ]
+ },
+ {
+  "id": "voltriz-arco",
+  "nome": "Arco · voltriz",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/voltriz/arco.glb"
+  ]
+ },
+ {
+  "id": "voltriz-escudo",
+  "nome": "Escudo · voltriz",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/voltriz/escudo.glb"
+  ]
+ },
+ {
+  "id": "voltriz-espada",
+  "nome": "Espada · voltriz",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/voltriz/espada.glb"
+  ]
+ },
+ {
+  "id": "vortentaculo-cajado",
+  "nome": "Cajado · vortentaculo",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/vortentaculo/cajado.glb"
+  ]
+ },
+ {
+  "id": "voltrizLamina",
+  "nome": "Lâmina Voltriz",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/voltriz/espada.glb"
+  ]
+ },
+ {
+  "id": "hiporibaGuarda",
+  "nome": "Espada e escudo Hiporiba",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/hiporiba/espada.glb",
+   "uniforme/armas/saida/hiporiba/escudo.glb"
+  ]
+ },
+ {
+  "id": "aracantoArco",
+  "nome": "Arco Aracanto",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/aracanto/arco.glb"
+  ]
+ },
+ {
+  "id": "capaDobracula",
+  "nome": "Capa de Dobrácula",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/acessorios/masculino/capa_dobracula.glb",
+   "uniforme/acessorios/feminino/capa_dobracula.glb"
+  ]
+ },
+ {
+  "id": "arma-lamina",
+  "nome": "Lâmina Voltriz",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/voltriz/espada.glb"
+  ]
+ },
+ {
+  "id": "arma-escudo",
+  "nome": "Espada e escudo Hiporiba",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/hiporiba/espada.glb",
+   "uniforme/armas/saida/hiporiba/escudo.glb"
+  ]
+ },
+ {
+  "id": "arma-arco",
+  "nome": "Arco Aracanto",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/aracanto/arco.glb"
+  ]
+ },
+ {
+  "id": "arma-cajado",
+  "nome": "Cajado Alvorraia",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/alvorraia/cajado.glb"
+  ]
+ },
+ {
+  "id": "arma-cidragon",
+  "nome": "Lâmina Cidragon",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/cidragon/espada.glb"
+  ]
+ },
+ {
+  "id": "arma-guarda",
+  "nome": "Espada e escudo Cidragon",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/cidragon/espada.glb",
+   "uniforme/armas/saida/cidragon/escudo.glb"
+  ]
+ },
+ {
+  "id": "arma-arco-gelo",
+  "nome": "Arco Hiporiba",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/hiporiba/arco.glb"
+  ]
+ },
+ {
+  "id": "arma-cajado-gelo",
+  "nome": "Cajado Hipolanterna",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armas/saida/hipolanterna/cajado.glb"
+  ]
+ },
+ {
+  "id": "traje-gelo",
+  "nome": "Traje glacial",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/saida/cabelos/ondas/trajes/gelo_vestido.glb"
+  ]
+ },
+ {
+  "id": "ferro-luvas",
+  "nome": "Luvas de Ferruguelra",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/ferruguelra/masculino/luvas.glb",
+   "uniforme/armaduras/saida/ferruguelra/feminino/luvas.glb",
+   "uniforme/armaduras/saida/ferruguelra/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "ferro-botas",
+  "nome": "Botas de Ferruguelra",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/ferruguelra/masculino/botas.glb",
+   "uniforme/armaduras/saida/ferruguelra/feminino/botas.glb",
+   "uniforme/armaduras/saida/ferruguelra/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "ferro-capacete",
+  "nome": "Capacete de Ferruguelra",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/ferruguelra/masculino/capacete.glb",
+   "uniforme/armaduras/saida/ferruguelra/feminino/capacete.glb",
+   "uniforme/armaduras/saida/ferruguelra/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "ferro-calcas",
+  "nome": "Calças de Ferruguelra",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/ferruguelra/masculino/calca.glb",
+   "uniforme/armaduras/saida/ferruguelra/feminino/calca.glb",
+   "uniforme/armaduras/saida/ferruguelra/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "ferro-peitoral",
+  "nome": "Peitoral de Ferruguelra",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/ferruguelra/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/ferruguelra/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/ferruguelra/robusto/peitoral.glb"
+  ]
+ },
+ {
+  "id": "basalto-luvas",
+  "nome": "Luvas de Basalto",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/basalto/masculino/luvas.glb",
+   "uniforme/armaduras/saida/basalto/feminino/luvas.glb",
+   "uniforme/armaduras/saida/basalto/robusto/luvas.glb"
+  ]
+ },
+ {
+  "id": "basalto-botas",
+  "nome": "Botas de Basalto",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/basalto/masculino/botas.glb",
+   "uniforme/armaduras/saida/basalto/feminino/botas.glb",
+   "uniforme/armaduras/saida/basalto/robusto/botas.glb"
+  ]
+ },
+ {
+  "id": "basalto-capacete",
+  "nome": "Capacete de Basalto",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/basalto/masculino/capacete.glb",
+   "uniforme/armaduras/saida/basalto/feminino/capacete.glb",
+   "uniforme/armaduras/saida/basalto/robusto/capacete.glb"
+  ]
+ },
+ {
+  "id": "basalto-calcas",
+  "nome": "Calças de Basalto",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/basalto/masculino/calca.glb",
+   "uniforme/armaduras/saida/basalto/feminino/calca.glb",
+   "uniforme/armaduras/saida/basalto/robusto/calca.glb"
+  ]
+ },
+ {
+  "id": "basalto-peitoral",
+  "nome": "Peitoral de Basalto",
+  "grupo": "equipamento",
+  "pronto": [
+   "uniforme/armaduras/saida/basalto/masculino/peitoral.glb",
+   "uniforme/armaduras/saida/basalto/feminino/peitoral.glb",
+   "uniforme/armaduras/saida/basalto/robusto/peitoral.glb"
+  ]
+ }
+]

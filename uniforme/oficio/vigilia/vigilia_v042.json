@@ -1,0 +1,26 @@
+{
+ "id": "V042",
+ "nome": "Machado de cobre",
+ "nivel": 6,
+ "grupo": "Ferramentas",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v042.glb",
+ "editavel": "vigilia_v042.blend",
+ "triangulos": 2764,
+ "tamanho_m": [
+  0.219,
+  0.595,
+  0.055
+ ],
+ "base": -0.176,
+ "marcas": {
+  "ponta": [
+   -0.17,
+   0.285,
+   0.0
+  ]
+ },
+ "receita": "2× Lingote de cobre · 2× Madeira · 1× Corda",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

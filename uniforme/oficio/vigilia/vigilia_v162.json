@@ -1,0 +1,30 @@
+{
+ "id": "V162",
+ "nome": "Lente de ecos",
+ "nivel": 21,
+ "grupo": "Ferramentas",
+ "origem": "pega",
+ "partes": {
+  "disco_da_frente": "gira no eixo z",
+  "disco_de_tras": "gira no eixo z"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v162.glb",
+ "editavel": "vigilia_v162.blend",
+ "triangulos": 3702,
+ "tamanho_m": [
+  0.131,
+  0.296,
+  0.107
+ ],
+ "base": -0.07,
+ "marcas": {
+  "olho": [
+   0.0,
+   0.158,
+   0.09
+  ]
+ },
+ "receita": "2× Cristal de alma · 1× Quartzo · 2× Vidro lapidado",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

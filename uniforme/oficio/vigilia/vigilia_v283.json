@@ -1,0 +1,31 @@
+{
+ "id": "V283",
+ "nome": "Espadão imperial",
+ "nivel": 36,
+ "grupo": "Armas",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v283.glb",
+ "editavel": "vigilia_v283.blend",
+ "triangulos": 4616,
+ "tamanho_m": [
+  0.41,
+  1.495,
+  0.08
+ ],
+ "base": -0.295,
+ "marcas": {
+  "ponta": [
+   0.0,
+   1.2,
+   0.0
+  ],
+  "segunda_mao": [
+   0.0,
+   -0.16,
+   0.0
+  ]
+ },
+ "receita": "4× Liga imperial · 5× Couro tratado · 2× Placa imperial",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

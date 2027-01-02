@@ -1,0 +1,26 @@
+{
+ "id": "V012",
+ "nome": "Clava de pedra",
+ "nivel": 2,
+ "grupo": "Armas",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v012.glb",
+ "editavel": "vigilia_v012.blend",
+ "triangulos": 3124,
+ "tamanho_m": [
+  0.18,
+  0.804,
+  0.215
+ ],
+ "base": -0.19,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.59,
+   0.0
+  ]
+ },
+ "receita": "4× Pedra · 3× Madeira · 2× Fibra vegetal",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

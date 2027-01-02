@@ -1,0 +1,26 @@
+{
+ "id": "V138",
+ "nome": "Pólvora",
+ "nivel": 18,
+ "grupo": "Produção",
+ "origem": "base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v138.glb",
+ "editavel": "vigilia_v138.blend",
+ "triangulos": 2340,
+ "tamanho_m": [
+  0.175,
+  0.122,
+  0.144
+ ],
+ "base": 0.0,
+ "receita": "2× Enxofre · 3× Carvão mineral",
+ "colisor_proposto": {
+  "caixa": [
+   0.175,
+   0.122,
+   0.144
+  ],
+  "base": 0.0
+ }
+}

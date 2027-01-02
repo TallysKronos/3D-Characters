@@ -1,0 +1,26 @@
+{
+ "id": "V361",
+ "nome": "Liga estelar",
+ "nivel": 46,
+ "grupo": "Produção",
+ "origem": "base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v361.glb",
+ "editavel": "vigilia_v361.blend",
+ "triangulos": 788,
+ "tamanho_m": [
+  0.236,
+  0.052,
+  0.079
+ ],
+ "base": 0.0,
+ "receita": "4× Fragmento estelar · 2× Liga de obsidiana · 2× Essência de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.236,
+   0.052,
+   0.079
+  ],
+  "base": 0.0
+ }
+}

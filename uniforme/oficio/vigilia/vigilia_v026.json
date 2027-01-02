@@ -1,0 +1,33 @@
+{
+ "id": "V026",
+ "nome": "Mochila de trilha",
+ "nivel": 4,
+ "grupo": "Ferramentas",
+ "origem": "entre as alças",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v026.glb",
+ "editavel": "vigilia_v026.blend",
+ "triangulos": 2906,
+ "tamanho_m": [
+  0.451,
+  0.564,
+  0.39
+ ],
+ "base": -0.217,
+ "marcas": {
+  "costas": [
+   0.0,
+   0.1,
+   0.02
+  ]
+ },
+ "receita": "2× Couro cru · 1× Corda · 3× Fibra vegetal",
+ "colisor_proposto": {
+  "caixa": [
+   0.451,
+   0.564,
+   0.39
+  ],
+  "base": -0.217
+ }
+}

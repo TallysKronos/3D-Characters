@@ -1,0 +1,29 @@
+{
+ "id": "V194",
+ "nome": "Broca de quartzo",
+ "nivel": 25,
+ "grupo": "Ferramentas",
+ "origem": "pega",
+ "partes": {
+  "ponta": "gira no eixo y"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v194.glb",
+ "editavel": "vigilia_v194.blend",
+ "triangulos": 3192,
+ "tamanho_m": [
+  0.164,
+  0.62,
+  0.098
+ ],
+ "base": -0.02,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.6,
+   0.0
+  ]
+ },
+ "receita": "3× Aço temperado · 5× Quartzo · 1× Cristal de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

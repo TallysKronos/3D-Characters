@@ -1,0 +1,36 @@
+{
+ "id": "V396",
+ "nome": "Lâmina de Kronasta",
+ "nivel": 50,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "coracao": "estrela suspensa, gira no eixo y",
+  "orbita": "separado, para brilhar"
+ },
+ "obs": "1,46 m de ponta a ponta",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v396.glb",
+ "editavel": "vigilia_v396.blend",
+ "triangulos": 3866,
+ "tamanho_m": [
+  0.3,
+  1.46,
+  0.083
+ ],
+ "base": -0.21,
+ "marcas": {
+  "ponta": [
+   0.0,
+   1.25,
+   0.0
+  ],
+  "segunda_mao": [
+   0.0,
+   -0.11,
+   0.0
+  ]
+ },
+ "receita": "6× Liga estelar · 2× Vestígio de chefe · 8× Essência de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

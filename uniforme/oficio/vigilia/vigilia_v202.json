@@ -1,0 +1,23 @@
+{
+ "id": "V202",
+ "nome": "Âncora das marés",
+ "nivel": 26,
+ "grupo": "Ancestrais",
+ "origem": "centro da haste",
+ "partes": {
+  "argola": "balança no eixo x",
+  "luz": "cristal separado, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v202.glb",
+ "editavel": "vigilia_v202.blend",
+ "triangulos": 2932,
+ "tamanho_m": [
+  0.232,
+  0.303,
+  0.051
+ ],
+ "base": -0.1413,
+ "receita": "4× Nácar aéreo · 2× Vestígio de chefe · 2× Essência de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

@@ -1,0 +1,22 @@
+{
+ "id": "V247",
+ "nome": "Pingente de contravento",
+ "nivel": 31,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "base do aro",
+ "partes": {
+  "pena": "balança até 12°, pivô no alto"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v247.glb",
+ "editavel": "vigilia_v247.blend",
+ "triangulos": 2248,
+ "tamanho_m": [
+  0.111,
+  0.199,
+  0.019
+ ],
+ "base": 0.0026,
+ "receita": "2× Liga de alma · 3× Núcleo de Vento · 3× Pena de Eco",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

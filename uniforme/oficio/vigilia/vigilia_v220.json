@@ -1,0 +1,37 @@
+{
+ "id": "V220",
+ "nome": "Cais de pesca",
+ "nivel": 28,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "varas": "três varas",
+  "banco": "banco separado",
+  "balde": "balde separado"
+ },
+ "obs": "duas células (2 × 4 m); piso a 0,42 m",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v220.glb",
+ "editavel": "vigilia_v220.blend",
+ "triangulos": 5376,
+ "tamanho_m": [
+  1.991,
+  2.701,
+  3.926
+ ],
+ "base": -0.0994,
+ "marcas": {
+  "piso": [
+   0.0,
+   0.42,
+   0.0
+  ],
+  "sentar": [
+   0.63,
+   0.87,
+   0.55
+  ]
+ },
+ "receita": "8× Madeira densa · 2× Liga de nácar · 4× Corda",
+ "colisor_proposto": "piso de 1,92 × 0,42 × 3,94 m, caixa no banco, caixa fina no suporte de varas e postes finos"
+}

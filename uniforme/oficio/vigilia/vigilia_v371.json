@@ -1,0 +1,36 @@
+{
+ "id": "V371",
+ "nome": "Planador estelar",
+ "nivel": 47,
+ "grupo": "Ferramentas",
+ "origem": "barra de mãos",
+ "partes": {
+  "asa_esquerda_1": "dobra na espinha",
+  "asa_esquerda_2": "filho do gomo 1, dobra na junta",
+  "asa_esquerda_3": "filho do gomo 2, dobra na junta",
+  "asa_direita_1": "dobra na espinha",
+  "asa_direita_2": "filho do gomo 1, dobra na junta",
+  "asa_direita_3": "filho do gomo 2, dobra na junta",
+  "cauda": "inclina no eixo x"
+ },
+ "obs": "envergadura de 2,6 m",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v371.glb",
+ "editavel": "vigilia_v371.blend",
+ "triangulos": 5306,
+ "tamanho_m": [
+  2.607,
+  1.257,
+  1.55
+ ],
+ "base": -0.0247,
+ "marcas": {
+  "maos": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "3× Liga estelar · 6× Trama lunar · 6× Fio de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

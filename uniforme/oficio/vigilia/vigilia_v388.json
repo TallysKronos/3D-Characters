@@ -1,0 +1,30 @@
+{
+ "id": "V388",
+ "nome": "Manoplas do sol partido",
+ "nivel": 49,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "meio_sol": "separado, para brilhar"
+ },
+ "obs": "par: direita e esquerda; juntas formam o sol",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v388.glb",
+ "editavel": "vigilia_v388.blend",
+ "triangulos": 3384,
+ "tamanho_m": [
+  0.148,
+  0.312,
+  0.154
+ ],
+ "base": -0.216,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.096,
+   -0.03
+  ]
+ },
+ "receita": "5× Liga estelar · 5× Núcleo de Fogo · 5× Núcleo de Luz",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

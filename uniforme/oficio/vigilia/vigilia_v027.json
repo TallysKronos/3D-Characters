@@ -1,0 +1,31 @@
+{
+ "id": "V027",
+ "nome": "Armadilha de Elo",
+ "nivel": 4,
+ "grupo": "Captura",
+ "origem": "centro do chão",
+ "partes": {
+  "arco_esquerdo": "eixo frente-trás: 0° aberta, 100° fechada",
+  "arco_direito": "eixo frente-trás: 0° aberta, -100° fechada",
+  "nucleo": "fragmento separado"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v027.glb",
+ "editavel": "vigilia_v027.blend",
+ "triangulos": 4044,
+ "tamanho_m": [
+  0.941,
+  0.266,
+  0.647
+ ],
+ "base": -0.0049,
+ "receita": "4× Madeira · 2× Corda · 1× Fragmento de Alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.941,
+   0.266,
+   0.647
+  ],
+  "base": -0.0049
+ }
+}

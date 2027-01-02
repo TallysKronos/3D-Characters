@@ -1,0 +1,27 @@
+{
+ "id": "V318",
+ "nome": "Manoplas da Guarda Imperial",
+ "nivel": 40,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "mãos e antebraços",
+ "arquivo": {
+  "masculino": "vigilia_v318.glb",
+  "feminino": "vigilia_v318_feminino.glb",
+  "robusto": "vigilia_v318_robusto.glb"
+ },
+ "editavel": "vigilia_v318.blend",
+ "triangulos": {
+  "masculino": 4672,
+  "feminino": 4672,
+  "robusto": 4672
+ },
+ "esconde_do_corpo": [
+  "Maos",
+  "Punhos"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "3× Liga imperial · 1× Trama lunar · 1× Placa imperial"
+}

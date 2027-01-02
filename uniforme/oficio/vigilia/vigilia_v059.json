@@ -1,0 +1,36 @@
+{
+ "id": "V059",
+ "nome": "Leitor de rastros",
+ "nivel": 8,
+ "grupo": "Vigília",
+ "origem": "base do módulo",
+ "partes": {
+  "luz": "pegada ciano separada"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v059.glb",
+ "editavel": "vigilia_v059.blend",
+ "triangulos": 1296,
+ "tamanho_m": [
+  0.064,
+  0.033,
+  0.084
+ ],
+ "base": 0.0,
+ "marcas": {
+  "encaixe": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "2× Lingote de cobre · 1× Faísca Listrada · 3× Fragmento de Alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.064,
+   0.033,
+   0.084
+  ],
+  "base": 0.0
+ }
+}

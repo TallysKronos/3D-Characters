@@ -1,0 +1,43 @@
+{
+ "id": "V240",
+ "nome": "Tripé telescópico",
+ "nivel": 30,
+ "grupo": "Profissões",
+ "origem": "centro do chão",
+ "partes": {
+  "perna_1": "fecha para o centro, dobradiça no alto",
+  "perna_2": "fecha para o centro, dobradiça no alto",
+  "perna_3": "fecha para o centro, dobradiça no alto",
+  "haste_1": "recolhe dentro da perna; filha da perna",
+  "haste_2": "recolhe dentro da perna; filha da perna",
+  "haste_3": "recolhe dentro da perna; filha da perna",
+  "tirantes": "somem com o tripé fechado",
+  "cabeca": "gira em todos os eixos"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v240.glb",
+ "editavel": "vigilia_v240.blend",
+ "triangulos": 2882,
+ "tamanho_m": [
+  0.765,
+  1.26,
+  0.697
+ ],
+ "base": -0.0035,
+ "marcas": {
+  "apoio": [
+   0.0,
+   1.243,
+   0.0
+  ]
+ },
+ "receita": "2× Liga de alma · 4× Madeira densa · 1× Vidro lapidado",
+ "colisor_proposto": {
+  "caixa": [
+   0.765,
+   1.26,
+   0.697
+  ],
+  "base": -0.0035
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "V022",
+ "nome": "Parede de madeira",
+ "nivel": 3,
+ "grupo": "Construções",
+ "origem": "meio da beira, no chão",
+ "escala": "medida do kit: célula de 2 m por 3 m de altura; o jogo dobra nas casas novas",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v022.glb",
+ "editavel": "vigilia_v022.blend",
+ "triangulos": 1948,
+ "tamanho_m": [
+  2.0,
+  3.0,
+  0.257
+ ],
+ "base": 0.0,
+ "receita": "5× Madeira · 1× Resina",
+ "colisor_proposto": {
+  "caixa": [
+   2.0,
+   3.0,
+   0.257
+  ],
+  "base": 0.0
+ }
+}

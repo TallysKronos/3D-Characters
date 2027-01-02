@@ -1,0 +1,26 @@
+{
+ "id": "V174",
+ "nome": "Elmo do Elo",
+ "nivel": 22,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "cabeça",
+ "arquivo": {
+  "masculino": "vigilia_v174.glb",
+  "feminino": "vigilia_v174_feminino.glb",
+  "robusto": "vigilia_v174_robusto.glb"
+ },
+ "editavel": "vigilia_v174.blend",
+ "triangulos": {
+  "masculino": 6234,
+  "feminino": 6234,
+  "robusto": 6234
+ },
+ "esconde_do_corpo": [
+  "Cabelo"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "4× Aço temperado · 1× Seda · 1× Cristal de alma"
+}

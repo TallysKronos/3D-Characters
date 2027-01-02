@@ -1,0 +1,26 @@
+{
+ "id": "V337",
+ "nome": "Espelho dos vencidos",
+ "nivel": 43,
+ "grupo": "Ancestrais",
+ "origem": "ponta do cabo",
+ "partes": {
+  "ignidra": "máscara",
+  "breuivo": "máscara",
+  "nivara": "máscara",
+  "vidro": "espelho fumê separado"
+ },
+ "obs": "máscaras de Ignidra, Breuivo e Nivara",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v337.glb",
+ "editavel": "vigilia_v337.blend",
+ "triangulos": 4010,
+ "tamanho_m": [
+  0.18,
+  0.345,
+  0.04
+ ],
+ "base": 0.0,
+ "receita": "3× Vestígio de chefe · 3× Liga de obsidiana · 5× Vidro lapidado",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

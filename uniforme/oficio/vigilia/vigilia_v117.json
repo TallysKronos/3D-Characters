@@ -1,0 +1,19 @@
+{
+ "id": "V117",
+ "nome": "Paliçada de madeira densa",
+ "nivel": 15,
+ "grupo": "Construções",
+ "origem": "meio da base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v117.glb",
+ "editavel": "vigilia_v117.blend",
+ "triangulos": 5712,
+ "tamanho_m": [
+  1.998,
+  2.553,
+  1.204
+ ],
+ "base": -0.039,
+ "receita": "8× Madeira densa · 3× Lingote de ferro",
+ "colisor_proposto": "caixa de 2,0 × 2,4 × 0,3 m; as escoras de trás não colidem"
+}

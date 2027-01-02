@@ -1,0 +1,27 @@
+{
+ "id": "V125",
+ "nome": "Calças do Vigia",
+ "nivel": 16,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "quadril e pernas",
+ "arquivo": {
+  "masculino": "vigilia_v125.glb",
+  "feminino": "vigilia_v125_feminino.glb",
+  "robusto": "vigilia_v125_robusto.glb"
+ },
+ "editavel": "vigilia_v125.blend",
+ "triangulos": {
+  "masculino": 5940,
+  "feminino": 5940,
+  "robusto": 5876
+ },
+ "esconde_do_corpo": [
+  "Calca",
+  "Bolsa"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "4× Lingote de ferro · 2× Tecido · 1× Quartzo"
+}

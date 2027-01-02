@@ -1,0 +1,22 @@
+{
+ "id": "V160",
+ "nome": "Faixa de vigor",
+ "nivel": 20,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro da faixa",
+ "partes": {
+  "no_de_folha": "nó com folhas"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v160.glb",
+ "editavel": "vigilia_v160.blend",
+ "triangulos": 2492,
+ "tamanho_m": [
+  0.205,
+  0.102,
+  0.235
+ ],
+ "base": -0.0664,
+ "receita": "3× Tecido · 2× Núcleo de Natureza · 4× Fragmento de Alma",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

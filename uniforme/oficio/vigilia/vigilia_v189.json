@@ -1,0 +1,30 @@
+{
+ "id": "V189",
+ "nome": "Mirante dos ventos",
+ "nivel": 24,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "biruta": "gira no eixo y com o vento"
+ },
+ "obs": "quatro células (4 × 4 m); piso a 1,20 m",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v189.glb",
+ "editavel": "vigilia_v189.blend",
+ "triangulos": 6526,
+ "tamanho_m": [
+  3.899,
+  3.891,
+  3.878
+ ],
+ "base": -0.0411,
+ "marcas": {
+  "piso": [
+   0.0,
+   1.2,
+   -0.95
+  ]
+ },
+ "receita": "12× Madeira densa · 2× Núcleo de Vento · 4× Vidro lapidado",
+ "colisor_proposto": "piso em leque a 1,20 m, parapeito fino de 0,95 m, rampa na escada e cinco pés finos"
+}

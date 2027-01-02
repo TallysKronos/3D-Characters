@@ -1,0 +1,36 @@
+{
+ "id": "V120",
+ "nome": "Sela de corrida",
+ "nivel": 15,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro do corpo do parceiro",
+ "partes": {
+  "cilha_frente": "ajusta ao corpo",
+  "cilha_tras": "ajusta ao corpo"
+ },
+ "obs": "corpo de referência: 0,54 m de largura e 0,62 m de altura; ajustar por parceiro",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v120.glb",
+ "editavel": "vigilia_v120.blend",
+ "triangulos": 5356,
+ "tamanho_m": [
+  0.63,
+  0.865,
+  0.514
+ ],
+ "base": -0.3544,
+ "marcas": {
+  "assento": [
+   0.0,
+   0.385,
+   0.02
+  ],
+  "pega": [
+   0.0,
+   0.495,
+   -0.235
+  ]
+ },
+ "receita": "4× Couro tratado · 3× Corda · 2× Lingote de ferro",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

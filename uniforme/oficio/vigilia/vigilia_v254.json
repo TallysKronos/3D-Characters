@@ -1,0 +1,29 @@
+{
+ "id": "V254",
+ "nome": "Elixir de sombra",
+ "nivel": 32,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "tampa": "sai para beber"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v254.glb",
+ "editavel": "vigilia_v254.blend",
+ "triangulos": 1750,
+ "tamanho_m": [
+  0.086,
+  0.188,
+  0.089
+ ],
+ "base": 0.0,
+ "colisor_proposto": {
+  "caixa": [
+   0.086,
+   0.188,
+   0.089
+  ],
+  "base": 0.0
+ },
+ "receita": "3× Núcleo de Sombra · 1× Seda de luar · 2× Essência de alma"
+}

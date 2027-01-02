@@ -1,0 +1,35 @@
+{
+ "id": "V316",
+ "nome": "Arena de treinamento",
+ "nivel": 40,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "fogo": "chamas das oito bacias, para efeito"
+ },
+ "obs": "nove células (6 × 6 m); área livre de 4,8 m de diâmetro",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v316.glb",
+ "editavel": "vigilia_v316.blend",
+ "triangulos": 8476,
+ "tamanho_m": [
+  6.12,
+  2.165,
+  6.12
+ ],
+ "base": 0.0,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.12,
+   0.0
+  ],
+  "entrada": [
+   0.0,
+   0.0,
+   -3.0
+  ]
+ },
+ "receita": "8× Liga imperial · 24× Pedra · 6× Essência de alma",
+ "colisor_proposto": "quatro trechos de muro curvo, cada um com três caixas de 0,75 m de altura; o piso é degrau de 0,12 m e os quatro acessos ficam livres"
+}

@@ -1,0 +1,29 @@
+{
+ "id": "V033",
+ "nome": "Fornalha",
+ "nivel": 5,
+ "grupo": "Produção",
+ "origem": "centro do chão",
+ "partes": {
+  "fogo": "fogo separado"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v033.glb",
+ "editavel": "vigilia_v033.blend",
+ "triangulos": 6786,
+ "tamanho_m": [
+  1.922,
+  1.42,
+  1.91
+ ],
+ "base": -0.01,
+ "marcas": {
+  "fumaca": [
+   0.0,
+   1.42,
+   0.0
+  ]
+ },
+ "receita": "14× Pedra · 6× Madeira · 2× Carvão mineral",
+ "colisor_proposto": "cilindro raio 0,92 m e alto 1,42 m"
+}

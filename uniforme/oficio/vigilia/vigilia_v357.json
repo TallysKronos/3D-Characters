@@ -1,0 +1,27 @@
+{
+ "id": "V357",
+ "nome": "Manoplas do Véu",
+ "nivel": 45,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "mãos e antebraços",
+ "arquivo": {
+  "masculino": "vigilia_v357.glb",
+  "feminino": "vigilia_v357_feminino.glb",
+  "robusto": "vigilia_v357_robusto.glb"
+ },
+ "editavel": "vigilia_v357.blend",
+ "triangulos": {
+  "masculino": 5040,
+  "feminino": 5040,
+  "robusto": 5040
+ },
+ "esconde_do_corpo": [
+  "Maos",
+  "Punhos"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "4× Liga de obsidiana · 1× Trama lunar · 1× Obsidiana ancestral"
+}

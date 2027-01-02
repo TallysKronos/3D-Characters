@@ -1,0 +1,27 @@
+{
+ "id": "V190",
+ "nome": "Manoplas do Elo",
+ "nivel": 24,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "mãos e antebraços",
+ "arquivo": {
+  "masculino": "vigilia_v190.glb",
+  "feminino": "vigilia_v190_feminino.glb",
+  "robusto": "vigilia_v190_robusto.glb"
+ },
+ "editavel": "vigilia_v190.blend",
+ "triangulos": {
+  "masculino": 5144,
+  "feminino": 5144,
+  "robusto": 5144
+ },
+ "esconde_do_corpo": [
+  "Maos",
+  "Punhos"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "3× Aço temperado · 1× Seda · 1× Cristal de alma"
+}

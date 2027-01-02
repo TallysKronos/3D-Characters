@@ -1,0 +1,35 @@
+{
+ "id": "V298",
+ "nome": "Broca de muralha",
+ "nivel": 38,
+ "grupo": "Ferramentas",
+ "origem": "pega",
+ "partes": {
+  "broca": "gira no eixo y",
+  "luz": "espiral de alma, gira com a broca"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v298.glb",
+ "editavel": "vigilia_v298.blend",
+ "triangulos": 4536,
+ "tamanho_m": [
+  0.225,
+  0.855,
+  0.176
+ ],
+ "base": -0.195,
+ "marcas": {
+  "ponta": [
+   -0.088,
+   0.66,
+   0.0
+  ],
+  "segunda_mao": [
+   -0.185,
+   0.13,
+   0.0
+  ]
+ },
+ "receita": "4× Liga imperial · 4× Quartzo · 3× Cristal de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

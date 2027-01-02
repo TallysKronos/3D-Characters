@@ -1,0 +1,24 @@
+{
+ "id": "V239",
+ "nome": "Sinete da travessia",
+ "nivel": 30,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro do anel",
+ "partes": {
+  "ponte": "relevo da ponte",
+  "agua": "água separada, para brilhar"
+ },
+ "obs": "diâmetro interno de 0,05 m; ajustar por parceiro",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v239.glb",
+ "editavel": "vigilia_v239.blend",
+ "triangulos": 2282,
+ "tamanho_m": [
+  0.066,
+  0.039,
+  0.075
+ ],
+ "base": -0.0195,
+ "receita": "2× Liga de alma · 3× Fio de alma · 3× Essência de alma",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

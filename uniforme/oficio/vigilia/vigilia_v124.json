@@ -1,0 +1,37 @@
+{
+ "id": "V124",
+ "nome": "Estábulo de montarias",
+ "nivel": 16,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "tranca_esquerda": "sobe ou sai para abrir a baia",
+  "tranca_direita": "sobe ou sai para abrir a baia",
+  "sela": "some quando o gancho está vazio"
+ },
+ "obs": "duas baias, duas células de largura",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v124.glb",
+ "editavel": "vigilia_v124.blend",
+ "triangulos": 8532,
+ "tamanho_m": [
+  3.98,
+  2.697,
+  2.262
+ ],
+ "base": -0.0106,
+ "marcas": {
+  "baia_esquerda": [
+   0.95,
+   0.06,
+   0.0
+  ],
+  "baia_direita": [
+   -0.95,
+   0.06,
+   0.0
+  ]
+ },
+ "receita": "10× Madeira densa · 4× Tecido · 5× Corda",
+ "colisor_proposto": "seis colunas finas, parede de trás, três divisórias de 1,1 m e uma caixa em cada tranca; o telhado não colide"
+}

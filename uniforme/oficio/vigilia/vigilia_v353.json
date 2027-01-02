@@ -1,0 +1,31 @@
+{
+ "id": "V353",
+ "nome": "Núcleo de ascensão",
+ "nivel": 45,
+ "grupo": "Ancestrais",
+ "origem": "base",
+ "partes": {
+  "octaedro": "flutua e gira no eixo y",
+  "nucleo": "separado, para brilhar",
+  "orbita": "gira ao contrário do octaedro"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v353.glb",
+ "editavel": "vigilia_v353.blend",
+ "triangulos": 1722,
+ "tamanho_m": [
+  0.185,
+  0.218,
+  0.175
+ ],
+ "base": -0.0017,
+ "receita": "4× Vestígio de chefe · 4× Liga de obsidiana · 5× Essência de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.185,
+   0.218,
+   0.175
+  ],
+  "base": -0.0017
+ }
+}

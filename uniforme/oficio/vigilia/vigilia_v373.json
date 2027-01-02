@@ -1,0 +1,34 @@
+{
+ "id": "V373",
+ "nome": "Farol de retorno",
+ "nivel": 47,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "foco_1": "lente e feixe, para brilhar",
+  "foco_2": "lente e feixe, para brilhar",
+  "foco_3": "lente e feixe, para brilhar",
+  "agulha": "separado, para brilhar",
+  "argola": "gira no eixo y"
+ },
+ "obs": "uma célula, 3,4 m de altura",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v373.glb",
+ "editavel": "vigilia_v373.blend",
+ "triangulos": 2964,
+ "tamanho_m": [
+  1.929,
+  3.37,
+  1.94
+ ],
+ "base": 0.0,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -1.3
+  ]
+ },
+ "receita": "5× Liga estelar · 6× Núcleo de Luz · 6× Essência de alma",
+ "colisor_proposto": "um cilindro baixo na base e três colunas finas nos braços; a agulha não tem colisor"
+}

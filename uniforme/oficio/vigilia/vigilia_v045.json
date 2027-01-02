@@ -1,0 +1,29 @@
+{
+ "id": "V045",
+ "nome": "Canteiro de ervas",
+ "nivel": 6,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "ervas": "somem quando o canteiro está vazio"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v045.glb",
+ "editavel": "vigilia_v045.blend",
+ "triangulos": 5662,
+ "tamanho_m": [
+  1.996,
+  0.409,
+  1.336
+ ],
+ "base": 0.0,
+ "receita": "6× Madeira · 3× Erva medicinal · 2× Água doce",
+ "colisor_proposto": {
+  "caixa": [
+   1.996,
+   0.409,
+   1.336
+  ],
+  "base": 0.0
+ }
+}

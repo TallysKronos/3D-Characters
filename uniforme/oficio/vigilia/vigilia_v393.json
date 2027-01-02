@@ -1,0 +1,40 @@
+{
+ "id": "V393",
+ "nome": "Registro de fraquezas ancestrais",
+ "nivel": 50,
+ "grupo": "Vigília",
+ "origem": "base do módulo",
+ "partes": {
+  "placa_1": "vira no eixo y do dorso",
+  "placa_2": "vira no eixo y do dorso",
+  "placa_3": "vira no eixo y do dorso",
+  "placa_4": "vira no eixo y do dorso",
+  "placa_5": "vira no eixo y do dorso"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v393.glb",
+ "editavel": "vigilia_v393.blend",
+ "triangulos": 7314,
+ "tamanho_m": [
+  0.067,
+  0.066,
+  0.063
+ ],
+ "base": 0.0,
+ "marcas": {
+  "encaixe": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "5× Liga estelar · 6× Peça antiga · 5× Pó de Anil",
+ "colisor_proposto": {
+  "caixa": [
+   0.067,
+   0.066,
+   0.063
+  ],
+  "base": 0.0
+ }
+}

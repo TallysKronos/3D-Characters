@@ -1,0 +1,37 @@
+{
+ "id": "V147",
+ "nome": "Disco de emboscada",
+ "nivel": 19,
+ "grupo": "Captura",
+ "origem": "centro do disco",
+ "partes": {
+  "luz": "anel de luz separado"
+ },
+ "escala": "raio do disco do jogo: 0,031 m no aparelho; aqui 0,07 m, a medida do caderno. Escala uniforme",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v147.glb",
+ "editavel": "vigilia_v147.blend",
+ "triangulos": 2640,
+ "tamanho_m": [
+  0.155,
+  0.028,
+  0.154
+ ],
+ "base": -0.0095,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "1× Aço temperado · 3× Fragmento de Alma · 1× Bolsa de Aroma",
+ "colisor_proposto": {
+  "caixa": [
+   0.155,
+   0.028,
+   0.154
+  ],
+  "base": -0.0095
+ }
+}

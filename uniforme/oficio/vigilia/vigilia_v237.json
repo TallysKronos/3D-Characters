@@ -1,0 +1,26 @@
+{
+ "id": "V237",
+ "nome": "Botas do Recife",
+ "nivel": 30,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "pés e canelas",
+ "arquivo": {
+  "masculino": "vigilia_v237.glb",
+  "feminino": "vigilia_v237_feminino.glb",
+  "robusto": "vigilia_v237_robusto.glb"
+ },
+ "editavel": "vigilia_v237.blend",
+ "triangulos": {
+  "masculino": 4764,
+  "feminino": 4764,
+  "robusto": 4772
+ },
+ "esconde_do_corpo": [
+  "Botas"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "4× Liga de nácar · 2× Fio de alma · 2× Cristal de alma"
+}

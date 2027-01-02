@@ -1,0 +1,30 @@
+{
+ "id": "V090",
+ "nome": "Laço de contenção",
+ "nivel": 12,
+ "grupo": "Captura",
+ "origem": "pega",
+ "partes": {
+  "presilha": "aperta os laços",
+  "cabo": "pega"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v090.glb",
+ "editavel": "vigilia_v090.blend",
+ "triangulos": 3552,
+ "tamanho_m": [
+  0.454,
+  0.628,
+  0.081
+ ],
+ "base": -0.2256,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.33,
+   0.0
+  ]
+ },
+ "receita": "3× Corda · 1× Lingote de ferro · 2× Nó Selvagem",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

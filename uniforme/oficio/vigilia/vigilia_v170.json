@@ -1,0 +1,38 @@
+{
+ "id": "V170",
+ "nome": "Sincronizador de formas",
+ "nivel": 22,
+ "grupo": "Vigília",
+ "origem": "base do módulo",
+ "partes": {
+  "losango_de_fora": "gira no eixo y",
+  "losango_de_dentro": "gira no eixo y, no sentido contrário",
+  "luz": "cristal do centro"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v170.glb",
+ "editavel": "vigilia_v170.blend",
+ "triangulos": 1362,
+ "tamanho_m": [
+  0.071,
+  0.097,
+  0.063
+ ],
+ "base": 0.0,
+ "marcas": {
+  "encaixe": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "2× Essência de alma · 2× Peça antiga · 3× Lingote de cobre",
+ "colisor_proposto": {
+  "caixa": [
+   0.071,
+   0.097,
+   0.063
+  ],
+  "base": 0.0
+ }
+}

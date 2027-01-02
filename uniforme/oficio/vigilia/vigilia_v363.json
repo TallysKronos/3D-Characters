@@ -1,0 +1,29 @@
+{
+ "id": "V363",
+ "nome": "Espada da primeira estrela",
+ "nivel": 46,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "centelha": "centelha no vão da estrela, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v363.glb",
+ "editavel": "vigilia_v363.blend",
+ "triangulos": 2156,
+ "tamanho_m": [
+  0.175,
+  1.073,
+  0.037
+ ],
+ "base": -0.168,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.905,
+   0.0
+  ]
+ },
+ "receita": "4× Liga estelar · 5× Cristal de alma · 3× Liga imperial",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

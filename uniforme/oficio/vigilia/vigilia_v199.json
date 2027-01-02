@@ -1,0 +1,26 @@
+{
+ "id": "V199",
+ "nome": "Botas do Elo",
+ "nivel": 25,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "pés e canelas",
+ "arquivo": {
+  "masculino": "vigilia_v199.glb",
+  "feminino": "vigilia_v199_feminino.glb",
+  "robusto": "vigilia_v199_robusto.glb"
+ },
+ "editavel": "vigilia_v199.blend",
+ "triangulos": {
+  "masculino": 4884,
+  "feminino": 4884,
+  "robusto": 4892
+ },
+ "esconde_do_corpo": [
+  "Botas"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "4× Aço temperado · 2× Seda · 2× Cristal de alma"
+}

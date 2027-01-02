@@ -1,0 +1,30 @@
+{
+ "id": "V366",
+ "nome": "Bálsamo de reanimação",
+ "nivel": 46,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "balsamo": "conteúdo separado",
+  "tampa": "apoiada ao lado"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v366.glb",
+ "editavel": "vigilia_v366.blend",
+ "triangulos": 1578,
+ "tamanho_m": [
+  0.196,
+  0.104,
+  0.154
+ ],
+ "base": 0.0,
+ "receita": "1× Liga de obsidiana · 4× Essência de alma · 6× Erva medicinal",
+ "colisor_proposto": {
+  "caixa": [
+   0.196,
+   0.104,
+   0.154
+  ],
+  "base": 0.0
+ }
+}

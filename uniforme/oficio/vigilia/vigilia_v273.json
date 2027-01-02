@@ -1,0 +1,44 @@
+{
+ "id": "V273",
+ "nome": "Oficina imperial",
+ "nivel": 35,
+ "grupo": "Produção",
+ "origem": "centro do chão, frente livre",
+ "partes": {
+  "torre": "gira no eixo y",
+  "braco": "filho da torre, inclina no eixo z",
+  "antebraco": "filho do braço, inclina no eixo z",
+  "pinca": "filha do antebraço"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v273.glb",
+ "editavel": "vigilia_v273.blend",
+ "triangulos": 4818,
+ "tamanho_m": [
+  1.94,
+  1.932,
+  0.84
+ ],
+ "base": -0.0,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -0.9
+  ],
+  "tampo": [
+   0.0,
+   0.9,
+   0.0
+  ]
+ },
+ "colisor_proposto": {
+  "caixa": [
+   1.94,
+   1.932,
+   0.84
+  ],
+  "base": -0.0
+ },
+ "receita": "6× Liga de alma · 10× Aço temperado · 6× Peça antiga"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "V342",
+ "nome": "Flechas espectrais",
+ "nivel": 43,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "alma": "rastro separado, para efeito"
+ },
+ "obs": "três flechas presas; 0,66 m",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v342.glb",
+ "editavel": "vigilia_v342.blend",
+ "triangulos": 1776,
+ "tamanho_m": [
+  0.206,
+  0.666,
+  0.073
+ ],
+ "base": 0.0,
+ "receita": "1× Liga de obsidiana · 3× Núcleo de Sombra · 5× Pena",
+ "colisor_proposto": {
+  "caixa": [
+   0.206,
+   0.666,
+   0.073
+  ],
+  "base": 0.0
+ }
+}

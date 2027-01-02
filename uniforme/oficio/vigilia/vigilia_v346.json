@@ -1,0 +1,31 @@
+{
+ "id": "V346",
+ "nome": "Cabo de resgate",
+ "nivel": 44,
+ "grupo": "Ferramentas",
+ "origem": "pega",
+ "partes": {
+  "gancho": "gira no eixo y",
+  "trava": "abre para dentro, até 25°"
+ },
+ "obs": "cinta enrolada; no jogo, a cinta esticada é um efeito",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v346.glb",
+ "editavel": "vigilia_v346.blend",
+ "triangulos": 4636,
+ "tamanho_m": [
+  0.223,
+  0.55,
+  0.096
+ ],
+ "base": -0.5302,
+ "marcas": {
+  "gancho": [
+   0.0,
+   -0.47,
+   -0.03
+  ]
+ },
+ "receita": "2× Liga de obsidiana · 6× Fio de alma · 3× Liga de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

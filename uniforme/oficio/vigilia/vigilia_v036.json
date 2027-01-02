@@ -1,0 +1,26 @@
+{
+ "id": "V036",
+ "nome": "Adaga de cobre",
+ "nivel": 5,
+ "grupo": "Armas",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v036.glb",
+ "editavel": "vigilia_v036.blend",
+ "triangulos": 1698,
+ "tamanho_m": [
+  0.119,
+  0.348,
+  0.037
+ ],
+ "base": -0.1132,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.235,
+   0.0
+  ]
+ },
+ "receita": "2× Lingote de cobre · 1× Couro cru",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

@@ -1,0 +1,31 @@
+{
+ "id": "V164",
+ "nome": "Rapieira de cristal",
+ "nivel": 21,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "cesto": "cesto de cristal",
+  "lamina": "lâmina separada, para o material translúcido"
+ },
+ "obs": "a lâmina é uma parte separada: no jogo, usar material translúcido",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v164.glb",
+ "editavel": "vigilia_v164.blend",
+ "triangulos": 2850,
+ "tamanho_m": [
+  0.27,
+  1.12,
+  0.118
+ ],
+ "base": -0.1,
+ "marcas": {
+  "ponta": [
+   0.0,
+   1.02,
+   0.0
+  ]
+ },
+ "receita": "3× Aço temperado · 4× Cristal de alma · 1× Essência de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

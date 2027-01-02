@@ -1,0 +1,26 @@
+{
+ "id": "V281",
+ "nome": "Liga imperial",
+ "nivel": 36,
+ "grupo": "Produção",
+ "origem": "base",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v281.glb",
+ "editavel": "vigilia_v281.blend",
+ "triangulos": 1036,
+ "tamanho_m": [
+  0.176,
+  0.027,
+  0.118
+ ],
+ "base": 0.0,
+ "receita": "3× Placa imperial · 2× Liga de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.176,
+   0.027,
+   0.118
+  ],
+  "base": 0.0
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "V286",
+ "nome": "Incenso de repouso",
+ "nivel": 36,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "brasa": "separado, para brilhar",
+  "fumaca": "fumaça separada, para efeito"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v286.glb",
+ "editavel": "vigilia_v286.blend",
+ "triangulos": 2608,
+ "tamanho_m": [
+  0.156,
+  0.18,
+  0.156
+ ],
+ "base": 0.0,
+ "receita": "4× Resina · 2× Seda de luar · 3× Folha de Orvalho",
+ "colisor_proposto": {
+  "caixa": [
+   0.156,
+   0.18,
+   0.156
+  ],
+  "base": 0.0
+ }
+}

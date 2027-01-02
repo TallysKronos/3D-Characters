@@ -1,0 +1,29 @@
+{
+ "id": "V262",
+ "nome": "Chá de contralua",
+ "nivel": 33,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "petalas": "flor e pétalas na água"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v262.glb",
+ "editavel": "vigilia_v262.blend",
+ "triangulos": 2484,
+ "tamanho_m": [
+  0.176,
+  0.071,
+  0.128
+ ],
+ "base": 0.0,
+ "colisor_proposto": {
+  "caixa": [
+   0.176,
+   0.071,
+   0.128
+  ],
+  "base": 0.0
+ },
+ "receita": "2× Seda de luar · 4× Erva medicinal · 3× Água doce"
+}

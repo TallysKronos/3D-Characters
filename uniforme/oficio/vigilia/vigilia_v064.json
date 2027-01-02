@@ -1,0 +1,30 @@
+{
+ "id": "V064",
+ "nome": "Isca de mel",
+ "nivel": 8,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "conteudo": "globo de mel",
+  "laco": "laço de fibra"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v064.glb",
+ "editavel": "vigilia_v064.blend",
+ "triangulos": 1112,
+ "tamanho_m": [
+  0.251,
+  0.113,
+  0.279
+ ],
+ "base": 0.0,
+ "receita": "2× Casco Açucarado · 1× Bolsa de Aroma · 1× Folha de Orvalho",
+ "colisor_proposto": {
+  "caixa": [
+   0.251,
+   0.113,
+   0.279
+  ],
+  "base": 0.0
+ }
+}

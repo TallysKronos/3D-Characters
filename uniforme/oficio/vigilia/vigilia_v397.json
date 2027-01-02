@@ -1,0 +1,47 @@
+{
+ "id": "V397",
+ "nome": "Torre do Vigília",
+ "nivel": 50,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "prisma": "separado, para brilhar",
+  "coroa": "gira no eixo y",
+  "estrela": "separado, para brilhar"
+ },
+ "obs": "quatro células (4 × 4 m), perto de 10 m de altura; escada em caracol até o terceiro nível",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v397.glb",
+ "editavel": "vigilia_v397.blend",
+ "triangulos": 6474,
+ "tamanho_m": [
+  3.96,
+  10.06,
+  4.03
+ ],
+ "base": 0.0,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -2.3
+  ],
+  "entrada": [
+   0.0,
+   0.3,
+   -1.8
+  ],
+  "nivel_2": [
+   0.0,
+   2.9,
+   -1.35
+  ],
+  "nivel_3": [
+   0.0,
+   5.5,
+   -1.25
+  ]
+ },
+ "receita": "8× Liga estelar · 8× Liga imperial · 10× Essência de alma",
+ "colisor_proposto": "um cilindro no prisma, colunas finas em roda e um cilindro baixo por piso; com a escada usada por dentro, uma rampa em espiral"
+}

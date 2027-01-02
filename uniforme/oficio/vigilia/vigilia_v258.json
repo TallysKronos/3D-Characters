@@ -1,0 +1,31 @@
+{
+ "id": "V258",
+ "nome": "Asa de contralua",
+ "nivel": 33,
+ "grupo": "Ferramentas",
+ "origem": "centro da barra de mãos",
+ "partes": {
+  "asa_esquerda": "dobra na dobradiça central",
+  "asa_direita": "dobra na dobradiça central"
+ },
+ "obs": "a seda está opaca no arquivo; no jogo, usar material translúcido nas asas",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v258.glb",
+ "editavel": "vigilia_v258.blend",
+ "triangulos": 5956,
+ "tamanho_m": [
+  2.63,
+  1.233,
+  0.759
+ ],
+ "base": -0.0247,
+ "colisor_proposto": {
+  "caixa": [
+   2.63,
+   1.233,
+   0.759
+  ],
+  "base": -0.0247
+ },
+ "receita": "4× Trama lunar · 2× Liga de alma · 4× Madeira densa"
+}

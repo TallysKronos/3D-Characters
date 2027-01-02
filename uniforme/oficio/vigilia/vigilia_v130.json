@@ -1,0 +1,22 @@
+{
+ "id": "V130",
+ "nome": "Lanterna de quartzo",
+ "nivel": 17,
+ "grupo": "Ferramentas",
+ "origem": "alça",
+ "partes": {
+  "luz": "quartzo separado, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v130.glb",
+ "editavel": "vigilia_v130.blend",
+ "triangulos": 1832,
+ "tamanho_m": [
+  0.142,
+  0.299,
+  0.148
+ ],
+ "base": -0.2852,
+ "receita": "2× Vidro lapidado · 2× Quartzo · 1× Lingote de ferro",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

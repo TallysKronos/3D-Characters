@@ -1,0 +1,26 @@
+{
+ "id": "V156",
+ "nome": "Maça de cerco",
+ "nivel": 20,
+ "grupo": "Armas",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v156.glb",
+ "editavel": "vigilia_v156.blend",
+ "triangulos": 4620,
+ "tamanho_m": [
+  0.244,
+  0.964,
+  0.215
+ ],
+ "base": -0.224,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.74,
+   0.0
+  ]
+ },
+ "receita": "5× Aço temperado · 3× Osso de Marfim · 2× Couro tratado",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

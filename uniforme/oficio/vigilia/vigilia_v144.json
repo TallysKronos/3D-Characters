@@ -1,0 +1,36 @@
+{
+ "id": "V144",
+ "nome": "Sela de escalada",
+ "nivel": 18,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro do corpo do parceiro",
+ "partes": {
+  "cilha_frente": "ajusta ao corpo",
+  "cilha_tras": "ajusta ao corpo"
+ },
+ "obs": "corpo de referência: 0,54 m de largura e 0,62 m de altura; ajustar por parceiro",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v144.glb",
+ "editavel": "vigilia_v144.blend",
+ "triangulos": 6742,
+ "tamanho_m": [
+  0.71,
+  0.932,
+  0.584
+ ],
+ "base": -0.3544,
+ "marcas": {
+  "assento": [
+   0.0,
+   0.405,
+   0.02
+  ],
+  "pega": [
+   0.0,
+   0.56,
+   -0.225
+  ]
+ },
+ "receita": "2× Aço temperado · 4× Corda · 4× Couro tratado",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

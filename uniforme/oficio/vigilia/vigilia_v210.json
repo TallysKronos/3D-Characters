@@ -1,0 +1,35 @@
+{
+ "id": "V210",
+ "nome": "Arpéu de travessia",
+ "nivel": 27,
+ "grupo": "Ferramentas",
+ "origem": "pega",
+ "partes": {
+  "haste": "recolhe 0,22 m no eixo y",
+  "corda": "rolo de corda do olhal"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v210.glb",
+ "editavel": "vigilia_v210.blend",
+ "triangulos": 4490,
+ "tamanho_m": [
+  0.275,
+  0.918,
+  0.275
+ ],
+ "base": -0.2629,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.655,
+   0.0
+  ],
+  "olhal": [
+   0.0,
+   -0.16,
+   0.0
+  ]
+ },
+ "receita": "3× Liga de nácar · 5× Corda · 3× Madeira densa",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

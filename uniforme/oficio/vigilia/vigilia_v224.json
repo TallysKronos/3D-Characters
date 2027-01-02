@@ -1,0 +1,38 @@
+{
+ "id": "V224",
+ "nome": "Defumador de viagem",
+ "nivel": 28,
+ "grupo": "Profissões",
+ "origem": "centro do chão",
+ "partes": {
+  "brasas": "brasas separadas, para brilhar",
+  "porta": "abre no eixo y, dobradiça à esquerda",
+  "chamine": "desmonta para viagem"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v224.glb",
+ "editavel": "vigilia_v224.blend",
+ "triangulos": 3996,
+ "tamanho_m": [
+  0.702,
+  1.397,
+  0.512
+ ],
+ "base": -0.0044,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -0.7
+  ]
+ },
+ "receita": "6× Madeira densa · 2× Aço temperado · 3× Sal",
+ "colisor_proposto": {
+  "caixa": [
+   0.702,
+   1.397,
+   0.512
+  ],
+  "base": -0.0044
+ }
+}

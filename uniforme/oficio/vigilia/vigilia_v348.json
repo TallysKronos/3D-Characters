@@ -1,0 +1,33 @@
+{
+ "id": "V348",
+ "nome": "Câmara de contenção",
+ "nivel": 44,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "anel_1": "gira no eixo y",
+  "anel_2": "gira no eixo y, ao contrário",
+  "campo": "separado, para brilhar",
+  "painel": "painel da frente"
+ },
+ "obs": "uma célula, 3,3 m de altura",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v348.glb",
+ "editavel": "vigilia_v348.blend",
+ "triangulos": 5530,
+ "tamanho_m": [
+  1.989,
+  3.33,
+  1.98
+ ],
+ "base": 0.0,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -1.3
+  ]
+ },
+ "receita": "6× Liga de obsidiana · 6× Liga imperial · 8× Essência de alma",
+ "colisor_proposto": "um cilindro de 0,97 m de raio e 2,9 m de altura; com a jaula usada por dentro, doze caixas finas em roda"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "V231",
+ "nome": "Brinco de ressaca",
+ "nivel": 29,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "gancho",
+ "partes": {
+  "gota_menor": "balança",
+  "gota_maior": "balança"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v231.glb",
+ "editavel": "vigilia_v231.blend",
+ "triangulos": 1798,
+ "tamanho_m": [
+  0.042,
+  0.089,
+  0.026
+ ],
+ "base": -0.0613,
+ "receita": "2× Liga de nácar · 2× Núcleo de Água · 4× Gota de Boia",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

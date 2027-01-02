@@ -1,0 +1,29 @@
+{
+ "id": "V112",
+ "nome": "Lente de campo",
+ "nivel": 14,
+ "grupo": "Profissões",
+ "origem": "pega",
+ "partes": {
+  "anel_foco": "gira no eixo da lente"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v112.glb",
+ "editavel": "vigilia_v112.blend",
+ "triangulos": 3462,
+ "tamanho_m": [
+  0.219,
+  0.345,
+  0.041
+ ],
+ "base": -0.07,
+ "marcas": {
+  "centro_lente": [
+   0.0,
+   0.165,
+   0.0
+  ]
+ },
+ "receita": "2× Vidro lapidado · 2× Lingote de cobre · 2× Fragmento de Alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

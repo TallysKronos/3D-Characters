@@ -1,0 +1,34 @@
+{
+ "id": "V188",
+ "nome": "Cajado de geada",
+ "nivel": 24,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "vidro": "vidro separado, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v188.glb",
+ "editavel": "vigilia_v188.blend",
+ "triangulos": 3020,
+ "tamanho_m": [
+  0.253,
+  1.925,
+  0.285
+ ],
+ "base": -0.85,
+ "marcas": {
+  "saida": [
+   0.0,
+   0.845,
+   0.0
+  ],
+  "segunda_mao": [
+   0.0,
+   0.38,
+   0.0
+  ]
+ },
+ "receita": "5× Madeira densa · 3× Núcleo de Gelo · 2× Essência de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

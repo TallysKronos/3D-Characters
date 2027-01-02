@@ -1,0 +1,26 @@
+{
+ "id": "V333",
+ "nome": "Botas da Guarda Imperial",
+ "nivel": 42,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "pés e canelas",
+ "arquivo": {
+  "masculino": "vigilia_v333.glb",
+  "feminino": "vigilia_v333_feminino.glb",
+  "robusto": "vigilia_v333_robusto.glb"
+ },
+ "editavel": "vigilia_v333.blend",
+ "triangulos": {
+  "masculino": 4964,
+  "feminino": 4964,
+  "robusto": 4972
+ },
+ "esconde_do_corpo": [
+  "Botas"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "4× Liga imperial · 2× Trama lunar · 2× Placa imperial"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "V054",
+ "nome": "Barril de água",
+ "nivel": 7,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "torneira": "gira no eixo y",
+  "tampa": "sai ou abre para trás"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v054.glb",
+ "editavel": "vigilia_v054.blend",
+ "triangulos": 2762,
+ "tamanho_m": [
+  0.743,
+  1.067,
+  0.905
+ ],
+ "base": 0.0,
+ "receita": "5× Madeira · 1× Lingote de cobre · 3× Água doce",
+ "colisor_proposto": {
+  "caixa": [
+   0.743,
+   1.067,
+   0.905
+  ],
+  "base": 0.0
+ }
+}

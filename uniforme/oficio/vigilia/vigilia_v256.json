@@ -1,0 +1,29 @@
+{
+ "id": "V256",
+ "nome": "Linha de contralua",
+ "nivel": 32,
+ "grupo": "Profissões",
+ "origem": "base",
+ "partes": {
+  "fivela": "fivela separada"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v256.glb",
+ "editavel": "vigilia_v256.blend",
+ "triangulos": 2648,
+ "tamanho_m": [
+  0.177,
+  0.044,
+  0.106
+ ],
+ "base": 0.0,
+ "colisor_proposto": {
+  "caixa": [
+   0.177,
+   0.044,
+   0.106
+  ],
+  "base": 0.0
+ },
+ "receita": "2× Trama lunar · 4× Fio de alma"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "V344",
+ "nome": "Kit de banquete",
+ "nivel": 43,
+ "grupo": "Profissões",
+ "origem": "base",
+ "partes": {
+  "pratos": "cinco pratos em leque",
+  "talheres": "saem",
+  "temperos": "saem",
+  "tampa": "aberta; fecha 104° no eixo x"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v344.glb",
+ "editavel": "vigilia_v344.blend",
+ "triangulos": 4002,
+ "tamanho_m": [
+  0.454,
+  0.389,
+  0.458
+ ],
+ "base": 0.0,
+ "receita": "2× Liga de obsidiana · 6× Tempero · 5× Aço temperado",
+ "colisor_proposto": {
+  "caixa": [
+   0.454,
+   0.389,
+   0.458
+  ],
+  "base": 0.0
+ }
+}

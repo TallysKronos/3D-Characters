@@ -1,0 +1,22 @@
+{
+ "id": "V127",
+ "nome": "Coleira de penumbra",
+ "nivel": 16,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro do pescoço",
+ "partes": {
+  "fecho": "fecho de lua"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v127.glb",
+ "editavel": "vigilia_v127.blend",
+ "triangulos": 2028,
+ "tamanho_m": [
+  0.234,
+  0.076,
+  0.234
+ ],
+ "base": -0.0472,
+ "receita": "2× Núcleo de Sombra · 2× Couro tratado · 3× Pó de Anil",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

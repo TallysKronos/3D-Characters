@@ -1,0 +1,29 @@
+{
+ "id": "V053",
+ "nome": "Comedouro coletivo",
+ "nivel": 7,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "frutas": "somem quando o cocho está vazio"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v053.glb",
+ "editavel": "vigilia_v053.blend",
+ "triangulos": 7504,
+ "tamanho_m": [
+  1.92,
+  0.639,
+  0.71
+ ],
+ "base": -0.0356,
+ "receita": "6× Madeira · 2× Lingote de cobre · 4× Fruta silvestre",
+ "colisor_proposto": {
+  "caixa": [
+   1.92,
+   0.639,
+   0.71
+  ],
+  "base": -0.0356
+ }
+}

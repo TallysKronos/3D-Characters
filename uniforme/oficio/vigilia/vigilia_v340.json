@@ -1,0 +1,36 @@
+{
+ "id": "V340",
+ "nome": "Biblioteca do véu",
+ "nivel": 43,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "livro_aberto": "livro do balcão",
+  "luz": "lâmpada do balcão"
+ },
+ "obs": "quatro células (4 × 4 m), 2,7 m de altura; entrada pelos dois lados do balcão",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v340.glb",
+ "editavel": "vigilia_v340.blend",
+ "triangulos": 5040,
+ "tamanho_m": [
+  3.878,
+  2.7,
+  3.24
+ ],
+ "base": -0.0,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -1.9
+  ],
+  "leitura": [
+   0.0,
+   0.1,
+   -0.55
+  ]
+ },
+ "receita": "4× Liga de obsidiana · 18× Madeira densa · 8× Peça antiga",
+ "colisor_proposto": "cinco caixas em arco para as estantes e três caixas em arco para o balcão; o piso é degrau de 0,10 m"
+}

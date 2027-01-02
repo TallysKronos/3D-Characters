@@ -1,0 +1,26 @@
+{
+ "id": "V052",
+ "nome": "Sabre da margem",
+ "nivel": 7,
+ "grupo": "Armas",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v052.glb",
+ "editavel": "vigilia_v052.blend",
+ "triangulos": 2674,
+ "tamanho_m": [
+  0.203,
+  0.983,
+  0.048
+ ],
+ "base": -0.158,
+ "marcas": {
+  "ponta": [
+   -0.13,
+   0.825,
+   0.0
+  ]
+ },
+ "receita": "3× Lingote de cobre · 2× Couro Fluvial · 2× Gota de Boia",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

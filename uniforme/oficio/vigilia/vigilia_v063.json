@@ -1,0 +1,27 @@
+{
+ "id": "V063",
+ "nome": "Calças da Margem",
+ "nivel": 8,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "quadril e pernas",
+ "arquivo": {
+  "masculino": "vigilia_v063.glb",
+  "feminino": "vigilia_v063_feminino.glb",
+  "robusto": "vigilia_v063_robusto.glb"
+ },
+ "editavel": "vigilia_v063.blend",
+ "triangulos": {
+  "masculino": 5808,
+  "feminino": 5808,
+  "robusto": 5744
+ },
+ "esconde_do_corpo": [
+  "Calca",
+  "Bolsa"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "4× Couro tratado · 2× Tecido · 1× Lingote de cobre"
+}

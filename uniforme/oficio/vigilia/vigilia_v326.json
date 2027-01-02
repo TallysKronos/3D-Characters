@@ -1,0 +1,31 @@
+{
+ "id": "V326",
+ "nome": "Ração da guarda",
+ "nivel": 41,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "graos": "some ao comer",
+  "ovos": "some ao comer",
+  "tampa": "aberta; fecha 108° no eixo x"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v326.glb",
+ "editavel": "vigilia_v326.blend",
+ "triangulos": 2584,
+ "tamanho_m": [
+  0.206,
+  0.185,
+  0.197
+ ],
+ "base": 0.0,
+ "receita": "5× Grão silvestre · 3× Ovo de ave · 2× Tempero",
+ "colisor_proposto": {
+  "caixa": [
+   0.206,
+   0.185,
+   0.197
+  ],
+  "base": 0.0
+ }
+}

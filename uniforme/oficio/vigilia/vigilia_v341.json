@@ -1,0 +1,26 @@
+{
+ "id": "V341",
+ "nome": "Elmo do Véu",
+ "nivel": 43,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "cabeça",
+ "arquivo": {
+  "masculino": "vigilia_v341.glb",
+  "feminino": "vigilia_v341_feminino.glb",
+  "robusto": "vigilia_v341_robusto.glb"
+ },
+ "editavel": "vigilia_v341.blend",
+ "triangulos": {
+  "masculino": 6916,
+  "feminino": 6916,
+  "robusto": 6916
+ },
+ "esconde_do_corpo": [
+  "Cabelo"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "5× Liga de obsidiana · 1× Trama lunar · 1× Obsidiana ancestral"
+}

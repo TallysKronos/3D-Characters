@@ -1,0 +1,37 @@
+{
+ "id": "V272",
+ "nome": "Lupa de inscrições",
+ "nivel": 34,
+ "grupo": "Profissões",
+ "origem": "pega",
+ "partes": {
+  "lente": "vidro separado",
+  "sulcos": "riscos separados, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v272.glb",
+ "editavel": "vigilia_v272.blend",
+ "triangulos": 3576,
+ "tamanho_m": [
+  0.111,
+  0.271,
+  0.039
+ ],
+ "base": -0.076,
+ "marcas": {
+  "centro_da_lente": [
+   0.0,
+   0.128,
+   0.0
+  ]
+ },
+ "colisor_proposto": {
+  "caixa": [
+   0.111,
+   0.271,
+   0.039
+  ],
+  "base": -0.076
+ },
+ "receita": "4× Vidro lapidado · 2× Liga de alma · 3× Peça antiga"
+}

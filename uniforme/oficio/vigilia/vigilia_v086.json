@@ -1,0 +1,27 @@
+{
+ "id": "V086",
+ "nome": "Manoplas da Patrulha",
+ "nivel": 11,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "mãos e antebraços",
+ "arquivo": {
+  "masculino": "vigilia_v086.glb",
+  "feminino": "vigilia_v086_feminino.glb",
+  "robusto": "vigilia_v086_robusto.glb"
+ },
+ "editavel": "vigilia_v086.blend",
+ "triangulos": {
+  "masculino": 4424,
+  "feminino": 4424,
+  "robusto": 4424
+ },
+ "esconde_do_corpo": [
+  "Maos",
+  "Punhos"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "2× Lingote de ferro · 1× Couro tratado · 1× Couro Fluvial"
+}

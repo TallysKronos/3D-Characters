@@ -1,0 +1,36 @@
+{
+ "id": "V205",
+ "nome": "Doca de nácar",
+ "nivel": 26,
+ "grupo": "Construções",
+ "origem": "centro, no fundo dos flutuadores",
+ "partes": {
+  "defensas_direitas": "balançam",
+  "defensas_esquerdas": "balançam"
+ },
+ "obs": "duas células (2 × 4 m); linha da água a 0,19 m do fundo",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v205.glb",
+ "editavel": "vigilia_v205.blend",
+ "triangulos": 8428,
+ "tamanho_m": [
+  2.042,
+  1.291,
+  3.92
+ ],
+ "base": -0.021,
+ "marcas": {
+  "piso": [
+   0.0,
+   0.47,
+   0.0
+  ],
+  "linha_da_agua": [
+   0.0,
+   0.19,
+   0.0
+  ]
+ },
+ "receita": "4× Liga de nácar · 14× Madeira densa · 5× Corda",
+ "colisor_proposto": "piso de 1,7 × 0,46 × 3,9 m, quatro postes finos e uma barreira fina em cada corda lateral"
+}

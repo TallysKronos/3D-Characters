@@ -1,0 +1,31 @@
+{
+ "id": "V375",
+ "nome": "Tônico estelar",
+ "nivel": 47,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "tonico": "conteúdo separado",
+  "rolha": "sai",
+  "pes": "pés prismáticos"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v375.glb",
+ "editavel": "vigilia_v375.blend",
+ "triangulos": 766,
+ "tamanho_m": [
+  0.107,
+  0.215,
+  0.071
+ ],
+ "base": 0.0,
+ "receita": "2× Fragmento estelar · 5× Gota de Boia · 3× Essência de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.107,
+   0.215,
+   0.071
+  ],
+  "base": 0.0
+ }
+}

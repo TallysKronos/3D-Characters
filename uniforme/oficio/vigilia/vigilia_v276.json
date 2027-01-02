@@ -1,0 +1,40 @@
+{
+ "id": "V276",
+ "nome": "Enfermaria de campanha",
+ "nivel": 35,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "maca_esquerda": "maca separada",
+  "maca_direita": "maca separada",
+  "armario": "armário separado",
+  "lanterna": "lanterna separada"
+ },
+ "obs": "quatro células (4 × 4 m); o emblema é uma folha",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v276.glb",
+ "editavel": "vigilia_v276.blend",
+ "triangulos": 7918,
+ "tamanho_m": [
+  3.94,
+  3.41,
+  3.94
+ ],
+ "base": 0.0,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -2.5
+  ]
+ },
+ "colisor_proposto": {
+  "caixa": [
+   3.94,
+   3.41,
+   3.94
+  ],
+  "base": 0.0
+ },
+ "receita": "4× Liga de alma · 8× Tecido · 10× Erva medicinal"
+}

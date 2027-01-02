@@ -1,0 +1,26 @@
+{
+ "id": "V104",
+ "nome": "Escova de escavação",
+ "nivel": 13,
+ "grupo": "Profissões",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v104.glb",
+ "editavel": "vigilia_v104.blend",
+ "triangulos": 2172,
+ "tamanho_m": [
+  0.074,
+  0.274,
+  0.075
+ ],
+ "base": -0.0962,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.17,
+   0.0
+  ]
+ },
+ "receita": "5× Fibra vegetal · 2× Madeira · 2× Tufo de Algodão",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

@@ -1,0 +1,29 @@
+{
+ "id": "V062",
+ "nome": "Ninho de repouso",
+ "nivel": 8,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "almofada": "separada do trançado"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v062.glb",
+ "editavel": "vigilia_v062.blend",
+ "triangulos": 7360,
+ "tamanho_m": [
+  1.311,
+  0.309,
+  1.322
+ ],
+ "base": 0.0,
+ "marcas": {
+  "deitar": [
+   0.0,
+   0.26,
+   0.0
+  ]
+ },
+ "receita": "8× Fibra vegetal · 2× Tecido · 2× Tufo de Algodão",
+ "colisor_proposto": "cilindro raio 0,6 m e alto 0,12 m, para subir em cima"
+}

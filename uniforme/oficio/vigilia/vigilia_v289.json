@@ -1,0 +1,37 @@
+{
+ "id": "V289",
+ "nome": "Projeção de grupo",
+ "nivel": 37,
+ "grupo": "Vigília",
+ "origem": "base do módulo",
+ "partes": {
+  "lente": "separado, para brilhar",
+  "pontos": "losango projetado, separado para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v289.glb",
+ "editavel": "vigilia_v289.blend",
+ "triangulos": 1536,
+ "tamanho_m": [
+  0.063,
+  0.08,
+  0.063
+ ],
+ "base": 0.0,
+ "marcas": {
+  "encaixe": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "2× Liga imperial · 3× Essência de alma · 3× Vidro lapidado",
+ "colisor_proposto": {
+  "caixa": [
+   0.063,
+   0.08,
+   0.063
+  ],
+  "base": 0.0
+ }
+}

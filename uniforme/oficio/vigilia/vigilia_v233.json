@@ -1,0 +1,29 @@
+{
+ "id": "V233",
+ "nome": "Liga de alma",
+ "nivel": 30,
+ "grupo": "Produção",
+ "origem": "base",
+ "partes": {
+  "cristal": "cristal separado, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v233.glb",
+ "editavel": "vigilia_v233.blend",
+ "triangulos": 624,
+ "tamanho_m": [
+  0.206,
+  0.072,
+  0.1
+ ],
+ "base": 0.0,
+ "receita": "2× Liga de nácar · 3× Cristal de alma · 1× Essência de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.206,
+   0.072,
+   0.1
+  ],
+  "base": 0.0
+ }
+}

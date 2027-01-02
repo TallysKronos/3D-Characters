@@ -1,0 +1,42 @@
+{
+ "id": "V275",
+ "nome": "Martelo do arsenal",
+ "nivel": 35,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "selo": "cristais separados"
+ },
+ "obs": "as placas usam um e dois pontos no lugar de números",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v275.glb",
+ "editavel": "vigilia_v275.blend",
+ "triangulos": 4356,
+ "tamanho_m": [
+  0.386,
+  1.02,
+  0.18
+ ],
+ "base": -0.32,
+ "marcas": {
+  "impacto": [
+   -0.193,
+   0.6,
+   0.0
+  ],
+  "segunda_mao": [
+   0.0,
+   0.24,
+   0.0
+  ]
+ },
+ "colisor_proposto": {
+  "caixa": [
+   0.386,
+   1.02,
+   0.18
+  ],
+  "base": -0.32
+ },
+ "receita": "5× Liga de alma · 4× Aço temperado · 5× Osso de Marfim"
+}

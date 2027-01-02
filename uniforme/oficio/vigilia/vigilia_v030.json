@@ -1,0 +1,20 @@
+{
+ "id": "V030",
+ "nome": "Telhado de palha",
+ "nivel": 4,
+ "grupo": "Construções",
+ "origem": "centro da célula, no alto da parede",
+ "escala": "medida do kit: célula de 2 m por 3 m de altura; o jogo dobra nas casas novas",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v030.glb",
+ "editavel": "vigilia_v030.blend",
+ "triangulos": 6412,
+ "tamanho_m": [
+  2.884,
+  2.048,
+  2.012
+ ],
+ "base": -0.1281,
+ "receita": "8× Fibra vegetal · 4× Madeira",
+ "colisor_proposto": "duas placas inclinadas, uma de cada água"
+}

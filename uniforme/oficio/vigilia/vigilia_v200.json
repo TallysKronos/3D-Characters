@@ -1,0 +1,22 @@
+{
+ "id": "V200",
+ "nome": "Laço do viveiro",
+ "nivel": 25,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro do nó",
+ "partes": {
+  "broto": "balança no cordão"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v200.glb",
+ "editavel": "vigilia_v200.blend",
+ "triangulos": 1770,
+ "tamanho_m": [
+  0.167,
+  0.123,
+  0.032
+ ],
+ "base": -0.083,
+ "receita": "3× Fio de alma · 5× Folha de Orvalho · 2× Essência de alma",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

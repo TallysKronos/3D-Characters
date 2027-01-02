@@ -1,0 +1,26 @@
+{
+ "id": "V003",
+ "nome": "Picareta de pedra",
+ "nivel": 1,
+ "grupo": "Ferramentas",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v003.glb",
+ "editavel": "vigilia_v003.blend",
+ "triangulos": 2200,
+ "tamanho_m": [
+  0.415,
+  0.521,
+  0.121
+ ],
+ "base": -0.1613,
+ "marcas": {
+  "ponta": [
+   0.205,
+   0.245,
+   0.0
+  ]
+ },
+ "receita": "2× Madeira · 4× Pedra · 1× Fibra vegetal",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

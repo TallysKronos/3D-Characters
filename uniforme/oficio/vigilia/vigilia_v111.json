@@ -1,0 +1,29 @@
+{
+ "id": "V111",
+ "nome": "Guizo de resgate",
+ "nivel": 14,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "boca do sino",
+ "partes": {
+  "badalo": "balança"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v111.glb",
+ "editavel": "vigilia_v111.blend",
+ "triangulos": 2340,
+ "tamanho_m": [
+  0.223,
+  0.197,
+  0.112
+ ],
+ "base": -0.0195,
+ "receita": "2× Couro Fluvial · 1× Osso de Marfim · 1× Lingote de cobre",
+ "colisor_proposto": {
+  "caixa": [
+   0.223,
+   0.197,
+   0.112
+  ],
+  "base": -0.0195
+ }
+}

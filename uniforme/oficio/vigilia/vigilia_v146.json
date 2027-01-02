@@ -1,0 +1,26 @@
+{
+ "id": "V146",
+ "nome": "Machado de aço",
+ "nivel": 19,
+ "grupo": "Ferramentas",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v146.glb",
+ "editavel": "vigilia_v146.blend",
+ "triangulos": 2980,
+ "tamanho_m": [
+  0.259,
+  0.616,
+  0.065
+ ],
+ "base": -0.2207,
+ "marcas": {
+  "ponta": [
+   -0.165,
+   0.295,
+   0.0
+  ]
+ },
+ "receita": "2× Aço temperado · 3× Madeira densa · 1× Corda",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

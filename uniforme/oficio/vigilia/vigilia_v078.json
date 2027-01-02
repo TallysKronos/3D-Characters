@@ -1,0 +1,26 @@
+{
+ "id": "V078",
+ "nome": "Elmo da Patrulha",
+ "nivel": 10,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "cabeça",
+ "arquivo": {
+  "masculino": "vigilia_v078.glb",
+  "feminino": "vigilia_v078_feminino.glb",
+  "robusto": "vigilia_v078_robusto.glb"
+ },
+ "editavel": "vigilia_v078.blend",
+ "triangulos": {
+  "masculino": 5794,
+  "feminino": 5794,
+  "robusto": 5794
+ },
+ "esconde_do_corpo": [
+  "Cabelo"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "3× Lingote de cobre · 1× Couro tratado · 1× Couro Fluvial"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "V327",
+ "nome": "Manto de obsidiana",
+ "nivel": 41,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro do corpo do parceiro",
+ "partes": {
+  "broche": "broche e tira do peito"
+ },
+ "obs": "corpo de referência: 0,54 m de largura e 0,62 m de altura; ajustar por parceiro",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v327.glb",
+ "editavel": "vigilia_v327.blend",
+ "triangulos": 3240,
+ "tamanho_m": [
+  0.692,
+  0.763,
+  0.613
+ ],
+ "base": -0.366,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "4× Liga de obsidiana · 4× Trama lunar · 3× Núcleo de Sombra",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

@@ -1,0 +1,29 @@
+{
+ "id": "V102",
+ "nome": "Tônico da couraça",
+ "nivel": 13,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "tampa": "sai para beber"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v102.glb",
+ "editavel": "vigilia_v102.blend",
+ "triangulos": 2306,
+ "tamanho_m": [
+  0.159,
+  0.201,
+  0.158
+ ],
+ "base": 0.0,
+ "receita": "3× Casco Açucarado · 2× Osso de Marfim",
+ "colisor_proposto": {
+  "caixa": [
+   0.159,
+   0.201,
+   0.158
+  ],
+  "base": 0.0
+ }
+}

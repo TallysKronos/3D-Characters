@@ -1,0 +1,35 @@
+{
+ "id": "V339",
+ "nome": "Arco do véu",
+ "nivel": 43,
+ "grupo": "Armas",
+ "origem": "pega",
+ "partes": {
+  "membrana": "membrana separada, para brilhar ao puxar"
+ },
+ "obs": "1,2 m de altura",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v339.glb",
+ "editavel": "vigilia_v339.blend",
+ "triangulos": 3522,
+ "tamanho_m": [
+  0.252,
+  1.2,
+  0.05
+ ],
+ "base": -0.6,
+ "marcas": {
+  "saida_flecha": [
+   0.075,
+   0.035,
+   0.0
+  ],
+  "corda": [
+   -0.0961,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "4× Liga de obsidiana · 4× Trama lunar · 5× Essência de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

@@ -1,0 +1,27 @@
+{
+ "id": "V229",
+ "nome": "Calças do Recife",
+ "nivel": 29,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "quadril e pernas",
+ "arquivo": {
+  "masculino": "vigilia_v229.glb",
+  "feminino": "vigilia_v229_feminino.glb",
+  "robusto": "vigilia_v229_robusto.glb"
+ },
+ "editavel": "vigilia_v229.blend",
+ "triangulos": {
+  "masculino": 5808,
+  "feminino": 5808,
+  "robusto": 5744
+ },
+ "esconde_do_corpo": [
+  "Calca",
+  "Bolsa"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "5× Liga de nácar · 2× Fio de alma · 1× Nácar aéreo"
+}

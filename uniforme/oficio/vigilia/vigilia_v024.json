@@ -1,0 +1,31 @@
+{
+ "id": "V024",
+ "nome": "Flechas de caça",
+ "nivel": 3,
+ "grupo": "Consumíveis",
+ "origem": "meio da haste, ponta para a frente",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v024.glb",
+ "editavel": "vigilia_v024.blend",
+ "triangulos": 1446,
+ "tamanho_m": [
+  0.072,
+  0.025,
+  0.791
+ ],
+ "base": -0.0125,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.0,
+   -0.42
+  ],
+  "encaixe_corda": [
+   0.0,
+   0.0,
+   0.368
+  ]
+ },
+ "receita": "2× Madeira · 1× Pedra · 2× Pena",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

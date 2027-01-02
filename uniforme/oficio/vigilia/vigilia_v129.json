@@ -1,0 +1,25 @@
+{
+ "id": "V129",
+ "nome": "Cozinha de campanha",
+ "nivel": 17,
+ "grupo": "Produção",
+ "origem": "centro do chão",
+ "partes": {
+  "panela": "separada",
+  "espetos": "separados",
+  "fogo": "fogo separado"
+ },
+ "obs": "fogão baixo, a 0,70 m, como pede a silhueta; as outras estações têm 0,90 m",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v129.glb",
+ "editavel": "vigilia_v129.blend",
+ "triangulos": 6902,
+ "tamanho_m": [
+  1.754,
+  1.109,
+  0.84
+ ],
+ "base": -0.0027,
+ "receita": "12× Pedra · 3× Lingote de ferro · 10× Madeira",
+ "colisor_proposto": "caixa de 1,0 × 0,7 × 0,85 m no fogão e caixa de 0,75 × 0,7 × 0,8 m na tábua"
+}

@@ -1,0 +1,27 @@
+{
+ "id": "V398",
+ "nome": "Calças de Kronasta",
+ "nivel": 50,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "quadril e pernas",
+ "arquivo": {
+  "masculino": "vigilia_v398.glb",
+  "feminino": "vigilia_v398_feminino.glb",
+  "robusto": "vigilia_v398_robusto.glb"
+ },
+ "editavel": "vigilia_v398.blend",
+ "triangulos": {
+  "masculino": 5536,
+  "feminino": 5536,
+  "robusto": 5472
+ },
+ "esconde_do_corpo": [
+  "Calca",
+  "Bolsa"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "6× Liga estelar · 2× Trama lunar · 1× Fragmento estelar"
+}

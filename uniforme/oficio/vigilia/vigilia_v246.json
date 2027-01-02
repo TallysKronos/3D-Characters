@@ -1,0 +1,29 @@
+{
+ "id": "V246",
+ "nome": "Bomba de fumaça",
+ "nivel": 31,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "pavio": "some ao acender"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v246.glb",
+ "editavel": "vigilia_v246.blend",
+ "triangulos": 1846,
+ "tamanho_m": [
+  0.117,
+  0.17,
+  0.12
+ ],
+ "base": 0.0,
+ "colisor_proposto": {
+  "caixa": [
+   0.117,
+   0.17,
+   0.12
+  ],
+  "base": 0.0
+ },
+ "receita": "3× Pólvora · 4× Pó de Anil · 2× Resina"
+}

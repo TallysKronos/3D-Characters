@@ -1,0 +1,29 @@
+{
+ "id": "V163",
+ "nome": "Martelo de prospecção",
+ "nivel": 21,
+ "grupo": "Ferramentas",
+ "origem": "pega",
+ "partes": {
+  "cristal": "cristal separado, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v163.glb",
+ "editavel": "vigilia_v163.blend",
+ "triangulos": 2236,
+ "tamanho_m": [
+  0.294,
+  0.512,
+  0.088
+ ],
+ "base": -0.178,
+ "marcas": {
+  "ponta": [
+   -0.19,
+   0.25,
+   0.0
+  ]
+ },
+ "receita": "3× Aço temperado · 1× Cristal de alma · 2× Madeira densa",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

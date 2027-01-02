@@ -1,0 +1,35 @@
+{
+ "id": "V232",
+ "nome": "Peneira de sedimentos",
+ "nivel": 29,
+ "grupo": "Profissões",
+ "origem": "centro do aro",
+ "partes": {
+  "malha": "malha esticada",
+  "achados": "pedras e cristal; some com a peneira vazia"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v232.glb",
+ "editavel": "vigilia_v232.blend",
+ "triangulos": 5364,
+ "tamanho_m": [
+  0.558,
+  0.074,
+  0.412
+ ],
+ "base": -0.0399,
+ "marcas": {
+  "pega_direita": [
+   -0.26,
+   0.006,
+   0.0
+  ],
+  "pega_esquerda": [
+   0.26,
+   0.006,
+   0.0
+  ]
+ },
+ "receita": "2× Aço temperado · 3× Tecido · 2× Corda",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

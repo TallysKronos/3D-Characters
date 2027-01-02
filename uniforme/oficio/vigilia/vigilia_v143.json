@@ -1,0 +1,29 @@
+{
+ "id": "V143",
+ "nome": "Chá da vigília",
+ "nivel": 18,
+ "grupo": "Consumíveis",
+ "origem": "base",
+ "partes": {
+  "vapor": "lua de vapor separada"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v143.glb",
+ "editavel": "vigilia_v143.blend",
+ "triangulos": 2224,
+ "tamanho_m": [
+  0.161,
+  0.204,
+  0.136
+ ],
+ "base": 0.0,
+ "receita": "4× Erva medicinal · 1× Núcleo de Sombra · 2× Água doce",
+ "colisor_proposto": {
+  "caixa": [
+   0.161,
+   0.204,
+   0.136
+  ],
+  "base": 0.0
+ }
+}

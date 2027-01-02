@@ -1,0 +1,29 @@
+{
+ "id": "V013",
+ "nome": "Baú de madeira",
+ "nivel": 2,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "tampa": "abre no eixo x, dobradiça atrás"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v013.glb",
+ "editavel": "vigilia_v013.blend",
+ "triangulos": 2700,
+ "tamanho_m": [
+  1.066,
+  0.661,
+  0.659
+ ],
+ "base": 0.0,
+ "receita": "6× Madeira · 2× Resina",
+ "colisor_proposto": {
+  "caixa": [
+   1.066,
+   0.661,
+   0.659
+  ],
+  "base": 0.0
+ }
+}

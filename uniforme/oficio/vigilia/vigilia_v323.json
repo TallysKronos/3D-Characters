@@ -1,0 +1,26 @@
+{
+ "id": "V323",
+ "nome": "Adaga de obsidiana",
+ "nivel": 41,
+ "grupo": "Armas",
+ "origem": "pega",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v323.glb",
+ "editavel": "vigilia_v323.blend",
+ "triangulos": 1906,
+ "tamanho_m": [
+  0.084,
+  0.382,
+  0.035
+ ],
+ "base": -0.134,
+ "marcas": {
+  "ponta": [
+   0.009,
+   0.248,
+   0.0
+  ]
+ },
+ "receita": "3× Liga de obsidiana · 2× Obsidiana ancestral · 4× Couro tratado",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

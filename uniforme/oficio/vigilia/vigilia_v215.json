@@ -1,0 +1,22 @@
+{
+ "id": "V215",
+ "nome": "Insígnia abissal",
+ "nivel": 27,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "centro da placa",
+ "partes": {
+  "espiral": "espiral separada"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v215.glb",
+ "editavel": "vigilia_v215.blend",
+ "triangulos": 2522,
+ "tamanho_m": [
+  0.078,
+  0.078,
+  0.027
+ ],
+ "base": -0.0391,
+ "receita": "3× Liga de nácar · 4× Nácar aéreo · 2× Núcleo de Sombra",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

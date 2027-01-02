@@ -1,0 +1,32 @@
+{
+ "id": "V328",
+ "nome": "Sensor de pegadas",
+ "nivel": 41,
+ "grupo": "Profissões",
+ "origem": "base",
+ "partes": {
+  "sensor_1": "separado, para brilhar",
+  "sensor_2": "separado, para brilhar",
+  "sensor_3": "separado, para brilhar",
+  "luz": "pegada, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v328.glb",
+ "editavel": "vigilia_v328.blend",
+ "triangulos": 942,
+ "tamanho_m": [
+  0.302,
+  0.055,
+  0.261
+ ],
+ "base": 0.0,
+ "receita": "2× Liga de obsidiana · 4× Bolsa de Aroma · 3× Peça antiga",
+ "colisor_proposto": {
+  "caixa": [
+   0.302,
+   0.055,
+   0.261
+  ],
+  "base": 0.0
+ }
+}

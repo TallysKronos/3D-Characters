@@ -1,0 +1,27 @@
+{
+ "id": "V198",
+ "nome": "Calças do Elo",
+ "nivel": 25,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "quadril e pernas",
+ "arquivo": {
+  "masculino": "vigilia_v198.glb",
+  "feminino": "vigilia_v198_feminino.glb",
+  "robusto": "vigilia_v198_robusto.glb"
+ },
+ "editavel": "vigilia_v198.blend",
+ "triangulos": {
+  "masculino": 6144,
+  "feminino": 6144,
+  "robusto": 6080
+ },
+ "esconde_do_corpo": [
+  "Calca",
+  "Bolsa"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "5× Aço temperado · 2× Seda · 1× Cristal de alma"
+}

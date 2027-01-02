@@ -1,0 +1,38 @@
+{
+ "id": "V368",
+ "nome": "Armadilha de campo amplo",
+ "nivel": 46,
+ "grupo": "Profissões",
+ "origem": "centro do chão",
+ "partes": {
+  "poste_1": "articula na base",
+  "poste_2": "articula na base",
+  "poste_3": "articula na base",
+  "poste_4": "articula na base",
+  "braco_1": "filho do poste, articula no cotovelo",
+  "braco_2": "filho do poste, articula no cotovelo",
+  "braco_3": "filho do poste, articula no cotovelo",
+  "braco_4": "filho do poste, articula no cotovelo",
+  "campo": "luz do piso, só quando armada"
+ },
+ "obs": "cruz de 0,96 m",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v368.glb",
+ "editavel": "vigilia_v368.blend",
+ "triangulos": 2624,
+ "tamanho_m": [
+  1.058,
+  0.632,
+  1.057
+ ],
+ "base": 0.0,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.07,
+   0.0
+  ]
+ },
+ "receita": "4× Liga de obsidiana · 6× Fio de alma · 5× Bolsa de Aroma",
+ "colisor_proposto": "duas caixas baixas em cruz na plataforma e uma coluna fina em cada poste; o centro fica livre para a criatura"
+}

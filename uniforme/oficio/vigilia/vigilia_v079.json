@@ -1,0 +1,28 @@
+{
+ "id": "V079",
+ "nome": "Peitoral da Patrulha",
+ "nivel": 10,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "tronco",
+ "arquivo": {
+  "masculino": "vigilia_v079.glb",
+  "feminino": "vigilia_v079_feminino.glb",
+  "robusto": "vigilia_v079_robusto.glb"
+ },
+ "editavel": "vigilia_v079.blend",
+ "triangulos": {
+  "masculino": 6936,
+  "feminino": 6936,
+  "robusto": 6992
+ },
+ "esconde_do_corpo": [
+  "Casaco",
+  "Punhos",
+  "Bolsa"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "5× Lingote de cobre · 3× Couro tratado · 2× Couro Fluvial"
+}

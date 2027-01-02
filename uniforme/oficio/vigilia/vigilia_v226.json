@@ -1,0 +1,29 @@
+{
+ "id": "V226",
+ "nome": "Prisma de ressonância",
+ "nivel": 29,
+ "grupo": "Ancestrais",
+ "origem": "pega",
+ "partes": {
+  "prisma": "balança e gira, pivô na barra"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v226.glb",
+ "editavel": "vigilia_v226.blend",
+ "triangulos": 2636,
+ "tamanho_m": [
+  0.128,
+  0.302,
+  0.049
+ ],
+ "base": -0.074,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.228,
+   0.0
+  ]
+ },
+ "receita": "2× Vestígio de chefe · 2× Liga de nácar · 4× Cristal de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

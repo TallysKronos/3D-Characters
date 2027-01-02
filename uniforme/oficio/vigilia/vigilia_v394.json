@@ -1,0 +1,32 @@
+{
+ "id": "V394",
+ "nome": "Coração de Kronasta",
+ "nivel": 50,
+ "grupo": "Ancestrais",
+ "origem": "base",
+ "partes": {
+  "metade_esquerda": "abre para o lado",
+  "metade_direita": "abre para o lado",
+  "nucleo": "separado, para brilhar",
+  "halo": "gira no eixo y"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v394.glb",
+ "editavel": "vigilia_v394.blend",
+ "triangulos": 1950,
+ "tamanho_m": [
+  0.212,
+  0.202,
+  0.142
+ ],
+ "base": 0.0,
+ "receita": "5× Vestígio de chefe · 6× Liga estelar · 8× Essência de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.212,
+   0.202,
+   0.142
+  ],
+  "base": 0.0
+ }
+}

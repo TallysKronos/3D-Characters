@@ -1,0 +1,32 @@
+{
+ "id": "V312",
+ "nome": "Sonda de profundidade",
+ "nivel": 39,
+ "grupo": "Profissões",
+ "origem": "pega",
+ "partes": {
+  "mostrador": "separado, para brilhar",
+  "sonda": "avança 0,10 m",
+  "hastes": "quatro hastes, abrem",
+  "luz": "separado, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v312.glb",
+ "editavel": "vigilia_v312.blend",
+ "triangulos": 3742,
+ "tamanho_m": [
+  0.1,
+  0.805,
+  0.099
+ ],
+ "base": -0.105,
+ "marcas": {
+  "ponta": [
+   0.0,
+   0.7,
+   0.0
+  ]
+ },
+ "receita": "3× Liga imperial · 5× Peça antiga · 4× Cristal de alma",
+ "colisor_proposto": "nenhum na mão; no chão, caixa do tamanho do objeto"
+}

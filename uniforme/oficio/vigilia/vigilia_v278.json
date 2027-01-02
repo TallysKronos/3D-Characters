@@ -1,0 +1,33 @@
+{
+ "id": "V278",
+ "nome": "Casaca do Corsário Carmesim",
+ "nivel": 35,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "tronco",
+ "arquivo": {
+  "masculino": "vigilia_v278.glb",
+  "feminino": "vigilia_v278_feminino.glb",
+  "robusto": "vigilia_v278_robusto.glb"
+ },
+ "editavel": "vigilia_v278.blend",
+ "capa_destacavel": {
+  "masculino": "vigilia_v278_capa.glb",
+  "feminino": "vigilia_v278_capa_feminino.glb",
+  "robusto": "vigilia_v278_capa_robusto.glb"
+ },
+ "triangulos": {
+  "masculino": 15812,
+  "feminino": 15812,
+  "robusto": 15868
+ },
+ "esconde_do_corpo": [
+  "Casaco",
+  "Punhos",
+  "Bolsa"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "6× Liga de alma · 3× Trama lunar · 2× Núcleo de Sombra"
+}

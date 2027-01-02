@@ -1,0 +1,44 @@
+{
+ "id": "V260",
+ "nome": "Salão de troféus",
+ "nivel": 33,
+ "grupo": "Construções",
+ "origem": "centro do chão",
+ "partes": {
+  "estandarte_1": "balança, pivô no varão",
+  "estandarte_2": "balança, pivô no varão",
+  "estandarte_3": "balança, pivô no varão",
+  "taca": "troféu que pode ser trocado",
+  "cristal": "troféu que pode ser trocado",
+  "coroa": "troféu que pode ser trocado",
+  "escudo": "troféu que pode ser trocado",
+  "orbe": "troféu que pode ser trocado"
+ },
+ "obs": "duas células (4 × 2 m); os troféus são objetos, sem criatura inventada",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v260.glb",
+ "editavel": "vigilia_v260.blend",
+ "triangulos": 6200,
+ "tamanho_m": [
+  3.97,
+  2.96,
+  1.96
+ ],
+ "base": 0.0,
+ "marcas": {
+  "frente": [
+   0.0,
+   0.0,
+   -1.2
+  ]
+ },
+ "colisor_proposto": {
+  "caixa": [
+   3.97,
+   2.96,
+   1.96
+  ],
+  "base": 0.0
+ },
+ "receita": "4× Trama lunar · 4× Liga de alma · 12× Madeira densa"
+}

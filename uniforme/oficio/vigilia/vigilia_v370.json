@@ -1,0 +1,37 @@
+{
+ "id": "V370",
+ "nome": "Navegador de fendas",
+ "nivel": 47,
+ "grupo": "Vigília",
+ "origem": "base do módulo",
+ "partes": {
+  "fenda": "separado, para brilhar",
+  "agulha": "gira no eixo frente-trás"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v370.glb",
+ "editavel": "vigilia_v370.blend",
+ "triangulos": 1450,
+ "tamanho_m": [
+  0.063,
+  0.075,
+  0.063
+ ],
+ "base": 0.0,
+ "marcas": {
+  "encaixe": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "receita": "2× Liga estelar · 6× Peça antiga · 5× Essência de alma",
+ "colisor_proposto": {
+  "caixa": [
+   0.063,
+   0.075,
+   0.063
+  ],
+  "base": 0.0
+ }
+}

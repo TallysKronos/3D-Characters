@@ -1,0 +1,37 @@
+{
+ "id": "V395",
+ "nome": "Armadilha de constelação",
+ "nivel": 50,
+ "grupo": "Captura",
+ "origem": "centro do chão",
+ "partes": {
+  "baliza_1": "separado, para brilhar",
+  "baliza_2": "separado, para brilhar",
+  "baliza_3": "separado, para brilhar",
+  "baliza_4": "separado, para brilhar",
+  "baliza_5": "separado, para brilhar",
+  "baliza_6": "separado, para brilhar",
+  "tracos": "traços pontilhados, para brilhar",
+  "nucleo": "separado, para brilhar"
+ },
+ "obs": "base de 0,69 m",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v395.glb",
+ "editavel": "vigilia_v395.blend",
+ "triangulos": 4200,
+ "tamanho_m": [
+  0.69,
+  0.212,
+  0.69
+ ],
+ "base": 0.0,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.07,
+   0.0
+  ]
+ },
+ "receita": "4× Liga estelar · 6× Fio de alma · 6× Essência de alma",
+ "colisor_proposto": "um cilindro baixo na base e um cilindro fino em cada baliza; os traços não têm colisor"
+}

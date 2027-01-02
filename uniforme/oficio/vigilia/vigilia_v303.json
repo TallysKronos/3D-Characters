@@ -1,0 +1,22 @@
+{
+ "id": "V303",
+ "nome": "Fivela da forja",
+ "nivel": 38,
+ "grupo": "Equipamentos de Soulmonsters",
+ "origem": "base do arco",
+ "partes": {
+  "fogo": "separado, para brilhar"
+ },
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v303.glb",
+ "editavel": "vigilia_v303.blend",
+ "triangulos": 2218,
+ "tamanho_m": [
+  0.108,
+  0.088,
+  0.031
+ ],
+ "base": -0.007,
+ "receita": "3× Liga imperial · 3× Núcleo de Fogo · 4× Carvão Vivo",
+ "colisor_proposto": "nenhum: usa o do parceiro"
+}

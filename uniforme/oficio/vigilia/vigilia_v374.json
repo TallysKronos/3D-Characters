@@ -1,0 +1,26 @@
+{
+ "id": "V374",
+ "nome": "Elmo de Kronasta",
+ "nivel": 47,
+ "grupo": "Proteção",
+ "origem": "esqueleto do personagem",
+ "encaixe": "cabeça",
+ "arquivo": {
+  "masculino": "vigilia_v374.glb",
+  "feminino": "vigilia_v374_feminino.glb",
+  "robusto": "vigilia_v374_robusto.glb"
+ },
+ "editavel": "vigilia_v374.blend",
+ "triangulos": {
+  "masculino": 7262,
+  "feminino": 7262,
+  "robusto": 7262
+ },
+ "esconde_do_corpo": [
+  "Cabelo"
+ ],
+ "esqueleto": "o mesmo do personagem, pesos já postos",
+ "colisor": "nenhum: usa o do personagem",
+ "falta": "ver em movimento dentro do jogo",
+ "receita": "5× Liga estelar · 1× Trama lunar · 1× Fragmento estelar"
+}

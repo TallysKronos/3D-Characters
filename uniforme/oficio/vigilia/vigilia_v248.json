@@ -1,0 +1,39 @@
+{
+ "id": "V248",
+ "nome": "Armadilha de rastro",
+ "nivel": 31,
+ "grupo": "Profissões",
+ "origem": "centro do chão",
+ "partes": {
+  "placa": "desce 0,02 m no eixo y",
+  "lancador_esquerdo": "par de tubos",
+  "lancador_direito": "par de tubos"
+ },
+ "obs": "base de 0,64 m; com os lançadores, 0,9 m",
+ "falta": "testar dentro do jogo",
+ "arquivo": "vigilia_v248.glb",
+ "editavel": "vigilia_v248.blend",
+ "triangulos": 3324,
+ "tamanho_m": [
+  0.87,
+  0.174,
+  0.64
+ ],
+ "base": 0.0,
+ "marcas": {
+  "centro": [
+   0.0,
+   0.076,
+   0.0
+  ]
+ },
+ "colisor_proposto": {
+  "caixa": [
+   0.87,
+   0.174,
+   0.64
+  ],
+  "base": 0.0
+ },
+ "receita": "2× Liga de alma · 3× Bolsa de Aroma · 2× Essência de alma"
+}
